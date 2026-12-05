@@ -235,29 +235,29 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Events & Meetups"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-3 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[465px] bg-white dark:bg-slate-900 rounded-[32px] px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-[#ECEAF6] dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
+        className="w-full max-w-[465px] bg-white dark:bg-slate-900 rounded-[22px] px-[11px] pt-4 pb-3.5 sm:px-3 sm:pt-4 sm:pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-[#ECEAF6] dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header Row */}
-        <div className="flex items-center gap-3 pb-4 shrink-0">
+        <div className="flex items-center gap-2.5 pb-3.5 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center text-slate-600 hover:text-[#14112C] hover:bg-[#F5F2FF] dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+            className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-slate-600 hover:text-[#14112C] hover:bg-[#F5F2FF] dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
             title="Back"
             aria-label="Back from Events & Meetups"
           >
             <ArrowLeft className="w-5 h-5 stroke-[2]" />
           </button>
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="w-11 h-11 rounded-[15px] bg-[#DDD0FF]/85 dark:bg-indigo-950/90 text-[#633BF5] dark:text-indigo-300 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="w-10 h-10 rounded-[13px] bg-[#DDD0FF]/85 dark:bg-indigo-950/90 text-[#633BF5] dark:text-indigo-300 flex items-center justify-center shrink-0">
               <CalendarCheck className="w-5 h-5 stroke-[2.2]" />
             </div>
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">
+            <h2 className="text-[19px] sm:text-[21px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">
               Events &amp; Meetups
             </h2>
           </div>
@@ -502,7 +502,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         {/* Scrollable Event Cards Area */}
         <div
           ref={listContainerRef}
-          className="overflow-y-auto space-y-4 flex-1 min-h-0 pr-0.5 pb-1"
+          className="overflow-y-auto no-scrollbar space-y-3.5 flex-1 min-h-0 pb-1"
         >
           {visibleEvents.length === 0 ? (
             <div className="py-12 px-4 text-center rounded-[24px] border border-[#ECEAF6] dark:border-slate-800 bg-[#F5F2FF] dark:bg-slate-900/60 space-y-2.5">
