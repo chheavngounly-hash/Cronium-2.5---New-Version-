@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Cross-device synced Cronium user profile, visual customizations, identity links, key achievements, metrics overrides, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase user UID (immutable, must equal path userId)."
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name shown on the user's profile."
+        },
+        "userTitle": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Professional role and focus headline."
+        },
+        "userBio": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Profile biography text."
+        },
+        "userOrganization": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Primary and secondary institutions."
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 300000,
+          "description": "Active profile cover image URL or compressed JPEG data URL."
+        },
+        "customUploadedCoverUrl": {
+          "type": "string",
+          "maxLength": 300000,
+          "description": "User-uploaded custom cover compressed JPEG data URL, or empty string."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "Profile avatar URL or compressed JPEG data URL."
+        },
+        "avatarFrame": {
+          "type": "string",
+          "enum": ["none", "open_to_collab", "founder", "builder", "mentor", "cronium_core"],
+          "maxLength": 32,
+          "description": "Selected circular avatar frame badge."
+        },
+        "workEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Work or contact email address (PII, owner-only)."
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "LinkedIn profile link."
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "GitHub profile link."
+        },
+        "socialLinks": {
+          "type": "array",
+          "description": "Custom social media and website links (max 15 items)."
+        },
+        "achievements": {
+          "type": "array",
+          "description": "Key achievements listed on the profile (max 25 items)."
+        },
+        "achievementMetrics": {
+          "type": "object",
+          "description": "Highlight achievement metrics (honors, patents, contributor)."
+        },
+        "profileMetricsOverride": {
+          "type": "object",
+          "description": "Optional manual overrides for communities, connections, and achievements counts."
+        },
+        "deletedPostIds": {
+          "type": "array",
+          "description": "IDs of profile posts removed by the user (max 50 items)."
+        },
+        "userPlan": {
+          "type": "string",
+          "enum": ["free", "plus", "pro"],
+          "maxLength": 16,
+          "description": "Active Cronium subscription plan."
+        },
+        "darkMode": {
+          "type": "boolean",
+          "description": "Preferred UI theme mode synced across devices."
+        },
+        "lastDeviceName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Friendly name of the last device that saved changes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile document was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile document was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "userName",
+        "userTitle",
+        "userBio",
+        "userOrganization",
+        "coverUrl",
+        "customUploadedCoverUrl",
+        "avatarUrl",
+        "avatarFrame",
+        "workEmail",
+        "linkedinUrl",
+        "githubUrl",
+        "socialLinks",
+        "achievements",
+        "achievementMetrics",
+        "profileMetricsOverride",
+        "deletedPostIds",
+        "userPlan",
+        "darkMode",
+        "lastDeviceName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SyncedDevice": {
+      "title": "SyncedDevice",
+      "description": "Registered smartphone, tablet, or desktop client synced to the user's Cronium account.",
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique client device identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase UID of the owning user (immutable)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Detected device label (e.g., iPhone Safari, macOS Chrome)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["phone", "desktop", "tablet"],
+          "maxLength": 16,
+          "description": "Device form factor."
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Operating system and browser summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the device first synced (immutable)."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync heartbeat."
+        }
+      },
+      "required": ["deviceId", "ownerId", "name", "type", "os", "createdAt", "lastSeenAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only synced profile state and PII for each authenticated Cronium user."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/SyncedDevice" },
+      "description": "Authenticated user's connected smartphones, tablets, and laptops."
+    }
+  }
+}

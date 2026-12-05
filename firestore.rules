@@ -1,0 +1,244 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    // Validation helper: Achievement highlight metrics
+    function isValidAchievementMetrics(metrics) {
+      return metrics is map
+        && metrics.keys().hasAll(['honors', 'patents', 'contributor'])
+        && metrics.keys().hasOnly(['honors', 'patents', 'contributor'])
+        && metrics.honors is string && metrics.honors.size() <= 40
+        && metrics.patents is string && metrics.patents.size() <= 40
+        && metrics.contributor is string && metrics.contributor.size() <= 40;
+    }
+
+    // Validation helper: Optional profile count overrides
+    function isValidProfileMetricsOverride(override) {
+      return override is map
+        && override.keys().hasOnly(['communities', 'connections', 'achievements'])
+        && (!('communities' in override) || (override.communities is int && override.communities >= 0 && override.communities <= 1000000))
+        && (!('connections' in override) || (override.connections is int && override.connections >= 0 && override.connections <= 10000000))
+        && (!('achievements' in override) || (override.achievements is int && override.achievements >= 0 && override.achievements <= 10000));
+    }
+
+    // Validation Blueprint: UserProfile (/users/{userId})
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'userName',
+          'userTitle',
+          'userBio',
+          'userOrganization',
+          'coverUrl',
+          'customUploadedCoverUrl',
+          'avatarUrl',
+          'avatarFrame',
+          'workEmail',
+          'linkedinUrl',
+          'githubUrl',
+          'socialLinks',
+          'achievements',
+          'achievementMetrics',
+          'profileMetricsOverride',
+          'deletedPostIds',
+          'userPlan',
+          'darkMode',
+          'lastDeviceName',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'userName',
+          'userTitle',
+          'userBio',
+          'userOrganization',
+          'coverUrl',
+          'customUploadedCoverUrl',
+          'avatarUrl',
+          'avatarFrame',
+          'workEmail',
+          'linkedinUrl',
+          'githubUrl',
+          'socialLinks',
+          'achievements',
+          'achievementMetrics',
+          'profileMetricsOverride',
+          'deletedPostIds',
+          'userPlan',
+          'darkMode',
+          'lastDeviceName',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100
+        && data.userTitle is string && data.userTitle.size() <= 160
+        && data.userBio is string && data.userBio.size() <= 600
+        && data.userOrganization is string && data.userOrganization.size() <= 200
+        && data.coverUrl is string && data.coverUrl.size() <= 300000
+        && data.customUploadedCoverUrl is string && data.customUploadedCoverUrl.size() <= 300000
+        && data.avatarUrl is string && data.avatarUrl.size() <= 200000
+        && data.avatarFrame is string && data.avatarFrame.size() <= 32
+        && data.avatarFrame in ['none', 'open_to_collab', 'founder', 'builder', 'mentor', 'cronium_core']
+        && data.workEmail is string && data.workEmail.size() <= 160
+        && data.linkedinUrl is string && data.linkedinUrl.size() <= 300
+        && data.githubUrl is string && data.githubUrl.size() <= 300
+        && data.socialLinks is list && data.socialLinks.size() <= 15
+        && (data.socialLinks.size() == 0 || data.socialLinks[0] is map)
+        && data.achievements is list && data.achievements.size() <= 25
+        && (data.achievements.size() == 0 || data.achievements[0] is map)
+        && isValidAchievementMetrics(data.achievementMetrics)
+        && isValidProfileMetricsOverride(data.profileMetricsOverride)
+        && data.deletedPostIds is list && data.deletedPostIds.size() <= 50
+        && (data.deletedPostIds.size() == 0 || data.deletedPostIds[0] is string)
+        && data.userPlan is string && data.userPlan.size() <= 16
+        && data.userPlan in ['free', 'plus', 'pro']
+        && data.darkMode is bool
+        && data.lastDeviceName is string && data.lastDeviceName.size() <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SyncedDevice (/users/{userId}/devices/{deviceId})
+    function isValidUserDevice(data, userId, deviceId) {
+      return data.keys().hasAll([
+          'deviceId',
+          'ownerId',
+          'name',
+          'type',
+          'os',
+          'createdAt',
+          'lastSeenAt'
+        ])
+        && data.keys().hasOnly([
+          'deviceId',
+          'ownerId',
+          'name',
+          'type',
+          'os',
+          'createdAt',
+          'lastSeenAt'
+        ])
+        && isValidId(data.deviceId)
+        && data.deviceId == deviceId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.type is string && data.type.size() <= 16
+        && data.type in ['phone', 'desktop', 'tablet']
+        && data.os is string && data.os.size() >= 1 && data.os.size() <= 100
+        && data.createdAt is timestamp
+        && data.lastSeenAt is timestamp;
+    }
+
+    // User profile & PII isolation (owner-only, no collection listing)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Edit profile card, photo, frame, or cover
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'userName', 'userTitle', 'userBio', 'userOrganization',
+            'coverUrl', 'customUploadedCoverUrl', 'avatarUrl', 'avatarFrame',
+            'lastDeviceName', 'updatedAt'
+          ])
+          // Action 2: Edit identity credentials & social links
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'workEmail', 'linkedinUrl', 'githubUrl', 'socialLinks',
+            'lastDeviceName', 'updatedAt'
+          ])
+          // Action 3: Edit achievements, metrics, or posts
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'achievements', 'achievementMetrics', 'profileMetricsOverride', 'deletedPostIds',
+            'lastDeviceName', 'updatedAt'
+          ])
+          // Action 4: Full profile & account preference sync (excluding immutable uid & createdAt)
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'userName', 'userTitle', 'userBio', 'userOrganization',
+            'coverUrl', 'customUploadedCoverUrl', 'avatarUrl', 'avatarFrame',
+            'workEmail', 'linkedinUrl', 'githubUrl', 'socialLinks',
+            'achievements', 'achievementMetrics', 'profileMetricsOverride', 'deletedPostIds',
+            'userPlan', 'darkMode', 'lastDeviceName', 'updatedAt'
+          ])
+        );
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Connected synced devices subcollection (Master Gate enforced via parent /users/{userId})
+      match /devices/{deviceId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(deviceId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow list: if isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(deviceId)
+          && isValidUserDevice(incoming(), userId, deviceId)
+          && incoming().createdAt == request.time
+          && incoming().lastSeenAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(deviceId)
+          && isValidUserDevice(incoming(), userId, deviceId)
+          && incoming().deviceId == existing().deviceId
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().lastSeenAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'type', 'os', 'lastSeenAt'
+          ])
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(deviceId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-hero: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Unified platform brand purple anchored to "Discover Servers for You" (#5B3CF5 -> #6B3BF6, core #633BF5) */
+  --color-indigo-50: #f5f2ff;
+  --color-indigo-100: #ece5ff;
+  --color-indigo-200: #ddd0ff;
+  --color-indigo-300: #c4adff;
+  --color-indigo-400: #9d78ff;
+  --color-indigo-500: #744df8;
+  --color-indigo-600: #633bf5;
+  --color-indigo-700: #552ee8;
+  --color-indigo-800: #4724c7;
+  --color-indigo-900: #3a1e9e;
+  --color-indigo-950: #210f63;
+
+  --color-violet-50: #f5f2ff;
+  --color-violet-100: #ece5ff;
+  --color-violet-200: #ddd0ff;
+  --color-violet-300: #c4adff;
+  --color-violet-400: #9d78ff;
+  --color-violet-500: #744df8;
+  --color-violet-600: #633bf5;
+  --color-violet-700: #552ee8;
+  --color-violet-800: #4724c7;
+  --color-violet-900: #3a1e9e;
+  --color-violet-950: #210f63;
+
+  --color-purple-50: #f5f2ff;
+  --color-purple-100: #ece5ff;
+  --color-purple-200: #ddd0ff;
+  --color-purple-300: #c4adff;
+  --color-purple-400: #9d78ff;
+  --color-purple-500: #744df8;
+  --color-purple-600: #633bf5;
+  --color-purple-700: #552ee8;
+  --color-purple-800: #4724c7;
+  --color-purple-900: #3a1e9e;
+  --color-purple-950: #210f63;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    min-height: 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+    font-family: var(--font-sans);
+  }
+
+  #root {
+    height: 100%;
+    height: 100dvh;
+    min-height: 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a,
+  [role="button"],
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Smooth momentum vertical scrolling & zero horizontal side-to-side drift on smartphones */
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
+
+/* Preserve deliberate horizontal chip/channel strips without allowing parent viewport drift */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+/* Stable layout containment for smooth bottom-to-top scrolling across devices */
+.feed-card-opt {
+  contain: style;
+}
+
+/* Custom scrollbars for clean UI */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+@media (pointer: coarse) {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Keep left and right layouts mutually equal across tab viewports without an asymmetric right scrollbar gutter */
+[data-tab-scroller] {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+[data-tab-scroller]::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes typingDotWave {
+  0%, 60%, 100% {
+    transform: translateY(0) scale(0.88);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typingDotWave 1.25s ease-in-out infinite;
+}
+
+.typing-dot-delay-1 {
+  animation-delay: 0.16s;
+}
+
+.typing-dot-delay-2 {
+  animation-delay: 0.32s;
+}
+
