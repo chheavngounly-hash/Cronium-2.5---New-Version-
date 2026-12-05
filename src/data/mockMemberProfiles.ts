@@ -21,6 +21,7 @@ import {
 } from './mockData';
 import { findRosterMemberByName } from './uniqueServerRoster';
 import profileCoverSkyscrapers from '../assets/images/profile_cover_skyscrapers_1795793589966.jpg';
+import coverKyotoBamboo from '../assets/images/cover_kyoto_bamboo_1796327296269.jpg';
 
 export interface MemberProfileDetail {
   id: string;
@@ -70,7 +71,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     name: 'Jennies Vance',
     username: '@jennies',
     avatar: jenniesPortrait,
-    coverUrl: 'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=1200&auto=format&fit=crop&q=80',
+    coverUrl: coverKyotoBamboo,
     badge: 'Founding Member',
     title: 'Head of AI Product & Systems Architecture • Founder',
     bio: 'Product architect & systems researcher specializing in zero-knowledge mesh messaging, autonomous agents, and human-computer symbiosis.',

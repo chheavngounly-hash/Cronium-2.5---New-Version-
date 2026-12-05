@@ -160,6 +160,7 @@ export interface Community {
   channels: CommunityChannel[];
   matchJustification?: string;
   matchedSignals?: string[];
+  continuousAutoInvite?: boolean;
 }
 
 export interface CommunityChannel {

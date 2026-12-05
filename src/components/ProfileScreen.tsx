@@ -148,16 +148,16 @@ const CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS: Record<string, string> = {
 
 export const CURATED_COVER_BACKGROUNDS = [
   {
-    id: 'architectural',
-    name: 'Nordic Valley Overlook',
-    tag: 'Current Scene',
-    url: 'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=1200&auto=format&fit=crop&q=80',
-  },
-  {
     id: 'kyoto_bamboo',
     name: 'Kyoto Bamboo Grove',
-    tag: 'Morning Mist',
+    tag: 'Default Scene',
     url: coverKyotoBamboo,
+  },
+  {
+    id: 'architectural',
+    name: 'Nordic Valley Overlook',
+    tag: 'Alpine Vista',
+    url: 'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=1200&auto=format&fit=crop&q=80',
   },
   {
     id: 'amalfi_dusk',

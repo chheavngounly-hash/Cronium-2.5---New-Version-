@@ -396,12 +396,12 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     const canPublishVideo = Boolean(videoUrl.trim() || videoTitle.trim() || videoDescription.trim());
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-4 animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-1.5 sm:p-3 animate-in fade-in duration-150">
         <div className="absolute inset-0" onClick={onClose} />
 
-        <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="relative z-10 w-full max-w-[490px] sm:max-w-[540px] bg-white dark:bg-slate-900 rounded-[22px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
           {/* Light Video Header matching Photo interface */}
-          <div className="flex items-center gap-2.5 px-5 py-4 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
+          <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
             <button
               type="button"
               onClick={onClose}
@@ -425,7 +425,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
           </div>
 
-          <form onSubmit={handlePublish} className="overflow-y-auto p-5 space-y-4 flex-1">
+          <form onSubmit={handlePublish} className="overflow-y-auto no-scrollbar px-3 py-4 sm:px-4 space-y-3.5 flex-1">
             <input
               ref={videoFileInputRef}
               type="file"
@@ -619,28 +619,28 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               value={videoDescription}
               onChange={(e) => setVideoDescription(e.target.value)}
               placeholder="Write notes, timestamps, or context for your video..."
-              rows={2}
-              className="w-full resize-none bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500"
+              rows={3}
+              className="w-full resize-none bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3.5 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500"
             />
 
             {/* Video Title + Community */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div className="min-w-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                 <Film className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <input
                   type="text"
                   value={videoTitle}
                   onChange={(e) => setVideoTitle(e.target.value)}
                   placeholder="Video title (optional)"
-                  className="flex-1 text-xs bg-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none"
+                  className="flex-1 min-w-0 w-full text-xs bg-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none"
                 />
               </div>
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div className="min-w-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                 <Users className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <select
                   value={selectedCommunity}
                   onChange={(e) => setSelectedCommunity(e.target.value)}
-                  className="flex-1 text-xs font-medium bg-transparent text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer"
+                  className="flex-1 min-w-0 w-full text-xs font-medium bg-transparent text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer truncate"
                 >
                   {COMMUNITIES.map((c) => (
                     <option key={c} value={c} className="bg-white dark:bg-slate-900">
@@ -695,12 +695,12 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     const canPublishPhoto = Boolean(photoUrl.trim() || photoCaption.trim());
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-4 animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-1.5 sm:p-3 animate-in fade-in duration-150">
         <div className="absolute inset-0" onClick={onClose} />
 
-        <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="relative z-10 w-full max-w-[490px] sm:max-w-[540px] bg-white dark:bg-slate-900 rounded-[22px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
           {/* Photo Lightbox Header */}
-          <div className="flex items-center gap-2.5 px-5 py-4 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
+          <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
             <button
               type="button"
               onClick={onClose}
@@ -724,7 +724,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
           </div>
 
-          <form onSubmit={handlePublish} className="overflow-y-auto p-5 space-y-4 flex-1">
+          <form onSubmit={handlePublish} className="overflow-y-auto no-scrollbar px-3 py-4 sm:px-4 space-y-3.5 flex-1">
             <input
               ref={photoFileInputRef}
               type="file"
@@ -849,28 +849,28 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               value={photoCaption}
               onChange={(e) => setPhotoCaption(e.target.value)}
               placeholder="Write a caption for your photo..."
-              rows={2}
-              className="w-full resize-none bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500"
+              rows={3}
+              className="w-full resize-none bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3.5 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500"
             />
 
             {/* Location + Community + Tags */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div className="min-w-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                 <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <input
                   type="text"
                   value={photoLocation}
                   onChange={(e) => setPhotoLocation(e.target.value)}
                   placeholder="Add location (optional)"
-                  className="flex-1 text-xs bg-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none"
+                  className="flex-1 min-w-0 w-full text-xs bg-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none"
                 />
               </div>
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div className="min-w-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                 <Users className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <select
                   value={selectedCommunity}
                   onChange={(e) => setSelectedCommunity(e.target.value)}
-                  className="flex-1 text-xs font-medium bg-transparent text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer"
+                  className="flex-1 min-w-0 w-full text-xs font-medium bg-transparent text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer truncate"
                 >
                   {COMMUNITIES.map((c) => (
                     <option key={c} value={c} className="bg-white dark:bg-slate-900">

@@ -11,6 +11,9 @@ import {
   Trash2,
   Star,
   X,
+  Settings,
+  Globe,
+  Lock,
 } from 'lucide-react';
 import { Community, CommunityChannel, Message, ServerMember, User, UserPlan } from '../types';
 import { ChatView } from './ChatView';
@@ -33,6 +36,7 @@ interface ServerViewProps {
   userPlan?: UserPlan;
   onUnlockPlan?: (plan: UserPlan) => void;
   isActiveView?: boolean;
+  onUpdateCommunity?: (communityId: string, updates: Partial<Community>) => void;
 }
 
 type MemberFilter = 'all' | 'online' | 'verified' | 'open';
@@ -81,6 +85,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   userPlan = 'free',
   onUnlockPlan,
   isActiveView = true,
+  onUpdateCommunity,
 }) => {
   // Ensure local-conversation channel is present in the server
   const allChannels: CommunityChannel[] = useMemo(() => {
@@ -99,7 +104,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
 
   const [usageRevision, setUsageRevision] = useState(0);
   const channelStripRef = useRef<HTMLDivElement | null>(null);
-  const prevTopChannelIdRef = useRef<string | null>(null);
+  const channelButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const prevActiveChannelPosRef = useRef<{ id: string; index: number } | null>(null);
 
   const orderedTextChannels: CommunityChannel[] = useMemo(() => {
     void usageRevision;
@@ -127,6 +133,29 @@ export const ServerView: React.FC<ServerViewProps> = ({
     return sorted[0] || allChannels[0] || { id: 'default', name: 'general', type: 'text' };
   });
   const [activeTab, setActiveTab] = useState<'chat' | 'members'>('chat');
+  const [showGroupSettings, setShowGroupSettings] = useState(false);
+  const [continuousAutoInvite, setContinuousAutoInvite] = useState<boolean>(
+    community.continuousAutoInvite ?? true
+  );
+
+  useEffect(() => {
+    setContinuousAutoInvite(community.continuousAutoInvite ?? true);
+  }, [community.id, community.continuousAutoInvite]);
+
+  const handleToggleContinuousAutoInvite = () => {
+    const nextValue = !continuousAutoInvite;
+    setContinuousAutoInvite(nextValue);
+    onUpdateCommunity?.(community.id, { continuousAutoInvite: nextValue });
+    notificationService.notify({
+      id: `group_settings_invite_${community.id}_${Date.now()}`,
+      title: nextValue ? 'Continuous Invites Enabled' : 'Continuous Invites Paused',
+      body: nextValue
+        ? `${community.name} will continue inviting newly matched peers while open to the public.`
+        : `Automatic invitations for new matched peers are paused for ${community.name}.`,
+      avatar: community.avatar,
+      type: 'system',
+    });
+  };
 
   // Keep selectedChannel synced when switching to a different community
   useEffect(() => {
@@ -176,18 +205,21 @@ export const ServerView: React.FC<ServerViewProps> = ({
     };
   }, [isActiveView, activeTab, community.id, selectedChannel?.id]);
 
-  // Smoothly scroll channel bar to front when the active channel moves to the #1 spot
+  // Smoothly bring the active channel pill to the front whenever selecting a section or when its rank moves
   useEffect(() => {
-    const topId = orderedTextChannels[0]?.id ?? null;
-    if (
-      topId &&
-      prevTopChannelIdRef.current &&
-      prevTopChannelIdRef.current !== topId &&
-      selectedChannel.id === topId
-    ) {
-      channelStripRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
-    }
-    prevTopChannelIdRef.current = topId;
+    const activeIndex = orderedTextChannels.findIndex((c) => c.id === selectedChannel.id);
+    if (activeIndex < 0) return;
+    const prev = prevActiveChannelPosRef.current;
+    const changed = !prev || prev.id !== selectedChannel.id || prev.index !== activeIndex;
+    prevActiveChannelPosRef.current = { id: selectedChannel.id, index: activeIndex };
+    if (!changed) return;
+
+    const strip = channelStripRef.current;
+    const activeBtn = channelButtonRefs.current[selectedChannel.id];
+    if (!strip || !activeBtn) return;
+
+    const targetLeft = activeIndex === 0 ? 0 : Math.max(0, activeBtn.offsetLeft - 14);
+    strip.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }, [orderedTextChannels, selectedChannel.id]);
 
   const handleChannelMessageSent = useCallback(() => {
@@ -392,9 +424,21 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   onClick={() => setShowServerMenu(false)}
                 />
                 <div
-                  className="absolute right-0 top-full mt-1.5 w-44 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100 text-left"
+                  className="absolute right-0 top-full mt-1.5 w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100 text-left"
                   onClick={(e) => e.stopPropagation()}
                 >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowServerMenu(false);
+                      setShowGroupSettings(true);
+                    }}
+                    className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2.5 cursor-pointer transition-colors"
+                  >
+                    <Settings className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
+                    <span>Group Settings</span>
+                  </button>
+                  <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
                   {community.joined ? (
                     <button
                       type="button"
@@ -439,13 +483,16 @@ export const ServerView: React.FC<ServerViewProps> = ({
       {activeTab === 'chat' && (
         <div
           ref={channelStripRef}
-          className="px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0"
+          className="relative px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0"
         >
           {orderedTextChannels.map((channel) => {
             const isSelected = selectedChannel.id === channel.id;
             return (
               <button
                 key={channel.id}
+                ref={(el) => {
+                  channelButtonRefs.current[channel.id] = el;
+                }}
                 type="button"
                 onClick={() => {
                   setSelectedChannel(channel);
@@ -803,6 +850,119 @@ export const ServerView: React.FC<ServerViewProps> = ({
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* Group Settings Modal */}
+      {showGroupSettings && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Group Settings"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
+          onClick={() => setShowGroupSettings(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full sm:max-w-[440px] rounded-t-[26px] sm:rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left"
+          >
+            {/* Mobile grab handle */}
+            <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center">
+              <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+            </div>
+
+            {/* Header */}
+            <div className="px-4 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
+                  <Settings className="w-4.5 h-4.5" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-[18px] font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">
+                    Group Settings
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    {community.name}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowGroupSettings(false)}
+                className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                aria-label="Close Group Settings"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Settings Content */}
+            <div className="px-4 py-4 space-y-4">
+              {/* Public Continuous Auto-Invite Control */}
+              <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-800/60 p-4 space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[15.5px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      {continuousAutoInvite ? (
+                        <Globe className="w-[18px] h-[18px] text-[#633BF5] dark:text-violet-400 shrink-0" />
+                      ) : (
+                        <Lock className="w-[18px] h-[18px] text-slate-500 dark:text-slate-400 shrink-0" />
+                      )}
+                      <span>Continuously invite new peers</span>
+                    </div>
+                    <p className="text-[13.5px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                      {continuousAutoInvite
+                        ? 'Auto-invite newly matched peers while this server stays open to the public.'
+                        : 'Paused. Only existing members or direct invites can join.'}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={continuousAutoInvite}
+                    aria-label="Continuously invite new peers"
+                    onClick={handleToggleContinuousAutoInvite}
+                    className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer mt-0.5 ${
+                      continuousAutoInvite ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
+                    }`}
+                  >
+                    <span
+                      className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                        continuousAutoInvite ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs">
+                  <span className="text-slate-500 dark:text-slate-400 font-medium">
+                    Public Discovery Status
+                  </span>
+                  <span
+                    className={`font-semibold ${
+                      continuousAutoInvite
+                        ? 'text-[#633BF5] dark:text-violet-300'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    {continuousAutoInvite ? 'Open to public · Auto-inviting' : 'Paused · Manual invites only'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="px-4 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+              <button
+                type="button"
+                onClick={() => setShowGroupSettings(false)}
+                className="w-full py-2.5 px-5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white text-sm font-semibold shadow-sm transition-all active:scale-[0.98] cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

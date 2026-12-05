@@ -266,6 +266,19 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   const [activeMenuPostId, setActiveMenuPostId] = useState<string | null>(null);
   // Post delete confirmation modal state
   const [postToDelete, setPostToDelete] = useState<Post | null>(null);
+  const filterStripRef = useRef<HTMLDivElement | null>(null);
+  const filterButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  // Smoothly bring the active feed section to the front of the row whenever changing sections
+  useEffect(() => {
+    if (showSavedOnly) return;
+    const strip = filterStripRef.current;
+    const activeBtn = filterButtonRefs.current[activeFilter];
+    if (!strip || !activeBtn) return;
+    const isFirst = FILTER_TAGS[0]?.id === activeFilter;
+    const targetLeft = isFirst ? 0 : Math.max(0, activeBtn.offsetLeft - 16);
+    strip.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, [activeFilter, showSavedOnly]);
 
   // During Feed scrolling, when users click on the Feeds icon:
   // 1. Show new posts from new people (zero duplicates, unique authors, topics, images/videos)
@@ -1029,12 +1042,18 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
 
           {/* Row 2: Crisp Underline Editorial Category Tabs with Subtle Right Scroll-Fade Cue */}
           <div className="max-w-lg mx-auto relative">
-            <div className="flex items-center gap-5 px-4 overflow-x-auto no-scrollbar">
+            <div
+              ref={filterStripRef}
+              className="relative flex items-center gap-5 px-4 overflow-x-auto no-scrollbar"
+            >
               {FILTER_TAGS.map((filter) => {
                 const isActive = activeFilter === filter.id && !showSavedOnly;
                 return (
                   <button
                     key={filter.id}
+                    ref={(el) => {
+                      filterButtonRefs.current[filter.id] = el;
+                    }}
                     type="button"
                     onClick={() => {
                       setShowSavedOnly(false);

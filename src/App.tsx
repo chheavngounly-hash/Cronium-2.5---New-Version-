@@ -750,6 +750,12 @@ export function App() {
     syncService.broadcast('COMMUNITY_JOINED', newCommunity.id);
   };
 
+  const handleUpdateCommunity = (communityId: string, updates: Partial<Community>) => {
+    setCommunities((prev) =>
+      prev.map((c) => (c.id === communityId ? { ...c, ...updates } : c))
+    );
+  };
+
   const [connectedUserIds, setConnectedUserIds] = useState<string[]>([]);
 
   const handleToggleConnectMember = (member: ServerMember) => {
@@ -1353,6 +1359,7 @@ export function App() {
                                 handleStartDirectChatWithUser(user);
                               }}
                               onToggleJoin={handleToggleJoin}
+                              onUpdateCommunity={handleUpdateCommunity}
                               isOfflineMode={isOfflineMode}
                               connectedUserIds={connectedUserIds}
                               onToggleConnect={handleToggleConnectMember}

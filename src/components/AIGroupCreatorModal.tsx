@@ -14,6 +14,7 @@ import {
   Lock,
   ChevronUp,
   MapPin,
+  Globe,
 } from 'lucide-react';
 import { Community, CommunityChannel, Message, ServerMember, UserPlan } from '../types';
 import {
@@ -97,6 +98,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   });
   const [autoInviteEnabled, setAutoInviteEnabled] = useState(true);
   const [aiNamingEnabled, setAiNamingEnabled] = useState(false);
+  const [continuousAutoInvite, setContinuousAutoInvite] = useState(true);
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [isGeneratingInviteNote, setIsGeneratingInviteNote] = useState(false);
@@ -582,6 +584,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
       matchedSignals: Array.from(
         new Set([...selectedInterests, ...selectedHobbies, ...selectedGoals, ...blueprint.tags])
       ).slice(0, 6),
+      continuousAutoInvite,
     });
 
     // Seed #general with the AI welcome kickoff + 2 immediate acceptances from auto-invited peers
@@ -653,6 +656,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     setPrompt('');
     setCustomName('');
     setAiNamingEnabled(false);
+    setContinuousAutoInvite(true);
     setSelectedInterests([]);
     setSelectedHobbies([]);
     setSelectedGoals([]);
@@ -1243,6 +1247,37 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     </div>
                   );
                 })()}
+              </div>
+
+              {/* Continuous Public Auto-Invite Toggle (below See all matched peers) */}
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-[16px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <Globe className="w-[18px] h-[18px] text-[#633BF5] dark:text-violet-400 shrink-0" />
+                    <span>Continuously invite new peers</span>
+                  </div>
+                  <p className="text-[14.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    {continuousAutoInvite
+                      ? 'Auto-invite future matched peers while public. Change in Group Settings.'
+                      : 'Invite selected peers only. Turn on anytime in Group Settings.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={continuousAutoInvite}
+                  aria-label="Continuously invite new peers"
+                  onClick={() => setContinuousAutoInvite((prev) => !prev)}
+                  className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
+                    continuousAutoInvite ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
+                  }`}
+                >
+                  <span
+                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                      continuousAutoInvite ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
               </div>
 
               {/* Editable Auto-Invite Message with Friendly Short Placeholder + AI Generate Option */}

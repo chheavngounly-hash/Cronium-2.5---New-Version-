@@ -48,12 +48,15 @@ const ALLOWED_FRAMES: readonly ProfileAvatarFrameId[] = [
 const PRESET_DEFAULT_AVATAR_TOKEN = 'preset:default_avatar';
 const PRESET_GLASS_TOWER_COVER_TOKEN = 'preset:glass_tower';
 const PRESET_KYOTO_BAMBOO_TOKEN = 'preset:kyoto_bamboo';
+const PRESET_NORDIC_VALLEY_TOKEN = 'preset:nordic_valley';
 const PRESET_AMALFI_DUSK_TOKEN = 'preset:amalfi_dusk';
 const PRESET_DESERT_CANYON_TOKEN = 'preset:desert_canyon';
 const PRESET_RAINFOREST_FALLS_TOKEN = 'preset:rainforest_falls';
 
-export const DEFAULT_COVER_URL =
+const LEGACY_NORDIC_VALLEY_URL =
   'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=1200&auto=format&fit=crop&q=80';
+
+export const DEFAULT_COVER_URL = coverKyotoBamboo;
 export const DEFAULT_WORK_EMAIL = 'jennies.vance@cronium.network';
 export const DEFAULT_LINKEDIN_URL = 'linkedin.com/in/jennies-vance';
 export const DEFAULT_GITHUB_URL = 'github.com/jennies-vance';
@@ -261,6 +264,7 @@ function encodeAssetForStorage(url: string, kind: 'avatar' | 'cover'): string {
   if (kind === 'cover') {
     if (url === profileCoverSkyscrapers) return PRESET_GLASS_TOWER_COVER_TOKEN;
     if (url === coverKyotoBamboo) return PRESET_KYOTO_BAMBOO_TOKEN;
+    if (url === LEGACY_NORDIC_VALLEY_URL) return PRESET_NORDIC_VALLEY_TOKEN;
     if (url === coverAmalfiDusk) return PRESET_AMALFI_DUSK_TOKEN;
     if (url === coverDesertCanyon) return PRESET_DESERT_CANYON_TOKEN;
     if (url === coverRainforestFalls) return PRESET_RAINFOREST_FALLS_TOKEN;
@@ -279,6 +283,12 @@ function decodeAssetFromStorage(url: string, kind: 'avatar' | 'cover'): string {
     return profileCoverSkyscrapers;
   }
   if (url === PRESET_KYOTO_BAMBOO_TOKEN) {
+    return coverKyotoBamboo;
+  }
+  if (url === PRESET_NORDIC_VALLEY_TOKEN) {
+    return LEGACY_NORDIC_VALLEY_URL;
+  }
+  if (kind === 'cover' && url === LEGACY_NORDIC_VALLEY_URL) {
     return coverKyotoBamboo;
   }
   if (url === PRESET_AMALFI_DUSK_TOKEN) {
