@@ -5,6 +5,7 @@ import {
   FEMALE_PORTRAITS,
   MALE_PORTRAITS,
   PersonGender,
+  portraitKiraHalvorsen,
   resolveGenderMatchedAvatar,
 } from './mockData';
 
@@ -2644,6 +2645,10 @@ function pickDistinctAvatarForCohort(
   cohortSeed: number,
   idx: number
 ): string {
+  if (name.trim().toLowerCase().includes('kira halvorsen')) {
+    usedInCohort.add(portraitKiraHalvorsen);
+    return portraitKiraHalvorsen;
+  }
   const pool = gender === 'female' ? ALL_COHORT_FEMALE_PORTRAITS : ALL_COHORT_MALE_PORTRAITS;
   const start = (cohortSeed + idx * 3) % pool.length;
   for (let offset = 0; offset < pool.length; offset++) {

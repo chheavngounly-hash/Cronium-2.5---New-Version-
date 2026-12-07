@@ -105,6 +105,7 @@ interface SocialFeedScreenProps {
   hasJoinedServer?: boolean;
   userPlan?: UserPlan;
   onUnlockPlan?: (plan: UserPlan) => void;
+  isActiveView?: boolean;
 }
 
 export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
@@ -213,7 +214,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   };
 
   const [posts, setPosts] = useState<Post[]>(() =>
-    INITIAL_SOCIAL_POSTS.slice(0, 20).map(sanitizePostAvatars)
+    INITIAL_SOCIAL_POSTS.map(sanitizePostAvatars)
   );
 
   const [activeFilter, setActiveFilter] = useState('all');
@@ -294,10 +295,6 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
       lastFeedClickRef.current = feedClickCounter;
       // Scroll to the very top cleanly
       feedContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-
-      // Reset feed views & feed milestones gamification so bottom feed starts over identically
-      gamificationService.resetFeedGamification();
-      setBonusFeedViews(0);
 
       // Find an unseen post from COMPREHENSIVE_FRESH_POSTS whose authorName is not currently in the feed
       const existingAuthorNames = new Set(posts.slice(0, 20).map((p) => p.authorName.trim().toLowerCase()));
@@ -938,30 +935,10 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     });
   }, [posts, searchQuery, activeFilter, showSavedOnly, savedPostIds]);
 
-  const FEED_LIMIT =
-    userPlan === 'pro'
-      ? 40
-      : userPlan === 'plus'
-      ? 30 + bonusFeedViews
-      : 20 + bonusFeedViews;
-
-  const { visiblePosts, hasReachedFeedLimit } = useMemo(() => {
-    const extraUnlockedPosts =
-      FEED_LIMIT > filteredPosts.length && activeFilter === 'all' && !searchQuery.trim() && !showSavedOnly
-        ? COMPREHENSIVE_FRESH_POSTS.filter(
-            (fp) => !filteredPosts.some((p) => p.id === fp.id || (fp.mediaUrl && p.mediaUrl === fp.mediaUrl))
-          ).map(sanitizePostAvatars)
-        : [];
-
-    const combined = [...filteredPosts, ...extraUnlockedPosts];
-    const visible = combined.slice(0, FEED_LIMIT);
-    const reached =
-      !showSavedOnly &&
-      ((activeFilter === 'all' && !searchQuery.trim() && visible.length > 0) ||
-        combined.length >= FEED_LIMIT);
-
-    return { visiblePosts: visible, hasReachedFeedLimit: reached };
-  }, [filteredPosts, FEED_LIMIT, activeFilter, searchQuery, showSavedOnly]);
+  const baseDailyTimeLimitMinutes =
+    userPlan === 'pro' ? 40 : userPlan === 'plus' ? 30 : 20;
+  const FEED_LIMIT = baseDailyTimeLimitMinutes + bonusFeedViews;
+  const visiblePosts = filteredPosts.slice(0, FEED_LIMIT);
 
   return (
     <div
@@ -981,7 +958,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 <Sparkles className="w-5 h-5" />
               </div>
               <h2 className="font-sans text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tracking-normal truncate">
-                Network Feed
+                Seeds
               </h2>
             </div>
 
@@ -1005,7 +982,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     : 'bg-[#F4F6F9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200/75 dark:hover:bg-slate-700'
                 }`}
                 title="Search posts, topics, or people"
-                aria-label="Search feed"
+                aria-label="Search Seeds"
               >
                 <Search className="w-[17px] h-[17px] stroke-[2]" />
               </button>
@@ -1211,7 +1188,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             </h3>
 
             <p className="mt-2 text-[13px] sm:text-sm font-sans font-normal text-slate-500 dark:text-slate-400 leading-relaxed max-w-[245px]">
-              Join or create a server to unlock your feed.
+              Join or create a server to unlock your Seeds.
             </p>
 
             {onNavigateToHome && (
@@ -1730,9 +1707,9 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
           })
         )}
 
-        {/* Feed Limit Card: Daily Limit Reached + Reset Countdown + Secondary Exit Path */}
-        {hasReachedFeedLimit && userPlan !== 'pro' && (
-          <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-indigo-50/95 via-white to-purple-50/95 dark:from-slate-900 dark:via-slate-850 dark:to-indigo-950/40 border border-indigo-200/90 dark:border-indigo-800/70 shadow-lg text-center space-y-4 my-4 animate-in fade-in slide-in-from-bottom-2 duration-200">
+        {/* Daily Limit Reached Panel at Bottom of Seeds */}
+        {!showSavedOnly && visiblePosts.length > 0 && (
+          <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-indigo-50/95 via-white to-purple-50/95 dark:from-slate-900 dark:via-slate-850 dark:to-indigo-950/40 border border-indigo-200/90 dark:border-indigo-800/70 shadow-lg text-center space-y-4 my-4">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-indigo-600 text-white flex items-center justify-center mx-auto shadow-md shadow-indigo-600/20">
               <Crown className="w-6 h-6 fill-white" />
             </div>
@@ -1750,9 +1727,17 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               </h3>
 
               <p className="text-xs text-slate-500 dark:text-slate-400 italic leading-relaxed">
-                {userPlan === 'plus' ? (
+                {userPlan === 'pro' ? (
                   <>
-                    Expand your daily feed to{' '}
+                    You&apos;ve reached your{' '}
+                    <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
+                      Cronium Pro ({FEED_LIMIT} minutes/day)
+                    </span>{' '}
+                    allowance. Earn extra time via Milestones or continue chatting in your servers.
+                  </>
+                ) : userPlan === 'plus' ? (
+                  <>
+                    Expand your daily Seeds to{' '}
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
                       40 minutes/day
                     </span>{' '}
@@ -1760,7 +1745,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   </>
                 ) : (
                   <>
-                    Expand your daily feed to{' '}
+                    Expand your daily Seeds to{' '}
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
                       30 minutes/day
                     </span>{' '}
@@ -1775,16 +1760,24 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             </div>
 
             <div className="flex flex-col items-center justify-center gap-2.5 pt-1">
-              <button
-                onClick={() => setShowUpgradeModal(true)}
-                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-indigo-600 to-violet-600 hover:from-amber-600 hover:to-violet-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
-              >
-                <Crown className="w-4 h-4 fill-white" />
-                <span>{userPlan === 'plus' ? 'Upgrade to Cronium Pro' : 'Upgrade Plan'}</span>
-              </button>
+              {userPlan !== 'pro' && (
+                <button
+                  type="button"
+                  onClick={() => setShowUpgradeModal(true)}
+                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-indigo-600 to-violet-600 hover:from-amber-600 hover:to-violet-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
+                >
+                  <Crown className="w-4 h-4 fill-white" />
+                  <span>{userPlan === 'plus' ? 'Upgrade to Cronium Pro' : 'Upgrade Plan'}</span>
+                </button>
+              )}
 
               <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                {userPlan === 'plus' ? 'Plus feed time resets in' : 'Free feed time resets in'} {resetCountdown}
+                {userPlan === 'pro'
+                  ? 'Pro Seeds time resets in'
+                  : userPlan === 'plus'
+                  ? 'Plus Seeds time resets in'
+                  : 'Free Seeds time resets in'}{' '}
+                {resetCountdown}
               </p>
 
               {/* Secondary Action Text Links (Milestones unlock + Jump to Servers & DMs) */}
@@ -1811,15 +1804,6 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   </button>
                 )}
               </div>
-            </div>
-          </div>
-        )}
-
-        {userPlan === 'pro' && filteredPosts.length >= FEED_LIMIT && (
-          <div className="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-center my-3">
-            <div className="flex items-center justify-center gap-2 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-              <Crown className="w-4 h-4 text-emerald-600 dark:text-emerald-400 fill-emerald-500/20" />
-              <span>Cronium Pro · Daily feeds up to 40 minutes / day</span>
             </div>
           </div>
         )}
@@ -1973,10 +1957,10 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             setShowUpgradeModal(false);
             setToastMessage(
               plan === 'pro'
-                ? 'Cronium Pro Active: Daily feeds up to 40 minutes / day!'
+                ? 'Cronium Pro Active: Daily Seeds up to 40 minutes / day!'
                 : plan === 'plus'
-                ? 'Cronium Plus Active: Up to 30 minutes feed time / day!'
-                : 'Free tier Active: Only 20 minutes feed time / day'
+                ? 'Cronium Plus Active: Up to 30 minutes Seeds time / day!'
+                : 'Free tier Active: Only 20 minutes Seeds time / day'
             );
             setTimeout(() => setToastMessage(null), 3500);
           }}

@@ -174,13 +174,13 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 </span>
               </div>
               <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
-                <span className="text-[10px] text-slate-400 block font-medium">Feed / day</span>
+                <span className="text-[10px] text-slate-400 block font-medium">Seeds / day</span>
                 <span className="text-xs font-extrabold text-slate-900 dark:text-white">
                   {unlockedPlan === 'pro'
-                    ? 'Daily feeds up to 40 minutes / day'
+                    ? 'Daily Seeds up to 40 minutes / day'
                     : unlockedPlan === 'plus'
-                    ? 'Up to 30 minutes feed time / day'
-                    : 'Only 20 minutes feed time / day'}
+                    ? 'Up to 30 minutes Seeds time / day'
+                    : 'Only 20 minutes Seeds time / day'}
                 </span>
               </div>
             </div>
@@ -368,7 +368,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     Choose Your Membership Tier
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    Select the plan that matches your networking, community, and feed access needs.
+                    Select the plan that matches your networking, community, and Seeds access needs.
                   </p>
                 </div>
               </div>

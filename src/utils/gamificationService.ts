@@ -138,7 +138,7 @@ export const FEED_MILESTONE_TASKS: FeedMilestoneTask[] = [
   {
     id: 'feed_watch_ad',
     title: 'Watch a 30s Sponsored Ad',
-    description: 'Watch a quick 30-second ad to earn 10 extra minutes of feed time.',
+    description: 'Watch a quick 30-second ad to earn 10 extra minutes of Seeds time.',
     rewardMinutes: 10,
     tier: 'quick',
     iconName: 'PlayCircle',
@@ -157,8 +157,8 @@ export const FEED_MILESTONE_TASKS: FeedMilestoneTask[] = [
   },
   {
     id: 'feed_quick_reactions',
-    title: 'React to 3 Feed Posts',
-    description: 'Like or react to any 3 posts while browsing your Feed.',
+    title: 'React to 3 Seeds Posts',
+    description: 'Like or react to any 3 posts while browsing your Seeds.',
     rewardMinutes: 5,
     tier: 'quick',
     iconName: 'Heart',
@@ -525,7 +525,7 @@ class GamificationService {
           progressText:
             count >= 1
               ? 'Technical insight published · Ready to claim'
-              : '0/1 post published in Feed',
+              : '0/1 post published in Seeds',
         };
       }
 

@@ -323,7 +323,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       setIsWatchingAd(false);
       gamificationService.recordAdWatched();
       notificationService.playSentChime();
-      showTempNotice('30s ad complete! Tap Claim +10m below to unlock 10 extra feed minutes.');
+      showTempNotice('30s ad complete! Tap Claim +10m below to unlock 10 extra Seeds minutes.');
       return;
     }
     const timer = window.setTimeout(() => {
@@ -435,7 +435,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
         }, 120);
         notificationService.notify(
           'Mission: Publish a Technical Insight',
-          'Share an original post with an explanation and reference in the Feed.'
+          'Share an original post with an explanation and reference in Seeds.'
         );
         break;
       }
@@ -502,15 +502,15 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       case 'daily-checkin': {
         gamificationService.recordDailyCheckIn();
         notificationService.playSentChime();
-        showTempNotice('Daily check-in logged! Tap Claim +5m to add 5 extra feed minutes.');
+        showTempNotice('Daily check-in logged! Tap Claim +5m to add 5 extra Seeds minutes.');
         break;
       }
       case 'feed-react': {
         onClose?.();
         onNavigateToFeed?.();
         notificationService.notify(
-          'Milestone: React to 3 Feed Posts',
-          'Like or react to any 3 posts in your Feed to unlock +5 extra minutes.'
+          'Milestone: React to 3 Seeds Posts',
+          'Like or react to any 3 posts in your Seeds to unlock +5 extra minutes.'
         );
         break;
       }
@@ -528,7 +528,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
         onNavigateToFeed?.();
         notificationService.notify(
           'Milestone: Save or Share 2 Posts',
-          'Bookmark or share any 2 helpful posts in your Feed to unlock +10 extra minutes.'
+          'Bookmark or share any 2 helpful posts in your Seeds to unlock +10 extra minutes.'
         );
         break;
       }
@@ -547,7 +547,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
   const handleClaimFeedMilestone = (task: FeedMilestoneTask) => {
     if (completedFeedTaskIds.includes(task.id)) return;
     if (!gamificationService.isFeedMilestoneReady(task.id)) {
-      showTempNotice('Finish this quick activity first to claim your bonus feed minutes.');
+      showTempNotice('Finish this quick activity first to claim your bonus Seeds minutes.');
       return;
     }
 
@@ -555,8 +555,8 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
     if (res.success) {
       notificationService.playSentChime();
       notificationService.notify(
-        `+${res.earnedMinutes} Feed Minutes Unlocked!`,
-        `You completed "${task.title}" and unlocked +${res.earnedMinutes} extra minutes of daily feed time!`
+        `+${res.earnedMinutes} Seeds Minutes Unlocked!`,
+        `You completed "${task.title}" and unlocked +${res.earnedMinutes} extra minutes of daily Seeds time!`
       );
     }
   };
@@ -655,8 +655,8 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="text-[16px] @[440px]:text-[18px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug truncate">
-                {mode === 'feed' ? 'Earn Feed Time' : 'Earn Servers'}
+              <h3 className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">
+                {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Servers'}
               </h3>
               <p className="text-[11.5px] @[440px]:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1 truncate">
                 <span className="truncate">
@@ -706,13 +706,13 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
               </div>
 
               <div className="min-w-0 flex-1 text-left">
-                <div className="text-[15px] @[440px]:text-[17px] font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums leading-snug">
+                <div className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight tabular-nums leading-snug">
                   {completedCount} / {totalTasks}{' '}
                   {mode === 'feed' ? 'Milestones Completed' : 'Missions Completed'}
                 </div>
                 <p className="text-[11.5px] @[440px]:text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                   {mode === 'feed'
-                    ? `Complete quick activities to earn up to +${totalPossibleMinutes} extra daily feed minutes!`
+                    ? `Complete quick activities to earn up to +${totalPossibleMinutes} extra daily Seeds minutes!`
                     : isFreePlan
                     ? `Earn up to ${MAX_FREE_EARNED_SERVER_SLOTS} free server slots · Unlock Cronium for more!`
                     : 'Complete missions to unlock more server slots!'}
@@ -785,7 +785,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                   <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[11.5px] font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2 animate-in fade-in duration-150 text-left">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>
-                      Activity completed! Tap the green Claim button below to add extra feed minutes.
+                      Activity completed! Tap the green Claim button below to add extra Seeds minutes.
                     </span>
                   </div>
                 )
@@ -914,7 +914,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <p className="text-[11.5px] text-violet-100/90 leading-relaxed">
                   Keep this spotlight open for {adSecondsRemaining} more{' '}
                   {adSecondsRemaining === 1 ? 'second' : 'seconds'} to unlock{' '}
-                  <span className="font-bold text-white">+10 minutes</span> of extra Feed browsing today.
+                  <span className="font-bold text-white">+10 minutes</span> of extra Seeds browsing today.
                 </p>
 
                 <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
@@ -960,9 +960,6 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                           <span className="w-2 h-2 rounded-full bg-[#633BF5] shrink-0" />
                           <span className="text-[12.5px] @[440px]:text-[13.5px] font-bold text-[#633BF5] dark:text-violet-400 whitespace-nowrap">
                             {section.title}
-                          </span>
-                          <span className="text-[11px] @[440px]:text-xs text-slate-400 dark:text-slate-500 truncate">
-                            {section.subtitle}
                           </span>
                         </div>
                         <span className="px-2.5 py-0.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 text-[11px] font-bold tabular-nums whitespace-nowrap shrink-0">
@@ -1089,9 +1086,6 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                           <span className="w-2 h-2 rounded-full bg-[#633BF5] shrink-0" />
                           <span className="text-[12.5px] @[440px]:text-[13.5px] font-bold text-[#633BF5] dark:text-violet-400 whitespace-nowrap">
                             {section.title}
-                          </span>
-                          <span className="text-[11px] @[440px]:text-xs text-slate-400 dark:text-slate-500 truncate">
-                            {section.subtitle}
                           </span>
                         </div>
                         <span className="px-2.5 py-0.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 text-[11px] font-bold tabular-nums whitespace-nowrap shrink-0">
@@ -1232,7 +1226,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                   <div className="min-w-0 flex-1">
                     <h4 className="text-[13.5px] @[440px]:text-[14.5px] font-extrabold text-slate-900 dark:text-white leading-snug">
                       {mode === 'feed'
-                        ? 'Simple tasks. More feed time.'
+                        ? 'Simple tasks. More Seeds time.'
                         : 'Complete missions. Unlock more possibilities.'}
                     </h4>
                     <p className="text-[11.5px] @[440px]:text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">

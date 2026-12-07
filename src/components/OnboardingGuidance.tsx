@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 
 export interface OnboardingGuidanceProps {
   step: 1 | 2;
@@ -27,7 +27,7 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
         <div className="absolute -top-8 -right-8 w-28 h-28 bg-[#7C86FF]/20 dark:bg-[#615FFF]/15 rounded-full blur-2xl pointer-events-none" />
         <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-[#93C5FD]/25 dark:bg-[#4F39F6]/10 rounded-full blur-xl pointer-events-none" />
 
-        {/* Top Header Badge & Quick Dismiss */}
+        {/* Top Header Badge */}
         <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] animate-pulse shrink-0" />
@@ -36,18 +36,6 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
               <span>Step {step} of 2</span>
             </span>
           </div>
-
-          {/* Quick Skip X button (Step 1 only) */}
-          {step === 1 && (
-            <button
-              onClick={onSkip}
-              className="text-[11px] font-bold text-[#633BF5]/85 dark:text-[#C4ADFF]/85 hover:text-[#552EE8] dark:hover:text-white px-2 py-0.5 rounded-lg hover:bg-[#E0E7FF]/70 dark:hover:bg-[#312C85]/40 transition-colors cursor-pointer flex items-center gap-1"
-              title="Skip guidance and do not show again"
-            >
-              <span>Skip</span>
-              <X className="w-3 h-3 text-[#633BF5] dark:text-[#9D78FF]" />
-            </button>
-          )}
         </div>
 
         {/* Guidance Title & Body */}

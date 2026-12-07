@@ -161,6 +161,8 @@ export interface Community {
   matchJustification?: string;
   matchedSignals?: string[];
   continuousAutoInvite?: boolean;
+  accessMode?: 'public' | 'private';
+  preserveExactChannels?: boolean;
 }
 
 export interface CommunityChannel {

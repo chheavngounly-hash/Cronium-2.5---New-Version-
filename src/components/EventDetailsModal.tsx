@@ -501,7 +501,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                       </div>
 
                       <div className="flex-1 min-w-0 space-y-2">
-                        <h4 className="text-[14px] font-bold text-[#14112C] dark:text-white leading-snug">
+                        <h4 className="text-[13.5px] font-bold text-[#14112C] dark:text-white leading-snug">
                           {item.title}
                         </h4>
 

@@ -898,34 +898,63 @@ async function startServer() {
       !isStartScript &&
       (isDevScript || isExplicitDev || isRunningUnderTsx));
 
-  let viteServer: { close: () => Promise<void> } | null = null;
+  let viteServer: {
+    middlewares: express.RequestHandler;
+    close: () => Promise<void>;
+  } | null = null;
+  let viteInitError: unknown = null;
 
   if (shouldUseViteDev) {
-    try {
-      const { createServer: createViteServer } = await import('vite');
-      const vite = await createViteServer({
-        server: {
-          middlewareMode: true,
-          allowedHosts: true,
-          cors: true,
-          hmr: false,
-        },
-        appType: 'spa',
-      });
-      viteServer = vite;
-      // Never allow unmatched /api requests to fall through to Vite SPA HTML
-      app.use('/api', (_req: Request, res: Response) => {
-        res.status(404).json({ error: 'Not found' });
-      });
-      app.use(vite.middlewares);
-    } catch (viteErr) {
-      if (hasDistBuild) {
-        console.warn('Vite dev server unavailable, falling back to built dist/ assets:', viteErr);
-        mountStaticProductionRoutes(app, distDir, distIndexPath);
-      } else {
-        throw viteErr;
+    // Never allow unmatched /api requests to fall through to Vite SPA HTML
+    app.use('/api', (_req: Request, res: Response) => {
+      res.status(404).json({ error: 'Not found' });
+    });
+
+    const fallbackRouter = express.Router();
+    let fallbackMounted = false;
+
+    const viteReadyPromise = (async () => {
+      try {
+        const { createServer: createViteServer } = await import('vite');
+        const vite = await createViteServer({
+          server: {
+            middlewareMode: true,
+            allowedHosts: true,
+            cors: true,
+            hmr: false,
+            ws: false,
+          },
+          appType: 'spa',
+        });
+        viteServer = vite;
+      } catch (viteErr) {
+        if (hasDistBuild) {
+          console.warn('Vite dev server unavailable, falling back to built dist/ assets:', viteErr);
+          if (!fallbackMounted) {
+            fallbackMounted = true;
+            mountStaticProductionRoutes(fallbackRouter as unknown as express.Express, distDir, distIndexPath);
+          }
+        } else {
+          viteInitError = viteErr;
+          console.error('Failed to initialize Vite dev server:', viteErr);
+        }
       }
-    }
+    })();
+
+    app.use(async (req: Request, res: Response, next: NextFunction) => {
+      if (!viteServer && !fallbackMounted && !viteInitError) {
+        await viteReadyPromise;
+      }
+      if (viteServer) {
+        viteServer.middlewares(req, res, next);
+        return;
+      }
+      if (fallbackMounted) {
+        fallbackRouter(req, res, next);
+        return;
+      }
+      res.status(503).type('text/plain').send('Development server failed to initialize');
+    });
   } else {
     mountStaticProductionRoutes(app, distDir, distIndexPath);
   }
@@ -947,6 +976,7 @@ async function startServer() {
         process.exit(0);
       }
     });
+    httpServer.closeAllConnections?.();
     setTimeout(() => process.exit(0), 2000).unref();
   };
 

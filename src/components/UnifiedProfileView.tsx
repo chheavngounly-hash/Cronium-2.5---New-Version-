@@ -249,7 +249,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
 
           {/* Overlapping Curved White Hero Surface */}
           <div className="relative z-10 -mt-5 rounded-t-[24px] bg-white dark:bg-slate-900 dark:border-b dark:border-slate-800/80 shrink-0">
-            <div className="px-5 pt-0 pb-3 text-left">
+            <div className="px-5 pt-0 pb-2 text-left">
               {/* Avatar + Right Action Pills */}
               <div className="flex items-start justify-between gap-2.5">
                 <div className="relative -mt-[46px] z-20 shrink-0">
@@ -459,7 +459,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
           </div>
 
           {/* Lower Card Stack with Vertically Aligned Left-Column Icons */}
-          <div className="px-2 pt-2.5 pb-6 space-y-4 text-left bg-white dark:bg-slate-950">
+          <div className="px-2 pt-2 pb-6 space-y-4 text-left bg-white dark:bg-slate-950">
             {/* Section 1: Verified Links */}
             <div className="px-[11px] py-4 rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
               <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">

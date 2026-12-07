@@ -15,6 +15,7 @@ import {
   Sparkles,
   Lock,
   Radio,
+  Plus,
 } from 'lucide-react';
 import { CommunityEvent, Community } from '../types';
 import { INITIAL_COMMUNITY_EVENTS } from '../data/mockEventsData';
@@ -26,6 +27,7 @@ import {
 } from '../data/mockData';
 import { notificationService } from '../services/notifications';
 import { EventDetailsModal } from './EventDetailsModal';
+import { CreateEventModal } from './CreateEventModal';
 
 interface CommunityEventsModalProps {
   isOpen: boolean;
@@ -76,6 +78,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   const [locationFilter, setLocationFilter] = useState<'all' | 'online' | 'in-person' | 'hybrid'>('all');
   const [communityScope, setCommunityScope] = useState<'all' | 'my-servers'>('all');
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [showCreateEventModal, setShowCreateEventModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const listContainerRef = useRef<HTMLDivElement>(null);
@@ -220,6 +223,25 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
     }
   };
 
+  const handleCreateEvent = (newEvent: CommunityEvent) => {
+    notificationService.playSentChime();
+    setEvents((prev) => [newEvent, ...prev]);
+    setActiveTab('all');
+    setSearchQuery('');
+    setLocationFilter('all');
+    setCommunityScope('all');
+    setToastMessage(`Published "${newEvent.title}"`);
+    setTimeout(() => setToastMessage(null), 2800);
+    notificationService.notify({
+      id: `evt_created_${newEvent.id}`,
+      title: `Event Published: ${newEvent.title}`,
+      body: `${newEvent.dateStr} · ${newEvent.venueOrPlatform}`,
+      avatar: newEvent.coverImage || newEvent.hostAvatar,
+      type: 'event',
+    });
+    listContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const getModeLabel = (evt: CommunityEvent): { label: string; type: 'online' | 'in-person' | 'hybrid' } => {
     if (evt.locationType === 'hybrid') {
       return { label: 'Hybrid', type: 'hybrid' };
@@ -234,7 +256,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Events & Meetups"
+      aria-label="Events"
       className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-3 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
@@ -243,24 +265,36 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header Row */}
-        <div className="flex items-center gap-2.5 pb-3.5 shrink-0">
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-slate-600 hover:text-[#14112C] hover:bg-[#F5F2FF] dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
-            title="Back"
-            aria-label="Back from Events & Meetups"
-          >
-            <ArrowLeft className="w-5 h-5 stroke-[2]" />
-          </button>
+        <div className="flex items-center justify-between gap-2.5 pb-3.5 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-slate-600 hover:text-[#14112C] hover:bg-[#F5F2FF] dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+              title="Back"
+              aria-label="Back from Events"
+            >
+              <ArrowLeft className="w-5 h-5 stroke-[2]" />
+            </button>
             <div className="w-10 h-10 rounded-[13px] bg-[#DDD0FF]/85 dark:bg-indigo-950/90 text-[#633BF5] dark:text-indigo-300 flex items-center justify-center shrink-0">
               <CalendarCheck className="w-5 h-5 stroke-[2.2]" />
             </div>
             <h2 className="text-[19px] sm:text-[21px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">
-              Events &amp; Meetups
+              Events
             </h2>
           </div>
+
+          {isEventsUnlocked && (
+            <button
+              type="button"
+              onClick={() => setShowCreateEventModal(true)}
+              className="px-4 py-2 rounded-full bg-[#633BF5] hover:bg-[#552EE8] text-white text-[13.5px] font-semibold inline-flex items-center gap-1 shadow-[0_6px_16px_-6px_rgba(91,53,248,0.55)] transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+              aria-label="Add new event"
+            >
+              <Plus className="w-4 h-4 stroke-[2.5]" />
+              <span>Add</span>
+            </button>
+          )}
         </div>
 
         {/* Pre-Unlock Interface when user has not prompted & joined communities yet */}
@@ -709,6 +743,14 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         onClose={() => setSelectedEventId(null)}
         onToggleAttend={handleToggleRsvp}
         onShare={handleShareEvent}
+      />
+
+      {/* Add Event Modal */}
+      <CreateEventModal
+        isOpen={showCreateEventModal}
+        onClose={() => setShowCreateEventModal(false)}
+        joinedCommunities={joinedCommunities}
+        onCreateEvent={handleCreateEvent}
       />
     </div>
   );

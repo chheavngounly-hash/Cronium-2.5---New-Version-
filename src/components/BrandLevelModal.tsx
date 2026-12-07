@@ -183,7 +183,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
                   {brandStatus.stats.postedImages} Images
                 </div>
                 <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                  Published in Social Feed
+                  Published in Seeds
                 </p>
               </div>
 

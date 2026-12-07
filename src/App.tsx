@@ -756,6 +756,36 @@ export function App() {
     );
   };
 
+  const handleCloneCommunity = (clonedCommunity: Community) => {
+    const safeCloned: Community = {
+      ...clonedCommunity,
+      joined: true,
+      isJoined: true,
+      activeMembers: Math.min(1000, Math.max(1, clonedCommunity.activeMembers || 1)),
+      totalMembers: Math.min(
+        1000,
+        Math.max(1, clonedCommunity.totalMembers || clonedCommunity.membersCount || 1)
+      ),
+      membersCount: Math.min(
+        1000,
+        Math.max(1, clonedCommunity.membersCount || clonedCommunity.totalMembers || 1)
+      ),
+    };
+    setCommunities((prev) => {
+      const unique = ensureUniqueServers([...prev, safeCloned]);
+      const created = unique.find((c) => c.id === safeCloned.id);
+      const rest = unique.filter((c) => c.id !== safeCloned.id);
+      return created ? [created, ...rest] : unique;
+    });
+    setActiveChatId(null);
+    setActiveCommunityId(safeCloned.id);
+    setActiveTab('servers');
+    if (viewMode === 'triple-mockup') {
+      setViewMode('interactive');
+    }
+    syncService.broadcast('COMMUNITY_JOINED', safeCloned.id);
+  };
+
   const [connectedUserIds, setConnectedUserIds] = useState<string[]>([]);
 
   const handleToggleConnectMember = (member: ServerMember) => {
@@ -1360,6 +1390,7 @@ export function App() {
                               }}
                               onToggleJoin={handleToggleJoin}
                               onUpdateCommunity={handleUpdateCommunity}
+                              onCloneCommunity={handleCloneCommunity}
                               isOfflineMode={isOfflineMode}
                               connectedUserIds={connectedUserIds}
                               onToggleConnect={handleToggleConnectMember}
@@ -1395,6 +1426,7 @@ export function App() {
                           hasJoinedServer={communities.some((c) => c.joined)}
                           userPlan={userPlan}
                           onUnlockPlan={handleUnlockPlan}
+                          isActiveView={activeTab === 'feed'}
                         />
                       </div>
                     )}

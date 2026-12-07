@@ -527,7 +527,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
         return (
           <div className="p-2 flex flex-col gap-1.5 h-full bg-[#F7F9FC] dark:bg-slate-950">
             <div className="flex items-center justify-between">
-              <span className="text-[8.5px] font-extrabold text-slate-900 dark:text-white">Feed</span>
+              <span className="text-[8.5px] font-extrabold text-slate-900 dark:text-white">Seeds</span>
               <div className="flex items-center gap-1">
                 <span className="text-[6.5px] font-semibold px-1.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-0.5">
                   <Calendar className="w-2 h-2" /> Events
@@ -632,7 +632,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
               </div>
             </div>
             <div className="flex-1 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-1.5 text-[6.5px] text-slate-500">
-              Top / Recent Brand Feed...
+              Top / Recent Brand Seeds...
             </div>
           </div>
         );

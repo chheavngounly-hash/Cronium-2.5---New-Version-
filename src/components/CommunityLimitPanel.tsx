@@ -51,7 +51,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
               </span>
             </div>
             <p className="text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5">
-              Upgrade to <span className="font-bold text-slate-900 dark:text-white">Cronium Pro</span> for 15 server matches per prompt, 10 server joins, and an ad-free feed.
+              Upgrade to <span className="font-bold text-slate-900 dark:text-white">Cronium Pro</span> for 15 server matches per prompt, 10 server joins, and ad-free Seeds.
             </p>
           </div>
         </div>
@@ -162,11 +162,11 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
       detail: 'Join up to 10 curated servers concurrently under Cronium Pro.',
     },
     {
-      label: 'Daily feed time',
+      label: 'Daily Seeds time',
       value: 'Up to 40 minutes / day',
       status: 'Daily Cap',
       statusColor: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800',
-      detail: 'Browse curated feed content for up to 40 minutes per 24-hour cycle with zero ads.',
+      detail: 'Browse curated Seeds content for up to 40 minutes per 24-hour cycle with zero ads.',
     },
     {
       label: 'Connections & AI tools',

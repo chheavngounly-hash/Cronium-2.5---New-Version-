@@ -75,9 +75,6 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   isOpen,
   onClose,
   onCreateServer,
-  savedInterests = [],
-  savedHobbies = [],
-  savedGoals = [],
   userPlan = 'free',
   onUnlockPlan,
 }) => {
@@ -97,7 +94,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     goals: INITIAL_BARS_COUNT,
   });
   const [autoInviteEnabled, setAutoInviteEnabled] = useState(true);
-  const [aiNamingEnabled, setAiNamingEnabled] = useState(false);
+  const [accessMode, setAccessMode] = useState<'public' | 'private'>('public');
   const [continuousAutoInvite, setContinuousAutoInvite] = useState(true);
 
   const [isGenerating, setIsGenerating] = useState(false);
@@ -168,8 +165,6 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
 
   const totalSelectedBars =
     selectedInterests.length + selectedHobbies.length + selectedGoals.length;
-  const hasSavedProfileSignals =
-    savedInterests.length > 0 || savedHobbies.length > 0 || savedGoals.length > 0;
   // Require at least one Trending Topic before allowing server generation
   const canGenerate = totalSelectedBars > 0;
 
@@ -218,13 +213,6 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     setErrorMessage(null);
   };
 
-  const handleLoadMySignals = () => {
-    setSelectedInterests(Array.from(new Set(savedInterests)).slice(0, 6));
-    setSelectedHobbies(Array.from(new Set(savedHobbies)).slice(0, 6));
-    setSelectedGoals(Array.from(new Set(savedGoals)).slice(0, 6));
-    setErrorMessage(null);
-  };
-
   const handleExpandBars = () => {
     const total = activePresetList.length;
     setVisibleCounts((prev) => {
@@ -253,7 +241,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     );
     setCandidatePool(pool);
 
-    const effectiveCustomName = aiNamingEnabled ? '' : customName.trim();
+    const effectiveCustomName = customName.trim();
 
     const applyBlueprint = (generated: GeneratedBlueprint) => {
       const poolIds = new Set(pool.map((m) => m.id));
@@ -310,10 +298,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         matchedInvites: mergedInvites,
       };
 
-      const resolvedServerName =
-        !aiNamingEnabled && customName.trim()
-          ? customName.trim()
-          : finalBlueprint.serverName;
+      const resolvedServerName = customName.trim() || finalBlueprint.serverName;
 
       setBlueprint({ ...finalBlueprint, serverName: resolvedServerName });
       setEditableServerName(resolvedServerName);
@@ -585,6 +570,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         new Set([...selectedInterests, ...selectedHobbies, ...selectedGoals, ...blueprint.tags])
       ).slice(0, 6),
       continuousAutoInvite,
+      accessMode,
     });
 
     // Seed #general with the AI welcome kickoff + 2 immediate acceptances from auto-invited peers
@@ -655,7 +641,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     // Clear form after successful launch
     setPrompt('');
     setCustomName('');
-    setAiNamingEnabled(false);
+    setAccessMode('public');
     setContinuousAutoInvite(true);
     setSelectedInterests([]);
     setSelectedHobbies([]);
@@ -756,15 +742,6 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   <span className="text-[15.5px] font-semibold text-slate-800 dark:text-slate-200">
                     Trending Topics
                   </span>
-                  {hasSavedProfileSignals && (
-                    <button
-                      type="button"
-                      onClick={handleLoadMySignals}
-                      className="text-[14.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer whitespace-nowrap"
-                    >
-                      Use my saved picks
-                    </button>
-                  )}
                 </div>
 
                 {/* Segmented Category Switcher */}
@@ -839,14 +816,14 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                 </div>
               </div>
 
-              {/* Additional Descriptions Section */}
+              {/* Additional Details Section */}
               <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
                 <div className="flex items-center justify-between gap-2 px-0.5">
                   <label
                     htmlFor="ai-group-prompt"
                     className="text-[15.5px] font-semibold text-slate-800 dark:text-slate-200"
                   >
-                    Additional Descriptions
+                    Additional Details
                   </label>
                 </div>
 
@@ -990,32 +967,128 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                 </button>
               </div>
 
-              {/* AI Naming Suggestions Toggle */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="text-[16px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <Sparkles className="w-[18px] h-[18px] text-[#633BF5] dark:text-violet-400 shrink-0" />
-                    <span>AI naming suggestions</span>
+              {/* Access Settings: Public vs Private Dashboards */}
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+                <div className="px-0.5">
+                  <div className="text-[15.5px] font-semibold text-slate-800 dark:text-slate-200">
+                    Access settings
                   </div>
-                  <p className="text-[14.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                    Let AI suggest a tailored server name based on your topics and description.
+                  <p className="text-[13.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    Choose who can discover and join your server.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={aiNamingEnabled}
-                  onClick={() => setAiNamingEnabled((prev) => !prev)}
-                  className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
-                    aiNamingEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
-                  }`}
+
+                <div
+                  role="radiogroup"
+                  aria-label="Access settings"
+                  className="grid grid-cols-2 gap-2.5"
                 >
-                  <span
-                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                      aiNamingEnabled ? 'translate-x-5' : 'translate-x-0'
+                  {/* Dashboard 1: Public */}
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={accessMode === 'public'}
+                    onClick={() => setAccessMode('public')}
+                    className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
+                      accessMode === 'public'
+                        ? 'border-[#633BF5] bg-[#F5F2FF]/80 dark:bg-violet-950/40 ring-1 ring-[#633BF5]/20 shadow-xs'
+                        : 'border-slate-200 dark:border-slate-700/80 bg-[#F8FAFC] dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-600'
                     }`}
-                  />
-                </button>
+                  >
+                    <div className="flex items-center justify-between gap-2 w-full">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          accessMode === 'public'
+                            ? 'bg-[#633BF5] text-white'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
+                        }`}
+                      >
+                        <Globe className="w-4.5 h-4.5" />
+                      </div>
+                      <span
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                          accessMode === 'public'
+                            ? 'border-[#633BF5] bg-[#633BF5] text-white'
+                            : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                        }`}
+                      >
+                        {accessMode === 'public' && <Check className="w-3 h-3 stroke-[3]" />}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="text-[15px] font-semibold text-slate-900 dark:text-white leading-snug">
+                        Public
+                      </div>
+                      <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug">
+                        Open to all — anyone can discover and join.
+                      </p>
+                    </div>
+
+                    <div
+                      className={`pt-2 border-t border-slate-200/70 dark:border-slate-700/60 text-[12px] font-medium truncate ${
+                        accessMode === 'public'
+                          ? 'text-[#633BF5] dark:text-violet-300'
+                          : 'text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      Open to all
+                    </div>
+                  </button>
+
+                  {/* Dashboard 2: Private */}
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={accessMode === 'private'}
+                    onClick={() => setAccessMode('private')}
+                    className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
+                      accessMode === 'private'
+                        ? 'border-[#633BF5] bg-[#F5F2FF]/80 dark:bg-violet-950/40 ring-1 ring-[#633BF5]/20 shadow-xs'
+                        : 'border-slate-200 dark:border-slate-700/80 bg-[#F8FAFC] dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-600'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 w-full">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          accessMode === 'private'
+                            ? 'bg-[#633BF5] text-white'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
+                        }`}
+                      >
+                        <Lock className="w-4.5 h-4.5" />
+                      </div>
+                      <span
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                          accessMode === 'private'
+                            ? 'border-[#633BF5] bg-[#633BF5] text-white'
+                            : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                        }`}
+                      >
+                        {accessMode === 'private' && <Check className="w-3 h-3 stroke-[3]" />}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="text-[15px] font-semibold text-slate-900 dark:text-white leading-snug">
+                        Private
+                      </div>
+                      <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug">
+                        Only invited members or like-minded people.
+                      </p>
+                    </div>
+
+                    <div
+                      className={`pt-2 border-t border-slate-200/70 dark:border-slate-700/60 text-[12px] font-medium truncate ${
+                        accessMode === 'private'
+                          ? 'text-[#633BF5] dark:text-violet-300'
+                          : 'text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      Invited &amp; like-minded only
+                    </div>
+                  </button>
+                </div>
               </div>
             </>
           ) : blueprint ? (
@@ -1066,7 +1139,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
 
                 <div>
                   <label className="text-[15.5px] font-semibold text-slate-800 dark:text-slate-200 block mb-1.5 px-0.5">
-                    Server Description
+                    About
                   </label>
                   <textarea
                     rows={3}
@@ -1258,8 +1331,8 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   </div>
                   <p className="text-[14.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                     {continuousAutoInvite
-                      ? 'Auto-invite future matched peers while public. Change in Group Settings.'
-                      : 'Invite selected peers only. Turn on anytime in Group Settings.'}
+                      ? 'Auto-invite future matched peers while public. Change in Server Settings.'
+                      : 'Invite selected peers only. Turn on anytime in Server Settings.'}
                   </p>
                 </div>
                 <button

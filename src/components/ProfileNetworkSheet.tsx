@@ -495,36 +495,36 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('communities')}
-                className={`py-3 px-3 text-[13.5px] font-bold transition-colors relative cursor-pointer flex items-center justify-center gap-1.5 ${
+                className={`py-3.5 px-3 text-[15px] font-bold transition-colors relative cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeTab === 'communities'
                     ? 'text-indigo-600 dark:text-indigo-400'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 <span>Communities</span>
-                <span className="text-[12px] font-semibold tabular-nums text-slate-400 dark:text-slate-500">
+                <span className="text-[13.5px] font-semibold tabular-nums text-slate-400 dark:text-slate-500">
                   ({communitiesCount})
                 </span>
                 {activeTab === 'communities' && (
-                  <span className="absolute bottom-0 inset-x-6 h-0.5 rounded-full bg-indigo-600 dark:bg-indigo-400" />
+                  <span className="absolute bottom-0 inset-x-5 h-[2.5px] rounded-full bg-indigo-600 dark:bg-indigo-400" />
                 )}
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab('connections')}
-                className={`py-3 px-3 text-[13.5px] font-bold transition-colors relative cursor-pointer flex items-center justify-center gap-1.5 ${
+                className={`py-3.5 px-3 text-[15px] font-bold transition-colors relative cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeTab === 'connections'
                     ? 'text-emerald-600 dark:text-emerald-400'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 <span>Connections</span>
-                <span className="text-[12px] font-semibold tabular-nums text-slate-400 dark:text-slate-500">
+                <span className="text-[13.5px] font-semibold tabular-nums text-slate-400 dark:text-slate-500">
                   ({connectionsCount.toLocaleString()})
                 </span>
                 {activeTab === 'connections' && (
-                  <span className="absolute bottom-0 inset-x-6 h-0.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                  <span className="absolute bottom-0 inset-x-5 h-[2.5px] rounded-full bg-emerald-600 dark:bg-emerald-400" />
                 )}
               </button>
             </div>

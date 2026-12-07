@@ -14,12 +14,21 @@ import {
   Settings,
   Globe,
   Lock,
+  Copy,
+  Link2,
+  Hash,
+  Users,
+  ArrowLeft,
+  ArrowRight,
+  GitBranch,
 } from 'lucide-react';
 import { Community, CommunityChannel, Message, ServerMember, User, UserPlan } from '../types';
 import { ChatView } from './ChatView';
 import { ServerAvatar } from './ServerAvatar';
 import { MemberProfileModal } from './MemberProfileModal';
 import { getServerMembers, getChannelInitialMessages } from '../utils/serverDomainData';
+import { MEMBER_PROFILES, MemberProfileDetail } from '../data/mockMemberProfiles';
+import { resolveGenderMatchedAvatar } from '../data/mockData';
 import { notificationService } from '../services/notifications';
 import { getProfileBadgeStyle } from '../utils/profileBadge';
 import { gamificationService } from '../utils/gamificationService';
@@ -37,6 +46,7 @@ interface ServerViewProps {
   onUnlockPlan?: (plan: UserPlan) => void;
   isActiveView?: boolean;
   onUpdateCommunity?: (communityId: string, updates: Partial<Community>) => void;
+  onCloneCommunity?: (clonedCommunity: Community) => void;
 }
 
 type MemberFilter = 'all' | 'online' | 'verified' | 'open';
@@ -86,11 +96,15 @@ export const ServerView: React.FC<ServerViewProps> = ({
   onUnlockPlan,
   isActiveView = true,
   onUpdateCommunity,
+  onCloneCommunity,
 }) => {
-  // Ensure local-conversation channel is present in the server
+  // Ensure local-conversation channel is present unless the server was explicitly cloned with custom sections
   const allChannels: CommunityChannel[] = useMemo(() => {
     const list = [...community.channels];
-    if (!list.some((c) => c.name.toLowerCase().includes('local'))) {
+    if (
+      !community.preserveExactChannels &&
+      !list.some((c) => c.name.toLowerCase().includes('local'))
+    ) {
       list.push({
         id: `${community.id}_ch_local`,
         name: 'local-conversation',
@@ -100,7 +114,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
       });
     }
     return list;
-  }, [community.channels, community.id, community.name]);
+  }, [community.channels, community.id, community.name, community.preserveExactChannels]);
 
   const [usageRevision, setUsageRevision] = useState(0);
   const channelStripRef = useRef<HTMLDivElement | null>(null);
@@ -134,6 +148,23 @@ export const ServerView: React.FC<ServerViewProps> = ({
   });
   const [activeTab, setActiveTab] = useState<'chat' | 'members'>('chat');
   const [showGroupSettings, setShowGroupSettings] = useState(false);
+  const [activeServerSettingsSection, setActiveServerSettingsSection] = useState<'clone' | null>(null);
+  const [showServerInfoModal, setShowServerInfoModal] = useState(false);
+  const [editServerName, setEditServerName] = useState<string>(community.name);
+  const [editServerDescription, setEditServerDescription] = useState<string>(
+    community.description || ''
+  );
+  const [copiedServerLink, setCopiedServerLink] = useState(false);
+  const [serverInviteQuery, setServerInviteQuery] = useState('');
+  const [pendingInviteMembers, setPendingInviteMembers] = useState<ServerMember[]>([]);
+  const [recentlyInvitedNames, setRecentlyInvitedNames] = useState<string[]>([]);
+  const [cloneServerName, setCloneServerName] = useState<string>(`${community.name} Copy`);
+  const [cloneServerDescription, setCloneServerDescription] = useState<string>(
+    community.description || ''
+  );
+  const [selectedCloneChannelIds, setSelectedCloneChannelIds] = useState<string[]>([]);
+  const [selectedCloneMemberIds, setSelectedCloneMemberIds] = useState<string[]>([]);
+  const [cloneMemberSearch, setCloneMemberSearch] = useState<string>('');
   const [continuousAutoInvite, setContinuousAutoInvite] = useState<boolean>(
     community.continuousAutoInvite ?? true
   );
@@ -141,6 +172,16 @@ export const ServerView: React.FC<ServerViewProps> = ({
   useEffect(() => {
     setContinuousAutoInvite(community.continuousAutoInvite ?? true);
   }, [community.id, community.continuousAutoInvite]);
+
+  useEffect(() => {
+    setEditServerName(community.name);
+    setEditServerDescription(community.description || '');
+    setCopiedServerLink(false);
+    setServerInviteQuery('');
+    setPendingInviteMembers([]);
+    setRecentlyInvitedNames([]);
+    setActiveServerSettingsSection(null);
+  }, [community.id, community.name, community.description]);
 
   const handleToggleContinuousAutoInvite = () => {
     const nextValue = !continuousAutoInvite;
@@ -265,6 +306,363 @@ export const ServerView: React.FC<ServerViewProps> = ({
     [serverMembers]
   );
 
+  const openServerInfoModal = () => {
+    setEditServerName(community.name);
+    setEditServerDescription(community.description || '');
+    setCopiedServerLink(false);
+    setServerInviteQuery('');
+    setPendingInviteMembers([]);
+    setShowServerInfoModal(true);
+  };
+
+  const serverInviteUrl = useMemo(() => {
+    const slug = (community.name || community.id)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 42);
+    return `https://cronium.app/invite/${slug || community.id}`;
+  }, [community.id, community.name]);
+
+  const handleCopyServerLink = () => {
+    const markCopied = () => {
+      setCopiedServerLink(true);
+      notificationService.notify({
+        id: `server_link_copied_${community.id}_${Date.now()}`,
+        title: 'Server Link Copied',
+        body: `Invite link for ${community.name} copied to clipboard.`,
+        avatar: community.avatar,
+        type: 'system',
+      });
+      window.setTimeout(() => setCopiedServerLink(false), 2200);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(serverInviteUrl).then(markCopied).catch(markCopied);
+    } else {
+      markCopied();
+    }
+  };
+
+  const existingMemberKeys = useMemo(() => {
+    const keys = new Set<string>();
+    serverMembers.forEach((m) => {
+      keys.add(m.id.toLowerCase());
+      keys.add(m.name.trim().toLowerCase());
+    });
+    keys.add('user_jennies');
+    keys.add('jennies vance');
+    return keys;
+  }, [serverMembers]);
+
+  const pendingInviteNameKeys = useMemo(
+    () => new Set(pendingInviteMembers.map((m) => m.name.trim().toLowerCase())),
+    [pendingInviteMembers]
+  );
+
+  const crossInterestInviteCandidates = useMemo(() => {
+    const q = serverInviteQuery.trim().toLowerCase();
+    const seen = new Set<string>();
+    const allProfiles = Object.values(MEMBER_PROFILES).filter((profile) => {
+      const idKey = profile.id.toLowerCase();
+      const nameKey = profile.name.trim().toLowerCase();
+      if (existingMemberKeys.has(idKey) || existingMemberKeys.has(nameKey) || seen.has(nameKey)) {
+        return false;
+      }
+      seen.add(nameKey);
+      return true;
+    });
+
+    if (!q) {
+      return allProfiles.slice(0, 6);
+    }
+
+    return allProfiles
+      .filter(
+        (profile) =>
+          profile.name.toLowerCase().includes(q) ||
+          profile.username.toLowerCase().includes(q) ||
+          profile.title.toLowerCase().includes(q) ||
+          profile.organization.toLowerCase().includes(q) ||
+          profile.email.toLowerCase().includes(q) ||
+          profile.recentTopics.some((t) => t.toLowerCase().includes(q))
+      )
+      .slice(0, 8);
+  }, [existingMemberKeys, serverInviteQuery]);
+
+  const profileToServerMember = (profile: MemberProfileDetail): ServerMember => ({
+    id: `invited_${profile.id}`,
+    name: profile.name,
+    avatar: profile.avatar,
+    status: profile.status || 'online',
+    role: profile.title,
+    company: profile.organization,
+    headline: `${profile.title} · ${profile.organization}`,
+    bio: profile.bio,
+    location: profile.location || 'Remote',
+    linkedinUrl: profile.linkedinUrl,
+    githubUrl: profile.githubUrl,
+    skills: profile.recentTopics.slice(0, 4),
+    contributionsCount: Math.max(4, profile.achievements.length * 3),
+    joinedDate: 'Just invited',
+    safetyNumber: profile.safetyNumber,
+    verified: true,
+    openToConnect: true,
+    sharedInterestsCount: 0,
+  });
+
+  const handleToggleStageProfile = (profile: MemberProfileDetail) => {
+    const nameKey = profile.name.trim().toLowerCase();
+    if (existingMemberKeys.has(nameKey)) return;
+    setPendingInviteMembers((prev) => {
+      const exists = prev.some((m) => m.name.trim().toLowerCase() === nameKey);
+      if (exists) {
+        return prev.filter((m) => m.name.trim().toLowerCase() !== nameKey);
+      }
+      return [...prev, profileToServerMember(profile)];
+    });
+  };
+
+  const handleStageCustomInput = () => {
+    const raw = serverInviteQuery.trim();
+    if (!raw) return;
+
+    const normalizedRaw = raw.toLowerCase().replace(/^@/, '');
+    const exactMatch = Object.values(MEMBER_PROFILES).find(
+      (p) =>
+        p.name.toLowerCase() === normalizedRaw ||
+        p.username.toLowerCase().replace(/^@/, '') === normalizedRaw ||
+        p.email.toLowerCase() === normalizedRaw
+    );
+    if (exactMatch && !existingMemberKeys.has(exactMatch.name.toLowerCase())) {
+      const nameKey = exactMatch.name.trim().toLowerCase();
+      setPendingInviteMembers((prev) =>
+        prev.some((m) => m.name.trim().toLowerCase() === nameKey)
+          ? prev
+          : [...prev, profileToServerMember(exactMatch)]
+      );
+      setServerInviteQuery('');
+      return;
+    }
+
+    const displayName =
+      raw.includes('@') && raw.includes('.')
+        ? raw
+            .split('@')[0]
+            .split(/[._-]+/)
+            .filter(Boolean)
+            .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+            .join(' ') || raw
+        : raw.replace(/^@/, '');
+
+    const displayKey = displayName.trim().toLowerCase();
+    if (!displayKey || existingMemberKeys.has(displayKey) || pendingInviteNameKeys.has(displayKey)) {
+      setServerInviteQuery('');
+      return;
+    }
+
+    const customMember: ServerMember = {
+      id: `invited_custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      name: displayName,
+      avatar: resolveGenderMatchedAvatar(displayName),
+      status: 'online',
+      role: 'Invited Guest',
+      company: raw.includes('@') && raw.includes('.') ? raw : 'Cronium Network',
+      headline: `Invited directly to ${community.name}`,
+      bio: `Joined ${community.name} via direct invitation.`,
+      location: 'Global',
+      skills: ['Cross-Disciplinary', 'Guest Member'],
+      contributionsCount: 1,
+      joinedDate: 'Just invited',
+      verified: false,
+      openToConnect: true,
+      sharedInterestsCount: 0,
+    };
+    setPendingInviteMembers((prev) => [...prev, customMember]);
+    setServerInviteQuery('');
+  };
+
+  const handleRemovePendingInvite = (memberId: string) => {
+    setPendingInviteMembers((prev) => prev.filter((m) => m.id !== memberId));
+  };
+
+  const handleSendPendingInvites = () => {
+    if (pendingInviteMembers.length === 0) return;
+    const toAdd = pendingInviteMembers.filter(
+      (m) => !existingMemberKeys.has(m.name.trim().toLowerCase())
+    );
+    if (toAdd.length === 0) {
+      setPendingInviteMembers([]);
+      return;
+    }
+
+    const nextMembers = [...serverMembers, ...toAdd];
+    onUpdateCommunity?.(community.id, {
+      members: nextMembers,
+      activeMembers: Math.max(
+        community.activeMembers + toAdd.length,
+        nextMembers.filter((m) => m.status === 'online').length
+      ),
+    });
+
+    const addedNames = toAdd.map((m) => m.name);
+    setRecentlyInvitedNames((prev) => [
+      ...addedNames.filter((n) => !prev.includes(n)),
+      ...prev,
+    ]);
+    setPendingInviteMembers([]);
+
+    notificationService.notify({
+      id: `server_members_invited_${community.id}_${Date.now()}`,
+      title: toAdd.length === 1 ? 'Invitation Sent' : `${toAdd.length} Invitations Sent`,
+      body:
+        toAdd.length === 1
+          ? `${toAdd[0].name} has been invited to ${community.name}.`
+          : `Invited ${addedNames.slice(0, 2).join(', ')}${addedNames.length > 2 ? ` +${addedNames.length - 2} more` : ''} to ${community.name}.`,
+      avatar: toAdd[0].avatar,
+      type: 'system',
+    });
+  };
+
+  const openGroupSettings = () => {
+    setCloneServerName(`${community.name} Copy`);
+    setCloneServerDescription(community.description || '');
+    setSelectedCloneChannelIds(allChannels.map((c) => c.id));
+    setSelectedCloneMemberIds(serverMembers.map((m) => m.id));
+    setCloneMemberSearch('');
+    setActiveServerSettingsSection(null);
+    setShowGroupSettings(true);
+  };
+
+  const closeGroupSettings = () => {
+    setShowGroupSettings(false);
+    setActiveServerSettingsSection(null);
+  };
+
+  const hasServerInfoChanges =
+    editServerName.trim() !== community.name.trim() ||
+    editServerDescription.trim() !== (community.description || '').trim();
+
+  const handleSaveServerInfo = () => {
+    const trimmedName = editServerName.trim();
+    if (!trimmedName) return;
+    const trimmedDescription = editServerDescription.trim();
+    if (hasServerInfoChanges) {
+      onUpdateCommunity?.(community.id, {
+        name: trimmedName,
+        description: trimmedDescription,
+      });
+      notificationService.notify({
+        id: `server_info_saved_${community.id}_${Date.now()}`,
+        title: 'Server Updated',
+        body: `Saved changes for ${trimmedName}.`,
+        avatar: community.avatar,
+        type: 'system',
+      });
+    }
+    setShowServerInfoModal(false);
+  };
+
+  const toggleCloneChannel = (channelId: string) => {
+    setSelectedCloneChannelIds((prev) =>
+      prev.includes(channelId) ? prev.filter((id) => id !== channelId) : [...prev, channelId]
+    );
+  };
+
+  const toggleCloneMember = (memberId: string) => {
+    setSelectedCloneMemberIds((prev) =>
+      prev.includes(memberId) ? prev.filter((id) => id !== memberId) : [...prev, memberId]
+    );
+  };
+
+  const filteredCloneMembers = useMemo(() => {
+    const q = cloneMemberSearch.trim().toLowerCase();
+    if (!q) return serverMembers;
+    return serverMembers.filter(
+      (m) =>
+        m.name.toLowerCase().includes(q) ||
+        m.role.toLowerCase().includes(q) ||
+        m.company.toLowerCase().includes(q)
+    );
+  }, [serverMembers, cloneMemberSearch]);
+
+  const isDuplicateCloneName =
+    cloneServerName.trim().toLowerCase() === community.name.trim().toLowerCase();
+
+  const canCloneServer =
+    cloneServerName.trim().length > 0 &&
+    !isDuplicateCloneName &&
+    selectedCloneChannelIds.length > 0 &&
+    selectedCloneMemberIds.length > 0;
+
+  const handleCloneIntoNewServer = () => {
+    const trimmedName = cloneServerName.trim();
+    if (!trimmedName) return;
+
+    const chosenChannelsSource = allChannels.filter((c) =>
+      selectedCloneChannelIds.includes(c.id)
+    );
+    if (chosenChannelsSource.length === 0) return;
+
+    const chosenMembers = serverMembers.filter((m) =>
+      selectedCloneMemberIds.includes(m.id)
+    );
+    if (chosenMembers.length === 0) return;
+
+    const newServerId = `comm_clone_${Date.now()}`;
+    const clonedChannels: CommunityChannel[] = chosenChannelsSource.map((ch, idx) => ({
+      ...ch,
+      id: `${newServerId}_ch_${ch.name.replace(/[^a-z0-9]/gi, '_')}_${idx}`,
+      unreadCount: 0,
+    }));
+
+    const memberTotal = chosenMembers.length + 1;
+    const onlineCount = Math.max(
+      1,
+      chosenMembers.filter((m) => m.status === 'online').length + 1
+    );
+
+    const clonedCommunity: Community = {
+      id: newServerId,
+      name: trimmedName,
+      avatar: community.avatar,
+      banner: community.banner,
+      category: community.category,
+      topics: community.topics ? [...community.topics] : undefined,
+      tags: [...(community.tags || [])],
+      description: cloneServerDescription.trim() || community.description || '',
+      activeMembers: memberTotal,
+      totalMembers: memberTotal,
+      membersCount: memberTotal,
+      onlineCount,
+      matchScore: community.matchScore,
+      badgeColor: community.badgeColor || 'indigo',
+      joined: true,
+      isJoined: true,
+      isVerified: community.isVerified,
+      members: chosenMembers,
+      channels: clonedChannels,
+      preserveExactChannels: true,
+      continuousAutoInvite,
+    };
+
+    setShowGroupSettings(false);
+    onCloneCommunity?.(clonedCommunity);
+
+    notificationService.playSentChime();
+    notificationService.notify({
+      id: `clone_server_${newServerId}`,
+      title: `Created ${trimmedName}`,
+      body: `Cloned ${clonedChannels.length} ${
+        clonedChannels.length === 1 ? 'section' : 'sections'
+      } and ${chosenMembers.length} ${
+        chosenMembers.length === 1 ? 'member' : 'members'
+      } into a new server.`,
+      avatar: clonedCommunity.avatar,
+      type: 'system',
+    });
+  };
+
   const filteredMembers = useMemo(() => {
     let list = [...serverMembers];
 
@@ -351,12 +749,20 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <ChevronLeft className="w-5 h-5" />
           </button>
 
-          <ServerAvatar
-            community={community}
-            size="md"
-            shape="circle"
-            className="!w-[44px] !h-[44px] shrink-0 shadow-2xs"
-          />
+          <button
+            type="button"
+            onClick={openServerInfoModal}
+            className="rounded-full shrink-0 cursor-pointer transition-all hover:ring-2 hover:ring-[#633BF5]/55 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/60 active:scale-95"
+            title="View & edit server name and about"
+            aria-label={`Edit ${community.name} name and about`}
+          >
+            <ServerAvatar
+              community={community}
+              size="md"
+              shape="circle"
+              className="!w-[44px] !h-[44px] shrink-0 shadow-2xs"
+            />
+          </button>
 
           <div className="text-left min-w-0">
             <h2
@@ -431,12 +837,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     type="button"
                     onClick={() => {
                       setShowServerMenu(false);
-                      setShowGroupSettings(true);
+                      openGroupSettings();
                     }}
                     className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2.5 cursor-pointer transition-colors"
                   >
                     <Settings className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
-                    <span>Group Settings</span>
+                    <span>Server Settings</span>
                   </button>
                   <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
                   {community.joined ? (
@@ -853,114 +1259,725 @@ export const ServerView: React.FC<ServerViewProps> = ({
         </div>
       )}
 
-      {/* Group Settings Modal */}
-      {showGroupSettings && (
+      {/* Server Info Modal (opened by clicking the server image) */}
+      {showServerInfoModal && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Group Settings"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
-          onClick={() => setShowGroupSettings(false)}
+          aria-label="Server Profile"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-2 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
+          onClick={() => setShowServerInfoModal(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-[440px] rounded-t-[26px] sm:rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left"
+            className="w-full sm:max-w-[520px] max-h-[90vh] flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left"
           >
             {/* Mobile grab handle */}
-            <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center">
+            <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center shrink-0">
               <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
             </div>
 
             {/* Header */}
-            <div className="px-4 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
-                  <Settings className="w-4.5 h-4.5" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="text-[18px] font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">
-                    Group Settings
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                    {community.name}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowGroupSettings(false)}
-                className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                aria-label="Close Group Settings"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Settings Content */}
-            <div className="px-4 py-4 space-y-4">
-              {/* Public Continuous Auto-Invite Control */}
-              <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-800/60 p-4 space-y-3">
-                <div className="flex items-start justify-between gap-3">
+            <div className="px-2.5 sm:px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+              <div className="flex items-center justify-between gap-3 px-0.5">
+                <div className="flex items-center gap-3 min-w-0">
+                  <ServerAvatar
+                    community={community}
+                    size="md"
+                    shape="circle"
+                    className="!w-12 !h-12 shrink-0 shadow-2xs"
+                  />
                   <div className="min-w-0">
-                    <div className="text-[15.5px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      {continuousAutoInvite ? (
-                        <Globe className="w-[18px] h-[18px] text-[#633BF5] dark:text-violet-400 shrink-0" />
-                      ) : (
-                        <Lock className="w-[18px] h-[18px] text-slate-500 dark:text-slate-400 shrink-0" />
-                      )}
-                      <span>Continuously invite new peers</span>
-                    </div>
-                    <p className="text-[13.5px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                      {continuousAutoInvite
-                        ? 'Auto-invite newly matched peers while this server stays open to the public.'
-                        : 'Paused. Only existing members or direct invites can join.'}
+                    <h2 className="text-[20px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                      {community.name}
+                    </h2>
+                    <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      {community.activeMembers} online · {serverMembers.length + 1} members
                     </p>
                   </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowServerInfoModal(false)}
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  aria-label="Close Server Info"
+                >
+                  <X className="w-4.5 h-4.5" />
+                </button>
+              </div>
+            </div>
 
+            {/* Server Name, About, Copy Link & Invite People */}
+            <div className="flex-1 overflow-y-auto overflow-x-hidden px-2.5 sm:px-3.5 py-4 space-y-4 no-scrollbar">
+              {/* Server Name */}
+              <div className="space-y-2">
+                <label
+                  htmlFor="edit-server-name"
+                  className="block text-[15.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
+                >
+                  Server Name
+                </label>
+                <input
+                  id="edit-server-name"
+                  type="text"
+                  value={editServerName}
+                  onChange={(e) => setEditServerName(e.target.value)}
+                  maxLength={60}
+                  placeholder="Enter server name..."
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                />
+              </div>
+
+              {/* About */}
+              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="flex items-center justify-between gap-2 px-0.5">
+                  <label
+                    htmlFor="edit-server-description"
+                    className="block text-[15.5px] font-semibold text-slate-800 dark:text-slate-200"
+                  >
+                    About
+                  </label>
+                  <span className="text-[13.5px] text-slate-400 dark:text-slate-500 tabular-nums">
+                    {editServerDescription.length}/240
+                  </span>
+                </div>
+                <textarea
+                  id="edit-server-description"
+                  value={editServerDescription}
+                  onChange={(e) => setEditServerDescription(e.target.value)}
+                  maxLength={240}
+                  rows={3}
+                  placeholder="Add details about this server's focus, goals, or community guidelines..."
+                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                />
+              </div>
+
+              {/* Copy Link (located directly above Invite People) */}
+              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="flex items-center gap-1.5 text-[15.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+                  <Link2 className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
+                  <span>Copy Link</span>
+                </div>
+                <div className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 pl-4 pr-2 py-2 flex items-center justify-between gap-2.5">
+                  <span className="text-[14px] font-medium text-slate-600 dark:text-slate-300 truncate select-all">
+                    {serverInviteUrl}
+                  </span>
                   <button
                     type="button"
-                    role="switch"
-                    aria-checked={continuousAutoInvite}
-                    aria-label="Continuously invite new peers"
-                    onClick={handleToggleContinuousAutoInvite}
-                    className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer mt-0.5 ${
-                      continuousAutoInvite ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
+                    onClick={handleCopyServerLink}
+                    className={`px-3.5 py-2 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                      copiedServerLink
+                        ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
                     }`}
                   >
-                    <span
-                      className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                        continuousAutoInvite ? 'translate-x-5' : 'translate-x-0'
-                      }`}
-                    />
+                    {copiedServerLink ? (
+                      <>
+                        <Check className="w-4 h-4 stroke-[2.5]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>Copy Link</span>
+                      </>
+                    )}
                   </button>
                 </div>
+              </div>
 
-                <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-medium">
-                    Public Discovery Status
-                  </span>
-                  <span
-                    className={`font-semibold ${
-                      continuousAutoInvite
-                        ? 'text-[#633BF5] dark:text-violet-300'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    {continuousAutoInvite ? 'Open to public · Auto-inviting' : 'Paused · Manual invites only'}
-                  </span>
+              {/* Invite People (Cross-interest invitations, same bar size as Server Name) */}
+              <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="px-0.5">
+                  <div className="flex items-center gap-1.5 text-[15.5px] font-semibold text-slate-800 dark:text-slate-200">
+                    <UserPlus className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
+                    <span>Invite People</span>
+                  </div>
+                  <p className="text-[13.5px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    Add anyone to this server, even outside shared interests.
+                  </p>
                 </div>
+
+                {/* Full-width input matching Server Name exact dimensions & font size */}
+                <div className="relative w-full">
+                  <Search className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={serverInviteQuery}
+                    onChange={(e) => setServerInviteQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleStageCustomInput();
+                      }
+                    }}
+                    placeholder="Name, @handle, or email..."
+                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 pl-10 pr-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  />
+                </div>
+
+                {/* Custom typed person quick-add row */}
+                {serverInviteQuery.trim().length > 0 &&
+                  !crossInterestInviteCandidates.some(
+                    (p) =>
+                      p.name.toLowerCase() === serverInviteQuery.trim().toLowerCase() ||
+                      p.username.toLowerCase().replace(/^@/, '') ===
+                        serverInviteQuery.trim().toLowerCase().replace(/^@/, '')
+                  ) && (
+                    <div className="py-2.5 px-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <div className="w-12 h-12 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0">
+                          <UserPlus className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[14.5px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                            {serverInviteQuery.trim()}
+                          </p>
+                          <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            Add directly to invite list
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleStageCustomInput}
+                        className="min-w-[96px] px-4 py-2 rounded-full bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300 text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                      >
+                        <UserPlus className="w-3.5 h-3.5" />
+                        <span>Add</span>
+                      </button>
+                    </div>
+                  )}
+
+                {/* Staged People Chips (ready to invite) */}
+                {pendingInviteMembers.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="flex items-center flex-wrap gap-1.5">
+                      {pendingInviteMembers.map((member) => (
+                        <span
+                          key={member.id}
+                          className="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#E6DDFF] dark:border-violet-800/70 text-[#5B3CF5] dark:text-violet-200 text-[13px] font-semibold"
+                        >
+                          <img
+                            src={member.avatar}
+                            alt={member.name}
+                            referrerPolicy="no-referrer"
+                            className="w-5 h-5 rounded-full object-cover object-top"
+                          />
+                          <span>{member.name}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemovePendingInvite(member.id)}
+                            className="hover:text-rose-600 cursor-pointer ml-0.5"
+                            aria-label={`Remove ${member.name}`}
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Confirmed Recently Invited Badges */}
+                {recentlyInvitedNames.length > 0 && (
+                  <div className="flex items-center flex-wrap gap-1.5">
+                    {recentlyInvitedNames.map((name) => (
+                      <span
+                        key={name}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[13px] font-semibold"
+                      >
+                        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                        <span>Invited {name}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Searchable Cross-Interest People List (Connections card & avatar dimensions) */}
+                {crossInterestInviteCandidates.length > 0 && (
+                  <div className="space-y-2">
+                    {crossInterestInviteCandidates.map((person) => {
+                      const isAdded = pendingInviteNameKeys.has(person.name.trim().toLowerCase());
+                      return (
+                        <div
+                          key={person.id}
+                          className="py-2.5 px-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMemberForProfile(profileToServerMember(person))}
+                            className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer group"
+                          >
+                            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 group-hover:ring-2 group-hover:ring-indigo-400 transition-shadow">
+                              <img
+                                src={person.avatar}
+                                alt={person.name}
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover object-top"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-[14.5px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                                {person.name}
+                              </p>
+                              <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                {person.title} · {person.organization}
+                              </p>
+                            </div>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleStageProfile(person)}
+                            className={`min-w-[96px] px-4 py-2 rounded-full text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                              isAdded
+                                ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                                : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
+                            }`}
+                          >
+                            {isAdded ? (
+                              <>
+                                <Check className="w-4 h-4 stroke-[2.5]" />
+                                <span>Added</span>
+                              </>
+                            ) : (
+                              <>
+                                <UserPlus className="w-4 h-4" />
+                                <span>Add</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Invite Action Bar (enabled once users add people) */}
+                <button
+                  type="button"
+                  onClick={handleSendPendingInvites}
+                  disabled={pendingInviteMembers.length === 0}
+                  className="w-full py-3 px-5 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 disabled:cursor-not-allowed text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer"
+                >
+                  <UserPlus className="w-4.5 h-4.5" />
+                  <span>
+                    {pendingInviteMembers.length > 0
+                      ? `Invite ${pendingInviteMembers.length} ${pendingInviteMembers.length === 1 ? 'Person' : 'People'}`
+                      : 'Invite'}
+                  </span>
+                </button>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="px-4 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <div className="px-2.5 sm:px-3.5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
               <button
                 type="button"
-                onClick={() => setShowGroupSettings(false)}
-                className="w-full py-2.5 px-5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white text-sm font-semibold shadow-sm transition-all active:scale-[0.98] cursor-pointer"
+                onClick={handleSaveServerInfo}
+                disabled={!editServerName.trim()}
+                className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] disabled:opacity-50 disabled:cursor-not-allowed text-white text-[15.5px] font-bold shadow-sm transition-all active:scale-[0.98] cursor-pointer"
               >
-                Done
+                {hasServerInfoChanges ? 'Save Changes' : 'Done'}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Server Settings Modal */}
+      {showGroupSettings && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Server Settings"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-2 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
+          onClick={closeGroupSettings}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`w-full sm:max-w-[520px] ${
+              activeServerSettingsSection === 'clone'
+                ? 'h-[93vh] sm:h-auto sm:max-h-[93vh]'
+                : 'max-h-[86vh]'
+            } flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left`}
+          >
+            {/* Mobile grab handle */}
+            <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center shrink-0">
+              <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+            </div>
+
+            {/* Header */}
+            <div className="px-2.5 sm:px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+              <div className="flex items-center justify-between gap-3 px-0.5">
+                {activeServerSettingsSection === null ? (
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
+                      <Settings className="w-4.5 h-4.5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="text-[20px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                        Server Settings
+                      </h2>
+                      <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        {community.name}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => setActiveServerSettingsSection(null)}
+                      className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-95 shrink-0"
+                      title="Back to Server Settings"
+                      aria-label="Back to Server Settings"
+                    >
+                      <ArrowLeft className="w-4.5 h-4.5" />
+                    </button>
+                    <div className="min-w-0">
+                      <h2 className="text-[18px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                        Create Sub-Server
+                      </h2>
+                      <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        From {community.name}
+                      </p>
+                    </div>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={closeGroupSettings}
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  aria-label="Close Server Settings"
+                >
+                  <X className="w-4.5 h-4.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Settings Content */}
+            <div className="flex-1 overflow-y-auto overflow-x-hidden px-2.5 sm:px-3.5 py-4 space-y-4 no-scrollbar">
+              {activeServerSettingsSection === null ? (
+                <>
+                  {/* Clickable Create Sub-Server Row (Profile Settings style) */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveServerSettingsSection('clone')}
+                    className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800 px-3.5 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="flex items-start gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <GitBranch className="w-[18px] h-[18px] stroke-[2]" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
+                          Create Sub-Server
+                        </span>
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 block mt-0.5 leading-snug">
+                          Spin off a focused group or project from this server
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4.5 h-4.5 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                  </button>
+
+                  {/* Public Continuous Auto-Invite Control Card */}
+                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 px-3.5 py-3.5 flex items-center justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
+                        {continuousAutoInvite ? (
+                          <Globe className="w-[18px] h-[18px] stroke-[2]" />
+                        ) : (
+                          <Lock className="w-[18px] h-[18px] text-slate-500 dark:text-slate-400 stroke-[2]" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug">
+                          Continuously invite new peers
+                        </div>
+                        <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                          {continuousAutoInvite
+                            ? 'Auto-invite newly matched peers while this server stays open to the public.'
+                            : 'Paused. Only existing members or direct invites can join.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={continuousAutoInvite}
+                      aria-label="Continuously invite new peers"
+                      onClick={handleToggleContinuousAutoInvite}
+                      className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
+                        continuousAutoInvite ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
+                      }`}
+                    >
+                      <span
+                        className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                          continuousAutoInvite ? 'translate-x-5' : 'translate-x-0'
+                        }`}
+                      />
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* New Server Name */}
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="clone-server-name"
+                      className="block text-[15.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
+                    >
+                      New Server Name
+                    </label>
+                    <input
+                      id="clone-server-name"
+                      type="text"
+                      value={cloneServerName}
+                      onChange={(e) => setCloneServerName(e.target.value)}
+                      maxLength={60}
+                      placeholder="Enter a name for the cloned server..."
+                      className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    />
+                  </div>
+
+                  {/* About */}
+                  <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                    <label
+                      htmlFor="clone-server-description"
+                      className="block text-[15.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
+                    >
+                      About{' '}
+                      <span className="font-normal text-slate-400 dark:text-slate-500">(Optional)</span>
+                    </label>
+                    <textarea
+                      id="clone-server-description"
+                      value={cloneServerDescription}
+                      onChange={(e) => setCloneServerDescription(e.target.value)}
+                      maxLength={240}
+                      rows={3}
+                      placeholder="Optional details about the new server..."
+                      className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                    />
+                  </div>
+
+                  {/* Select Sections to Clone */}
+                  <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                    <div className="flex items-center justify-between gap-2 px-0.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Hash className="w-[18px] h-[18px] text-[#633BF5] dark:text-violet-400 shrink-0" />
+                        <span className="text-[15.5px] font-semibold text-slate-800 dark:text-slate-200">
+                          Sections to Clone
+                        </span>
+                        <span className="text-[14px] font-semibold text-[#633BF5] dark:text-violet-300 tabular-nums">
+                          ({selectedCloneChannelIds.length}/{allChannels.length})
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedCloneChannelIds(
+                            selectedCloneChannelIds.length === allChannels.length
+                              ? []
+                              : allChannels.map((c) => c.id)
+                          )
+                        }
+                        className="text-[14.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer shrink-0"
+                      >
+                        {selectedCloneChannelIds.length === allChannels.length
+                          ? 'Clear all'
+                          : 'Select all'}
+                      </button>
+                    </div>
+
+                    <div className="space-y-2 max-h-[210px] overflow-y-auto pr-0.5 no-scrollbar">
+                      {allChannels.map((ch) => {
+                        const checked = selectedCloneChannelIds.includes(ch.id);
+                        return (
+                          <button
+                            key={ch.id}
+                            type="button"
+                            onClick={() => toggleCloneChannel(ch.id)}
+                            className={`w-full px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
+                              checked
+                                ? 'bg-[#F5F2FF]/60 dark:bg-violet-950/30 border-[#633BF5]/45 shadow-2xs'
+                                : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/70 hover:bg-slate-50 dark:hover:bg-slate-800'
+                            }`}
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="text-[15px] font-semibold text-slate-900 dark:text-white truncate">
+                                #{ch.name}
+                              </div>
+                              {ch.topic && (
+                                <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                  {ch.topic}
+                                </p>
+                              )}
+                            </div>
+                            <span
+                              className={`w-5.5 h-5.5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                                checked
+                                  ? 'bg-[#633BF5] border-[#633BF5] text-white'
+                                  : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                              }`}
+                            >
+                              {checked && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Choose People to Include */}
+                  <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                    <div className="flex items-center justify-between gap-2 px-0.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Users className="w-[18px] h-[18px] text-[#633BF5] dark:text-violet-400 shrink-0" />
+                        <span className="text-[15.5px] font-semibold text-slate-800 dark:text-slate-200">
+                          People to Include
+                        </span>
+                        <span className="text-[14px] font-semibold text-[#633BF5] dark:text-violet-300 tabular-nums">
+                          ({selectedCloneMemberIds.length}/{serverMembers.length})
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedCloneMemberIds(
+                            selectedCloneMemberIds.length === serverMembers.length
+                              ? []
+                              : serverMembers.map((m) => m.id)
+                          )
+                        }
+                        className="text-[14.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer shrink-0"
+                      >
+                        {selectedCloneMemberIds.length === serverMembers.length
+                          ? 'Clear all'
+                          : 'Select all'}
+                      </button>
+                    </div>
+
+                    {/* Member Filter Input */}
+                    <div className="relative">
+                      <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        value={cloneMemberSearch}
+                        onChange={(e) => setCloneMemberSearch(e.target.value)}
+                        placeholder="Filter members by name, role, or company..."
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[15px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                      />
+                    </div>
+
+                    <div className="space-y-2 max-h-[260px] overflow-y-auto pr-0.5 no-scrollbar">
+                      {filteredCloneMembers.length === 0 ? (
+                        <p className="text-[14.5px] text-slate-500 dark:text-slate-400 text-center py-4">
+                          No matching members found.
+                        </p>
+                      ) : (
+                        filteredCloneMembers.map((member) => {
+                          const checked = selectedCloneMemberIds.includes(member.id);
+                          return (
+                            <div
+                              key={member.id}
+                              className={`w-full px-3 py-2.5 rounded-xl border flex items-center justify-between gap-3 transition-all ${
+                                checked
+                                  ? 'bg-[#F5F2FF]/60 dark:bg-violet-950/30 border-[#633BF5]/45 shadow-2xs'
+                                  : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/70 hover:bg-slate-50 dark:hover:bg-slate-800'
+                              }`}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setSelectedMemberForProfile(member)}
+                                className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer group"
+                                aria-label={`View ${member.name}'s profile`}
+                              >
+                                <div className="relative shrink-0">
+                                  <img
+                                    src={member.avatar}
+                                    alt={member.name}
+                                    referrerPolicy="no-referrer"
+                                    className="w-12 h-12 rounded-full object-cover object-top bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group-hover:ring-2 group-hover:ring-[#633BF5]/50 transition-all"
+                                  />
+                                  <span
+                                    className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white dark:border-slate-900 ${
+                                      member.status === 'online'
+                                        ? 'bg-emerald-500'
+                                        : 'bg-slate-300 dark:bg-slate-600'
+                                    }`}
+                                  />
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-[15px] font-semibold text-slate-900 dark:text-white group-hover:text-[#633BF5] dark:group-hover:text-violet-300 transition-colors truncate">
+                                    {member.name}
+                                  </div>
+                                  <div className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                    {member.role}
+                                    {member.company ? ` · ${member.company}` : ''}
+                                  </div>
+                                </div>
+                              </button>
+                              <button
+                                type="button"
+                                role="checkbox"
+                                aria-checked={checked}
+                                aria-label={`${checked ? 'Remove' : 'Include'} ${member.name}`}
+                                onClick={() => toggleCloneMember(member.id)}
+                                className="p-1.5 -mr-1 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors cursor-pointer shrink-0"
+                              >
+                                <span
+                                  className={`w-5.5 h-5.5 rounded-md border flex items-center justify-center transition-colors ${
+                                    checked
+                                      ? 'bg-[#633BF5] border-[#633BF5] text-white'
+                                      : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                                  }`}
+                                >
+                                  {checked && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
+                                </span>
+                              </button>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="px-2.5 sm:px-3.5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+              {activeServerSettingsSection === null ? (
+                <button
+                  type="button"
+                  onClick={closeGroupSettings}
+                  className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white text-[15.5px] font-bold shadow-sm transition-all active:scale-[0.98] cursor-pointer"
+                >
+                  Done
+                </button>
+              ) : (
+                <div className="space-y-1.5">
+                  <button
+                    type="button"
+                    onClick={handleCloneIntoNewServer}
+                    disabled={!canCloneServer}
+                    className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] disabled:opacity-50 disabled:cursor-not-allowed text-white text-[15.5px] font-bold shadow-sm transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <GitBranch className="w-4.5 h-4.5" />
+                    <span>Create Sub-Server</span>
+                  </button>
+                  {!canCloneServer && (
+                    <p className="text-[13px] text-center text-slate-500 dark:text-slate-400">
+                      {isDuplicateCloneName
+                        ? 'Choose a new name different from the current server.'
+                        : 'Enter a new server name and select at least 1 section and 1 person.'}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -972,7 +1989,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
           member={selectedMemberForProfile}
           serverName={community.name}
           onClose={() => setSelectedMemberForProfile(null)}
-          onDirectMessage={(m) => handleStartChatWithMember(m)}
+          onDirectMessage={(m) => {
+            setShowGroupSettings(false);
+            handleStartChatWithMember(m);
+          }}
           isConnected={
             selectedMemberForProfile
               ? connectedUserIds.includes(selectedMemberForProfile.id)
@@ -981,6 +2001,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
           onConnect={onToggleConnect}
           userPlan={userPlan}
           onUnlockPlan={onUnlockPlan}
+          zIndexClass="z-[70]"
         />
       )}
     </div>

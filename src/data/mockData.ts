@@ -25,6 +25,7 @@ import portraitEvelynFoster from '../assets/images/portrait_evelyn_foster_179201
 import portraitMayaLin from '../assets/images/portrait_maya_lin_1792011376938.jpg';
 import portraitNadiaChernova from '../assets/images/portrait_nadia_chernova_1792011151399.jpg';
 import portraitZoeKim from '../assets/images/portrait_zoe_kim_1792011034931.jpg';
+import portraitKiraHalvorsen from '../assets/images/kira_halvorsen_portrait_1796551451451.jpg';
 import portraitAntonZeilinger from '../assets/images/portrait_anton_zeilinger_1792011424556.jpg';
 import portraitJasonZhao from '../assets/images/portrait_jason_zhao_1792011058924.jpg';
 import portraitKaelenMiller from '../assets/images/portrait_kaelen_miller_1792011084434.jpg';
@@ -95,6 +96,7 @@ export {
   portraitMayaLin,
   portraitNadiaChernova,
   portraitZoeKim,
+  portraitKiraHalvorsen,
   portraitAntonZeilinger,
   portraitJasonZhao,
   portraitKaelenMiller,
@@ -107,7 +109,7 @@ export {
 export const EXTRA_FEMALE_PORTRAITS: string[] = [
   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&auto=format&fit=crop&crop=faces&q=80',
   'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&auto=format&fit=crop&crop=faces&q=80',
-  'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=400&auto=format&fit=crop&crop=faces&q=80',
+  portraitKiraHalvorsen,
   'https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&h=400&auto=format&fit=crop&crop=faces&q=80',
   'https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=400&h=400&auto=format&fit=crop&crop=faces&q=80',
   'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&auto=format&fit=crop&crop=faces&q=80',
@@ -224,6 +226,7 @@ const CANONICAL_EXACT_PORTRAITS: Array<{
   { canonicalNames: ['maya lin'], gender: 'female', avatar: portraitMayaLin },
   { canonicalNames: ['nadia chernova'], gender: 'female', avatar: portraitNadiaChernova },
   { canonicalNames: ['zoe kim'], gender: 'female', avatar: portraitZoeKim },
+  { canonicalNames: ['kira halvorsen'], gender: 'female', avatar: portraitKiraHalvorsen },
   { canonicalNames: ['alexander patrick'], gender: 'male', avatar: portraitAlexanderPatrick },
   { canonicalNames: ['george allan'], gender: 'male', avatar: portraitGeorgeAllan },
   { canonicalNames: ['mac roseville'], gender: 'male', avatar: portraitMacRoseville },
@@ -367,7 +370,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     postsPerDay: 20,
     statements: [
       '2 default servers',
-      'Only 20 minutes feed time / day',
+      'Only 20 minutes Seeds time / day',
       'No more than 20 connections per day',
       'Featured achievements limitations',
       'Ads',
@@ -390,7 +393,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     postsPerDay: 30,
     statements: [
       'With 5 curated servers joining',
-      'Up to 30 minutes feed time / day',
+      'Up to 30 minutes Seeds time / day',
       'Up to 50 connections / day',
       'Recommend with higher-quality networks',
       'Green badge verification',
@@ -415,7 +418,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     postsPerDay: 40,
     statements: [
       '10 curated servers allowed',
-      'Daily feeds up to 40 minutes / day',
+      'Daily Seeds up to 40 minutes / day',
       'Unlimited connections',
       'AI-powered profile and post editing',
       'AI-driven Job application',

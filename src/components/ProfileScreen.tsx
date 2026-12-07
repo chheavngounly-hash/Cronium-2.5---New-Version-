@@ -480,7 +480,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [targetPostId, setTargetPostId] = useState<string | null>(null);
   const [showSettingsMenu, setShowSettingsMenu] = useState(false);
   const [activeSettingsSection, setActiveSettingsSection] = useState<
-    'security' | 'devices' | 'vault' | 'notifications' | 'appearance' | null
+    'account' | 'security' | 'devices' | 'vault' | 'notifications' | 'appearance' | null
   >(null);
   const [dmAlertsEnabled, setDmAlertsEnabled] = useState(true);
   const [communityAlertsEnabled, setCommunityAlertsEnabled] = useState(true);
@@ -1190,7 +1190,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
       {/* Overlapping Curved White Hero Surface */}
       <div className="relative z-10 -mt-5 rounded-t-[24px] bg-white dark:bg-slate-900 dark:border-b dark:border-slate-800/80 shrink-0">
-        <div className="max-w-lg mx-auto w-full px-5 pt-0 pb-3 text-left">
+        <div className="max-w-lg mx-auto w-full px-5 pt-0 pb-2 text-left">
           {/* Avatar + Right Action Pills */}
           <div className="flex items-start justify-between gap-3">
             <div className="relative -mt-[46px] z-20 shrink-0">
@@ -1397,7 +1397,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </div>
       </div>
 
-      <div className="px-2 pt-2.5 pb-6 space-y-4 max-w-lg mx-auto w-full text-left">
+      <div className="px-2 pt-2 pb-6 space-y-4 max-w-lg mx-auto w-full text-left">
         {/* Profile Visibility & Boost Card (Matching attached design) */}
         {(() => {
           const multiplierFactor =
@@ -1983,7 +1983,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   </button>
                   <div className="min-w-0">
                     <h3 className="text-sm font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
-                      {activeSettingsSection === 'security'
+                      {activeSettingsSection === 'account'
+                        ? userName
+                        : activeSettingsSection === 'security'
                         ? 'Security & Authentication'
                         : activeSettingsSection === 'devices'
                         ? 'Connected Devices'
@@ -1994,7 +1996,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         : 'Interface Appearance'}
                     </h3>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                      {activeSettingsSection === 'security'
+                      {activeSettingsSection === 'account'
+                        ? 'Account details & workspace reset'
+                        : activeSettingsSection === 'security'
                         ? 'Passkeys, biometrics & session lock'
                         : activeSettingsSection === 'devices'
                         ? 'Synced hardware & multi-device mesh'
@@ -2013,8 +2017,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <div className="px-4 pt-1.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto space-y-4">
               {activeSettingsSection === null ? (
                 <>
-                  {/* User Profile Summary Card */}
-                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3">
+                  {/* User Profile Summary Card (Tappable) */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveSettingsSection('account')}
+                    className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                  >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative shrink-0">
                         <div className="relative w-11 h-11 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-700">
@@ -2057,10 +2065,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[#EEF0FF] dark:bg-indigo-950/70 text-[#5B4CE6] dark:text-indigo-300 text-[11px] font-semibold shrink-0">
-                      Verified
-                    </span>
-                  </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold">
+                        Verified
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-slate-400" />
+                    </div>
+                  </button>
 
                   {/* Section 1: Account & Mesh Security */}
                   <div>
@@ -2198,21 +2209,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </div>
                   </div>
 
-                  {/* Reset & Sign Out Footer */}
+                  {/* Sign Out Footer */}
                   <div className="pt-2 pb-1 flex flex-col items-center justify-center text-center space-y-2">
-                    {onResetToDefaults && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowSettingsMenu(false);
-                          setActiveSettingsSection(null);
-                          onResetToDefaults();
-                        }}
-                        className="px-4 py-1.5 rounded-xl text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition-colors cursor-pointer"
-                      >
-                        Reset to Default State
-                      </button>
-                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -2233,6 +2231,88 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </p>
                   </div>
                 </>
+              ) : activeSettingsSection === 'account' ? (
+                <div className="space-y-3">
+                  {/* Profile Identity Card */}
+                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="relative shrink-0">
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-700">
+                          <img
+                            src={avatarUrl}
+                            alt={userName}
+                            className="w-full h-full object-cover object-top"
+                          />
+                          <AvatarFrameOverlay frameId={avatarFrame} uid="settings-account" />
+                        </div>
+                        <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="text-[14.5px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                            {userName}
+                          </span>
+                          {(() => {
+                            const badge = getProfileBadgeStyle(userName, {
+                              isCurrentUser: true,
+                              userPlan,
+                            });
+                            return (
+                              <span
+                                className={`inline-flex items-center justify-center w-4 h-4 rounded-full shrink-0 text-white ${badge.bgClass}`}
+                                title={badge.title}
+                              >
+                                <Check className="w-2.5 h-2.5 stroke-[3.2]" />
+                              </span>
+                            );
+                          })()}
+                        </div>
+                        <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                          @jennies ·{' '}
+                          {userPlan === 'pro'
+                            ? 'Pro Executive Plan'
+                            : userPlan === 'plus'
+                            ? 'Plus Executive Plan'
+                            : 'Executive Plan'}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold shrink-0">
+                      Verified
+                    </span>
+                  </div>
+
+                  {/* Reset to Default State Card */}
+                  {onResetToDefaults && (
+                    <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                          <RotateCcw className="w-[18px] h-[18px] stroke-[2]" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="text-[13.5px] font-bold text-slate-900 dark:text-white block">
+                            Reset to Default State
+                          </span>
+                          <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block mt-0.5 leading-relaxed">
+                            Restore your workspace, communities, and local preferences back to their original default state.
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowSettingsMenu(false);
+                          setActiveSettingsSection(null);
+                          onResetToDefaults();
+                        }}
+                        className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold transition-colors cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Reset to Default State</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
               ) : activeSettingsSection === 'security' ? (
                 <div className="space-y-3">
                   {/* Biometric Login */}
@@ -3284,7 +3364,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
         const discoverySources = [
           { label: '#High-Throughput Systems', pct: 48, barColor: 'bg-[#7C3AED]' },
-          { label: '#a16z Feed', pct: 32, barColor: 'bg-[#6366F1]' },
+          { label: '#a16z Seeds', pct: 32, barColor: 'bg-[#6366F1]' },
           { label: 'Direct Search', pct: 20, barColor: 'bg-[#10B981]' },
         ];
 
@@ -3343,9 +3423,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <span className="text-[13px] font-bold text-slate-900 dark:text-white">
                       Visibility Multiplier
                     </span>
-                    <span className="text-[11.5px] font-semibold text-[#059669] dark:text-emerald-400">
-                      Updates live
-                    </span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2.5">
@@ -3393,9 +3470,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <div className="flex items-center justify-between mb-2.5">
                     <span className="text-[13px] font-bold text-slate-900 dark:text-white">
                       Recent Profile Viewers
-                    </span>
-                    <span className="text-[11.5px] text-slate-500 dark:text-slate-400 font-medium">
-                      17 total this week
                     </span>
                   </div>
 

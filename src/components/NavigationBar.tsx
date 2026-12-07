@@ -49,7 +49,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           <span className="text-[10px] mt-0.5">Servers & DMs</span>
         </button>
 
-        {/* Feed Tab */}
+        {/* Seeds Tab */}
         <button
           onClick={() => handleTab('feed')}
           className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
@@ -59,7 +59,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           }`}
         >
           <Share2 className={`w-5 h-5 ${activeTab === 'feed' ? 'stroke-[2.5]' : 'stroke-2'}`} />
-          <span className="text-[10px] mt-0.5">Feed</span>
+          <span className="text-[10px] mt-0.5">Seeds</span>
         </button>
 
         {/* Profile Tab */}
