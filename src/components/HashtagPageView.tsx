@@ -53,6 +53,72 @@ interface HashtagPageViewProps {
   onUnlockPlan?: (plan: UserPlan) => void;
 }
 
+const TOPIC_PLAIN_PALETTES: Array<{
+  bg: string;
+  border: string;
+  accent: string;
+}> = [
+  { bg: 'bg-[#065F46]', border: 'border-emerald-700/50', accent: 'bg-emerald-300/90' },
+  { bg: 'bg-[#0284C7]', border: 'border-sky-600/50', accent: 'bg-sky-200/90' },
+  { bg: 'bg-[#4338CA]', border: 'border-indigo-700/50', accent: 'bg-indigo-300/90' },
+  { bg: 'bg-[#0F766E]', border: 'border-teal-700/50', accent: 'bg-teal-300/90' },
+  { bg: 'bg-[#1E293B]', border: 'border-slate-700/60', accent: 'bg-sky-400/90' },
+  { bg: 'bg-[#B45309]', border: 'border-amber-700/50', accent: 'bg-amber-200/90' },
+  { bg: 'bg-[#6D28D9]', border: 'border-violet-700/50', accent: 'bg-violet-300/90' },
+  { bg: 'bg-[#0E7490]', border: 'border-cyan-700/50', accent: 'bg-cyan-200/90' },
+  { bg: 'bg-[#9F1239]', border: 'border-rose-800/50', accent: 'bg-rose-300/90' },
+];
+
+function getTopicMonogram(rawTag: string): string {
+  const cleaned = rawTag.replace(/^#/, '').trim();
+  if (!cleaned) return 'CR';
+
+  // If short acronym/word (e.g. AI, ZKP, LLM, ML, UX), use directly
+  if (cleaned.length <= 4 && /^[a-z0-9]+$/i.test(cleaned)) {
+    return cleaned.toUpperCase();
+  }
+
+  // Extract CamelCase or word-separated initials (e.g. CleanEnergy -> CE, VentureCapital -> VC)
+  const wordParts = cleaned
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .split(/[\s_-]+/)
+    .filter(Boolean);
+
+  if (wordParts.length >= 2) {
+    return wordParts
+      .slice(0, 3)
+      .map((w) => w[0].toUpperCase())
+      .join('');
+  }
+
+  // Single longer word (e.g. Geothermal -> GEO, Robotics -> ROB, Startups -> ST)
+  return cleaned.slice(0, 3).toUpperCase();
+}
+
+const TopicPlainBadge: React.FC<{ displayTag: string }> = ({ displayTag }) => {
+  const cleaned = displayTag.replace(/^#/, '').trim();
+  let hash = 0;
+  for (let i = 0; i < cleaned.length; i++) {
+    hash = (hash * 31 + cleaned.charCodeAt(i)) & 0x7fffffff;
+  }
+  const palette = TOPIC_PLAIN_PALETTES[hash % TOPIC_PLAIN_PALETTES.length];
+  const label = getTopicMonogram(displayTag);
+  const textSize =
+    label.length <= 2 ? 'text-[19px]' : label.length === 3 ? 'text-[15px]' : 'text-[13px]';
+
+  return (
+    <div
+      className={`w-14 h-14 rounded-2xl ${palette.bg} border ${palette.border} shadow-sm flex flex-col items-center justify-center shrink-0 select-none`}
+      aria-hidden="true"
+    >
+      <span className={`font-extrabold tracking-tight text-white leading-none font-display ${textSize}`}>
+        {label}
+      </span>
+      <span className={`mt-1.5 w-6 h-[2px] rounded-full ${palette.accent}`} />
+    </div>
+  );
+};
+
 /**
  * Renders the branded square logo badge for specific organization/brand pages
  * (e.g. a16z dark tile with violet accent line, Y Combinator orange Y tile, etc.).
@@ -1104,9 +1170,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                 <>
                   {/* Broad Topic Header */}
                   <div className="flex items-center gap-3.5">
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800/80 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0 shadow-2xs">
-                      <Hash className="w-7 h-7 stroke-[2.3]" />
-                    </div>
+                    <TopicPlainBadge displayTag={meta.displayTag} />
 
                     <div className="flex-1 min-w-0">
                       <h2 className="text-[18px] font-extrabold text-slate-900 dark:text-white tracking-tight font-display leading-snug truncate">
@@ -1225,13 +1289,13 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
             </div>
           </div>
 
-          {/* Broad Topics: Relevant Organization / Brand Pages Section */}
-          {!meta.isSpecificBrand && meta.relatedPages.length > 0 && (
+          {/* Relevant Organization / Brand Pages Section */}
+          {meta.relatedPages.length > 0 && (
             <div className="rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs p-4 space-y-3 text-left">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5 text-[#633BF5] dark:text-indigo-400" />
-                  <h3 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight">
+                <div className="flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-[#633BF5] dark:text-indigo-400" />
+                  <h3 className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug">
                     Relevant Pages
                   </h3>
                 </div>

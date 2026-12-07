@@ -17,7 +17,7 @@ import {
   Radio,
   Plus,
 } from 'lucide-react';
-import { CommunityEvent, Community } from '../types';
+import { CommunityEvent, Community, ServerMember, User, UserPlan } from '../types';
 import { INITIAL_COMMUNITY_EVENTS } from '../data/mockEventsData';
 import {
   portraitMateoSilva,
@@ -28,6 +28,7 @@ import {
 import { notificationService } from '../services/notifications';
 import { EventDetailsModal } from './EventDetailsModal';
 import { CreateEventModal } from './CreateEventModal';
+import { MemberProfileModal } from './MemberProfileModal';
 
 interface CommunityEventsModalProps {
   isOpen: boolean;
@@ -36,6 +37,9 @@ interface CommunityEventsModalProps {
   hasPrompted?: boolean;
   onNavigateToHome?: () => void;
   onOpenCommunity?: (community: Community) => void;
+  onOpenDirectChat?: (user: User) => void;
+  userPlan?: UserPlan;
+  onUnlockPlan?: (plan: UserPlan) => void;
 }
 
 interface ParsedDateTile {
@@ -69,6 +73,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   joinedCommunities,
   hasPrompted = false,
   onNavigateToHome,
+  onOpenDirectChat,
+  userPlan = 'free',
+  onUnlockPlan,
 }) => {
   const [events, setEvents] = useState<CommunityEvent[]>(INITIAL_COMMUNITY_EVENTS);
 
@@ -78,10 +85,34 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   const [locationFilter, setLocationFilter] = useState<'all' | 'online' | 'in-person' | 'hybrid'>('all');
   const [communityScope, setCommunityScope] = useState<'all' | 'my-servers'>('all');
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [selectedProfileMember, setSelectedProfileMember] = useState<ServerMember | null>(null);
+  const [selectedProfileContext, setSelectedProfileContext] = useState<string>('Events');
   const [showCreateEventModal, setShowCreateEventModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const listContainerRef = useRef<HTMLDivElement>(null);
+
+  const openHostProfile = (evt: CommunityEvent) => {
+    const hostGuest = evt.guests?.find((g) => g.isHost);
+    const slug = evt.hostName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    setSelectedProfileContext(evt.communityName || 'Events');
+    setSelectedProfileMember({
+      id: hostGuest?.id || `host_${slug}`,
+      name: evt.hostName,
+      avatar: evt.hostAvatar || hostGuest?.avatar || '',
+      status: 'online',
+      role: evt.hostRole || hostGuest?.role || 'Event Host',
+      company: hostGuest?.company || evt.communityName,
+      headline: `${evt.hostRole || 'Event Host'} · ${hostGuest?.company || evt.communityName}`,
+      bio: evt.hostBio || `Hosting ${evt.title} in ${evt.communityName}.`,
+      location: evt.city || 'Global',
+      skills: evt.tags || [],
+      contributionsCount: 24,
+      joinedDate: 'Active host',
+      verified: true,
+      openToConnect: true,
+    });
+  };
 
   if (!isOpen) return null;
 
@@ -614,15 +645,15 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                       </div>
                     )}
 
-                    {/* Floating Date Calendar Tile & Mode Pill */}
-                    <div className="absolute top-3 left-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm rounded-[15px] px-3 py-2 min-w-[54px] shadow-[0_6px_18px_-4px_rgba(15,23,42,0.18)] flex flex-col items-center justify-center leading-none">
-                      <span className="text-[10px] font-bold tracking-wider text-[#5B5675] dark:text-slate-400 uppercase">
+                    {/* Floating Date Calendar Tile & Green Mode Pill */}
+                    <div className="absolute top-3 left-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm rounded-[16px] px-3.5 py-2.5 min-w-[62px] shadow-[0_6px_18px_-4px_rgba(15,23,42,0.18)] flex flex-col items-center justify-center leading-none">
+                      <span className="text-[11px] font-bold tracking-wider text-[#5B5675] dark:text-slate-400 uppercase">
                         {dateTile.weekday}
                       </span>
-                      <span className="text-[21px] font-extrabold text-[#14112C] dark:text-white leading-tight tabular-nums my-0.5">
+                      <span className="text-[24px] font-extrabold text-[#14112C] dark:text-white leading-tight tabular-nums my-0.5">
                         {dateTile.day}
                       </span>
-                      <span className="text-[10px] font-bold tracking-wider text-[#5B5675] dark:text-slate-400 uppercase">
+                      <span className="text-[11px] font-bold tracking-wider text-[#5B5675] dark:text-slate-400 uppercase">
                         {dateTile.month}
                       </span>
                     </div>
@@ -642,7 +673,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                   {/* Card Details Content */}
                   <div className="px-4.5 pt-4.5 pb-5 space-y-3">
                     {/* Event Title */}
-                    <h3 className="text-[19px] font-bold text-[#14112C] dark:text-white leading-snug tracking-tight line-clamp-2">
+                    <h3 className="text-[16.5px] font-bold text-[#14112C] dark:text-white leading-snug tracking-tight line-clamp-2">
                       {evt.title}
                     </h3>
 
@@ -678,23 +709,31 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
 
                     {/* Host & Attend Action Row */}
                     <div className="pt-1.5 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openHostProfile(evt);
+                        }}
+                        className="flex items-center gap-2.5 min-w-0 text-left rounded-full py-0.5 pr-2 -ml-0.5 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors cursor-pointer group/host"
+                        title={`View ${evt.hostName}'s profile`}
+                      >
                         {evt.hostAvatar ? (
                           <img
                             src={evt.hostAvatar}
                             alt={evt.hostName}
                             referrerPolicy="no-referrer"
-                            className="w-8 h-8 rounded-full object-cover ring-1 ring-[#E6E3F2] dark:ring-slate-700 shrink-0"
+                            className="w-8 h-8 rounded-full object-cover ring-1 ring-[#E6E3F2] dark:ring-slate-700 group-hover/host:ring-[#633BF5] shrink-0 transition-all"
                           />
                         ) : (
                           <div className="w-8 h-8 rounded-full bg-[#ECE5FF] dark:bg-indigo-950 text-[#633BF5] dark:text-indigo-300 text-xs font-bold flex items-center justify-center shrink-0">
                             {evt.hostName.slice(0, 2).toUpperCase()}
                           </div>
                         )}
-                        <span className="text-[13px] font-medium text-[#5D5876] dark:text-slate-400 truncate">
+                        <span className="text-[13px] font-medium text-[#5D5876] dark:text-slate-400 group-hover/host:text-[#633BF5] dark:group-hover/host:text-indigo-300 truncate transition-colors">
                           Hosted by {evt.hostName}
                         </span>
-                      </div>
+                      </button>
 
                       <button
                         type="button"
@@ -743,6 +782,17 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         onClose={() => setSelectedEventId(null)}
         onToggleAttend={handleToggleRsvp}
         onShare={handleShareEvent}
+        onOpenDirectChat={
+          onOpenDirectChat
+            ? (user) => {
+                setSelectedEventId(null);
+                onClose();
+                onOpenDirectChat(user);
+              }
+            : undefined
+        }
+        userPlan={userPlan}
+        onUnlockPlan={onUnlockPlan}
       />
 
       {/* Add Event Modal */}
@@ -752,6 +802,35 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         joinedCommunities={joinedCommunities}
         onCreateEvent={handleCreateEvent}
       />
+
+      {/* Clickable Host Profile Modal */}
+      {selectedProfileMember && (
+        <MemberProfileModal
+          member={selectedProfileMember}
+          serverName={selectedProfileContext}
+          onClose={() => setSelectedProfileMember(null)}
+          onDirectMessage={
+            onOpenDirectChat
+              ? (member) => {
+                  setSelectedProfileMember(null);
+                  onClose();
+                  onOpenDirectChat({
+                    id: member.id,
+                    name: member.name,
+                    avatar: member.avatar,
+                    status: member.status,
+                    customStatus: member.role || member.headline,
+                    bio: member.bio,
+                    safetyNumber: member.safetyNumber,
+                  });
+                }
+              : undefined
+          }
+          userPlan={userPlan}
+          onUnlockPlan={onUnlockPlan}
+          zIndexClass="z-[70]"
+        />
+      )}
     </div>
   );
 };

@@ -6,6 +6,7 @@ import {
   UserPlus,
   MessageSquare,
   Landmark,
+  GraduationCap,
   MapPin,
   Building2,
   Copy,
@@ -170,14 +171,50 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
     ? profile.username
     : `@${profile.username}`;
   const statusValue = profile.status || 'online';
+  const offlineStatusLabel = (() => {
+    const seedKey = `${profile.id}::${profile.name}::offline`;
+    let h = 2166136261;
+    for (let i = 0; i < seedKey.length; i++) {
+      h ^= seedKey.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const absH = Math.abs(h);
+    // ~25% show "Offline"; ~75% show a varied, profile-specific offline duration
+    if (absH % 4 === 0) return 'Offline';
+    const durations = [
+      'Active 14m ago',
+      'Active 23m ago',
+      'Active 36m ago',
+      'Active 48m ago',
+      'Active 1h ago',
+      'Active 2h ago',
+      'Active 3h ago',
+      'Active 4h ago',
+      'Active 5h ago',
+      'Active 7h ago',
+      'Active 9h ago',
+      'Active 11h ago',
+      'Active 14h ago',
+      'Active 18h ago',
+      'Active 1d ago',
+      'Active 2d ago',
+      'Active 3d ago',
+      'Active 4d ago',
+      'Active 5d ago',
+    ];
+    return durations[absH % durations.length];
+  })();
   const statusLabel =
-    profile.statusLabel ||
-    (statusValue === 'online' ? 'Online' : statusValue === 'away' ? 'Away' : 'Offline');
+    statusValue === 'online'
+      ? 'Online'
+      : statusValue === 'away'
+      ? 'Just Away'
+      : offlineStatusLabel;
   const statusDotClass =
     statusValue === 'online'
       ? 'bg-[#10B981]'
       : statusValue === 'away'
-      ? 'bg-amber-500'
+      ? 'bg-orange-500'
       : 'bg-slate-400';
 
   const displayedAchievementsCount =
@@ -359,46 +396,95 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   </div>
                 </div>
 
-                {/* Role Title & Bio Description */}
-                {profile.title && (
-                  <p className="text-[15px] font-semibold text-slate-900 dark:text-white leading-snug mt-4">
-                    {profile.title}
-                  </p>
-                )}
-                {profile.bio && (
-                  <p className="text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
-                    {profile.bio}
-                  </p>
-                )}
-
-                {/* Organization & Unique Location Row */}
-                {(profile.organization || profile.location) && (() => {
+                {/* Role Title, Bio & Varied Institution/Workplace Row without overlap */}
+                {(() => {
                   const orgParts = (profile.organization || '')
                     .split('•')
                     .map((p) => p.trim())
                     .filter(Boolean);
-                  const primaryOrg = orgParts[0] || '';
+                  const workplace = orgParts[0] || '';
+                  const rawAlmaMater = orgParts[1] || '';
+                  const almaMater = rawAlmaMater.replace(/\s+alum$/i, '').trim();
                   const displayLocation = profile.location?.trim() || '';
+
+                  // Deterministic profile hash so icon & institution type vary naturally across profiles
+                  const seedStr = `${profile.id}::${profile.name}`;
+                  let profileHash = 0;
+                  for (let i = 0; i < seedStr.length; i++) {
+                    profileHash = (profileHash * 31 + seedStr.charCodeAt(i)) & 0x7fffffff;
+                  }
+
+                  // Vary bottom-left icon strictly between GraduationCap and Landmark (institution icon) across profiles
+                  const useGraduationCap = profileHash % 2 === 0;
+                  let displayedOrg = workplace;
+
+                  if (almaMater && useGraduationCap) {
+                    displayedOrg = almaMater;
+                  } else if (workplace) {
+                    displayedOrg = workplace;
+                  } else if (almaMater) {
+                    displayedOrg = almaMater;
+                  }
+
+                  // Avoid overlapping org name between headline below name and institution row
+                  let displayTitle = (profile.title || '').trim();
+                  if (displayTitle && displayedOrg) {
+                    const escapedOrg = displayedOrg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const overlapRegex = new RegExp(
+                      `\\s*(?:[•·|@]|\\bat\\b)\\s*${escapedOrg}\\s*$`,
+                      'i'
+                    );
+                    if (overlapRegex.test(displayTitle)) {
+                      const stripped = displayTitle.replace(overlapRegex, '').trim();
+                      if (stripped) {
+                        displayTitle = almaMater && displayedOrg.toLowerCase() === workplace.toLowerCase()
+                          ? `${stripped} • ${almaMater}`
+                          : stripped;
+                      }
+                    }
+                  }
+
                   return (
-                    <div className="flex items-center flex-nowrap gap-2 mt-3.5 text-[13px] text-[#4E5969] dark:text-slate-400 font-normal min-w-0">
-                      {primaryOrg && (
-                        <span className="inline-flex items-center gap-1.5 min-w-0">
-                          <Landmark className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0 stroke-[1.9]" />
-                          <span className="truncate">{primaryOrg}</span>
-                        </span>
+                    <>
+                      {displayTitle && (
+                        <p className="text-[15px] font-semibold text-slate-900 dark:text-white leading-snug mt-4">
+                          {displayTitle}
+                        </p>
                       )}
-                      {primaryOrg && displayLocation && (
-                        <span className="text-slate-300 dark:text-slate-700 select-none shrink-0" aria-hidden="true">
-                          |
-                        </span>
+                      {profile.bio && (
+                        <p className="text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
+                          {profile.bio}
+                        </p>
                       )}
-                      {displayLocation && (
-                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                          <MapPin className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0 stroke-[1.9]" />
-                          <span>{displayLocation}</span>
-                        </span>
+                      {(displayedOrg || displayLocation) && (
+                        <div className="flex items-center flex-nowrap gap-2 mt-3.5 text-[13px] text-[#4E5969] dark:text-slate-400 font-normal min-w-0">
+                          {displayedOrg && (
+                            <span className="inline-flex items-center gap-1.5 min-w-0">
+                              {useGraduationCap ? (
+                                <GraduationCap className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0 stroke-[1.9]" />
+                              ) : (
+                                <Landmark className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0 stroke-[1.9]" />
+                              )}
+                              <span className="truncate">{displayedOrg}</span>
+                            </span>
+                          )}
+                          {displayedOrg && displayLocation && (
+                            <span
+                              className="text-slate-300 dark:text-slate-700 select-none shrink-0"
+                              aria-hidden="true"
+                            >
+                              |
+                            </span>
+                          )}
+                          {displayLocation && (
+                            <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                              <MapPin className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0 stroke-[1.9]" />
+                              <span>{displayLocation}</span>
+                            </span>
+                          )}
+                        </div>
                       )}
-                    </div>
+                    </>
                   );
                 })()}
               </div>

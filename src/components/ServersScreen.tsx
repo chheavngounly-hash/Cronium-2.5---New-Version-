@@ -210,10 +210,10 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
 
           <div className="flex items-center justify-between px-[17px] pt-1">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white">
-              <span className="w-6 h-6 flex items-center justify-center shrink-0">
-                <Users className="w-5 h-5 text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+              <span className="w-5 h-5 flex items-center justify-center shrink-0">
+                <Users className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
               </span>
-              <h2 className="text-[18px] font-bold tracking-tight font-display">
+              <h2 className="text-[16px] font-bold tracking-tight font-display">
                 Your Nests
               </h2>
             </div>
@@ -226,7 +226,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 <Users className="w-6 h-6" />
               </div>
               <div className="space-y-1.5 pt-0.5">
-                <h3 className="text-[17.5px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
+                <h3 className="text-[15.5px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
                   No joined nests yet
                 </h3>
                 <p className="text-[13.5px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
@@ -308,10 +308,10 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
         <div ref={directMessagesRef} className="space-y-3 text-left pt-1">
           <div className="flex items-center justify-between px-[17px]">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white">
-              <span className="w-6 h-6 flex items-center justify-center shrink-0">
-                <MessageSquare className="w-5 h-5 text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+              <span className="w-5 h-5 flex items-center justify-center shrink-0">
+                <MessageSquare className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
               </span>
-              <h2 className="text-[18px] font-bold tracking-tight font-display">
+              <h2 className="text-[16px] font-bold tracking-tight font-display">
                 Direct Messages
               </h2>
             </div>
@@ -449,6 +449,9 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
           setShowEventsModal(false);
           onSelectCommunity(community);
         }}
+        onOpenDirectChat={onOpenDirectChat}
+        userPlan={userPlan}
+        onUnlockPlan={onUnlockPlan}
       />
 
       {/* Member Profile Modal */}

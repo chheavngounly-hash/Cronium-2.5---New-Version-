@@ -1508,7 +1508,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       : contactUser?.status === 'online'
                       ? 'bg-emerald-500'
                       : contactUser?.status === 'away'
-                      ? 'bg-amber-500'
+                      ? 'bg-orange-500'
                       : 'bg-slate-400'
                   }`}
                 />
@@ -1539,17 +1539,6 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   </span>
                 ) : isServerChannel ? (
                   channelTopic || 'Community discussion'
-                ) : contactUser?.customStatus ? (
-                  <>
-                    {contactUser.status === 'online' ? (
-                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                        Online
-                      </span>
-                    ) : (
-                      <span>Active</span>
-                    )}
-                    <span>{` • ${contactUser.customStatus}`}</span>
-                  </>
                 ) : contactUser?.status === 'online' ? (
                   <>
                     <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -1557,8 +1546,20 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     </span>
                     <span> • End-to-End Encrypted</span>
                   </>
+                ) : contactUser?.status === 'away' ? (
+                  <>
+                    <span className="text-orange-600 dark:text-orange-400 font-semibold">
+                      Just Away
+                    </span>
+                    <span> • End-to-End Encrypted</span>
+                  </>
                 ) : (
-                  'End-to-End Encrypted'
+                  <>
+                    <span className="text-slate-500 dark:text-slate-400 font-semibold">
+                      Offline
+                    </span>
+                    <span> • End-to-End Encrypted</span>
+                  </>
                 )}
               </p>
             </div>
@@ -2433,15 +2434,6 @@ export const ChatView: React.FC<ChatViewProps> = ({
         {showAttachmentMenu && !isRecording && (
           <div className="mb-2.5 p-3.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-[24px] shadow-[0_8px_28px_rgba(15,23,42,0.08)] animate-in slide-in-from-bottom-2 duration-150">
             <div className="flex items-center gap-2 mb-3.5">
-              <button
-                type="button"
-                onClick={() => setShowAttachmentMenu(false)}
-                className="p-1.5 -ml-1 rounded-full text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
-                title="Back"
-                aria-label="Back from attachment menu"
-              >
-                <ArrowLeft className="w-4 h-4 stroke-[2]" />
-              </button>
               <div className="inline-flex items-center p-1 rounded-full bg-slate-100/90 dark:bg-slate-800/90 gap-1">
                 <button
                   type="button"

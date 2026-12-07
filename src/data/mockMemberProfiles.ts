@@ -2079,27 +2079,21 @@ const DIVERSE_WORKPLACES_POOL = [
   'Planet Labs Orbital Imaging',
 ];
 
+function normalizeStrictStatusLabel(status: 'online' | 'away' | 'offline'): string {
+  return status === 'online' ? 'Online' : status === 'away' ? 'Just Away' : 'Offline';
+}
+
 const DIVERSE_STATUS_POOL: Array<{ status: 'online' | 'away' | 'offline'; label: string }> = [
   { status: 'online', label: 'Online' },
-  { status: 'online', label: 'Building' },
-  { status: 'online', label: 'In Deep Work' },
-  { status: 'online', label: 'Pair Coding' },
-  { status: 'online', label: 'Shipping' },
-  { status: 'online', label: 'Lab Bench' },
-  { status: 'online', label: 'Open to Chat' },
-  { status: 'online', label: 'Reviewing PRs' },
-  { status: 'away', label: 'Away' },
-  { status: 'away', label: 'Focus Mode' },
-  { status: 'away', label: 'Coffee Break' },
-  { status: 'away', label: 'Active 7m ago' },
-  { status: 'away', label: 'Active 14m ago' },
-  { status: 'away', label: 'Reading Papers' },
-  { status: 'away', label: 'In Workshop' },
-  { status: 'away', label: 'Do Not Disturb' },
+  { status: 'online', label: 'Online' },
+  { status: 'online', label: 'Online' },
+  { status: 'online', label: 'Online' },
+  { status: 'online', label: 'Online' },
+  { status: 'away', label: 'Just Away' },
+  { status: 'away', label: 'Just Away' },
+  { status: 'away', label: 'Just Away' },
   { status: 'offline', label: 'Offline' },
-  { status: 'offline', label: 'Active 32m ago' },
-  { status: 'offline', label: 'Active 1h ago' },
-  { status: 'offline', label: 'Heads Down' },
+  { status: 'offline', label: 'Offline' },
 ];
 
 const STATIC_MEMBER_LOCATIONS: Record<string, string> = {
@@ -2210,8 +2204,10 @@ for (const [profileKey, profile] of Object.entries(MEMBER_PROFILES)) {
     usedLocations.add(staticLoc.toLowerCase());
   }
 
-  if (profile.status && profile.statusLabel) {
-    assignedStatusByPerson.set(cKey, { status: profile.status, label: profile.statusLabel });
+  if (profile.status) {
+    const strictLabel = normalizeStrictStatusLabel(profile.status);
+    profile.statusLabel = strictLabel;
+    assignedStatusByPerson.set(cKey, { status: profile.status, label: strictLabel });
   }
 }
 
@@ -2460,7 +2456,7 @@ export function getMemberProfile(
           ? memberContext.skills
           : existing.recentTopics,
       status: existing.status || allocatedStatus.status,
-      statusLabel: existing.statusLabel || allocatedStatus.label,
+      statusLabel: normalizeStrictStatusLabel(existing.status || allocatedStatus.status),
     };
   }
 

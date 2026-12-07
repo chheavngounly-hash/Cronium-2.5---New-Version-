@@ -93,7 +93,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
   if (!isOpen) return null;
 
   const statusDotClass =
-    status === 'online' ? 'bg-[#10B981]' : status === 'away' ? 'bg-amber-500' : 'bg-slate-400';
+    status === 'online' ? 'bg-[#10B981]' : status === 'away' ? 'bg-orange-500' : 'bg-slate-400';
 
   const shortTitle = title
     ? title.split('•')[0].split('&')[0].trim()

@@ -11,9 +11,24 @@ import {
   Briefcase,
   Eye,
   TrendingUp,
+  Snowflake,
 } from 'lucide-react';
 import { UserPlan } from '../types';
 import { PLAN_CONFIGS } from '../data/mockData';
+import { notificationService } from '../services/notifications';
+import cozyChristmasBg from '../assets/images/cozy_christmas_backdrop_1796673048283.jpg';
+import { ChristmasCornerDecor } from './ChristmasCornerDecor';
+import {
+  CustomAddonsDashboard,
+  CustomAddonsStickyCheckoutBar,
+  CustomAddonsSelection,
+  EMPTY_ADDONS_SELECTION,
+  loadActiveCustomAddons,
+  saveActiveCustomAddons,
+  calculateAddonsTotals,
+  formatPrice,
+  resolveUnlockedPlanFromAddons,
+} from './CustomAddonsDashboard';
 
 interface PremiumUnlockModalProps {
   isOpen: boolean;
@@ -43,11 +58,23 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
   const [selectedJobRole, setSelectedJobRole] = useState<'ai_architect' | 'distributed_lead' | 'crypto_engineer'>('ai_architect');
   const [generatedJobPitch, setGeneratedJobPitch] = useState<string>('');
   const [isGeneratingJob, setIsGeneratingJob] = useState<boolean>(false);
+  const [activeAddons, setActiveAddons] = useState<CustomAddonsSelection>(() =>
+    loadActiveCustomAddons()
+  );
+  const [draftAddons, setDraftAddons] = useState<CustomAddonsSelection>(() =>
+    loadActiveCustomAddons()
+  );
+  const [isCustomAddonsExpanded, setIsCustomAddonsExpanded] = useState<boolean>(false);
+  const [lastAddonPurchaseSummary, setLastAddonPurchaseSummary] = useState<string | null>(null);
   const proCardRef = React.useRef<HTMLDivElement | null>(null);
 
   React.useEffect(() => {
     if (isOpen) {
       setUnlockedPlan(null);
+      const saved = loadActiveCustomAddons();
+      setActiveAddons(saved);
+      setDraftAddons(saved);
+      setLastAddonPurchaseSummary(null);
       if (bannerNotice?.highlightPlan === 'pro') {
         const timer = window.setTimeout(() => {
           proCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -68,6 +95,56 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
     if (plan === currentPlan) return;
     setUnlockedPlan(plan);
     onUnlock(plan);
+    onClose();
+  };
+
+  const handleBuySingleAddon = (
+    patch: Partial<CustomAddonsSelection>,
+    label: string,
+    priceSummary: string
+  ) => {
+    const merged: CustomAddonsSelection = {
+      ...activeAddons,
+      ...patch,
+    };
+    setActiveAddons(merged);
+    saveActiveCustomAddons(merged);
+    setLastAddonPurchaseSummary(`${label} (${priceSummary}) is now active.`);
+    const resolvedPlan = resolveUnlockedPlanFromAddons(merged, currentPlan);
+    setUnlockedPlan(resolvedPlan);
+    onUnlock(resolvedPlan);
+    onClose();
+  };
+
+  const handleCheckoutCustomBundle = () => {
+    const totals = calculateAddonsTotals(draftAddons);
+    if (totals.selectedCount === 0) return;
+    setActiveAddons(draftAddons);
+    saveActiveCustomAddons(draftAddons);
+    const parts: string[] = [];
+    if (totals.monthly > 0) parts.push(`${formatPrice(totals.monthly)}/mo`);
+    if (totals.weekly > 0) {
+      parts.push(
+        `${formatPrice(totals.weekly)}/${
+          draftAddons.aiJobWeeks === 1 ? 'wk' : `${draftAddons.aiJobWeeks} wks`
+        }`
+      );
+    }
+    const priceText = parts.join(' + ');
+    const resolvedPlan = resolveUnlockedPlanFromAddons(draftAddons, currentPlan);
+    const planLabel = resolvedPlan === 'pro' ? 'Cronium Pro' : 'Cronium Plus';
+    const summary = `${totals.selectedCount} custom ${
+      totals.selectedCount === 1 ? 'dashboard' : 'dashboards'
+    } unlocked with ${planLabel} (${priceText}).`;
+    setLastAddonPurchaseSummary(summary);
+    notificationService.notify({
+      id: `custom_bundle_checkout_${Date.now()}`,
+      title: 'Custom Plan Unlocked',
+      body: summary,
+      type: 'system',
+    });
+    setUnlockedPlan(resolvedPlan);
+    onUnlock(resolvedPlan);
     onClose();
   };
 
@@ -103,10 +180,24 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
   };
 
   return (
-    <div className={`fixed inset-0 ${zIndexClassName} bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200`}>
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 relative overflow-hidden max-h-[90vh] flex flex-col transition-all duration-300">
-        {/* Subtle decorative glow */}
-        <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-80 bg-gradient-to-b from-[#615FFF]/20 via-[#AD46FF]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+    <div className={`fixed inset-0 ${zIndexClassName} bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200`}>
+      <div className="w-full max-w-md bg-[#FFFDF8] dark:bg-slate-900 rounded-3xl shadow-2xl border border-amber-200/75 dark:border-amber-500/25 relative overflow-hidden max-h-[90vh] flex flex-col transition-all duration-300">
+        {/* Restored Cozy Merry Christmas Background behind the subscription plans */}
+        <img
+          src={cozyChristmasBg}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none scale-[1.02]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#FFFDF7]/52 via-[#FFF9EE]/48 to-[#FFFDF7]/58 dark:from-slate-950/78 dark:via-slate-900/72 dark:to-slate-950/84 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-12 left-1/2 -translate-x-1/2 w-80 h-60 bg-gradient-to-b from-amber-200/28 via-rose-200/12 to-transparent dark:from-amber-400/15 dark:via-emerald-500/10 rounded-full blur-3xl pointer-events-none"
+        />
 
         {/* State 1: Active Subscription Overview */}
         {unlockedPlan ? (
@@ -350,24 +441,28 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
           /* State 0: Vertical Subscription Plans Layout (preserving exact Cronium statements & color palette) */
           <>
             {/* Fixed Modal Header */}
-            <div className="px-5 pt-5 pb-3.5 flex items-start gap-2.5 shrink-0 relative z-10 border-b border-slate-100 dark:border-slate-800/80">
+            <div className="px-5 pt-5 pb-3.5 flex items-start gap-2.5 shrink-0 relative z-10 bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border-b border-amber-200/60 dark:border-amber-500/20">
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 -ml-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 mt-0.5"
+                className="w-8 h-8 -ml-1 rounded-full bg-white/85 dark:bg-slate-800/85 border border-amber-200/60 dark:border-slate-700 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 mt-0.5 shadow-2xs"
                 aria-label="Back from membership plans"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div className="flex items-start gap-3 text-left min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#AD46FF] via-[#4F39F6] to-amber-500 text-white flex items-center justify-center shadow-md shadow-[#AD46FF]/25 shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#C83E37] via-[#D97706] to-[#15803D] text-white flex items-center justify-center shadow-md shadow-amber-500/25 shrink-0">
                   <Crown className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
+                  <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50/95 dark:bg-rose-950/70 border border-rose-200/80 dark:border-rose-800/70 text-[10.5px] font-bold text-rose-700 dark:text-rose-300 mb-1 shadow-2xs">
+                    <Snowflake className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                    <span>Merry Christmas</span>
+                  </div>
                   <h2 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
                     Choose Your Membership Tier
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
                     Select the plan that matches your networking, community, and Seeds access needs.
                   </p>
                 </div>
@@ -394,64 +489,80 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
 
               {/* 1. Free tier Card */}
               <div
-                className={`p-4 rounded-3xl transition-all ${
+                className={`p-4 rounded-3xl relative overflow-hidden backdrop-blur-md transition-all ${
                   currentPlan === 'free'
-                    ? 'bg-slate-50 dark:bg-slate-800/80 border-2 border-[#7C86FF] dark:border-[#615FFF] shadow-sm'
-                    : 'bg-slate-50 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-800'
+                    ? 'bg-white/86 dark:bg-slate-900/84 border-2 border-[#7C86FF] dark:border-[#615FFF] shadow-sm'
+                    : 'bg-white/84 dark:bg-slate-900/78 border border-white/80 dark:border-slate-700/80 shadow-xs'
                 }`}
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-display">
-                      {PLAN_CONFIGS.free.name}
-                    </h3>
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block mt-0.5">
-                      {PLAN_CONFIGS.free.tagline}
-                    </span>
-                  </div>
-                  <div className="text-right shrink-0 whitespace-nowrap">
-                    <span className="text-base font-black text-slate-900 dark:text-white">$ 0</span>
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400"> / Month</span>
-                  </div>
-                </div>
-
-                <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300 mt-3.5">
-                  {PLAN_CONFIGS.free.statements.map((statement, idx) => (
-                    <li key={idx} className="flex items-start gap-2 font-medium leading-snug">
-                      <Check className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 mt-0.5 shrink-0 stroke-[2.5]" />
-                      <span>{statement}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-4">
-                  {currentPlan === 'free' ? (
-                    <div
-                      aria-disabled="true"
-                      className="w-full py-2.5 px-4 rounded-full font-bold text-[13.5px] flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-2 border-[#7C86FF] dark:border-[#615FFF] text-[#432DD7] dark:text-[#A3B3FF] shadow-2xs cursor-default select-none pointer-events-none"
-                    >
-                      <span>Current Plan ✓</span>
+                <ChristmasCornerDecor variant="free" />
+                <div className="relative z-10">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-display">
+                        {PLAN_CONFIGS.free.name}
+                      </h3>
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block mt-0.5">
+                        {PLAN_CONFIGS.free.tagline}
+                      </span>
                     </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleSelectAndUnlock('free')}
-                      className="w-full py-2.5 px-4 rounded-full font-bold text-[13.5px] flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200"
-                    >
-                      <span>Select Free tier</span>
-                    </button>
-                  )}
+                    <div className="text-right shrink-0 whitespace-nowrap">
+                      <span className="text-base font-black text-slate-900 dark:text-white">$ 0</span>
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400"> / Month</span>
+                    </div>
+                  </div>
+
+                  <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300 mt-3.5">
+                    {PLAN_CONFIGS.free.statements.map((statement, idx) => (
+                      <li key={idx} className="flex items-start gap-2 font-medium leading-snug">
+                        <Check className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 mt-0.5 shrink-0 stroke-[2.5]" />
+                        <span>{statement}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-4">
+                    {currentPlan === 'free' ? (
+                      <div
+                        aria-disabled="true"
+                        className="w-full py-2.5 px-4 rounded-full font-bold text-[13.5px] flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-2 border-[#7C86FF] dark:border-[#615FFF] text-[#432DD7] dark:text-[#A3B3FF] shadow-2xs cursor-default select-none pointer-events-none"
+                      >
+                        <span>Current Plan ✓</span>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectAndUnlock('free')}
+                        className="w-full py-2.5 px-4 rounded-full font-bold text-[13.5px] flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200"
+                      >
+                        <span>Select Free tier</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              {/* 2. Cronium Plus Card */}
+              {/* 2. Only pay for what you need — Modular Mini-Dashboards (directly below Free tier) */}
+              <CustomAddonsDashboard
+                draft={draftAddons}
+                active={activeAddons}
+                onChangeDraft={setDraftAddons}
+                onBuySingle={handleBuySingleAddon}
+                isExpanded={isCustomAddonsExpanded}
+                onToggleExpanded={() => setIsCustomAddonsExpanded((prev) => !prev)}
+                lastPurchaseSummary={lastAddonPurchaseSummary}
+              />
+
+              {/* 3. Cronium Plus Card */}
               <div
-                className={`p-4 rounded-3xl transition-all ${
+                className={`p-4 rounded-3xl relative overflow-hidden backdrop-blur-md transition-all ${
                   currentPlan === 'plus'
-                    ? 'bg-[#EEF2FF]/80 dark:bg-[#1E1A4D]/50 border-2 border-[#615FFF] dark:border-[#7C86FF] shadow-md'
-                    : 'bg-[#EEF2FF]/70 dark:bg-[#1E1A4D]/40 border-2 border-[#A3B3FF] dark:border-[#432DD7] shadow-sm'
+                    ? 'bg-[#EEF2FF]/86 dark:bg-[#1E1A4D]/80 border-2 border-[#615FFF] dark:border-[#7C86FF] shadow-md'
+                    : 'bg-[#EEF2FF]/82 dark:bg-[#1E1A4D]/74 border-2 border-[#A3B3FF] dark:border-[#432DD7] shadow-sm'
                 }`}
               >
+                <ChristmasCornerDecor variant="plus" />
+                <div className="relative z-10">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
@@ -511,19 +622,22 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     </button>
                   )}
                 </div>
+                </div>
               </div>
 
-              {/* 3. Cronium Pro Card */}
+              {/* 4. Cronium Pro Card */}
               <div
                 ref={proCardRef}
-                className={`p-4 rounded-3xl transition-all ${
+                className={`p-4 rounded-3xl relative overflow-hidden backdrop-blur-md transition-all ${
                   bannerNotice?.highlightPlan === 'pro'
-                    ? 'bg-gradient-to-br from-[#FAF5FF] to-[#EEF2FF] dark:from-[#3C0366]/60 dark:to-[#1E1A4D]/60 border-2 border-[#9810FA] dark:border-[#C27AFF] shadow-lg ring-2 ring-[#9810FA]/25'
+                    ? 'bg-gradient-to-br from-[#FAF5FF]/88 to-[#EEF2FF]/88 dark:from-[#3C0366]/82 dark:to-[#1E1A4D]/82 border-2 border-[#9810FA] dark:border-[#C27AFF] shadow-lg ring-2 ring-[#9810FA]/25'
                     : currentPlan === 'pro'
-                    ? 'bg-gradient-to-br from-[#FAF5FF] to-[#EEF2FF] dark:from-[#3C0366]/50 dark:to-[#1E1A4D]/50 border-2 border-[#AD46FF] dark:border-[#C27AFF] shadow-md'
-                    : 'bg-gradient-to-br from-[#FAF5FF]/90 to-[#EEF2FF]/90 dark:from-[#3C0366]/40 dark:to-[#1E1A4D]/40 border-2 border-[#C27AFF] dark:border-[#9810FA] shadow-sm'
+                    ? 'bg-gradient-to-br from-[#FAF5FF]/88 to-[#EEF2FF]/88 dark:from-[#3C0366]/78 dark:to-[#1E1A4D]/78 border-2 border-[#AD46FF] dark:border-[#C27AFF] shadow-md'
+                    : 'bg-gradient-to-br from-[#FAF5FF]/85 to-[#EEF2FF]/85 dark:from-[#3C0366]/74 dark:to-[#1E1A4D]/74 border-2 border-[#C27AFF] dark:border-[#9810FA] shadow-sm'
                 }`}
               >
+                <ChristmasCornerDecor variant="pro" />
+                <div className="relative z-10">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
@@ -587,8 +701,17 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     </button>
                   )}
                 </div>
+                </div>
               </div>
             </div>
+
+            {isCustomAddonsExpanded && (
+              <CustomAddonsStickyCheckoutBar
+                draft={draftAddons}
+                onReset={() => setDraftAddons({ ...EMPTY_ADDONS_SELECTION })}
+                onCheckoutBundle={handleCheckoutCustomBundle}
+              />
+            )}
           </>
         )}
       </div>

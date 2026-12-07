@@ -794,32 +794,6 @@ export function App() {
       setConnectedUserIds((prev) => prev.filter((id) => id !== member.id));
     } else {
       setConnectedUserIds((prev) => [...prev, member.id]);
-
-      // Preserve the exact portrait the user saw before clicking
-      const resolvedAvatar =
-        (member.avatar && member.avatar.trim()) ||
-        resolveGenderMatchedAvatar(member.name, member.avatar);
-      const userObj: User = {
-        id: member.id,
-        name: member.name,
-        avatar: resolvedAvatar,
-        status: member.status,
-        customStatus: member.role,
-        bio: member.bio,
-        safetyNumber: member.safetyNumber,
-      };
-
-      setDirectChats((prev) => {
-        if (prev.some((c) => c.user.id === member.id)) return prev;
-        const newChat: DirectChat = {
-          id: `chat_${member.id}`,
-          user: userObj,
-          lastMessage: `Following since ${new Date().toLocaleDateString([], { month: 'short', day: 'numeric' })}`,
-          lastMessageTime: 'Just now',
-          unreadCount: 0,
-        };
-        return [newChat, ...prev];
-      });
     }
   };
 

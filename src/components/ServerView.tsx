@@ -26,6 +26,7 @@ import {
   Image as ImageIcon,
   Play,
   Pause,
+  ExternalLink,
 } from 'lucide-react';
 import { Community, CommunityChannel, Message, ServerMember, User, UserPlan } from '../types';
 import { ChatView } from './ChatView';
@@ -457,6 +458,234 @@ function selectNestMediaBucket(community: Community): MediaSeedTemplate[] {
   return NEST_MEDIA_BUCKETS.tech;
 }
 
+interface NestLinkItem {
+  id: string;
+  title: string;
+  url: string;
+  domain: string;
+  description: string;
+  senderName: string;
+  channelName: string;
+  timestamp: string;
+}
+
+interface LinkSeedTemplate {
+  title: string;
+  url: string;
+  domain: string;
+  description: string;
+}
+
+const NEST_LINKS_BUCKETS: Record<string, LinkSeedTemplate[]> = {
+  tech: [
+    {
+      title: 'Distributed Inference Latency Benchmark (v2.4)',
+      url: 'https://github.com/cronium-community/inference-benchmarks',
+      domain: 'github.com',
+      description: 'Open benchmark suite comparing batch throughput and tail latency across edge nodes.',
+    },
+    {
+      title: 'Zero-Copy WebSocket Framing Notes',
+      url: 'https://web.dev/articles/websockets-stream',
+      domain: 'web.dev',
+      description: 'Practical patterns for streaming binary telemetry frames without GC spikes.',
+    },
+    {
+      title: 'Local-First Sync Engine Architecture Guide',
+      url: 'https://inkandswitch.com/local-first',
+      domain: 'inkandswitch.com',
+      description: 'Deep dive into CRDT conflict resolution and offline-resilient client state.',
+    },
+    {
+      title: 'Hardware Prototyping & PCB Checklist',
+      url: 'https://docs.kicad.org/8.0/en/pcbnew',
+      domain: 'docs.kicad.org',
+      description: 'Shared layout tolerances, impedance matching rules, and pre-fab verification steps.',
+    },
+    {
+      title: 'Rust & WebGPU Compute Shader Starter',
+      url: 'https://sotrh.github.io/learn-wgpu',
+      domain: 'sotrh.github.io',
+      description: 'Step-by-step reference for running real-time particle kernels directly in browsers.',
+    },
+    {
+      title: 'Zero-Trust Key Rotation Playbook',
+      url: 'https://csrc.nist.gov/publications',
+      domain: 'csrc.nist.gov',
+      description: 'Automated short-lived certificate rotation workflows for small engineering teams.',
+    },
+  ],
+  creative: [
+    {
+      title: 'Procedural Shader & Lighting Breakdown',
+      url: 'https://thebookofshaders.com',
+      domain: 'thebookofshaders.com',
+      description: 'Interactive guide to noise functions, light transport, and custom GLSL studies.',
+    },
+    {
+      title: 'Color Grading Film Emulation LUT Pack',
+      url: 'https://filmgrab.com',
+      domain: 'filmgrab.com',
+      description: 'Curated cinematography frame references for golden-hour and tungsten palettes.',
+    },
+    {
+      title: 'Analog Modular Synth Patch Archive',
+      url: 'https://modulargrid.net',
+      domain: 'modulargrid.net',
+      description: 'Member-shared patch sheets for ambient textures and spatial sound design.',
+    },
+    {
+      title: 'Typography & Editorial Grid Reference',
+      url: 'https://practicaltypography.com',
+      domain: 'practicaltypography.com',
+      description: 'Concise principles for optical hierarchy, rhythm, and clean editorial layouts.',
+    },
+    {
+      title: 'Blender Geometry Nodes Field Guide',
+      url: 'https://docs.blender.org/manual/en/latest/modeling/geometry_nodes',
+      domain: 'docs.blender.org',
+      description: 'Reusable node trees for architectural structures and kinetic motion loops.',
+    },
+    {
+      title: '35mm Night Photography Exposure Chart',
+      url: 'https://www.ilfordphoto.com/learning-zone',
+      domain: 'ilfordphoto.com',
+      description: 'Reciprocity failure notes and handheld shutter tips for low-light street shooting.',
+    },
+  ],
+  outdoors: [
+    {
+      title: 'High-Altitude Ridge Route & GPX Pack',
+      url: 'https://www.alltrails.com',
+      domain: 'alltrails.com',
+      description: 'Verified elevation profiles, water resupply markers, and sunrise viewpoints.',
+    },
+    {
+      title: 'Ultralight 3-Season Backpacking Gear Sheet',
+      url: 'https://lighterpack.com',
+      domain: 'lighterpack.com',
+      description: 'Community-tested sub-9lb base weight list for multi-day alpine traverses.',
+    },
+    {
+      title: 'Mountain Weather & Wind Shear Forecast',
+      url: 'https://www.mountain-forecast.com',
+      domain: 'mountain-forecast.com',
+      description: 'Hourly summit wind, freezing-level, and storm-window forecasts before dawn starts.',
+    },
+    {
+      title: 'Leave No Trace Backcountry Guidelines',
+      url: 'https://lnt.org/why/7-principles',
+      domain: 'lnt.org',
+      description: 'Best practices for fragile alpine meadows, camp stoves, and wildlife safety.',
+    },
+    {
+      title: 'Bouldering Grade & Approach Topo Notes',
+      url: 'https://www.mountainproject.com',
+      domain: 'mountainproject.com',
+      description: 'Trailhead parking tips, crash-pad placements, and seasonal friction conditions.',
+    },
+    {
+      title: 'Wilderness First Aid Quick Reference',
+      url: 'https://www.nols.edu/en/resources',
+      domain: 'nols.edu',
+      description: 'Compact checklist for altitude acclimatization, hydration, and blister care.',
+    },
+  ],
+  founders: [
+    {
+      title: 'Seed-Stage Metrics & Retention Benchmarks',
+      url: 'https://www.ycombinator.com/library',
+      domain: 'ycombinator.com',
+      description: 'Concise essays on early product-market fit, cohort retention, and founder-led sales.',
+    },
+    {
+      title: 'Enterprise Discovery Call Question Bank',
+      url: 'https://review.firstround.com',
+      domain: 'review.firstround.com',
+      description: 'Field-tested customer interview scripts for uncovering real willingness to pay.',
+    },
+    {
+      title: 'Open-Source SaaS Pricing Calculator',
+      url: 'https://stripe.com/guides',
+      domain: 'stripe.com',
+      description: 'Interactive model for hybrid seat + usage pricing tiers and gross-margin modeling.',
+    },
+    {
+      title: 'Demo Day 90-Second Pitch Deck Template',
+      url: 'https://www.sequoiacap.com/article/writing-a-business-plan',
+      domain: 'sequoiacap.com',
+      description: 'Clear narrative structure for framing problem, traction, and roadmap crisply.',
+    },
+    {
+      title: 'Founder Equity & Cap Table Primer',
+      url: 'https://carta.com/learn',
+      domain: 'carta.com',
+      description: 'Straightforward breakdown of SAFE notes, option pools, and dilution scenarios.',
+    },
+    {
+      title: 'Product Launch Changelog & GTM Checklist',
+      url: 'https://linear.app/method',
+      domain: 'linear.app',
+      description: 'Playbook for shipping focused weekly releases and building community momentum.',
+    },
+  ],
+  science: [
+    {
+      title: 'Open Preprint Archive — This Week’s Reading List',
+      url: 'https://arxiv.org',
+      domain: 'arxiv.org',
+      description: 'Selected papers for Friday’s journal club with annotated figures and code links.',
+    },
+    {
+      title: 'Clean-Grid & Microgrid Telemetry Dataset',
+      url: 'https://www.nrel.gov/grid/data-tools.html',
+      domain: 'nrel.gov',
+      description: 'Public solar irradiance, storage cycling, and fault-isolation traces.',
+    },
+    {
+      title: 'Open Brain Atlas & Electrophysiology Explorer',
+      url: 'https://portal.brain-map.org',
+      domain: 'portal.brain-map.org',
+      description: 'Interactive 3D neural structure datasets referenced in our neuro-engineering thread.',
+    },
+    {
+      title: 'Reproducible Lab Notebook & Protocol Template',
+      url: 'https://www.protocols.io',
+      domain: 'protocols.io',
+      description: 'Standardized assay documentation and optical-bench calibration steps.',
+    },
+    {
+      title: 'Real-Time Geomagnetic & Solar Storm Monitor',
+      url: 'https://www.swpc.noaa.gov',
+      domain: 'swpc.noaa.gov',
+      description: 'Live Kp-index alerts and magnetometer feeds for observatory night sessions.',
+    },
+    {
+      title: 'Satellite Earth Observation Open Catalog',
+      url: 'https://registry.opendata.aws',
+      domain: 'registry.opendata.aws',
+      description: 'Cloud-optimized imagery collections for climate, canopy, and coastal mapping.',
+    },
+  ],
+};
+
+function selectNestLinksBucket(community: Community): LinkSeedTemplate[] {
+  const haystack = `${community.name} ${community.category || ''} ${(community.tags || []).join(' ')} ${community.description || ''}`.toLowerCase();
+  if (/music|audio|film|photo|design|3d|art|blender|creative|studio|cinema|fashion|draw|illustrat/.test(haystack)) {
+    return NEST_LINKS_BUCKETS.creative;
+  }
+  if (/hik|trail|travel|outdoor|climb|surf|camp|nature|run|sport|fitness|mountain/.test(haystack)) {
+    return NEST_LINKS_BUCKETS.outdoors;
+  }
+  if (/startup|founder|venture|business|product|saas|marketing|finance|invest|career/.test(haystack)) {
+    return NEST_LINKS_BUCKETS.founders;
+  }
+  if (/physics|bio|chem|neuro|climate|energy|space|astron|science|research|quantum|academic/.test(haystack)) {
+    return NEST_LINKS_BUCKETS.science;
+  }
+  return NEST_LINKS_BUCKETS.tech;
+}
+
 const NEST_MEDIA_TIMESTAMPS = [
   '12m ago',
   '45m ago',
@@ -623,6 +852,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const [visibleMediaCount, setVisibleMediaCount] = useState<number>(6);
   const [activeNestMediaIndex, setActiveNestMediaIndex] = useState<number | null>(null);
   const [isPreviewVideoPlaying, setIsPreviewVideoPlaying] = useState<boolean>(true);
+  const [nestInfoSectionTab, setNestInfoSectionTab] = useState<'media' | 'links'>('media');
+  const [visibleLinksCount, setVisibleLinksCount] = useState<number>(4);
+  const [copiedSharedLinkId, setCopiedSharedLinkId] = useState<string | null>(null);
 
   useEffect(() => {
     setContinuousAutoInvite(community.continuousAutoInvite ?? true);
@@ -638,6 +870,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
     setActiveServerSettingsSection(null);
     setVisibleMediaCount(6);
     setActiveNestMediaIndex(null);
+    setNestInfoSectionTab('media');
+    setVisibleLinksCount(4);
+    setCopiedSharedLinkId(null);
   }, [community.id, community.name, community.description]);
 
   const handleToggleContinuousAutoInvite = () => {
@@ -845,6 +1080,82 @@ export const ServerView: React.FC<ServerViewProps> = ({
     return items;
   }, [community, allChannels, serverMembers, showServerInfoModal, usageRevision]);
 
+  const nestSharedLinks: NestLinkItem[] = useMemo(() => {
+    const links: NestLinkItem[] = [];
+    const seenUrls = new Set<string>();
+    const urlRegex = /https?:\/\/[^\s<>()]+/gi;
+
+    // 1. Live URLs shared inside channel messages appear first
+    allChannels.forEach((ch) => {
+      const cached = syncService.getCachedMessages(ch.id) || [];
+      const seeded = getChannelInitialMessages(community, ch, serverMembers);
+      const combined = [...cached, ...seeded];
+      combined.forEach((msg) => {
+        if (msg.isDeleted || !msg.text) return;
+        const matches = msg.text.match(urlRegex);
+        if (!matches) return;
+        matches.forEach((rawUrl, matchIdx) => {
+          const cleanUrl = rawUrl.replace(/[.,!?;:]+$/, '');
+          if (seenUrls.has(cleanUrl)) return;
+          seenUrls.add(cleanUrl);
+          let domain = cleanUrl;
+          try {
+            domain = new URL(cleanUrl).hostname.replace(/^www\./, '');
+          } catch {
+            domain = cleanUrl.replace(/^https?:\/\//, '').split('/')[0] || cleanUrl;
+          }
+          const snippet = msg.text.replace(rawUrl, '').trim();
+          links.push({
+            id: `live_link_${msg.id}_${matchIdx}`,
+            title: snippet ? snippet.slice(0, 72) : `Shared resource on ${domain}`,
+            url: cleanUrl,
+            domain,
+            description: snippet || `Posted in #${ch.name}`,
+            senderName: msg.senderName,
+            channelName: ch.name,
+            timestamp: msg.timestamp || 'Just now',
+          });
+        });
+      });
+    });
+
+    // 2. Domain-matched links curated for this nest
+    const bucket = selectNestLinksBucket(community);
+    let seedHash = 0;
+    for (let i = 0; i < community.id.length; i++) {
+      seedHash = (seedHash * 31 + community.id.charCodeAt(i)) >>> 0;
+    }
+    const textChannels = allChannels.filter((c) => c.type !== 'voice');
+    const channelPool = textChannels.length > 0 ? textChannels : allChannels;
+
+    bucket.forEach((_, idx) => {
+      const rotatedIdx = (idx + (seedHash % bucket.length)) % bucket.length;
+      const entry = bucket[rotatedIdx];
+      if (seenUrls.has(entry.url)) return;
+      seenUrls.add(entry.url);
+      const member =
+        serverMembers.length > 0
+          ? serverMembers[(idx * 2 + seedHash) % serverMembers.length]
+          : undefined;
+      const ch =
+        channelPool.length > 0
+          ? channelPool[(idx + seedHash) % channelPool.length]
+          : { name: 'general' };
+      links.push({
+        id: `curated_link_${community.id}_${idx}`,
+        title: entry.title,
+        url: entry.url,
+        domain: entry.domain,
+        description: entry.description,
+        senderName: member?.name || 'Community Member',
+        channelName: ch.name,
+        timestamp: NEST_MEDIA_TIMESTAMPS[idx % NEST_MEDIA_TIMESTAMPS.length],
+      });
+    });
+
+    return links;
+  }, [community, allChannels, serverMembers, showServerInfoModal, usageRevision]);
+
   const openServerInfoModal = () => {
     setEditServerName(community.name);
     setEditServerDescription(community.description || '');
@@ -853,6 +1164,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
     setPendingInviteMembers([]);
     setVisibleMediaCount(6);
     setActiveNestMediaIndex(null);
+    setNestInfoSectionTab('media');
+    setVisibleLinksCount(4);
+    setCopiedSharedLinkId(null);
     setShowServerInfoModal(true);
   };
 
@@ -1582,10 +1896,16 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               member.status === 'online'
                                 ? 'bg-emerald-500'
                                 : member.status === 'away'
-                                ? 'bg-amber-400'
+                                ? 'bg-orange-500'
                                 : 'bg-slate-400'
                             }`}
-                            title={`Status: ${member.status}`}
+                            title={
+                              member.status === 'online'
+                                ? 'Online'
+                                : member.status === 'away'
+                                ? 'Just Away'
+                                : 'Offline'
+                            }
                           />
                         </div>
 
@@ -1660,9 +1980,20 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                 ? `Show fewer interests for ${member.name}`
                                 : `Show ${remainingSkills} more interests and hobbies for ${member.name}`
                             }
-                            className="px-2 py-1 rounded-lg bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[11.5px] font-semibold transition-colors cursor-pointer active:scale-95"
+                            className={
+                              isSkillsExpanded
+                                ? 'inline-flex items-center gap-0.5 px-2 py-1 rounded-lg bg-transparent hover:bg-slate-100/70 dark:hover:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11.5px] font-semibold transition-colors cursor-pointer active:scale-95'
+                                : 'px-2 py-1 rounded-lg bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[11.5px] font-semibold transition-colors cursor-pointer active:scale-95'
+                            }
                           >
-                            {isSkillsExpanded ? 'Show less' : `+${remainingSkills}`}
+                            {isSkillsExpanded ? (
+                              <>
+                                <span>Show less</span>
+                                <ChevronUp className="w-3.5 h-3.5 stroke-[2.2]" />
+                              </>
+                            ) : (
+                              `+${remainingSkills}`
+                            )}
                           </button>
                         )}
                       </div>
@@ -1897,93 +2228,247 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 />
               </div>
 
-              {/* Member Images & Videos (2 rows initially, See more to reveal additional items) */}
-              {nestMediaItems.length > 0 && (
+              {/* Member Media & Links Switcher with Separating Bar */}
+              {(nestMediaItems.length > 0 || nestSharedLinks.length > 0) && (
                 <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-                  <div className="flex items-center justify-between gap-2 px-0.5">
-                    <div className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-800 dark:text-slate-200">
-                      <ImageIcon className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
-                      <span>Media</span>
-                    </div>
-                    <span className="text-[12.5px] text-slate-400 dark:text-slate-500 tabular-nums">
-                      {nestMediaItems.length} items
-                    </span>
-                  </div>
-
-                  {/* Two rows of images and videos only (3 columns × 2 rows initially) */}
-                  <div className="grid grid-cols-3 gap-2">
-                    {nestMediaItems.slice(0, visibleMediaCount).map((item, idx) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => {
-                          setActiveNestMediaIndex(idx);
-                          setIsPreviewVideoPlaying(true);
-                        }}
-                        className="relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#633BF5]/60 active:scale-[0.98] transition-transform"
-                        aria-label={`View ${item.type} shared by ${item.senderName}`}
-                      >
-                        {item.type === 'video' && item.isRealVideoUrl ? (
-                          <video
-                            src={item.url}
-                            muted
-                            playsInline
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                          />
-                        ) : (
-                          <img
-                            src={item.url}
-                            alt={item.caption}
-                            loading="lazy"
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                          />
-                        )}
-
-                        {item.type === 'video' && (
-                          <>
-                            <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/10 transition-colors flex items-center justify-center">
-                              <span className="w-8 h-8 rounded-full bg-slate-950/60 backdrop-blur-[2px] border border-white/25 text-white flex items-center justify-center shadow-sm">
-                                <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
-                              </span>
-                            </div>
-                            {item.duration && (
-                              <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/75 text-white text-[10.5px] font-semibold leading-none tabular-nums">
-                                {item.duration}
-                              </span>
-                            )}
-                          </>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-
-                  {nestMediaItems.length > 6 && (
+                  {/* Separating bar between Media and Links */}
+                  <div
+                    role="tablist"
+                    aria-label="Nest shared content"
+                    className="flex items-center rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-1"
+                  >
                     <button
                       type="button"
-                      onClick={() => {
-                        if (visibleMediaCount < nestMediaItems.length) {
-                          setVisibleMediaCount((prev) =>
-                            Math.min(nestMediaItems.length, prev + 6)
-                          );
-                        } else {
-                          setVisibleMediaCount(6);
-                        }
-                      }}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#F5F2FF] dark:bg-slate-800/70 dark:hover:bg-violet-950/50 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-[#633BF5] dark:text-violet-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                      role="tab"
+                      aria-selected={nestInfoSectionTab === 'media'}
+                      onClick={() => setNestInfoSectionTab('media')}
+                      className={`flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                        nestInfoSectionTab === 'media'
+                          ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-violet-300 shadow-2xs border border-slate-200/70 dark:border-slate-700/80'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-transparent'
+                      }`}
                     >
-                      {visibleMediaCount < nestMediaItems.length ? (
-                        <>
-                          <span>See more</span>
-                          <ChevronDown className="w-4 h-4" />
-                        </>
-                      ) : (
-                        <>
-                          <span>Show less</span>
-                          <ChevronUp className="w-4 h-4" />
-                        </>
-                      )}
+                      <ImageIcon className="w-4 h-4 shrink-0" />
+                      <span>Media</span>
+                      <span
+                        className={`text-[11.5px] font-semibold tabular-nums ${
+                          nestInfoSectionTab === 'media'
+                            ? 'text-[#633BF5]/80 dark:text-violet-300/80'
+                            : 'text-slate-400 dark:text-slate-500'
+                        }`}
+                      >
+                        {nestMediaItems.length}
+                      </span>
                     </button>
+
+                    {/* Visible divider bar separating Media and Links */}
+                    <div
+                      className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1 shrink-0"
+                      aria-hidden="true"
+                    />
+
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={nestInfoSectionTab === 'links'}
+                      onClick={() => setNestInfoSectionTab('links')}
+                      className={`flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                        nestInfoSectionTab === 'links'
+                          ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-violet-300 shadow-2xs border border-slate-200/70 dark:border-slate-700/80'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-transparent'
+                      }`}
+                    >
+                      <Link2 className="w-4 h-4 shrink-0" />
+                      <span>Links</span>
+                      <span
+                        className={`text-[11.5px] font-semibold tabular-nums ${
+                          nestInfoSectionTab === 'links'
+                            ? 'text-[#633BF5]/80 dark:text-violet-300/80'
+                            : 'text-slate-400 dark:text-slate-500'
+                        }`}
+                      >
+                        {nestSharedLinks.length}
+                      </span>
+                    </button>
+                  </div>
+
+                  {nestInfoSectionTab === 'media' ? (
+                    <>
+                      {/* Two rows of images and videos only (3 columns × 2 rows initially) */}
+                      <div className="grid grid-cols-3 gap-2">
+                        {nestMediaItems.slice(0, visibleMediaCount).map((item, idx) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              setActiveNestMediaIndex(idx);
+                              setIsPreviewVideoPlaying(true);
+                            }}
+                            className="relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#633BF5]/60 active:scale-[0.98] transition-transform"
+                            aria-label={`View ${item.type} shared by ${item.senderName}`}
+                          >
+                            {item.type === 'video' && item.isRealVideoUrl ? (
+                              <video
+                                src={item.url}
+                                muted
+                                playsInline
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                              />
+                            ) : (
+                              <img
+                                src={item.url}
+                                alt={item.caption}
+                                loading="lazy"
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                              />
+                            )}
+
+                            {item.type === 'video' && (
+                              <>
+                                <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/10 transition-colors flex items-center justify-center">
+                                  <span className="w-8 h-8 rounded-full bg-slate-950/60 backdrop-blur-[2px] border border-white/25 text-white flex items-center justify-center shadow-sm">
+                                    <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
+                                  </span>
+                                </div>
+                                {item.duration && (
+                                  <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/75 text-white text-[10.5px] font-semibold leading-none tabular-nums">
+                                    {item.duration}
+                                  </span>
+                                )}
+                              </>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+
+                      {nestMediaItems.length > 6 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (visibleMediaCount < nestMediaItems.length) {
+                              setVisibleMediaCount((prev) =>
+                                Math.min(nestMediaItems.length, prev + 6)
+                              );
+                            } else {
+                              setVisibleMediaCount(6);
+                            }
+                          }}
+                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#F5F2FF] dark:bg-slate-800/70 dark:hover:bg-violet-950/50 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-[#633BF5] dark:text-violet-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                        >
+                          {visibleMediaCount < nestMediaItems.length ? (
+                            <>
+                              <span>See more</span>
+                              <ChevronDown className="w-4 h-4" />
+                            </>
+                          ) : (
+                            <>
+                              <span>Show less</span>
+                              <ChevronUp className="w-4 h-4" />
+                            </>
+                          )}
+                        </button>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {/* Shared Links List */}
+                      <div className="space-y-2">
+                        {nestSharedLinks.slice(0, visibleLinksCount).map((linkItem) => {
+                          const isCopied = copiedSharedLinkId === linkItem.id;
+                          return (
+                            <div
+                              key={linkItem.id}
+                              className="rounded-xl bg-[#F8FAFC] hover:bg-[#F5F2FF]/70 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 p-3 transition-colors flex items-start gap-2.5"
+                            >
+                              <div className="w-9 h-9 rounded-lg bg-[#F5F2FF] dark:bg-violet-950/60 border border-[#633BF5]/15 dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0 mt-0.5">
+                                <Link2 className="w-4 h-4" />
+                              </div>
+                              <a
+                                href={linkItem.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 min-w-0 text-left group"
+                              >
+                                <div className="flex items-center gap-1.5">
+                                  <p className="text-[13.5px] font-semibold text-slate-900 dark:text-white group-hover:text-[#633BF5] dark:group-hover:text-violet-300 truncate transition-colors">
+                                    {linkItem.title}
+                                  </p>
+                                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#633BF5] dark:group-hover:text-violet-300 shrink-0 transition-colors" />
+                                </div>
+                                <p className="text-[12px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                                  {linkItem.description}
+                                </p>
+                                <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-400 dark:text-slate-500 truncate">
+                                  <span className="font-medium text-[#633BF5] dark:text-violet-400 truncate">
+                                    {linkItem.domain}
+                                  </span>
+                                  <span>•</span>
+                                  <span className="truncate">{linkItem.senderName}</span>
+                                  <span>•</span>
+                                  <span className="shrink-0">#{linkItem.channelName}</span>
+                                </div>
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (navigator.clipboard?.writeText) {
+                                    navigator.clipboard.writeText(linkItem.url).catch(() => {});
+                                  }
+                                  setCopiedSharedLinkId(linkItem.id);
+                                  setTimeout(() => {
+                                    setCopiedSharedLinkId((curr) =>
+                                      curr === linkItem.id ? null : curr
+                                    );
+                                  }, 2000);
+                                }}
+                                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                                  isCopied
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400'
+                                    : 'text-slate-400 hover:text-[#633BF5] hover:bg-white dark:hover:bg-slate-700/70'
+                                }`}
+                                aria-label={`Copy link ${linkItem.title}`}
+                                title={isCopied ? 'Copied!' : 'Copy link'}
+                              >
+                                {isCopied ? (
+                                  <Check className="w-3.5 h-3.5" />
+                                ) : (
+                                  <Copy className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {nestSharedLinks.length > 4 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (visibleLinksCount < nestSharedLinks.length) {
+                              setVisibleLinksCount((prev) =>
+                                Math.min(nestSharedLinks.length, prev + 4)
+                              );
+                            } else {
+                              setVisibleLinksCount(4);
+                            }
+                          }}
+                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#F5F2FF] dark:bg-slate-800/70 dark:hover:bg-violet-950/50 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-[#633BF5] dark:text-violet-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                        >
+                          {visibleLinksCount < nestSharedLinks.length ? (
+                            <>
+                              <span>See more</span>
+                              <ChevronDown className="w-4 h-4" />
+                            </>
+                          ) : (
+                            <>
+                              <span>Show less</span>
+                              <ChevronUp className="w-4 h-4" />
+                            </>
+                          )}
+                        </button>
+                      )}
+                    </>
                   )}
                 </div>
               )}

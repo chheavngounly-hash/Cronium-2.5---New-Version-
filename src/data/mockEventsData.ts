@@ -32,7 +32,7 @@ import {
 export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   {
     id: 'evt_pytorch_triton_sprint_2026',
-    title: 'Bay Area PyTorch FSDP-2 & Triton Kernel Sprint',
+    title: 'Bay Area Hands-On AI Workshop',
     description: 'Deep dive into zero-bubble pipeline parallelism, custom Triton attention kernels, and FP8 mixed precision benchmarks on a 256-node GPU cluster. Bring your laptops.',
     communityId: 'machine-learning',
     communityName: 'Machine Learning Enthusiasts',
@@ -70,7 +70,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     id: 'evt_hackathon_demo_day_2026',
-    title: 'Autonomous AI Agents Demo Day & Wafer-Scale Systems',
+    title: 'AI Assistants Live Demo Day',
     description: 'Live demonstrations of zero-knowledge multi-agent coordination protocols, tool-use verifiers, and real-time wafer-scale inference telemetry.',
     communityId: 'machine-learning',
     communityName: 'Machine Learning Enthusiasts',
@@ -108,7 +108,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     id: 'evt_global_agents_hackathon_2026',
-    title: 'Global Autonomous Agents Hackathon & Edge Benchmark Summit',
+    title: 'Global AI Builders Weekend Hackathon',
     description: '48-hour collaborative build sprint creating resilient multi-agent swarms with local-first edge execution, deterministic tool sandboxes, and peer mesh verification.',
     communityId: 'global-hackathons',
     communityName: 'Global AI Hackathons Collective',
@@ -146,7 +146,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     id: 'evt_robotics_summit_2026',
-    title: 'Humanoid Kinematics & Real-Time ROS2 Tendon Actuator Lab',
+    title: 'Hands-On Humanoid Robotics Workshop',
     description: 'In-person hardware workshop assembling dynamic tendon actuators, calibrating IMU feedback loops, and tuning 1kHz ROS2 real-time motor controllers on the bench.',
     communityId: 'robotics',
     communityName: 'Robotics & Hardware Labs',
@@ -183,7 +183,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     id: 'evt_startup_pitch_round_2026',
-    title: 'Founders Lightning Pitch & Deep Tech Venture Roundtable',
+    title: 'Startup Founders Pitch Night & Roundtable',
     description: '10 seed-stage deep tech founders deliver 4-minute technical demos followed by candid GTM, hardware margin, and Series A diligence feedback from tier-1 investors.',
     communityId: 'startups',
     communityName: 'YC & Seed Founders Circle',
@@ -221,7 +221,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     id: 'evt_quantum_physics_colloquium',
-    title: 'Superconducting Qubit Decoherence & Cryogenics Colloquium',
+    title: 'Quantum Computing & Future Physics Talk',
     description: 'Special technical colloquium with JAXA and Vienna Quantum fellows examining cosmic-ray quasiparticle poisoning, dilution fridge shielding, and fluxonium coherence records.',
     communityId: 'physics',
     communityName: 'Quantum & Theoretical Physics Hub',
@@ -259,7 +259,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     id: 'evt_zkp_hardware_acceleration',
-    title: 'Zero-Knowledge Proof Hardware Acceleration & SNARK Sprint',
+    title: 'Digital Privacy & Next-Gen Security Meetup',
     description: 'Hands-on systems engineering sprint optimizing multi-scalar multiplication (MSM), NTT butterflies, and PCIe DMA bandwidth on FPGAs and consumer GPUs.',
     communityId: 'cryptography',
     communityName: 'Zero-Knowledge & Privacy Labs',
@@ -297,7 +297,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     id: 'evt_neuromorphic_silicon_forum',
-    title: 'Neuromorphic Silicon & Low-Power Spiking Compute Forum',
+    title: 'Brain-Inspired Chips & Smart Hardware Forum',
     description: 'Deep technical forum covering asynchronous event-based vision sensors, memristor crossbar arrays, and sub-milliwatt edge inference architectures.',
     communityId: 'neuromorphic',
     communityName: 'Neuromorphic Systems Institute',
@@ -335,7 +335,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     id: 'evt_isaac_sim_robotics_intensive',
-    title: 'Spatial Simulation, Isaac Sim & Robotics Mesh Intensive',
+    title: '3D Virtual Worlds & Robotics Live Lab',
     description: 'Multi-GPU physics simulation in NVIDIA Isaac Sim with domain-randomized synthetic data pipelines, sim-to-real transfer tuning, and low-latency VR teleoperation.',
     communityId: 'simulation-robotics',
     communityName: 'Spatial Computing & Simulation Guild',

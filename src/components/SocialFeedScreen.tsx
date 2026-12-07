@@ -1714,19 +1714,19 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               <Crown className="w-6 h-6 fill-white" />
             </div>
 
-            <div className="space-y-2 max-w-md mx-auto">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100/80 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+            <div className="space-y-2.5 max-w-md mx-auto">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-100/80 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-[13.5px] font-bold">
                 <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
                 <span>
                   Daily Limit Reached · {FEED_LIMIT}/{FEED_LIMIT} mins used
                 </span>
               </div>
 
-              <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
+              <h3 className="text-[17.5px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                 {`You've used today's ${FEED_LIMIT} minutes`}
               </h3>
 
-              <p className="text-xs text-slate-500 dark:text-slate-400 italic leading-relaxed">
+              <p className="text-[13px] text-slate-500 dark:text-slate-400 italic leading-[1.6] px-1">
                 {userPlan === 'pro' ? (
                   <>
                     You&apos;ve reached your{' '}

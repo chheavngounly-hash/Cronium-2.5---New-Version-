@@ -930,10 +930,24 @@ const BROAD_TOPIC_RELATED_PAGES: Record<string, string[]> = {
   hackathons: ['ycombinator', 'cronium'],
 };
 
-const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
+const resolveRelatedPagesForTopic = (key: string, excludeBrandKey?: string): BrandPageInfo[] => {
+  const finalize = (pages: BrandPageInfo[]): BrandPageInfo[] => {
+    const seen = new Set<string>();
+    const out: BrandPageInfo[] = [];
+    for (const p of pages) {
+      if (!p) continue;
+      if (excludeBrandKey && SPECIFIC_BRAND_PAGES[excludeBrandKey]?.tag === p.tag) continue;
+      if (seen.has(p.tag)) continue;
+      seen.add(p.tag);
+      out.push(p);
+    }
+    return out.slice(0, 3);
+  };
+
   const mappedKeys = BROAD_TOPIC_RELATED_PAGES[key];
   if (mappedKeys) {
-    return mappedKeys.map((k) => SPECIFIC_BRAND_PAGES[k]).filter(Boolean);
+    const res = finalize(mappedKeys.map((k) => SPECIFIC_BRAND_PAGES[k]).filter(Boolean));
+    if (res.length > 0) return res;
   }
 
   // Domain-specific keyword routing — strictly relevant pages only
@@ -945,9 +959,12 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('logic') ||
     key.includes('humanit') ||
     key.includes('literat') ||
-    key.includes('history')
+    key.includes('history') ||
+    key.includes('curios') ||
+    key.includes('perspect') ||
+    key.includes('simplic')
   ) {
-    return [SPECIFIC_BRAND_PAGES.sep, SPECIFIC_BRAND_PAGES.aeon, SPECIFIC_BRAND_PAGES.oxfordethics];
+    return finalize([SPECIFIC_BRAND_PAGES.sep, SPECIFIC_BRAND_PAGES.aeon, SPECIFIC_BRAND_PAGES.oxfordethics]);
   }
   if (
     key.includes('hik') ||
@@ -956,11 +973,15 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('alpine') ||
     key.includes('mount') ||
     key.includes('sierra') ||
+    key.includes('mojave') ||
+    key.includes('tamalpais') ||
+    key.includes('nagano') ||
     key.includes('camp') ||
     key.includes('nature') ||
-    key.includes('trek')
+    key.includes('trek') ||
+    key.includes('desert')
   ) {
-    return [SPECIFIC_BRAND_PAGES.alltrails, SPECIFIC_BRAND_PAGES.sierraclub, SPECIFIC_BRAND_PAGES.patagonia];
+    return finalize([SPECIFIC_BRAND_PAGES.alltrails, SPECIFIC_BRAND_PAGES.sierraclub, SPECIFIC_BRAND_PAGES.patagonia]);
   }
   if (
     key.includes('workplace') ||
@@ -970,9 +991,17 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('culture') ||
     key.includes('career') ||
     key.includes('hiring') ||
-    key.includes('mentor')
+    key.includes('mentor') ||
+    key.includes('worklife') ||
+    key.includes('collaborat') ||
+    key.includes('retrospect') ||
+    key.includes('lesson') ||
+    key.includes('workflow') ||
+    key.includes('product') ||
+    key.includes('rfc') ||
+    key.includes('communit')
   ) {
-    return [SPECIFIC_BRAND_PAGES.hbr, SPECIFIC_BRAND_PAGES.stripepress, SPECIFIC_BRAND_PAGES.calmwork];
+    return finalize([SPECIFIC_BRAND_PAGES.hbr, SPECIFIC_BRAND_PAGES.stripepress, SPECIFIC_BRAND_PAGES.calmwork]);
   }
   if (
     key.includes('coffee') ||
@@ -982,9 +1011,10 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('ferment') ||
     key.includes('bak') ||
     key.includes('culinar') ||
-    key.includes('food')
+    key.includes('food') ||
+    key.includes('extract')
   ) {
-    return [SPECIFIC_BRAND_PAGES.sca, SPECIFIC_BRAND_PAGES.slowfood];
+    return finalize([SPECIFIC_BRAND_PAGES.sca, SPECIFIC_BRAND_PAGES.slowfood]);
   }
   if (
     key.includes('wellness') ||
@@ -992,9 +1022,11 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('slowliving') ||
     key.includes('calm') ||
     key.includes('ergonom') ||
-    key.includes('lifestyle')
+    key.includes('lifestyle') ||
+    key.includes('paris') ||
+    key.includes('sanfrancisco')
   ) {
-    return [SPECIFIC_BRAND_PAGES.calmscience, SPECIFIC_BRAND_PAGES.dezeen];
+    return finalize([SPECIFIC_BRAND_PAGES.calmscience, SPECIFIC_BRAND_PAGES.dezeen, SPECIFIC_BRAND_PAGES.patagonia]);
   }
   if (
     key.includes('clean') ||
@@ -1004,11 +1036,15 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('grid') ||
     key.includes('energy') ||
     key.includes('geotherm') ||
+    key.includes('geophys') ||
+    key.includes('hydrogen') ||
+    key.includes('electrochem') ||
     key.includes('sustain') ||
     key.includes('fusion') ||
-    key.includes('renew')
+    key.includes('renew') ||
+    key.includes('ocean')
   ) {
-    return [SPECIFIC_BRAND_PAGES.breakthrough, SPECIFIC_BRAND_PAGES.mitclimate, SPECIFIC_BRAND_PAGES.nrel];
+    return finalize([SPECIFIC_BRAND_PAGES.breakthrough, SPECIFIC_BRAND_PAGES.mitclimate, SPECIFIC_BRAND_PAGES.nrel]);
   }
   if (
     key.includes('neuro') ||
@@ -1018,7 +1054,7 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('genom') ||
     key.includes('plasticity')
   ) {
-    return [SPECIFIC_BRAND_PAGES.allenbrain, SPECIFIC_BRAND_PAGES.broad];
+    return finalize([SPECIFIC_BRAND_PAGES.allenbrain, SPECIFIC_BRAND_PAGES.broad]);
   }
   if (
     key.includes('quantum') ||
@@ -1026,21 +1062,30 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('cryogen') ||
     key.includes('plasma') ||
     key.includes('entangle') ||
-    key.includes('fluid')
+    key.includes('fluid') ||
+    key.includes('surfacecode') ||
+    key.includes('optic') ||
+    key.includes('fiber') ||
+    key.includes('math') ||
+    key.includes('differentiable')
   ) {
-    return [SPECIFIC_BRAND_PAGES.cern, SPECIFIC_BRAND_PAGES.aps];
+    return finalize([SPECIFIC_BRAND_PAGES.cern, SPECIFIC_BRAND_PAGES.aps]);
   }
   if (
     key.includes('space') ||
     key.includes('aero') ||
     key.includes('astro') ||
     key.includes('orbit') ||
+    key.includes('cislunar') ||
     key.includes('satellit') ||
+    key.includes('cubesat') ||
     key.includes('propul') ||
     key.includes('lunar') ||
-    key.includes('avionics')
+    key.includes('avionics') ||
+    key.includes('flight') ||
+    key.includes('atacama')
   ) {
-    return [SPECIFIC_BRAND_PAGES.nasa, SPECIFIC_BRAND_PAGES.jaxa, SPECIFIC_BRAND_PAGES.eso];
+    return finalize([SPECIFIC_BRAND_PAGES.nasa, SPECIFIC_BRAND_PAGES.jaxa, SPECIFIC_BRAND_PAGES.eso]);
   }
   if (
     key.includes('audio') ||
@@ -1048,20 +1093,28 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('music') ||
     key.includes('acoustic') ||
     key.includes('dsp') ||
+    key.includes('signal') ||
     key.includes('synth')
   ) {
-    return [SPECIFIC_BRAND_PAGES.aes, SPECIFIC_BRAND_PAGES.ableton];
+    return finalize([SPECIFIC_BRAND_PAGES.aes, SPECIFIC_BRAND_PAGES.ableton]);
   }
   if (
     key.includes('shader') ||
     key.includes('webgpu') ||
+    key.includes('glsl') ||
     key.includes('graphic') ||
     key.includes('art') ||
     key.includes('design') ||
     key.includes('visual') ||
-    key.includes('architect')
+    key.includes('chart') ||
+    key.includes('xr') ||
+    key.includes('interact') ||
+    key.includes('install') ||
+    key.includes('architect') ||
+    key.includes('whiteboard') ||
+    key.includes('craft')
   ) {
-    return [SPECIFIC_BRAND_PAGES.siggraph, SPECIFIC_BRAND_PAGES.dezeen];
+    return finalize([SPECIFIC_BRAND_PAGES.siggraph, SPECIFIC_BRAND_PAGES.dezeen]);
   }
   if (
     key.includes('robot') ||
@@ -1070,24 +1123,18 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('lidar') ||
     key.includes('sensor') ||
     key.includes('autonom') ||
-    key.includes('airframe')
+    key.includes('airframe') ||
+    key.includes('control') ||
+    key.includes('maritime') ||
+    key.includes('swarm') ||
+    key.includes('percept') ||
+    key.includes('manipul') ||
+    key.includes('tactile') ||
+    key.includes('sim2real') ||
+    key.includes('calibrat') ||
+    key.includes('automat')
   ) {
-    return [SPECIFIC_BRAND_PAGES.ieee, SPECIFIC_BRAND_PAGES.stanfordai];
-  }
-  if (
-    key.includes('linux') ||
-    key.includes('kernel') ||
-    key.includes('ebpf') ||
-    key.includes('rust') ||
-    key.includes('compiler') ||
-    key.includes('llvm') ||
-    key.includes('database') ||
-    key.includes('storage') ||
-    key.includes('network') ||
-    key.includes('system') ||
-    key.includes('opensource')
-  ) {
-    return [SPECIFIC_BRAND_PAGES.linux, SPECIFIC_BRAND_PAGES.rust, SPECIFIC_BRAND_PAGES.mlir];
+    return finalize([SPECIFIC_BRAND_PAGES.ieee, SPECIFIC_BRAND_PAGES.stanfordai]);
   }
   if (
     key.includes('crypto') ||
@@ -1095,9 +1142,63 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('privacy') ||
     key.includes('security') ||
     key.includes('infosec') ||
-    key.includes('trust')
+    key.includes('trust') ||
+    key.includes('keymanag') ||
+    key.includes('devsecops') ||
+    key.includes('audit') ||
+    key.includes('mtls') ||
+    key.includes('kyber') ||
+    key.includes('halo') ||
+    key.includes('elliptic') ||
+    key.includes('confidential') ||
+    key.includes('sandbox') ||
+    key.includes('sovereign') ||
+    key.includes('p2p')
   ) {
-    return [SPECIFIC_BRAND_PAGES.realworldcrypto, SPECIFIC_BRAND_PAGES.eff, SPECIFIC_BRAND_PAGES.cronium];
+    return finalize([SPECIFIC_BRAND_PAGES.realworldcrypto, SPECIFIC_BRAND_PAGES.eff, SPECIFIC_BRAND_PAGES.cronium]);
+  }
+  if (
+    key.includes('reliab') ||
+    key.includes('chaos') ||
+    key.includes('jepsen') ||
+    key.includes('raft') ||
+    key.includes('consensus') ||
+    key.includes('lineariz') ||
+    key.includes('tla') ||
+    key.includes('formal') ||
+    key.includes('linux') ||
+    key.includes('kernel') ||
+    key.includes('ebpf') ||
+    key.includes('iouring') ||
+    key.includes('rust') ||
+    key.includes('affine') ||
+    key.includes('compiler') ||
+    key.includes('llvm') ||
+    key.includes('database') ||
+    key.includes('storage') ||
+    key.includes('network') ||
+    key.includes('anycast') ||
+    key.includes('apigateway') ||
+    key.includes('rdma') ||
+    key.includes('roce') ||
+    key.includes('infiniband') ||
+    key.includes('system') ||
+    key.includes('infra') ||
+    key.includes('observ') ||
+    key.includes('debug') ||
+    key.includes('diagnos') ||
+    key.includes('mainten') ||
+    key.includes('latency') ||
+    key.includes('perf') ||
+    key.includes('scale') ||
+    key.includes('benchmark') ||
+    key.includes('devtool') ||
+    key.includes('opensource') ||
+    key.includes('mesh') ||
+    key.includes('iot') ||
+    key.includes('lorawan')
+  ) {
+    return finalize([SPECIFIC_BRAND_PAGES.linux, SPECIFIC_BRAND_PAGES.rust, SPECIFIC_BRAND_PAGES.cronium]);
   }
   if (
     key.includes('chip') ||
@@ -1106,31 +1207,82 @@ const resolveRelatedPagesForTopic = (key: string): BrandPageInfo[] => {
     key.includes('wafer') ||
     key.includes('photonic') ||
     key.includes('hardware') ||
-    key.includes('thermal')
+    key.includes('thermal') ||
+    key.includes('cooling') ||
+    key.includes('interconnect') ||
+    key.includes('analog') ||
+    key.includes('embedded') ||
+    key.includes('avx') ||
+    key.includes('simd') ||
+    key.includes('hpc') ||
+    key.includes('maker') ||
+    key.includes('prototyp')
   ) {
-    return [SPECIFIC_BRAND_PAGES.cerebras, SPECIFIC_BRAND_PAGES.nvidia, SPECIFIC_BRAND_PAGES.riscv];
+    return finalize([SPECIFIC_BRAND_PAGES.cerebras, SPECIFIC_BRAND_PAGES.nvidia, SPECIFIC_BRAND_PAGES.riscv]);
   }
   if (
     key.includes('venture') ||
     key.includes('fund') ||
     key.includes('startup') ||
     key.includes('seed') ||
-    key.includes('founder')
+    key.includes('founder') ||
+    key.includes('hackathon') ||
+    key.includes('deeptech') ||
+    key.includes('hardtech')
   ) {
-    return [SPECIFIC_BRAND_PAGES.ycombinator, SPECIFIC_BRAND_PAGES.a16z];
+    return finalize([SPECIFIC_BRAND_PAGES.ycombinator, SPECIFIC_BRAND_PAGES.a16z, SPECIFIC_BRAND_PAGES.neuralmesh]);
   }
   if (
     key.includes('ml') ||
+    key.includes('ai') ||
     key.includes('agent') ||
     key.includes('diffusion') ||
     key.includes('inference') ||
-    key.includes('quantiz')
+    key.includes('quantiz') ||
+    key.includes('sparse') ||
+    key.includes('continual') ||
+    key.includes('reinforce') ||
+    key.includes('cluster') ||
+    key.includes('simul') ||
+    key.includes('optimiz') ||
+    key.includes('comput')
   ) {
-    return [SPECIFIC_BRAND_PAGES.stanfordai, SPECIFIC_BRAND_PAGES.nvidia, SPECIFIC_BRAND_PAGES.cerebras];
+    return finalize([SPECIFIC_BRAND_PAGES.stanfordai, SPECIFIC_BRAND_PAGES.nvidia, SPECIFIC_BRAND_PAGES.cerebras]);
+  }
+  if (
+    key.includes('research') ||
+    key.includes('science') ||
+    key.includes('academ') ||
+    key.includes('alumn') ||
+    key.includes('peerreview') ||
+    key.includes('method') ||
+    key.includes('experiment') ||
+    key.includes('labnote') ||
+    key.includes('fieldnote') ||
+    key.includes('fieldwork') ||
+    key.includes('benchlog') ||
+    key.includes('opennote') ||
+    key.includes('learn') ||
+    key.includes('fundamental') ||
+    key.includes('keynote') ||
+    key.includes('conferen')
+  ) {
+    return finalize([SPECIFIC_BRAND_PAGES.stanfordai, SPECIFIC_BRAND_PAGES.aps, SPECIFIC_BRAND_PAGES.stripepress]);
   }
 
-  // Never pollute unrelated topics with startup/VC pages
-  return [];
+  // Deterministic relevant fallback so EVERY hashtag always features 2-3 curated pages
+  const broadFallbackPools: BrandPageInfo[][] = [
+    [SPECIFIC_BRAND_PAGES.stripepress, SPECIFIC_BRAND_PAGES.cronium, SPECIFIC_BRAND_PAGES.linux],
+    [SPECIFIC_BRAND_PAGES.stanfordai, SPECIFIC_BRAND_PAGES.ieee, SPECIFIC_BRAND_PAGES.aps],
+    [SPECIFIC_BRAND_PAGES.aeon, SPECIFIC_BRAND_PAGES.stripepress, SPECIFIC_BRAND_PAGES.calmwork],
+    [SPECIFIC_BRAND_PAGES.linux, SPECIFIC_BRAND_PAGES.rust, SPECIFIC_BRAND_PAGES.eff],
+    [SPECIFIC_BRAND_PAGES.dezeen, SPECIFIC_BRAND_PAGES.siggraph, SPECIFIC_BRAND_PAGES.calmscience],
+  ];
+  let fallbackHash = 0;
+  for (let i = 0; i < key.length; i++) {
+    fallbackHash = (fallbackHash * 31 + key.charCodeAt(i)) & 0x7fffffff;
+  }
+  return finalize(broadFallbackPools[fallbackHash % broadFallbackPools.length]);
 };
 
 const resolveDomainRelatedTags = (key: string): string[] => {
@@ -1747,6 +1899,1340 @@ const CURATED_HASHTAG_META: Record<
   },
 };
 
+const TOPIC_DESCRIPTIONS_BY_KEY: Record<string, { description: string; category: string }> = {
+  reliability: {
+    description:
+      'Production resilience, failover drills, SLO budgeting, incident postmortems, and keeping distributed infrastructure steady under real-world faults.',
+    category: 'Systems & Reliability',
+  },
+  keymanagement: {
+    description:
+      'Automated cryptographic key rotation, hardware security modules, threshold custody, and zero-downtime secret lifecycles.',
+    category: 'Security & Cryptography',
+  },
+  devsecops: {
+    description:
+      'Embedding threat modeling, reproducible builds, supply-chain signing, and automated security guardrails into continuous delivery pipelines.',
+    category: 'Security Engineering',
+  },
+  zerotrust: {
+    description:
+      'Identity-aware access control, short-lived certificates, workload attestation, and eliminating implicit perimeter trust across networks.',
+    category: 'Network Security',
+  },
+  lessonslearned: {
+    description:
+      'Candid engineering retrospectives, unexpected failure modes, and hard-won takeaways shared after real launches and field tests.',
+    category: 'Engineering Craft',
+  },
+  geothermal: {
+    description:
+      'Enhanced geothermal drilling, closed-loop subsurface heat exchangers, reservoir sensing, and 24/7 firm clean baseload power.',
+    category: 'Clean Energy',
+  },
+  cleanenergy: {
+    description:
+      'Utility-scale renewables, inverter-based grid stability, long-duration storage, and practical pathways to carbon-free electricity.',
+    category: 'Clean Energy',
+  },
+  solarenergy: {
+    description:
+      'Tandem perovskite-silicon cells, bifacial array yields, power electronics, and distributed solar forecasting.',
+    category: 'Renewable Power',
+  },
+  batterystorage: {
+    description:
+      'Sodium-ion, solid-state, and flow battery chemistries, pack thermal management, and grid-scale storage economics.',
+    category: 'Energy Storage',
+  },
+  microgrid: {
+    description:
+      'Autonomous islanding controllers, local renewable dispatch, and resilient community power networks during utility outages.',
+    category: 'Grid Engineering',
+  },
+  smartgrid: {
+    description:
+      'Real-time demand response, synchrophasor telemetry, and distributed energy orchestration across modern transmission lines.',
+    category: 'Grid Systems',
+  },
+  renewableenergy: {
+    description:
+      'Wind, solar, hydro, and geothermal deployment metrics alongside transmission upgrades for decarbonized grids.',
+    category: 'Clean Energy',
+  },
+  fusionenergy: {
+    description:
+      'High-field superconducting magnets, plasma confinement milestones, divertor materials, and commercial fusion reactor engineering.',
+    category: 'Fusion & Plasma',
+  },
+  hydrogen: {
+    description:
+      'Electrolyzer efficiency, green industrial feedstocks, cryogenic storage logistics, and heavy-transport fuel cells.',
+    category: 'Clean Fuels',
+  },
+  electrochemistry: {
+    description:
+      'Electrode degradation physics, solid electrolyte interfaces, catalysis, and next-generation energy conversion cells.',
+    category: 'Materials & Energy',
+  },
+  geophysics: {
+    description:
+      'Distributed acoustic sensing, seismic imaging, crustal heat flow modeling, and subsurface instrumentation.',
+    category: 'Earth Science',
+  },
+  chaostesting: {
+    description:
+      'Controlled fault injection, network partitions, clock-skew drills, and verifying graceful degradation before real outages strike.',
+    category: 'Reliability Testing',
+  },
+  jepsen: {
+    description:
+      'Adversarial distributed-database verification, split-brain reproduction, and auditing strict consistency guarantees.',
+    category: 'Distributed Systems',
+  },
+  raft: {
+    description:
+      'Leader election tuning, replicated state machines, log compaction, and practical consensus implementations.',
+    category: 'Consensus Protocols',
+  },
+  consensus: {
+    description:
+      'Byzantine and crash-fault-tolerant protocols, quorum design, state replication, and distributed coordination theory.',
+    category: 'Distributed Systems',
+  },
+  linearizability: {
+    description:
+      'Strong consistency models, atomic register guarantees, history checkers, and reasoning about concurrent state transitions.',
+    category: 'Formal Systems',
+  },
+  tla: {
+    description:
+      'Temporal logic specifications, exhaustive state-space model checking, and catching subtle concurrency bugs prior to writing code.',
+    category: 'Formal Methods',
+  },
+  formalmethods: {
+    description:
+      'Mathematical specification, theorem provers, and machine-checked invariants for safety-critical software and protocols.',
+    category: 'Formal Verification',
+  },
+  formalverification: {
+    description:
+      'SMT solvers, proof assistants, and verifiable compiler passes ensuring critical systems never violate core safety invariants.',
+    category: 'Formal Verification',
+  },
+  observability: {
+    description:
+      'High-cardinality tracing, continuous profiling, structured telemetry, and diagnosing unknown-unknown production latency.',
+    category: 'Systems & Telemetry',
+  },
+  debugging: {
+    description:
+      'Deterministic replay, kernel flamegraphs, memory sanitizer hunts, and methodical root-cause detective work.',
+    category: 'Systems Craft',
+  },
+  performance: {
+    description:
+      'CPU cache locality, lock-free data structures, tail-latency budgets, and mechanical sympathy across the full software stack.',
+    category: 'Performance Engineering',
+  },
+  lowlatency: {
+    description:
+      'Kernel bypass networking, zero-copy queues, deterministic scheduling, and shaving microseconds off hot execution paths.',
+    category: 'Low-Latency Systems',
+  },
+  ebpf: {
+    description:
+      'In-kernel bytecode verification, zero-overhead packet filtering, and programmable Linux tracing without kernel module risk.',
+    category: 'Linux & Kernel',
+  },
+  linuxkernel: {
+    description:
+      'Scheduler internals, memory management patches, Rust-for-Linux drivers, and upstream subsystem engineering.',
+    category: 'Operating Systems',
+  },
+  iouring: {
+    description:
+      'Asynchronous submission-queue I/O, registered buffers, and high-throughput disk and socket pipelines on modern Linux.',
+    category: 'Linux I/O',
+  },
+  rdma: {
+    description:
+      'Remote direct memory access fabrics, kernel-bypass collective communications, and zero-copy GPU cluster transfers.',
+    category: 'High-Speed Networking',
+  },
+  roce: {
+    description:
+      'RDMA over Converged Ethernet tuning, congestion control, and lossless fabric design for distributed AI clusters.',
+    category: 'Cluster Networking',
+  },
+  infiniband: {
+    description:
+      'Ultra-low-latency switch topologies, adaptive routing, and multi-terabit interconnects powering supercomputing clusters.',
+    category: 'HPC Interconnects',
+  },
+  clusternetworking: {
+    description:
+      'All-reduce fabric topologies, rail-optimized switching, and preventing stragglers across multi-node training jobs.',
+    category: 'Cluster Infrastructure',
+  },
+  networking: {
+    description:
+      'BGP routing, QUIC transport tuning, packet-level diagnostics, and resilient global internet architecture.',
+    category: 'Network Engineering',
+  },
+  anycast: {
+    description:
+      'Global edge routing, BGP failover convergence, and steering users to the nearest healthy point of presence.',
+    category: 'Edge Networking',
+  },
+  apigateway: {
+    description:
+      'Edge rate limiting, request authentication, schema routing, and resilient ingress proxies at high request volume.',
+    category: 'Cloud Infrastructure',
+  },
+  mtls: {
+    description:
+      'Mutual TLS certificate rotation, workload SPIFFE identities, and authenticated service-to-service encryption.',
+    category: 'Transport Security',
+  },
+  databases: {
+    description:
+      'Query planners, MVCC isolation levels, WAL durability, and scaling relational and analytical engines cleanly.',
+    category: 'Data Systems',
+  },
+  storageengines: {
+    description:
+      'LSM-trees, B+Tree page layouts, NVMe compaction scheduling, and crash-safe persistence layers.',
+    category: 'Storage Systems',
+  },
+  compilers: {
+    description:
+      'SSA optimization passes, register allocation, polyhedral loop transforms, and code generation for specialized targets.',
+    category: 'Compilers & Toolchains',
+  },
+  affinetypes: {
+    description:
+      'Substructural type systems, linear ownership semantics, and static guarantees for safe resource cleanup without GC pauses.',
+    category: 'Programming Languages',
+  },
+  cpp: {
+    description:
+      'Modern C++23 idioms, zero-overhead abstractions, constexpr metaprogramming, and high-throughput native libraries.',
+    category: 'Systems Languages',
+  },
+  simd: {
+    description:
+      'Vectorized data-parallel loops, lane masking, and hand-tuned intrinsics accelerating codecs, physics, and ML kernels.',
+    category: 'Low-Level Compute',
+  },
+  avx512: {
+    description:
+      '512-bit vector instruction pipelines, frequency-throttling tradeoffs, and dense linear algebra throughput on x86 cores.',
+    category: 'CPU Architecture',
+  },
+  waferscale: {
+    description:
+      'Monolithic wafer-sized processors, on-wafer SRAM bandwidth, power delivery, and eliminating off-chip memory bottlenecks.',
+    category: 'AI Silicon',
+  },
+  aihardware: {
+    description:
+      'Custom matrix accelerators, HBM packaging, systolic arrays, and hardware-software co-design for frontier models.',
+    category: 'Semiconductors',
+  },
+  hardwaredesign: {
+    description:
+      'RTL synthesis, PCB signal integrity, custom enclosure prototyping, and bringing physical electronics from schematic to bench.',
+    category: 'Hardware Engineering',
+  },
+  frontierhardware: {
+    description:
+      'Deep-tech physical engineering spanning custom silicon, precision robotics, photonics, and novel lab instrumentation.',
+    category: 'Hard Tech',
+  },
+  siliconphotonics: {
+    description:
+      'Co-packaged optical transceivers, waveguide modulators, and light-speed chip-to-chip interconnects.',
+    category: 'Photonics & Silicon',
+  },
+  photoniccomputing: {
+    description:
+      'Optical interference meshes and wavelength-division linear algebra operating at picosecond latency and low thermal draw.',
+    category: 'Optical Compute',
+  },
+  opticalcomputing: {
+    description:
+      'Light-based analog and digital compute architectures pushing energy efficiency past traditional copper limits.',
+    category: 'Optical Compute',
+  },
+  opticalai: {
+    description:
+      'Photonic tensor cores and laser-driven matrix multiplication tailored for high-throughput neural inference.',
+    category: 'Photonics & AI',
+  },
+  analogcomputing: {
+    description:
+      'In-memory resistive arrays, continuous-time differential solvers, and ultra-low-power mixed-signal inference chips.',
+    category: 'Novel Architectures',
+  },
+  liquidcooling: {
+    description:
+      'Direct-to-chip cold plates, two-phase immersion tanks, and thermal loops engineered for high-density compute racks.',
+    category: 'Thermal Engineering',
+  },
+  thermalengineering: {
+    description:
+      'Heat-flux modeling, vapor chambers, cryogenic shielding, and managing extreme power densities in hardware systems.',
+    category: 'Thermal Systems',
+  },
+  thermalsystems: {
+    description:
+      'Closed-loop heat rejection, radiator sizing, and transient thermal control across aerospace and datacenter hardware.',
+    category: 'Thermal Systems',
+  },
+  interconnects: {
+    description:
+      'High-radix copper and optical links, SerDes signaling, and coherent fabrics binding multi-chip packages together.',
+    category: 'Hardware Fabrics',
+  },
+  embeddedsystems: {
+    description:
+      'Bare-metal microcontrollers, deterministic RTOS interrupts, DMA peripherals, and ultra-low-power firmware craft.',
+    category: 'Embedded Engineering',
+  },
+  realtimesystems: {
+    description:
+      'Bounded worst-case execution times, priority inheritance, and hard-deadline control loops for robotics and avionics.',
+    category: 'Real-Time Systems',
+  },
+  iot: {
+    description:
+      'Battery-powered field nodes, resilient OTA firmware rollouts, and edge telemetry across remote physical environments.',
+    category: 'Connected Hardware',
+  },
+  lorawan: {
+    description:
+      'Long-range sub-GHz mesh links, chirp spread spectrum budgets, and multi-year coin-cell agricultural and environmental sensors.',
+    category: 'Wireless & RF',
+  },
+  sensors: {
+    description:
+      'MEMS accelerometers, thermal arrays, optical encoders, and noise-floor characterization for precision measurement.',
+    category: 'Instrumentation',
+  },
+  calibration: {
+    description:
+      'Intrinsic and extrinsic sensor alignment, drift compensation, and reference-grade metrology workflows.',
+    category: 'Measurement & Lab',
+  },
+  diagnostics: {
+    description:
+      'Anomaly telemetry, oscilloscope fault tracing, and isolating intermittent hardware or software defects quickly.',
+    category: 'Engineering Diagnostics',
+  },
+  predictivemaintenance: {
+    description:
+      'Vibration spectral analysis, early bearing-wear models, and preventing unplanned downtime in industrial machinery.',
+    category: 'Industrial Systems',
+  },
+  inference: {
+    description:
+      'Speculative decoding, KV-cache paging, continuous batching, and cutting cost-per-token in live AI deployments.',
+    category: 'AI Inference',
+  },
+  quantization: {
+    description:
+      'FP8, INT4, and mixed-precision calibration preserving reasoning accuracy while shrinking model memory footprints.',
+    category: 'Model Compression',
+  },
+  sparseattention: {
+    description:
+      'Block-sparse kernels, linear-time context routing, and scaling transformer memory to million-token windows.',
+    category: 'AI Research',
+  },
+  continuallearning: {
+    description:
+      'Adapting deployed neural weights to shifting data distributions without catastrophic forgetting.',
+    category: 'Machine Learning',
+  },
+  reinforcementlearning: {
+    description:
+      'Reward shaping, policy optimization, verifier-guided self-play, and sample-efficient control agents.',
+    category: 'Machine Learning',
+  },
+  mlops: {
+    description:
+      'Reproducible dataset lineage, automated evaluation gates, and dependable training-to-serving infrastructure.',
+    category: 'ML Infrastructure',
+  },
+  ondeviceml: {
+    description:
+      'Running compact neural models locally on phones, laptops, and wearables with zero cloud latency and full privacy.',
+    category: 'Edge AI',
+  },
+  tinyml: {
+    description:
+      'Kilobyte-scale neural networks running wake-word, vibration, and vision detection directly on milliwatt microcontrollers.',
+    category: 'Edge AI',
+  },
+  edgeai: {
+    description:
+      'Local perception, low-power NPUs, and autonomous decision-making right where physical sensors capture data.',
+    category: 'Edge AI',
+  },
+  agenticai: {
+    description:
+      'Tool-using reasoning loops, sandboxed execution guardrails, and verifiable multi-step autonomous workflows.',
+    category: 'Agentic Systems',
+  },
+  diffusion: {
+    description:
+      'Flow matching, latent denoising schedules, controllable guidance, and real-time generative media synthesis.',
+    category: 'Generative Models',
+  },
+  differentiablephysics: {
+    description:
+      'End-to-end gradient-propagating mechanics simulators uniting analytical equations with learned neural priors.',
+    category: 'Scientific ML',
+  },
+  simulation: {
+    description:
+      'High-fidelity digital twins, Monte Carlo stress tests, and GPU-accelerated physical environments.',
+    category: 'Computational Science',
+  },
+  benchmarks: {
+    description:
+      'Reproducible evaluation harnesses, uncontaminated test suites, and transparent performance reporting.',
+    category: 'Evaluation & Metrics',
+  },
+  hpc: {
+    description:
+      'Exascale MPI workloads, roofline performance modeling, and scientific simulation on leadership supercomputers.',
+    category: 'High-Performance Computing',
+  },
+  highperformancecomputing: {
+    description:
+      'Parallel numerical solvers, multi-GPU domain decomposition, and squeezing peak FLOPs out of modern clusters.',
+    category: 'High-Performance Computing',
+  },
+  gpuclusters: {
+    description:
+      'Multi-thousand-accelerator scheduling, checkpoint resilience, and high-utilization training cluster operations.',
+    category: 'Compute Infrastructure',
+  },
+  securityaudit: {
+    description:
+      'Line-by-line protocol reviews, invariant fuzzing, and adversarial assessments hardening critical codebases.',
+    category: 'Security Audits',
+  },
+  auditing: {
+    description:
+      'Systematic verification of cryptographic assumptions, financial ledgers, and operational compliance controls.',
+    category: 'Assurance & Audits',
+  },
+  networksecurity: {
+    description:
+      'Packet-level intrusion detection, micro-segmentation, DDoS mitigation, and encrypted transport hardening.',
+    category: 'Network Security',
+  },
+  confidentialcompute: {
+    description:
+      'Hardware-attested enclaves, encrypted memory pages, and running sensitive workloads on untrusted cloud hosts.',
+    category: 'Hardware Security',
+  },
+  trustzone: {
+    description:
+      'ARM secure-world isolation, verified boot chains, and hardware-backed key storage on mobile and embedded chips.',
+    category: 'Hardware Security',
+  },
+  sandbox: {
+    description:
+      'Seccomp filters, WebAssembly capability isolation, microVMs, and safely executing untrusted code.',
+    category: 'Systems Isolation',
+  },
+  kyber: {
+    description:
+      'ML-KEM lattice key encapsulation, hybrid TLS handshakes, and practical migration to post-quantum encryption.',
+    category: 'Post-Quantum Crypto',
+  },
+  halo2: {
+    description:
+      'PLONKish arithmetization, recursive lookup arguments, and no-trusted-setup zero-knowledge circuits.',
+    category: 'Zero-Knowledge Proofs',
+  },
+  ellipticcurves: {
+    description:
+      'Pairing-friendly curves, constant-time scalar multiplication, and algebraic foundations of modern public-key crypto.',
+    category: 'Applied Cryptography',
+  },
+  zksecurity: {
+    description:
+      'Detecting under-constrained circuits, soundness proofs, and auditing production zero-knowledge verifiers.',
+    category: 'Zero-Knowledge Security',
+  },
+  cryptocurrency: {
+    description:
+      'Decentralized settlement protocols, cryptographic consensus economics, and open verifiable ledger engineering.',
+    category: 'Decentralized Protocols',
+  },
+  sovereigncloud: {
+    description:
+      'Self-hosted infrastructure, regional data residency, and portable cloud architectures free from vendor lock-in.',
+    category: 'Cloud Architecture',
+  },
+  p2p: {
+    description:
+      'NAT traversal, distributed hash tables, CRDT state sync, and resilient peer-to-peer mesh applications.',
+    category: 'Peer-to-Peer Systems',
+  },
+  meshtelemetry: {
+    description:
+      'Decentralized node health metrics, gossip-protocol routing diagnostics, and resilient offline-first mesh monitoring.',
+    category: 'Mesh Networking',
+  },
+  slam: {
+    description:
+      'Simultaneous localization and mapping combining visual-inertial odometry, loop closures, and real-time 3D scene graphs.',
+    category: 'Robotics Perception',
+  },
+  lidar: {
+    description:
+      'Solid-state laser ranging, point-cloud registration, and all-weather depth perception for autonomous navigation.',
+    category: '3D Sensing',
+  },
+  sensorfusion: {
+    description:
+      'Factor-graph state estimation blending IMUs, cameras, radar, and wheel odometry into crisp pose trajectories.',
+    category: 'Autonomy & Estimation',
+  },
+  opticalflow: {
+    description:
+      'Dense pixel-motion estimation, event-camera tracking, and high-speed visual velocity feedback.',
+    category: 'Computer Vision',
+  },
+  perception: {
+    description:
+      'Real-time 3D object understanding, semantic scene segmentation, and multimodal spatial reasoning in dynamic worlds.',
+    category: 'Embodied Perception',
+  },
+  tactilesensing: {
+    description:
+      'Gel-based optical skin, piezoresistive fingertip arrays, and force-feedback control for delicate robotic grasping.',
+    category: 'Robotic Touch',
+  },
+  manipulation: {
+    description:
+      'Bimanual dexterity, contact-rich trajectory planning, and general-purpose robotic tool use.',
+    category: 'Robotics Control',
+  },
+  dexterousmanipulation: {
+    description:
+      'Multi-finger in-hand reorientation, compliance control, and viscoelastic policies bridging lab hands to real objects.',
+    category: 'Robotics Control',
+  },
+  sim2real: {
+    description:
+      'Domain randomization, system identification, and transferring policies trained in physics simulators onto real robots.',
+    category: 'Embodied AI',
+  },
+  drones: {
+    description:
+      'High-agility quadrotor flight controllers, onboard obstacle avoidance, and long-endurance autonomous aerial platforms.',
+    category: 'Aerial Robotics',
+  },
+  airframes: {
+    description:
+      'Carbon-composite structural optimization, aeroelastic flutter testing, and lightweight VTOL fuselage design.',
+    category: 'Aerospace Structures',
+  },
+  avionics: {
+    description:
+      'Triple-redundant flight computers, radiation-tolerant buses, and deterministic guidance hardware for air and space.',
+    category: 'Flight Systems',
+  },
+  flightcontrol: {
+    description:
+      'Model-predictive attitude loops, wind-gust rejection, and fault-tolerant stability augmentation for aerial vehicles.',
+    category: 'Control Engineering',
+  },
+  controlsystems: {
+    description:
+      'PID, LQR, and nonlinear MPC feedback loops stabilizing physical actuators under uncertainty and latency.',
+    category: 'Control Theory',
+  },
+  control: {
+    description:
+      'Closed-loop dynamics, Lyapunov stability proofs, and precision regulation across robotics, grids, and aerospace.',
+    category: 'Control Theory',
+  },
+  autonomousvehicles: {
+    description:
+      'Urban motion planning, safety-case validation, and sensor-redundant stacks for self-driving mobility.',
+    category: 'Autonomous Mobility',
+  },
+  autonomous: {
+    description:
+      'Self-directed physical and software agents combining real-time perception, planning, and verified safety bounds.',
+    category: 'Autonomy',
+  },
+  autonomy: {
+    description:
+      'End-to-end decision-making architectures allowing robots, spacecraft, and systems to operate reliably without constant supervision.',
+    category: 'Autonomy',
+  },
+  maritimerobotics: {
+    description:
+      'Autonomous surface vessels, deep-sea AUV sonar mapping, and corrosion-resistant ocean robotics.',
+    category: 'Marine Engineering',
+  },
+  oceantech: {
+    description:
+      'Subsea acoustic modems, marine carbon monitoring, autonomous hydrography, and resilient offshore sensors.',
+    category: 'Ocean Science',
+  },
+  swarmintelligence: {
+    description:
+      'Decentralized multi-robot coordination, consensus flocking, and resilient emergent behaviors without central bottlenecks.',
+    category: 'Multi-Agent Robotics',
+  },
+  neuromorphic: {
+    description:
+      'Event-driven spiking neural hardware inspired by biological synapses for microsecond, milliwatt edge processing.',
+    category: 'Neuromorphic Compute',
+  },
+  cislunar: {
+    description:
+      'Earth-Moon transfer trajectories, lunar relay constellations, and persistent infrastructure beyond geostationary orbit.',
+    category: 'Space Exploration',
+  },
+  orbitalmechanics: {
+    description:
+      'Low-thrust spiral transfers, station-keeping budgets, rendezvous dynamics, and perturbation modeling.',
+    category: 'Astrodynamics',
+  },
+  astrodynamics: {
+    description:
+      'Three-body halo orbits, gravity-assist mission design, and precision trajectory optimization across the solar system.',
+    category: 'Spaceflight Science',
+  },
+  propulsion: {
+    description:
+      'Hall-effect ion thrusters, methalox turbopumps, nozzle cooling, and high-specific-impulse rocket engineering.',
+    category: 'Space Propulsion',
+  },
+  cubesat: {
+    description:
+      'Compact modular satellites, attitude-determination reaction wheels, and university-to-orbit mission hardware.',
+    category: 'Small Satellites',
+  },
+  deepspace: {
+    description:
+      'Interplanetary mission architecture, autonomous optical navigation, and long-baseline telemetry across millions of kilometers.',
+    category: 'Deep Space',
+  },
+  spacenetworks: {
+    description:
+      'Delay-tolerant routing, laser cross-links, and low-Earth-orbit constellation handoffs connecting remote regions.',
+    category: 'Orbital Comms',
+  },
+  opticalcomms: {
+    description:
+      'Free-space laser downlinks, adaptive pointing stabilization, and gigabit-class deep-space data links.',
+    category: 'Optical Communications',
+  },
+  astronomy: {
+    description:
+      'Exoplanet transit photometry, radio interferometry, sky surveys, and observational astrophysics notes.',
+    category: 'Astronomy',
+  },
+  astrophotography: {
+    description:
+      'Narrowband deep-sky stacking, equatorial guiding precision, dark-sky site logs, and optical calibration frames.',
+    category: 'Astrophotography',
+  },
+  atacama: {
+    description:
+      'High-altitude Chilean desert observatories, ultra-dry millimeter-wave seeing, and southern-hemisphere sky campaigns.',
+    category: 'Observational Astronomy',
+  },
+  cryogenics: {
+    description:
+      'Millikelvin dilution refrigerators, closed-cycle cryocoolers, and thermal isolation for quantum and space detectors.',
+    category: 'Low-Temperature Physics',
+  },
+  plasmaphysics: {
+    description:
+      'Magnetohydrodynamic instabilities, tokamak edge transport, and ionized-gas diagnostics for fusion and thrusters.',
+    category: 'Plasma Science',
+  },
+  entanglement: {
+    description:
+      'Bell-state distribution, quantum repeaters, photonic entanglement swapping, and foundational non-locality experiments.',
+    category: 'Quantum Mechanics',
+  },
+  surfacecodes: {
+    description:
+      'Topological stabilizer lattices, syndrome decoding latency, and crossing fault-tolerant logical qubit thresholds.',
+    category: 'Quantum Error Correction',
+  },
+  quantumerrorcorrection: {
+    description:
+      'LDPC quantum codes, real-time syndrome decoders, and preserving fragile quantum states beyond physical lifetimes.',
+    category: 'Quantum Computing',
+  },
+  quantumoptics: {
+    description:
+      'Single-photon emitters, squeezed light interferometry, and cavity-QED platforms for quantum sensing and networks.',
+    category: 'Quantum Photonics',
+  },
+  quantumcomputing: {
+    description:
+      'Superconducting, trapped-ion, and neutral-atom processors alongside practical algorithms and error mitigation.',
+    category: 'Quantum Computing',
+  },
+  fluiddynamics: {
+    description:
+      'Turbulence modeling, lattice-Boltzmann solvers, aerodynamic boundary layers, and wind-tunnel visualization.',
+    category: 'Applied Physics',
+  },
+  photonics: {
+    description:
+      'Integrated lasers, metasurface lenses, frequency combs, and precision light manipulation on chip.',
+    category: 'Optics & Photonics',
+  },
+  optics: {
+    description:
+      'Adaptive wavefront correction, precision lens assemblies, interferometry, and imaging system design.',
+    category: 'Optical Engineering',
+  },
+  fiberoptics: {
+    description:
+      'Hollow-core fibers, coherent wavelength multiplexing, and long-haul subsea photonic transmission.',
+    category: 'Optical Networks',
+  },
+  signalprocessing: {
+    description:
+      'Kalman filters, wavelet transforms, spectral estimation, and extracting crisp information from noisy waveforms.',
+    category: 'DSP & Signals',
+  },
+  dsp: {
+    description:
+      'Real-time digital filtering, fixed-point audio synthesis, and low-latency FPGA signal chains.',
+    category: 'Digital Signal Processing',
+  },
+  webgpu: {
+    description:
+      'Modern browser compute shaders, zero-copy GPU pipelines, and desktop-class 3D rendering on the open web.',
+    category: 'Graphics Engineering',
+  },
+  shaders: {
+    description:
+      'Signed distance fields, physically based lighting, raymarching techniques, and expressive GPU fragment craft.',
+    category: 'Real-Time Graphics',
+  },
+  glsl: {
+    description:
+      'Procedural noise functions, custom post-processing passes, and portable OpenGL shading language patterns.',
+    category: 'Shader Craft',
+  },
+  graphics: {
+    description:
+      'Path tracing, geometry compression, GPU memory layouts, and visual computing from engines to cinema.',
+    category: 'Computer Graphics',
+  },
+  generativeart: {
+    description:
+      'Algorithmic plotter drawings, emergent cellular systems, and code-driven visual compositions.',
+    category: 'Creative Technology',
+  },
+  creativecoding: {
+    description:
+      'Interactive sketches, audio-reactive shaders, physical computing installations, and playful software experiments.',
+    category: 'Creative Technology',
+  },
+  visualization: {
+    description:
+      'High-dimensional scientific plots, interactive telemetry explorers, and turning dense datasets into immediate clarity.',
+    category: 'Data Visualization',
+  },
+  charts: {
+    description:
+      'Clean statistical typography, perceptual color scales, and honest visual storytelling with quantitative data.',
+    category: 'Information Design',
+  },
+  xr: {
+    description:
+      'Spatial computing interfaces, low-persistence pancake optics, hand tracking, and grounded mixed-reality design.',
+    category: 'Spatial Computing',
+  },
+  interactive: {
+    description:
+      'Tactile micro-interactions, responsive physics canvases, and interfaces that reward direct human manipulation.',
+    category: 'Interaction Design',
+  },
+  installation: {
+    description:
+      'Site-specific light, sound, and kinetic media works blending architecture with real-time sensors.',
+    category: 'Spatial Media',
+  },
+  designtech: {
+    description:
+      'Design systems engineering, interactive prototyping in code, and bridging visual craft with production implementation.',
+    category: 'Design Engineering',
+  },
+  designclarity: {
+    description:
+      'Stripping away visual clutter, sharpening typographic hierarchy, and making complex tools effortlessly legible.',
+    category: 'Product Design',
+  },
+  productcraft: {
+    description:
+      'Sweating micro-copy, latency budgets, edge-case polish, and shipping software that feels calm and deliberate.',
+    category: 'Product Craft',
+  },
+  ergonomics: {
+    description:
+      'Split mechanical keyboards, neutral posture setups, lighting ratios, and physical tools built for comfortable long sessions.',
+    category: 'Workspace & Ergonomics',
+  },
+  desksetup: {
+    description:
+      'Minimalist workstations, acoustic desk treatments, cable routing, and calm studio environments.',
+    category: 'Workspace Design',
+  },
+  calmtech: {
+    description:
+      'Quiet notifications, humane defaults, and tools that assist without hijacking human attention.',
+    category: 'Humane Technology',
+  },
+  devtools: {
+    description:
+      'Fast local builds, ergonomic CLIs, instant feedback loops, and developer workflows that stay out of your way.',
+    category: 'Developer Tools',
+  },
+  workflows: {
+    description:
+      'Repeatable engineering rituals, keyboard-first automation, and streamlining team handoffs.',
+    category: 'Productivity & Craft',
+  },
+  rfcs: {
+    description:
+      'Structured architecture proposals, tradeoff documentation, and asynchronous technical decision reviews.',
+    category: 'Engineering Process',
+  },
+  retrospective: {
+    description:
+      'Blameless post-project reviews surfacing systemic improvements and celebrating what worked well.',
+    category: 'Team Learning',
+  },
+  iteration: {
+    description:
+      'Tight build-measure-learn loops, rapid refinement, and compounding small quality gains over time.',
+    category: 'Product Craft',
+  },
+  prototyping: {
+    description:
+      'Cardboard mockups, breadboard circuits, and quick weekend software spikes that test risky ideas fast.',
+    category: 'Making & Prototyping',
+  },
+  sideproject: {
+    description:
+      'Independent weekend builds, curious hobby apps, and creative tools made purely for the joy of shipping.',
+    category: 'Independent Builds',
+  },
+  sidescripts: {
+    description:
+      'Tiny single-purpose utilities, shell one-liners, and personal automations that save hours every month.',
+    category: 'Personal Tooling',
+  },
+  makerspace: {
+    description:
+      'CNC routing, 3D printing tolerances, soldering benches, and shared community fabrication workshops.',
+    category: 'Hardware & Making',
+  },
+  whiteboard: {
+    description:
+      'First-principles system diagrams, collaborative sketching sessions, and visual problem decomposition.',
+    category: 'Architecture & Thinking',
+  },
+  benchlog: {
+    description:
+      'Timestamped lab-bench measurements, oscilloscope captures, and raw hardware bring-up journals.',
+    category: 'Lab Journals',
+  },
+  labnotes: {
+    description:
+      'Working experimental logs, negative results worth sharing, and transparent research notebooks.',
+    category: 'Open Research',
+  },
+  fieldnotes: {
+    description:
+      'On-site observations, environmental measurements, and candid dispatches gathered outside the office.',
+    category: 'Field Dispatches',
+  },
+  fieldwork: {
+    description:
+      'Deploying sensors, interviewing practitioners, and testing prototypes under unpredictable real-world conditions.',
+    category: 'Applied Research',
+  },
+  opennotes: {
+    description:
+      'Public digital gardens, living study guides, and openly shared synthesis notes across disciplines.',
+    category: 'Open Knowledge',
+  },
+  peerreview: {
+    description:
+      'Constructive methodological critique, replication checks, and strengthening scientific rigor through open review.',
+    category: 'Scientific Publishing',
+  },
+  methodology: {
+    description:
+      'Experimental controls, statistical power, clean study design, and avoiding confounding artifacts.',
+    category: 'Research Methods',
+  },
+  experiments: {
+    description:
+      'Hypothesis-driven tests, unexpected measurements, and hands-on inquiry across science and engineering.',
+    category: 'Experimental Science',
+  },
+  fundamentals: {
+    description:
+      'Enduring first principles in math, physics, algorithms, and design that outlast every framework cycle.',
+    category: 'Core Foundations',
+  },
+  curiosity: {
+    description:
+      'Cross-disciplinary rabbit holes, playful questions, and following interesting anomalies wherever they lead.',
+    category: 'Inquiry & Ideas',
+  },
+  academia: {
+    description:
+      'Graduate advising, open lab culture, grant writing, and bridging university research with real-world impact.',
+    category: 'Academic Life',
+  },
+  alumni: {
+    description:
+      'Cross-cohort mentorship, shared institutional roots, and collaborations sparked among fellow graduates.',
+    category: 'Alumni Network',
+  },
+  keynote: {
+    description:
+      'Memorable conference talks, distilled big ideas, and slide decks worth revisiting with teammates.',
+    category: 'Talks & Summits',
+  },
+  conference: {
+    description:
+      'Hallway-track conversations, symposium highlights, and paper roundups from global technical gatherings.',
+    category: 'Events & Symposia',
+  },
+  collaboration: {
+    description:
+      'Cross-functional problem solving, open-source co-authorship, and habits that make small teams punch above their weight.',
+    category: 'Teamwork',
+  },
+  community: {
+    description:
+      'Nurturing high-signal peer circles, welcoming newcomers, and sustaining thoughtful group spaces.',
+    category: 'Community Building',
+  },
+  simplicity: {
+    description:
+      'Subtracting unnecessary complexity until architectures, interfaces, and explanations become unmistakably clear.',
+    category: 'Design & Architecture',
+  },
+  worklifebalance: {
+    description:
+      'Protecting restorative evenings, sustainable career pacing, and thriving both inside and outside demanding work.',
+    category: 'Sustainable Work',
+  },
+  trailrunning: {
+    description:
+      'Singletrack pacing, vertical endurance training, lightweight hydration vests, and dawn ridge runs.',
+    category: 'Trail & Endurance',
+  },
+  highsierra: {
+    description:
+      'Granite alpine lakes, high-elevation passes, permit planning, and seasonal trail conditions across the Sierra Nevada.',
+    category: 'Alpine Trails',
+  },
+  mojavedesert: {
+    description:
+      'Arid-climate field testing, star-filled desert bivouacs, and Joshua-tree backcountry exploration.',
+    category: 'Desert & Field',
+  },
+  mounttamalpais: {
+    description:
+      'Coastal redwood loops, Marin fog ridges, and sunrise climbs overlooking the Pacific and San Francisco Bay.',
+    category: 'Local Trails',
+  },
+  nagano: {
+    description:
+      'Japanese Alps mountain routes, winter powder culture, hot-spring towns, and quiet highland craft.',
+    category: 'Regional Exploration',
+  },
+  paris: {
+    description:
+      'Architectural strolls, independent bookshops, research salons, and neighborhood cafés across Paris.',
+    category: 'City & Culture',
+  },
+  sanfrancisco: {
+    description:
+      'Bay Area builder meetups, coastal trail mornings, hardware labs, and local community gatherings.',
+    category: 'City & Community',
+  },
+  specialtycoffee: {
+    description:
+      'Single-origin roast curves, water mineral balancing, precision pour-over recipes, and sensory cupping notes.',
+    category: 'Coffee Craft',
+  },
+  extractionyield: {
+    description:
+      'Refractometer measurements, grind particle distributions, and dialing espresso and filter clarity.',
+    category: 'Coffee Science',
+  },
+  sourdough: {
+    description:
+      'Wild levain maintenance, high-hydration folding techniques, heritage grains, and blistered open-crumb loaves.',
+    category: 'Artisan Baking',
+  },
+  fermentation: {
+    description:
+      'Koji cultures, lacto-fermented preserves, wild yeast ecosystems, and patient culinary microbiology.',
+    category: 'Culinary Science',
+  },
+  baking: {
+    description:
+      'Flour protein ratios, oven steam physics, laminated pastry craft, and weekend kitchen experiments.',
+    category: 'Culinary Craft',
+  },
+  weekendcraft: {
+    description:
+      'Hands-on analog hobbies—woodworking, ceramics, film development, and baking—away from screens.',
+    category: 'Analog Craft',
+  },
+  conservation: {
+    description:
+      'Watershed restoration, native habitat stewardship, and volunteer trail maintenance preserving wild lands.',
+    category: 'Environmental Stewardship',
+  },
+  resilience: {
+    description:
+      'Staying composed under setbacks, long-horizon grit, and building both personal and technical adaptability.',
+    category: 'Mindset & Endurance',
+  },
+  plasticity: {
+    description:
+      'Synaptic adaptation, skill acquisition across adulthood, and how neural circuits reorganize with practice.',
+    category: 'Neuroscience',
+  },
+  braininterfaces: {
+    description:
+      'Non-invasive EEG, high-channel neural arrays, and closed-loop assistive brain-computer communication.',
+    category: 'Neurotechnology',
+  },
+  brainmachine: {
+    description:
+      'Real-time neural decoding algorithms translating cortical signals into prosthetic and digital control.',
+    category: 'Neurotechnology',
+  },
+  bci: {
+    description:
+      'Signal-to-noise breakthroughs, biocompatible electrodes, and clinical pathways for brain-computer interfaces.',
+    category: 'Neurotechnology',
+  },
+  neuroai: {
+    description:
+      'Biologically inspired learning rules, predictive coding, and the fertile intersection of brain science and AI.',
+    category: 'Neuroscience & AI',
+  },
+  neurotech: {
+    description:
+      'Wearable neuro-sensing hardware, closed-loop neuromodulation, and ethical human-brain augmentation.',
+    category: 'Neurotechnology',
+  },
+  bioinformatics: {
+    description:
+      'Sequence alignment pipelines, protein folding workflows, and reproducible computational genomics at scale.',
+    category: 'Computational Biology',
+  },
+  genomics: {
+    description:
+      'Single-cell RNA sequencing, CRISPR base editing, and high-throughput functional biology.',
+    category: 'Life Sciences',
+  },
+  openscience: {
+    description:
+      'Public datasets, reproducible code supplements, open preprints, and collaborative global discovery.',
+    category: 'Open Research',
+  },
+  scale: {
+    description:
+      'Capacity planning, horizontal sharding tradeoffs, and evolving architectures smoothly across orders of magnitude.',
+    category: 'Distributed Architecture',
+  },
+  learning: {
+    description:
+      'Spaced repetition, active recall, mental models, and deliberate practice for mastering complex domains.',
+    category: 'Lifelong Learning',
+  },
+  engineering: {
+    description:
+      'Practical problem solving under real constraints—balancing elegance, safety margins, cost, and maintainability.',
+    category: 'Engineering',
+  },
+  systemsdesign: {
+    description:
+      'Clean component boundaries, backpressure patterns, and resilient architecture diagrams built to evolve.',
+    category: 'Systems Architecture',
+  },
+  systemsengineering: {
+    description:
+      'Integrating hardware, firmware, and software subsystems with rigorous interface contracts and verification.',
+    category: 'Systems Engineering',
+  },
+  infrastructure: {
+    description:
+      'Bare-metal provisioning, multi-region failover, observability pipelines, and dependable foundational tooling.',
+    category: 'Infrastructure',
+  },
+  automation: {
+    description:
+      'Eliminating repetitive toil through reliable scripts, robotic cells, and self-healing operational workflows.',
+    category: 'Automation',
+  },
+  computing: {
+    description:
+      'From silicon physics and operating systems to human-centered software interfaces shaping how we think.',
+    category: 'Computing',
+  },
+  science: {
+    description:
+      'Cross-disciplinary discoveries, empirical rigor, and curiosity-driven inquiry across the natural sciences.',
+    category: 'Science',
+  },
+  research: {
+    description:
+      'Preprint discussions, open problem statements, and bridging exploratory breakthroughs into practice.',
+    category: 'Research',
+  },
+  math: {
+    description:
+      'Linear algebra, probability, topology, and intuitive proofs illuminating algorithms and physical laws.',
+    category: 'Mathematics',
+  },
+  focus: {
+    description:
+      'Protecting uninterrupted attention blocks, single-tasking habits, and clearing cognitive noise.',
+    category: 'Deep Focus',
+  },
+  deepwork: {
+    description:
+      'Structured distraction-free sessions dedicated to cognitively demanding writing, design, and engineering.',
+    category: 'Deep Work',
+  },
+  teamwellness: {
+    description:
+      'Preventing burnout, normalizing genuine rest, and fostering psychological safety across ambitious teams.',
+    category: 'Healthy Teams',
+  },
+  productleadership: {
+    description:
+      'Sharpening customer intuition, clear roadmap bets, and aligning design and engineering around real outcomes.',
+    category: 'Product Strategy',
+  },
+  engineeringleadership: {
+    description:
+      'Growing senior technical judgment, unblocking teams, and maintaining high engineering standards at scale.',
+    category: 'Engineering Leadership',
+  },
+  careers: {
+    description:
+      'Navigating technical growth paths, portfolio transitions, and finding craft-aligned work.',
+    category: 'Career Craft',
+  },
+  hiring: {
+    description:
+      'High-signal work-sample interviews, thoughtful onboarding, and building cohesive founding teams.',
+    category: 'Team Building',
+  },
+  mentorship: {
+    description:
+      'Generous feedback, career sponsorship, and sharing hard-won context with emerging builders.',
+    category: 'Mentorship',
+  },
+  womeninstem: {
+    description:
+      'Spotlighting technical breakthroughs, peer mentorship, and leadership across science and engineering.',
+    category: 'STEM Community',
+  },
+  criticalthinking: {
+    description:
+      'Spotting hidden assumptions, steelmanning opposing arguments, and reasoning clearly under uncertainty.',
+    category: 'Reasoning & Inquiry',
+  },
+  perspective: {
+    description:
+      'Stepping back from daily urgency to examine long-term tradeoffs, history, and broader human context.',
+    category: 'Ideas & Reflection',
+  },
+  writing: {
+    description:
+      'Crisp technical prose, clear memos, narrative essays, and editing until every sentence pulls its weight.',
+    category: 'Writing Craft',
+  },
+  craft: {
+    description:
+      'Careful attention to detail, durable materials, and pride in unseen structural quality across physical and digital work.',
+    category: 'Craftsmanship',
+  },
+  lifestyle: {
+    description:
+      'Balanced daily rhythms, restorative routines, and designing a thoughtful life around meaningful work.',
+    category: 'Intentional Living',
+  },
+  nature: {
+    description:
+      'Wild ecosystems, seasonal field sketches, biodiversity notes, and slowing down outdoors.',
+    category: 'Natural World',
+  },
+  founders: {
+    description:
+      'Zero-to-one product validation, early customer discovery, and candid lessons from building new ventures.',
+    category: 'Founders & Startups',
+  },
+  hardtech: {
+    description:
+      'Bringing atoms-first breakthroughs in robotics, energy, aerospace, and silicon from lab bench to production.',
+    category: 'Hard Tech',
+  },
+  deeptech: {
+    description:
+      'Commercializing foundational scientific and engineering advances with defensible technical depth.',
+    category: 'Deep Tech',
+  },
+  hackathons: {
+    description:
+      '48-hour prototype sprints, bold demos, scrappy teamwork, and turning wild sketches into working code.',
+    category: 'Builder Sprints',
+  },
+  aistartups: {
+    description:
+      'Applied AI companies tackling real workflow bottlenecks, defensible data loops, and sustainable inference margins.',
+    category: 'AI Ventures',
+  },
+  ai: {
+    description:
+      'Foundation models, reasoning systems, real-world evaluations, and practical applications across every discipline.',
+    category: 'Artificial Intelligence',
+  },
+  machinelearning: {
+    description:
+      'Model architectures, training dynamics, dataset quality, and reproducible empirical benchmarks.',
+    category: 'Machine Learning',
+  },
+};
+
+function humanizeTagLabel(rawTag: string): string {
+  const cleaned = cleanHashtag(rawTag);
+  return cleaned
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .trim();
+}
+
+function synthesizeTopicMeta(
+  cleaned: string,
+  key: string,
+  seed: number
+): { description: string; category: string } {
+  const exact = TOPIC_DESCRIPTIONS_BY_KEY[key];
+  if (exact) return exact;
+
+  const phrase = humanizeTagLabel(cleaned);
+  const lowerPhrase = phrase.toLowerCase();
+
+  if (/security|crypto|privacy|trust|audit|auth|key/.test(key)) {
+    return {
+      description: `Threat models, defensive patterns, and real-world practitioner notes advancing ${lowerPhrase} across modern systems.`,
+      category: 'Security & Privacy',
+    };
+  }
+  if (/energy|solar|grid|climate|sustain|carbon|geo|hydro|wind|eco/.test(key)) {
+    return {
+      description: `Field measurements, deployment economics, and engineering breakthroughs accelerating ${lowerPhrase} at scale.`,
+      category: 'Climate & Energy',
+    };
+  }
+  if (/robot|drone|sensor|control|autonom|lidar|slam|actuat/.test(key)) {
+    return {
+      description: `Closed-loop hardware testing, perception benchmarks, and real-world lessons pushing ${lowerPhrase} forward.`,
+      category: 'Robotics & Autonomy',
+    };
+  }
+  if (/space|astro|orbit|lunar|aero|propul|satellit/.test(key)) {
+    return {
+      description: `Mission telemetry, instrumentation design, and orbital engineering notes centered on ${lowerPhrase}.`,
+      category: 'Space & Aerospace',
+    };
+  }
+  if (/quantum|physic|optic|photon|plasma|cryo|fluid|math/.test(key)) {
+    return {
+      description: `Experimental setups, analytical derivations, and peer exchanges exploring ${lowerPhrase} from first principles.`,
+      category: 'Physics & Science',
+    };
+  }
+  if (/bio|neuro|brain|genom|med|health|cell/.test(key)) {
+    return {
+      description: `Open datasets, experimental protocols, and interdisciplinary findings advancing ${lowerPhrase}.`,
+      category: 'Life Sciences',
+    };
+  }
+  if (/ai|ml|agent|model|infer|gpu|neural|data|compute/.test(key)) {
+    return {
+      description: `Architecture tradeoffs, evaluation benchmarks, and production engineering insights around ${lowerPhrase}.`,
+      category: 'AI & Compute',
+    };
+  }
+  if (/design|art|shader|audio|music|visual|craft|photo|film/.test(key)) {
+    return {
+      description: `Studio breakdowns, aesthetic studies, and hands-on creative techniques exploring ${lowerPhrase}.`,
+      category: 'Design & Creative Craft',
+    };
+  }
+  if (/hik|trail|outdoor|mount|nature|travel|run|camp/.test(key)) {
+    return {
+      description: `Route conditions, gear notes, and seasonal dispatches from people spending time in ${lowerPhrase}.`,
+      category: 'Outdoors & Exploration',
+    };
+  }
+  if (/coffee|bake|food|ferment|cook|brew|sourdough/.test(key)) {
+    return {
+      description: `Recipes, process variables, and tactile kitchen experiments dedicated to ${lowerPhrase}.`,
+      category: 'Culinary Craft',
+    };
+  }
+
+  const distinctAngles = [
+    {
+      description: `Hands-on case studies, technical tradeoffs, and lived practitioner lessons shaping ${lowerPhrase}.`,
+      category: 'Applied Practice',
+    },
+    {
+      description: `Deep-dive notes, primary references, and candid peer discussions centered on ${lowerPhrase}.`,
+      category: 'Community Research',
+    },
+    {
+      description: `Practical playbooks, tool comparisons, and real-world benchmarks from builders working on ${lowerPhrase}.`,
+      category: 'Builder Craft',
+    },
+    {
+      description: `First-principles essays, working prototypes, and thoughtful exchanges exploring ${lowerPhrase}.`,
+      category: 'Ideas & Systems',
+    },
+  ];
+  return distinctAngles[seed % distinctAngles.length];
+}
+
 const hashString = (input: string): number => {
   let h = 2166136261;
   for (let i = 0; i < input.length; i++) {
@@ -1769,6 +3255,12 @@ export const getHashtagMetadata = (rawTag: string): HashtagMetadata => {
     const brandRelatedTags = (BRAND_RELATED_TAGS[brandKey] || curated?.relatedTags || []).filter(
       (t) => normalizeHashtagKey(t) !== key
     );
+    const seedTagKey =
+      brandRelatedTags.length > 0
+        ? normalizeHashtagKey(brandRelatedTags[0])
+        : normalizeHashtagKey(brand.pillText);
+    const brandRelatedPages = resolveRelatedPagesForTopic(seedTagKey, brandKey);
+
     return {
       tag: cleaned,
       displayTag: `#${cleaned}`,
@@ -1780,7 +3272,7 @@ export const getHashtagMetadata = (rawTag: string): HashtagMetadata => {
       relatedTags: brandRelatedTags,
       isSpecificBrand: true,
       brand,
-      relatedPages: [],
+      relatedPages: brandRelatedPages,
     };
   }
 
@@ -1805,15 +3297,16 @@ export const getHashtagMetadata = (rawTag: string): HashtagMetadata => {
   const inferredRelatedTags = resolveDomainRelatedTags(key).filter(
     (t) => normalizeHashtagKey(t) !== key
   );
+  const synthesized = synthesizeTopicMeta(cleaned, key, seed);
 
   return {
     tag: cleaned,
     displayTag: `#${cleaned}`,
-    description: `Curated discussions, field notes, and perspectives from members exploring #${cleaned} across Cronium.`,
+    description: synthesized.description,
     baseFollowers,
     weeklyPosts,
     activityUnit: 'posts this week',
-    category: 'Cronium Topic',
+    category: synthesized.category,
     relatedTags: inferredRelatedTags,
     isSpecificBrand: false,
     relatedPages: resolveRelatedPagesForTopic(key),

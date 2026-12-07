@@ -401,16 +401,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
     return uniquePeers.map((peer, idx) => {
       const isOnline = peer.status === 'online';
       const statusText = isOnline
-        ? idx % 3 === 0
-          ? 'Verified · Online'
-          : idx % 3 === 1
-          ? 'Online'
-          : 'Active now'
+        ? 'Online'
         : peer.status === 'away'
-        ? idx % 2 === 0
-          ? 'Away'
-          : 'Active 12m ago'
-        : 'Active 25m ago';
+        ? 'Just Away'
+        : 'Offline';
       const mutualCount = 7 + ((hash + idx * 7) % 29);
       return {
         id: peer.id,
