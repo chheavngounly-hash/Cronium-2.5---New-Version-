@@ -154,13 +154,13 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
             {/* Active Plan Limits Summary */}
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
-                <span className="text-[10px] text-slate-400 block font-medium">Servers</span>
+                <span className="text-[10px] text-slate-400 block font-medium">Nests</span>
                 <span className="text-xs font-extrabold text-slate-900 dark:text-white">
                   {unlockedPlan === 'pro'
-                    ? '10 curated servers allowed'
+                    ? '10 curated nests allowed'
                     : unlockedPlan === 'plus'
-                    ? 'With 5 curated servers joining'
-                    : '2 default servers'}
+                    ? 'With 5 curated nests joining'
+                    : '2 default nests'}
                 </span>
               </div>
               <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">

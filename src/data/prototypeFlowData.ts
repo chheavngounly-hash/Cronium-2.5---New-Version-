@@ -169,7 +169,7 @@ export const PROTOTYPE_SCREENS: PrototypeScreenNode[] = [
       'AI-curated server match cards generated after all three prompts are submitted, showing match confidence, topic tags, active member counts, and Join/Open actions.',
     interactionNotes: [
       'Respects user slot quota (2 slots on Free plan, expandable via gamification or upgrade).',
-      'Joining a server adds it immediately to Tab 2 (Servers & DMs).',
+      'Joining a server adds it immediately to Tab 2 (Nests).',
     ],
     acceptanceCriteria: [
       'Never renders duplicate server cards for the same prompt batch.',
@@ -229,7 +229,7 @@ export const PROTOTYPE_SCREENS: PrototypeScreenNode[] = [
   {
     id: 'servers-hub',
     code: 'B-01',
-    title: 'Servers & DMs Hub',
+    title: 'Nests Hub',
     flow: 'servers',
     kind: 'primary-tab',
     componentName: 'ServersScreen.tsx',
@@ -606,7 +606,7 @@ export const PROTOTYPE_SCREENS: PrototypeScreenNode[] = [
     summary:
       'Exact Jennies-sized (432×804) profile modal opened from Feeds, Hashtags, Server Chat, and Members Directory. Features 2/3-height unique cover banner, back-only top-left arrow (no top-right X), Follow/Message CTAs, Briefcase/GraduationCap icons, Jennies-style Key Achievements, and Posts.',
     interactionNotes: [
-      'No top-right close (X) icon anywhere on Feeds or Servers & DMs profiles.',
+      'No top-right close (X) icon anywhere on Feeds or Nests profiles.',
       'Preserves exact avatar, name, role, company, and bio from the Members card clicked.',
     ],
     acceptanceCriteria: [

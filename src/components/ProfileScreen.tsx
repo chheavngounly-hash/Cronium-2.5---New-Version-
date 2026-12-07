@@ -824,13 +824,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       setMetricToast(
         result.syncedToCloud
           ? 'Profile saved & synced across devices!'
-          : 'Profile saved · Tap Claim +1 Slot in Earn Servers!'
+          : 'Profile saved · Tap Claim +1 Slot in Earn Nests!'
       );
       notificationService.playSentChime();
       if (unlockedProfileMission) {
         notificationService.notify(
           'Mission Ready to Claim!',
-          'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Servers!'
+          'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!'
         );
       }
     } else {
@@ -1073,11 +1073,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       !wasProfileMissionReady && gamificationService.isMissionReady('task_profile_complete');
 
     if (unlockedProfileMission) {
-      setMetricToast('Profile mission completed · Tap Claim +1 Slot in Earn Servers!');
+      setMetricToast('Profile mission completed · Tap Claim +1 Slot in Earn Nests!');
       notificationService.playSentChime();
       notificationService.notify(
         'Mission Ready to Claim!',
-        'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Servers!'
+        'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!'
       );
     } else if (!options?.silent) {
       setMetricToast(
@@ -2631,7 +2631,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           Community Mentions
                         </span>
                         <span className="text-[11px] text-slate-400 block">
-                          Replies &amp; highlights in joined servers
+                          Replies &amp; highlights in joined nests
                         </span>
                       </div>
                       <button
@@ -3733,11 +3733,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             });
           }
           if (unlockedProfileMission) {
-            setMetricToast('Profile completed · Tap Claim +1 Slot in Earn Servers!');
+            setMetricToast('Profile completed · Tap Claim +1 Slot in Earn Nests!');
             notificationService.playSentChime();
             notificationService.notify(
               'Mission Ready to Claim!',
-              'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Servers!'
+              'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!'
             );
           } else if (!options?.silent) {
             setMetricToast(

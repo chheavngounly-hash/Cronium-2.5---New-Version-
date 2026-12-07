@@ -253,7 +253,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
                     Top 1% Community Active Status
                   </p>
                   <p className="text-[11px] text-indigo-700 dark:text-indigo-300">
-                    Active contributor across {brandStatus.stats.joinedCommunities} joined servers (+450 XP)
+                    Active contributor across {brandStatus.stats.joinedCommunities} joined nests (+450 XP)
                   </p>
                 </div>
               </div>

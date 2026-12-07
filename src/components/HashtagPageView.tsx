@@ -970,7 +970,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
     const unlockedPost = gamificationService.recordTechnicalPostPublished(trimmed);
     showToast(
       unlockedPost
-        ? `Published to ${pageTitle} · Mission Ready to Claim in Earn Servers!`
+        ? `Published to ${pageTitle} · Mission Ready to Claim in Earn Nests!`
         : `Published to ${pageTitle}`
     );
   };
@@ -1214,7 +1214,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                         key={rel}
                         type="button"
                         onClick={() => handleNavigateToTag(rel)}
-                        className="px-2.5 py-1 rounded-full text-[11.5px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200/70 dark:border-indigo-800/70 transition-colors cursor-pointer active:scale-95"
+                        className="px-2.5 py-1 rounded-full text-[12px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 border border-slate-200/60 dark:border-slate-700 transition-colors cursor-pointer active:scale-95"
                       >
                         #{rel}
                       </button>

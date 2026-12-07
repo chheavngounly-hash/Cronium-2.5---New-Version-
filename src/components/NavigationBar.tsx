@@ -36,7 +36,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           <span className="text-[11px] mt-0.5 whitespace-nowrap">Home</span>
         </button>
 
-        {/* Servers & DMs Tab */}
+        {/* Nests Tab */}
         <button
           onClick={() => handleTab('servers')}
           className={`relative flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
@@ -46,7 +46,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           }`}
         >
           <MessageSquare className={`w-5 h-5 ${activeTab === 'servers' ? 'stroke-[2.5]' : 'stroke-2'}`} />
-          <span className="text-[11px] mt-0.5 whitespace-nowrap">Servers & DMs</span>
+          <span className="text-[11px] mt-0.5 whitespace-nowrap">Nests</span>
         </button>
 
         {/* Seeds Tab */}

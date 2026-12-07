@@ -40,10 +40,10 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
 
         {/* Guidance Title & Body */}
         <div className="space-y-1 pr-1 relative z-10">
-          <h4 className="text-[16px] font-extrabold leading-snug text-[#1E1A4D] dark:text-white">
+          <h4 className="text-[15px] font-extrabold leading-snug text-[#1E1A4D] dark:text-white">
             {step === 1 ? "Tell us what you're into" : 'Not sure where to start?'}
           </h4>
-          <p className="text-[15px] font-medium leading-relaxed text-[#1E1A4D]/90 dark:text-[#EEF2FF]/90">
+          <p className="text-[13.5px] font-medium leading-relaxed text-[#1E1A4D]/90 dark:text-[#EEF2FF]/90">
             {step === 1
               ? 'Type or use the mic to share what you want right now, plus your topics and hobbies.'
               : 'Pick a few tags from Popular right now below, then tap Next to continue.'}

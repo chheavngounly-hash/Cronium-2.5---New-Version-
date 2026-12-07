@@ -741,7 +741,7 @@ export function App() {
             ? `Automatically invited ${invitedMembers.length} matched ${
                 invitedMembers.length === 1 ? 'member' : 'members'
               } with shared interests, hobbies, and goals.`
-            : 'Your new AI server is ready. Start chatting in #general!',
+            : 'Your new AI nest is ready. Start chatting in #general!',
         avatar: newCommunity.avatar,
         type: 'system',
       });
@@ -894,51 +894,19 @@ export function App() {
       };
     }
 
-    // 3. Ensure clean peer-only initial messages exist in INITIAL_MESSAGES_MAP for targetChat.id
-    if (!INITIAL_MESSAGES_MAP[targetChat.id] || INITIAL_MESSAGES_MAP[targetChat.id].length === 0) {
-      const possibleKey = Object.keys(INITIAL_MESSAGES_MAP).find(
-        (k) =>
-          k.toLowerCase().includes(normalizedName.split(' ')[0]) ||
-          (user.id && k.includes(user.id))
-      );
-      if (possibleKey && INITIAL_MESSAGES_MAP[possibleKey] && INITIAL_MESSAGES_MAP[possibleKey].length > 0) {
-        INITIAL_MESSAGES_MAP[targetChat.id] = INITIAL_MESSAGES_MAP[possibleKey];
-        const lastMsg = INITIAL_MESSAGES_MAP[possibleKey][INITIAL_MESSAGES_MAP[possibleKey].length - 1];
-        if (lastMsg) {
-          targetChat.lastMessageTime = lastMsg.timestamp;
-        }
-      } else {
-        const [t1] = getDeterministicChatTimestamps(
-          `${targetChat.id}::${normalizedName}`,
-          1
-        );
-        INITIAL_MESSAGES_MAP[targetChat.id] = [
-          {
-            id: `msg_conv_1_${targetChat.id}`,
-            chatId: targetChat.id,
-            senderId: targetChat.user.id,
-            senderName: targetChat.user.name,
-            senderAvatar: targetChat.user.avatar,
-            text: `Hey Jennies! Great connecting on Cronium. Would love to collaborate and exchange notes soon.`,
-            timestamp: t1.timestamp,
-            createdAt: t1.createdAt,
-            status: 'read',
-            reactions: [{ emoji: '👋', count: 1, users: ['user_jennies'] }],
-          },
-        ];
-        targetChat.lastMessage = `Hey Jennies! Great connecting on Cronium...`;
-        targetChat.lastMessageTime = t1.timestamp;
-      }
-    }
-
-    // 3b. If the user composed a message in the Quick Message modal, append it immediately
+    // 3. Check for existing genuine messages (ignore any legacy auto-seeded fake greeting)
+    const rawCached = syncService.getCachedMessages(targetChat.id) || [];
+    const realCached = rawCached.filter((m) => !m.id.startsWith('msg_conv_1_'));
+    const exactInitial = (INITIAL_MESSAGES_MAP[targetChat.id] || []).filter(
+      (m) => !m.id.startsWith('msg_conv_1_')
+    );
     const trimmedGreeting = initialGreeting?.trim();
+
     if (trimmedGreeting) {
-      const existingCached = syncService.getCachedMessages(targetChat.id);
-      const baseMessages =
-        existingCached && existingCached.length > 0
-          ? existingCached
-          : INITIAL_MESSAGES_MAP[targetChat.id] || [];
+      // User composed a message or picked a Quick Icebreaker — ensure it appears first
+      // whenever starting a fresh conversation (no prior user messages yet).
+      const hasPriorUserConversation = realCached.some((m) => m.senderId === CURRENT_USER.id);
+      const baseMessages = hasPriorUserConversation ? realCached : [];
       const nowTime = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       const outgoingMsg: Message = {
         id: `msg_quick_${Date.now()}`,
@@ -952,7 +920,9 @@ export function App() {
         status: 'sent',
         reactions: [],
       };
-      syncService.saveMessagesToCache(targetChat.id, [...baseMessages, outgoingMsg]);
+      const nextMessages = [...baseMessages, outgoingMsg];
+      INITIAL_MESSAGES_MAP[targetChat.id] = nextMessages;
+      syncService.saveMessagesToCache(targetChat.id, nextMessages);
       const unlockedConnections = gamificationService.recordMemberMessaged(
         user.id || targetChat.id,
         trimmedGreeting
@@ -960,7 +930,7 @@ export function App() {
       if (unlockedConnections) {
         notificationService.notify(
           'Mission Ready to Claim!',
-          'You completed "Build Meaningful Connections". Open Earn Servers to claim +1 slot!'
+          'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!'
         );
       }
       targetChat = {
@@ -968,6 +938,24 @@ export function App() {
         lastMessage: trimmedGreeting,
         lastMessageTime: nowTime,
       };
+    } else if (realCached.length > 0) {
+      INITIAL_MESSAGES_MAP[targetChat.id] = realCached;
+      const lastMsg = realCached[realCached.length - 1];
+      if (lastMsg) {
+        targetChat.lastMessage = lastMsg.text || targetChat.lastMessage;
+        targetChat.lastMessageTime = lastMsg.timestamp;
+      }
+    } else if (exactInitial.length > 0) {
+      INITIAL_MESSAGES_MAP[targetChat.id] = exactInitial;
+      const lastMsg = exactInitial[exactInitial.length - 1];
+      if (lastMsg) {
+        targetChat.lastMessage = lastMsg.text || targetChat.lastMessage;
+        targetChat.lastMessageTime = lastMsg.timestamp;
+      }
+    } else {
+      // Fresh direct chat with no prior conversation: leave empty so user's first message is #1
+      INITIAL_MESSAGES_MAP[targetChat.id] = [];
+      syncService.saveMessagesToCache(targetChat.id, []);
     }
 
     // 4. Update directChats state so this exact individual appears in Direct Messages
@@ -1038,7 +1026,7 @@ export function App() {
       notificationService.notify({
         id: 'unlock_servers_and_dms',
         title: 'New Features Unlocked',
-        body: 'Servers & DMs and Executive Profile are now unlocked!',
+        body: 'Nests and Executive Profile are now unlocked!',
         type: 'system',
       });
     }
@@ -1385,8 +1373,8 @@ export function App() {
                                 serverReturnTabRef.current = 'servers';
                                 setActiveTab(returnTab);
                               }}
-                              onOpenDirectChat={(user) => {
-                                handleStartDirectChatWithUser(user);
+                              onOpenDirectChat={(user, initialGreeting) => {
+                                handleStartDirectChatWithUser(user, initialGreeting);
                               }}
                               onToggleJoin={handleToggleJoin}
                               onUpdateCommunity={handleUpdateCommunity}
@@ -1556,7 +1544,7 @@ export function App() {
                     No notifications yet
                   </h4>
                   <p className="text-[14px] text-slate-500 dark:text-slate-400 mt-1.5 max-w-[300px] leading-relaxed">
-                    You'll see alerts here when you unlock new features, join servers, receive messages, or participate in events.
+                    You'll see alerts here when you unlock new features, join nests, receive messages, or participate in events.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2 justify-center">
                     <span className="text-[12px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
@@ -1586,8 +1574,8 @@ export function App() {
                     }}
                     className={`p-3.5 rounded-2xl border transition-all cursor-pointer relative ${
                       !n.isRead
-                        ? 'bg-indigo-50/50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/60'
-                        : 'bg-slate-50 dark:bg-slate-800/60 border-slate-100 dark:border-slate-800 hover:border-slate-300'
+                        ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0]/80 dark:bg-slate-800 dark:hover:bg-slate-700/90 border-slate-200/80 dark:border-slate-700'
+                        : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-100 dark:border-slate-800 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-start gap-3">

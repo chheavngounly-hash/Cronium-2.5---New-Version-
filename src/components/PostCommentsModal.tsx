@@ -283,7 +283,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                   comment.authorHeadline
                                 )
                               }
-                              className="font-bold text-[14px] text-slate-900 dark:text-white hover:underline cursor-pointer truncate"
+                              className="font-bold text-[13.5px] text-slate-900 dark:text-white hover:underline cursor-pointer truncate"
                             >
                               {comment.authorName}
                             </span>
@@ -294,15 +294,15 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                               </span>
                             )}
                           </div>
-                          <span className="text-[12px] text-slate-400 shrink-0 font-normal">
+                          <span className="text-[11.5px] text-slate-400 shrink-0 font-normal">
                             {comment.timestamp}
                           </span>
                         </div>
-                        <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        <p className="text-[11.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                           {comment.authorHeadline}
                         </p>
                         {/* 1 to 3 sentences long comment text */}
-                        <p className="text-[14px] text-slate-800 dark:text-slate-200 mt-2 leading-relaxed whitespace-pre-line">
+                        <p className="text-[13.5px] text-slate-800 dark:text-slate-200 mt-2 leading-relaxed whitespace-pre-line">
                           {comment.text}
                         </p>
                       </div>
@@ -528,7 +528,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                       {reply.authorHeadline}
                                     </p>
                                     {/* 1 to 3 sentences long reply */}
-                                    <p className="text-[13.5px] text-slate-800 dark:text-slate-200 mt-1.5 leading-relaxed">
+                                    <p className="text-[13px] text-slate-800 dark:text-slate-200 mt-1.5 leading-relaxed">
                                       {reply.replyToAuthorName && (
                                         <button
                                           type="button"

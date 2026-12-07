@@ -294,7 +294,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
             <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 flex-1 flex flex-col justify-between">
               <div className="space-y-1.5">
                 <div className="text-[7.5px] font-semibold text-slate-700 dark:text-slate-200">
-                  Prompt all 3 stages to unlock servers
+                  Prompt all 3 stages to unlock nests
                 </div>
                 <div className="h-14 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1.5 text-[7px] text-slate-400">
                   Refine interests, hobbies, or active goal...
@@ -311,7 +311,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
         return (
           <div className="p-2.5 flex flex-col gap-1.5 h-full bg-[#F7F9FC] dark:bg-slate-950">
             <div className="flex items-center gap-1 text-[8px] font-bold text-slate-800 dark:text-white">
-              <ArrowLeft className="w-2.5 h-2.5" /> AI Matched Servers
+              <ArrowLeft className="w-2.5 h-2.5" /> AI Matched Nests
             </div>
             {[
               { name: 'AI Systems Architects', match: '98%', members: '1.4k' },
@@ -366,7 +366,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
             {['Today · AI Agents & Robotics', 'Yesterday · Venture & Seed', 'Nov 19 · Spatial Compute'].map((entry) => (
               <div key={entry} className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
                 <div className="text-[7.5px] font-bold text-slate-800 dark:text-slate-100">{entry}</div>
-                <div className="text-[6.5px] text-slate-500 mt-0.5">3 stages saved · 4 servers matched</div>
+                <div className="text-[6.5px] text-slate-500 mt-0.5">3 stages saved · 4 nests matched</div>
               </div>
             ))}
           </div>
@@ -375,8 +375,8 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
       case 'servers-hub':
         return (
           <div className="p-2.5 flex flex-col gap-1.5 h-full bg-[#F7F9FC] dark:bg-slate-950">
-            <div className="text-[9px] font-extrabold text-slate-900 dark:text-white">Servers & DMs</div>
-            <div className="text-[6.5px] font-bold uppercase text-slate-400">Joined Servers</div>
+            <div className="text-[9px] font-extrabold text-slate-900 dark:text-white">Nests</div>
+            <div className="text-[6.5px] font-bold uppercase text-slate-400">Joined Nests</div>
             {['AI Systems Core', 'Founder Builders'].map((s, idx) => (
               <div key={s} className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
@@ -832,7 +832,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
                     : 'text-slate-400 dark:text-slate-500 capitalize'
                 }
               >
-                {tab === 'servers' ? 'Servers' : tab}
+                {tab === 'servers' ? 'Nests' : tab}
               </span>
             );
           })}

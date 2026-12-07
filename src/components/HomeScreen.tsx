@@ -1257,7 +1257,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setShowPremiumModal(true);
                 }}
                 className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[13px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                title="Unlock more servers"
+                title="Unlock more nests"
               >
                 <Crown className="w-3.5 h-3.5 shrink-0" />
                 <span>{userPlan === 'plus' ? 'Upgrade Pro' : 'Unlock More'}</span>
@@ -1568,7 +1568,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setShowPremiumModal(true);
                 }}
                 className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[13px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                title="Unlock more servers"
+                title="Unlock more nests"
               >
                 <Crown className="w-3.5 h-3.5 shrink-0" />
                 <span>{userPlan === 'plus' ? 'Upgrade Pro' : 'Unlock More'}</span>
@@ -1869,7 +1869,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 setShowPremiumModal(true);
               }}
               className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[13px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
-              title="Unlock more servers"
+              title="Unlock more nests"
             >
               <Crown className="w-3.5 h-3.5 shrink-0" />
               <span>{userPlan === 'plus' ? 'Upgrade Pro' : 'Unlock More'}</span>
@@ -2048,7 +2048,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   type="button"
                   onClick={() => setShowHistoryModal(true)}
                   className="px-2.5 py-1 rounded-full text-[12px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50/90 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 flex items-center gap-1 transition-colors cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
-                  title="View previous prompts and past matched servers"
+                  title="View previous prompts and past matched nests"
                 >
                   <History className="w-3 h-3 shrink-0" />
                   <span>History</span>
@@ -2485,7 +2485,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-                            Viewing Past Servers From History
+                            Viewing Past Nests From History
                           </span>
                           <span className="text-[11px] font-mono text-slate-400">
                             • {activeHistoryPrompt.timestamp}
@@ -2503,7 +2503,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         setExtraMatchedCount(0);
                       }}
                       className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[12px] font-bold transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
-                      title="Return to latest live recommended servers"
+                      title="Return to latest live recommended nests"
                     >
                       Reset to Latest
                     </button>
@@ -2512,15 +2512,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
                 <div className="flex items-center justify-between gap-2 px-1.5 py-1">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <button
-                      type="button"
-                      onClick={() => setPromptedInterests(null)}
-                      className="p-1 -ml-1 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer shrink-0"
-                      title="Back"
-                      aria-label="Back from matched communities"
-                    >
-                      <ArrowLeft className="w-4.5 h-4.5" />
-                    </button>
                     <Sparkles className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 fill-indigo-600 dark:fill-indigo-400 shrink-0" />
                     <span className="text-[17px] font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white font-display truncate">
                       Matched Communities for you
@@ -2528,7 +2519,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span className="text-[12.5px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums whitespace-nowrap">
-                      {joinedCount}/{maxAllowedSlots} Servers
+                      {joinedCount}/{maxAllowedSlots} Nests
                     </span>
                   </div>
                 </div>
@@ -2543,17 +2534,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <div className="min-w-0">
                         <p className="text-[13px] font-bold text-indigo-950 dark:text-indigo-100">
                           {userPlan === 'pro'
-                            ? `Cronium Pro (${maxAllowedSlots} servers allowed)`
+                            ? `Cronium Pro (${maxAllowedSlots} nests allowed)`
                             : userPlan === 'plus'
-                            ? `Cronium Plus (${maxAllowedSlots} servers allowed)`
-                            : `Free tier (${maxAllowedSlots} servers · ${effectiveBonusSlots}/${MAX_FREE_EARNED_SERVER_SLOTS} earned slots)`}
+                            ? `Cronium Plus (${maxAllowedSlots} nests allowed)`
+                            : `Free tier (${maxAllowedSlots} nests · ${effectiveBonusSlots}/${MAX_FREE_EARNED_SERVER_SLOTS} earned slots)`}
                         </p>
                         <p className="text-[12px] text-indigo-700 dark:text-indigo-300 font-medium truncate">
                           {userPlan === 'free'
-                            ? '2 default servers · Upgrade for 5 or 10 curated servers allowed'
+                            ? '2 default nests · Upgrade for 5 or 10 curated nests allowed'
                             : userPlan === 'plus'
-                            ? 'Upgrade to Cronium Pro for 10 curated servers allowed and AI-driven Job application'
-                            : '10 curated servers allowed on Cronium Pro'}
+                            ? 'Upgrade to Cronium Pro for 10 curated nests allowed and AI-driven Job application'
+                            : '10 curated nests allowed on Cronium Pro'}
                         </p>
                       </div>
                     </div>
@@ -2563,7 +2554,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-bold shrink-0 transition-transform active:scale-95 shadow-xs cursor-pointer flex items-center gap-1.5"
                       >
                         <Zap className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
-                        <span>Earn Servers</span>
+                        <span>Earn Nests</span>
                       </button>
                     )}
                   </div>
@@ -2661,9 +2652,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         type="button"
                         onClick={() => {
                           setPremiumBannerNotice({
-                            title: 'Cronium Plus Limit Reached (10/10 Servers)',
+                            title: 'Cronium Plus Limit Reached (10/10 Nests)',
                             subtitle:
-                              'Unlock Cronium Pro to discover up to 15 matched communities, plus 10 curated server joins and zero ads.',
+                              'Unlock Cronium Pro to discover up to 15 matched communities, plus 10 curated nest joins and zero ads.',
                             highlightPlan: 'pro',
                           });
                           setShowPremiumModal(true);
@@ -2678,9 +2669,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         maxCount={10}
                         onUnlockPro={() => {
                           setPremiumBannerNotice({
-                            title: 'Cronium Plus Limit Reached (10/10 Servers)',
+                            title: 'Cronium Plus Limit Reached (10/10 Nests)',
                             subtitle:
-                              'Unlock Cronium Pro to discover up to 15 matched communities, plus 10 curated server joins and zero ads.',
+                              'Unlock Cronium Pro to discover up to 15 matched communities, plus 10 curated nest joins and zero ads.',
                             highlightPlan: 'pro',
                           });
                           setShowPremiumModal(true);
@@ -2727,7 +2718,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     onClick={onNavigateToServers}
                     className="mt-2 text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
-                    <span>View in Servers & DMs</span>
+                    <span>View in Nests</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 )}

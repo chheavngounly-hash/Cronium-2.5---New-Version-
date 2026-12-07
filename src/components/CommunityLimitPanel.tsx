@@ -47,11 +47,11 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
                 Cronium Plus Limit Reached
               </h4>
               <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums">
-                {shownCount}/{maxCount} Servers
+                {shownCount}/{maxCount} Nests
               </span>
             </div>
             <p className="text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5">
-              Upgrade to <span className="font-bold text-slate-900 dark:text-white">Cronium Pro</span> for 15 server matches per prompt, 10 server joins, and ad-free Seeds.
+              Upgrade to <span className="font-bold text-slate-900 dark:text-white">Cronium Pro</span> for 15 nest matches per prompt, 10 nest joins, and ad-free Seeds.
             </p>
           </div>
         </div>
@@ -149,17 +149,17 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
   const proLimits = [
     {
       label: 'More communities for you',
-      value: `${Math.min(shownCount, 15)} / 15 servers max`,
+      value: `${Math.min(shownCount, 15)} / 15 nests max`,
       status: 'Limit Reached',
       statusColor: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800',
       detail: 'Maximum of 15 matched communities per discovery prompt on Cronium Pro.',
     },
     {
-      label: 'Curated servers joining',
-      value: typeof joinedCount === 'number' ? `${joinedCount} / ${maxJoinedSlots} servers` : '10 servers allowed',
+      label: 'Curated nests joining',
+      value: typeof joinedCount === 'number' ? `${joinedCount} / ${maxJoinedSlots} nests` : '10 nests allowed',
       status: 'Pro Cap',
       statusColor: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800',
-      detail: 'Join up to 10 curated servers concurrently under Cronium Pro.',
+      detail: 'Join up to 10 curated nests concurrently under Cronium Pro.',
     },
     {
       label: 'Daily Seeds time',
@@ -224,14 +224,14 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
                 <span>Matched Communities Cap</span>
               </span>
               <span className="text-[#8200DB] dark:text-[#DAB2FF] tabular-nums">
-                {Math.min(shownCount, 15)} / 15 Servers
+                {Math.min(shownCount, 15)} / 15 Nests
               </span>
             </div>
             <div className="w-full h-2 rounded-full bg-white/90 dark:bg-slate-800 overflow-hidden border border-[#E9D4FF]/60 dark:border-slate-700">
               <div className="h-full w-full rounded-full bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-amber-500" />
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
-              To explore a different set of up to 15 relevant servers, start a fresh prompt or refine your interests.
+              To explore a different set of up to 15 relevant nests, start a fresh prompt or refine your interests.
             </p>
           </div>
 

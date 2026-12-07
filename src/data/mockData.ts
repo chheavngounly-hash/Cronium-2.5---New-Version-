@@ -369,7 +369,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     connectionsPerDay: 20,
     postsPerDay: 20,
     statements: [
-      '2 default servers',
+      '2 default nests',
       'Only 20 minutes Seeds time / day',
       'No more than 20 connections per day',
       'Featured achievements limitations',
@@ -392,7 +392,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     connectionsPerDay: 50,
     postsPerDay: 30,
     statements: [
-      'With 5 curated servers joining',
+      'With 5 curated nests joining',
       'Up to 30 minutes Seeds time / day',
       'Up to 50 connections / day',
       'Recommend with higher-quality networks',
@@ -417,7 +417,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     connectionsPerDay: 'unlimited',
     postsPerDay: 40,
     statements: [
-      '10 curated servers allowed',
+      '10 curated nests allowed',
       'Daily Seeds up to 40 minutes / day',
       'Unlimited connections',
       'AI-powered profile and post editing',

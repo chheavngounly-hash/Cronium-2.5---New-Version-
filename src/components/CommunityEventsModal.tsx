@@ -321,12 +321,12 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
 
               {/* Contextual Heading & Message */}
               <h3 className="text-[20px] font-bold text-[#14112C] dark:text-white tracking-tight leading-snug max-w-[300px]">
-                Join a server to{' '}
+                Join a nest to{' '}
                 <span className="text-[#633BF5] dark:text-indigo-400">unlock events</span>
               </h3>
 
-              <p className="mt-2.5 text-[13px] text-[#5D5876] dark:text-slate-400 leading-relaxed max-w-[330px]">
-                Join or create at least one server to browse upcoming live rooms, speaker sessions, and local member meetups.
+              <p className="mt-2.5 text-[13.5px] text-[#5D5876] dark:text-slate-400 leading-[1.55] max-w-[330px]">
+                Join or create at least one nest to browse upcoming live rooms, speaker sessions, and local member meetups.
               </p>
 
               {/* Subtle Teaser of What Unlocks */}
@@ -354,7 +354,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                     className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:from-[#552EE8] hover:to-[#633BF5] text-white text-[13.5px] font-semibold flex items-center justify-center gap-2 shadow-[0_10px_24px_-8px_rgba(91,53,248,0.58)] active:scale-[0.98] transition-all cursor-pointer"
                   >
                     <span>
-                      {hasPrompted ? 'Explore Matched Communities' : 'Explore or Create Servers'}
+                      {hasPrompted ? 'Explore Matched Communities' : 'Explore or Create Nests'}
                     </span>
                     <ArrowRight className="w-4 h-4 stroke-[2.3]" />
                   </button>
@@ -518,7 +518,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                       : 'bg-white dark:bg-slate-900 text-[#524E6B] dark:text-slate-300 border border-[#E6E3F2] dark:border-slate-700 hover:border-[#DDD0FF]'
                   }`}
                 >
-                  My Servers Only
+                  My Nests Only
                 </button>
               </div>
             </div>

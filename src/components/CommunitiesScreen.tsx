@@ -68,8 +68,8 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
 
   const openUnlockProForLimit = () => {
     setPremiumBannerNotice({
-      title: 'Cronium Plus Limit Reached (10/10 Servers)',
-      subtitle: 'Unlock Cronium Pro to discover up to 15 matched communities, plus 10 curated server joins and zero ads.',
+      title: 'Cronium Plus Limit Reached (10/10 Nests)',
+      subtitle: 'Unlock Cronium Pro to discover up to 15 matched communities, plus 10 curated nest joins and zero ads.',
       highlightPlan: 'pro',
     });
     setShowPremiumModal(true);

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import {
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   MapPin,
   MessageCircle,
   Search,
@@ -21,6 +23,9 @@ import {
   ArrowLeft,
   ArrowRight,
   GitBranch,
+  Image as ImageIcon,
+  Play,
+  Pause,
 } from 'lucide-react';
 import { Community, CommunityChannel, Message, ServerMember, User, UserPlan } from '../types';
 import { ChatView } from './ChatView';
@@ -30,6 +35,7 @@ import { getServerMembers, getChannelInitialMessages } from '../utils/serverDoma
 import { MEMBER_PROFILES, MemberProfileDetail } from '../data/mockMemberProfiles';
 import { resolveGenderMatchedAvatar } from '../data/mockData';
 import { notificationService } from '../services/notifications';
+import { syncService } from '../services/sync';
 import { getProfileBadgeStyle } from '../utils/profileBadge';
 import { gamificationService } from '../utils/gamificationService';
 
@@ -81,6 +87,452 @@ export function resetSessionServerChannelUsage() {
   Object.keys(sessionLastSelectedChannelByServer).forEach((k) => {
     delete sessionLastSelectedChannelByServer[k];
   });
+}
+
+interface NestMediaItem {
+  id: string;
+  type: 'image' | 'video';
+  url: string;
+  duration?: string;
+  caption: string;
+  senderName: string;
+  senderAvatar: string;
+  senderRole?: string;
+  channelName: string;
+  timestamp: string;
+  isRealVideoUrl?: boolean;
+}
+
+interface MediaSeedTemplate {
+  type: 'image' | 'video';
+  url: string;
+  duration?: string;
+  caption: string;
+}
+
+const NEST_MEDIA_BUCKETS: Record<string, MediaSeedTemplate[]> = {
+  tech: [
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+      caption: 'Refactored the core inference pipeline — latency dropped 38% across the test suite.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+      duration: '1:04',
+      caption: 'Quick hardware walk-through of our prototype board running live benchmarks.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',
+      caption: 'Testing autonomous kinematics on the bench rig before Friday’s demo.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+      caption: 'Cluster rack telemetry after spinning up distributed nodes.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
+      duration: '1:22',
+      caption: 'Live coding clip: debugging streaming sockets with zero dropped frames.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80',
+      caption: 'Zero-trust verification flow snapshot from our security audit.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80',
+      caption: 'Mapped out the telemetry mesh architecture for this sprint.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',
+      duration: '0:46',
+      caption: 'Desktop demo of the local agent orchestrator handling parallel tasks.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+      caption: 'Weekend hackathon review with the core contributors.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+      caption: 'Global edge latency map after enabling multi-region routing.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80',
+      duration: '0:34',
+      caption: 'Short screen-capture of the realtime profiler view.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
+      caption: 'Late-night build session before shipping v2.4.',
+    },
+  ],
+  creative: [
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
+      caption: 'New prime lens setup for tonight’s lighting study.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
+      duration: '0:42',
+      caption: 'Color grading pass from this morning’s ridge shoot.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=900&q=80',
+      caption: 'Clean studio desk layout for procedural 3D & shader work.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80',
+      duration: '0:54',
+      caption: 'Timeline breakdown of the kinetic motion loop.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
+      caption: 'Tracking warm analog vocals in the booth.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=80',
+      caption: 'Architectural perspective shot from golden hour.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+      duration: '0:51',
+      caption: 'Aerial B-roll clip captured at sunrise.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=900&q=80',
+      caption: 'Long-exposure night sky composite — 24 stacked frames.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80',
+      caption: 'Custom macro keypad & tactile setup for editing shortcuts.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
+      duration: '0:58',
+      caption: 'Live stem mixdown preview — feedback welcome!',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+      caption: 'Morning sketch session fuel before critique.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
+      caption: 'Portfolio review meetup with the local makers.',
+    },
+  ],
+  outdoors: [
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+      caption: 'Made the north ridge summit just as the clouds broke.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+      duration: '0:51',
+      caption: 'Quick valley flyover from our weekend group trek.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80',
+      caption: 'Early morning mist on the cedar trail loop.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80',
+      caption: 'Alpine pass conditions — crisp air and clear visibility.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
+      duration: '0:42',
+      caption: '360° viewpoint clip from mile 8.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+      caption: 'Post-hike coastal cooldown with the group.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80',
+      caption: 'High camp view right before sunset.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
+      duration: '1:15',
+      caption: 'Packing checklist & lightweight gear walkthrough.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=900&q=80',
+      caption: 'Stargazing from basecamp at 2,400m.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=900&q=80',
+      caption: 'Trailhead sunrise before the rain rolled in.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+      caption: 'Trailhead coffee stop with Saturday crew.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+      caption: 'Route planning session for next month’s trip.',
+    },
+  ],
+  founders: [
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80',
+      caption: 'Founder roundtable dissecting early enterprise distribution.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+      duration: '0:56',
+      caption: '60-second demo day pitch rehearsal — would love candid feedback.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=900&q=80',
+      caption: 'Whiteboarding Q3 milestones with our product squad.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',
+      caption: 'Launch day war room — first 1,000 signups crossed!',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',
+      duration: '0:39',
+      caption: 'Walkthrough of our new onboarding funnel before shipping.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+      caption: 'Customer discovery synthesis after 25 user interviews.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
+      caption: 'Community mixer & lightning talks from last Thursday.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
+      duration: '1:08',
+      caption: 'Product teardown clip comparing activation flows.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
+      caption: 'Co-working sprint at the downtown studio.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=80',
+      caption: 'View from our investor office hours.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+      caption: 'Morning coffee sync with two co-founders from this nest.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=900&q=80',
+      caption: 'Shipping the v1.2 changelog from home base.',
+    },
+  ],
+  science: [
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=900&q=80',
+      caption: 'Fresh assay results from today’s lab run.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=900&q=80',
+      duration: '1:12',
+      caption: 'Time-lapse of the imaging bench calibration.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
+      caption: 'Field sensor array testing clean-energy output curves.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=900&q=80',
+      caption: '3D neural structure visualization from this week’s paper club.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+      duration: '0:49',
+      caption: 'Hardware telemetry capture on the custom FPGA rig.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=900&q=80',
+      caption: 'Optical bench setup before running the diffraction test.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+      caption: 'Satellite telemetry dataset overlay for our reading group.',
+    },
+    {
+      type: 'video',
+      url: 'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&w=900&q=80',
+      duration: '0:44',
+      caption: 'Autonomous flight test clip over the open range.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1591453089816-0fbb971b454c?auto=format&fit=crop&w=900&q=80',
+      caption: 'Microcontroller sensor board revision B.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1509391111737-9b07f052f6b6?auto=format&fit=crop&w=900&q=80',
+      caption: 'Grid storage thermal test results.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=900&q=80',
+      caption: 'Deep-sky observation capture from the observatory trip.',
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+      caption: 'Symposium poster session with members from this nest.',
+    },
+  ],
+};
+
+function selectNestMediaBucket(community: Community): MediaSeedTemplate[] {
+  const haystack = `${community.name} ${community.category || ''} ${(community.tags || []).join(' ')} ${community.description || ''}`.toLowerCase();
+  if (/music|audio|film|photo|design|3d|art|blender|creative|studio|cinema|fashion|draw|illustrat/.test(haystack)) {
+    return NEST_MEDIA_BUCKETS.creative;
+  }
+  if (/hik|trail|travel|outdoor|climb|surf|camp|nature|run|sport|fitness|mountain|photo/.test(haystack)) {
+    return NEST_MEDIA_BUCKETS.outdoors;
+  }
+  if (/startup|founder|venture|business|product|saas|marketing|finance|invest|career/.test(haystack)) {
+    return NEST_MEDIA_BUCKETS.founders;
+  }
+  if (/physics|bio|chem|neuro|climate|energy|space|astron|science|research|quantum|academic/.test(haystack)) {
+    return NEST_MEDIA_BUCKETS.science;
+  }
+  return NEST_MEDIA_BUCKETS.tech;
+}
+
+const NEST_MEDIA_TIMESTAMPS = [
+  '12m ago',
+  '45m ago',
+  '2h ago',
+  '5h ago',
+  'Yesterday',
+  'Yesterday',
+  '2d ago',
+  '3d ago',
+  '4d ago',
+  '5d ago',
+  '1w ago',
+  '1w ago',
+];
+
+const EXTRA_HOBBIES_AND_INTERESTS = [
+  'Photography',
+  'Hiking',
+  'Bouldering',
+  'Coffee',
+  'Reading',
+  'Chess',
+  'Cycling',
+  'Cooking',
+  'Stargazing',
+  'Vinyl Collecting',
+  'Running',
+  'Board Games',
+  'Sketching',
+  'Podcasting',
+  '3D Printing',
+  'Travel',
+  'Film',
+  'Music',
+  'Gardening',
+  'Surfing',
+  'Woodworking',
+  'Camping',
+  'Baking',
+  'Tennis',
+];
+
+function getMemberInterestsList(member: ServerMember): string[] {
+  const key = `${member.id}::${member.name}`;
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const hash = Math.abs(h);
+  // Vary overflow count between +1 and +4 (3 visible + 1..4 hidden => 4..7 total)
+  const extraCount = 1 + (hash % 4);
+  const targetTotal = 3 + extraCount;
+
+  const unique: string[] = [];
+  const seen = new Set<string>();
+  const addItem = (label: string) => {
+    const trimmed = label.trim();
+    if (!trimmed) return;
+    const lower = trimmed.toLowerCase();
+    if (seen.has(lower)) return;
+    seen.add(lower);
+    unique.push(trimmed);
+  };
+
+  (member.skills || []).forEach(addItem);
+
+  let offset = 0;
+  while (unique.length < targetTotal && offset < EXTRA_HOBBIES_AND_INTERESTS.length) {
+    const candidate =
+      EXTRA_HOBBIES_AND_INTERESTS[(hash + offset * 5) % EXTRA_HOBBIES_AND_INTERESTS.length];
+    addItem(candidate);
+    offset++;
+  }
+
+  return unique.slice(0, targetTotal);
 }
 
 export const ServerView: React.FC<ServerViewProps> = ({
@@ -168,6 +620,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const [continuousAutoInvite, setContinuousAutoInvite] = useState<boolean>(
     community.continuousAutoInvite ?? true
   );
+  const [visibleMediaCount, setVisibleMediaCount] = useState<number>(6);
+  const [activeNestMediaIndex, setActiveNestMediaIndex] = useState<number | null>(null);
+  const [isPreviewVideoPlaying, setIsPreviewVideoPlaying] = useState<boolean>(true);
 
   useEffect(() => {
     setContinuousAutoInvite(community.continuousAutoInvite ?? true);
@@ -181,6 +636,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
     setPendingInviteMembers([]);
     setRecentlyInvitedNames([]);
     setActiveServerSettingsSection(null);
+    setVisibleMediaCount(6);
+    setActiveNestMediaIndex(null);
   }, [community.id, community.name, community.description]);
 
   const handleToggleContinuousAutoInvite = () => {
@@ -278,6 +735,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
 
   const [memberSearchQuery, setMemberSearchQuery] = useState('');
   const [memberFilter, setMemberFilter] = useState<MemberFilter>('all');
+  const [expandedMemberSkillIds, setExpandedMemberSkillIds] = useState<Record<string, boolean>>({});
   const [selectedMemberForProfile, setSelectedMemberForProfile] = useState<ServerMember | null>(null);
   const [quickMessageMember, setQuickMessageMember] = useState<ServerMember | null>(null);
   const [quickMessageText, setQuickMessageText] = useState('');
@@ -306,12 +764,95 @@ export const ServerView: React.FC<ServerViewProps> = ({
     [serverMembers]
   );
 
+  const nestMediaItems: NestMediaItem[] = useMemo(() => {
+    const items: NestMediaItem[] = [];
+    const seenUrls = new Set<string>();
+    const videoRegex = /\.(mp4|webm|mov|m4v)(\?|$)|^data:video\//i;
+
+    // 1. Live image/video attachments shared in any channel of this nest appear first
+    allChannels.forEach((ch) => {
+      const cached = syncService.getCachedMessages(ch.id) || [];
+      const seeded = getChannelInitialMessages(community, ch, serverMembers);
+      const combined = [...cached, ...seeded];
+      combined.forEach((msg) => {
+        if (msg.isDeleted || !msg.attachment?.url) return;
+        const url = msg.attachment.url;
+        const isVideo = Boolean(
+          videoRegex.test(url) ||
+            videoRegex.test(msg.attachment.name || '') ||
+            (msg.attachment.fileExtension && /^(mp4|webm|mov|m4v)$/i.test(msg.attachment.fileExtension))
+        );
+        const isImage = msg.attachment.type === 'image';
+        if (!isImage && !isVideo) return;
+        if (seenUrls.has(url)) return;
+        seenUrls.add(url);
+        const memberMatch = serverMembers.find(
+          (m) => m.id === msg.senderId || m.name === msg.senderName
+        );
+        items.push({
+          id: `live_media_${msg.id}`,
+          type: isVideo ? 'video' : 'image',
+          url,
+          duration: isVideo ? '0:30' : undefined,
+          caption: msg.text?.trim() || msg.attachment.name || `Shared in #${ch.name}`,
+          senderName: msg.senderName,
+          senderAvatar: msg.senderAvatar || memberMatch?.avatar || community.avatar,
+          senderRole: memberMatch?.role,
+          channelName: ch.name,
+          timestamp: msg.timestamp || 'Just now',
+          isRealVideoUrl: isVideo,
+        });
+      });
+    });
+
+    // 2. Domain-matched member-shared images & videos attributed to members of this nest
+    const bucket = selectNestMediaBucket(community);
+    let seedHash = 0;
+    for (let i = 0; i < community.id.length; i++) {
+      seedHash = (seedHash * 31 + community.id.charCodeAt(i)) >>> 0;
+    }
+    const textChannels = allChannels.filter((c) => c.type !== 'voice');
+    const channelPool = textChannels.length > 0 ? textChannels : allChannels;
+
+    bucket.forEach((tmpl, idx) => {
+      const rotatedIdx = (idx + (seedHash % bucket.length)) % bucket.length;
+      const entry = bucket[rotatedIdx];
+      if (seenUrls.has(entry.url)) return;
+      seenUrls.add(entry.url);
+      const member =
+        serverMembers.length > 0
+          ? serverMembers[(idx * 3 + seedHash) % serverMembers.length]
+          : undefined;
+      const ch =
+        channelPool.length > 0
+          ? channelPool[(idx + seedHash) % channelPool.length]
+          : { name: 'general' };
+      items.push({
+        id: `curated_media_${community.id}_${idx}`,
+        type: entry.type,
+        url: entry.url,
+        duration: entry.duration,
+        caption: entry.caption,
+        senderName: member?.name || 'Community Member',
+        senderAvatar: member?.avatar || community.avatar,
+        senderRole: member?.role,
+        channelName: ch.name,
+        timestamp: NEST_MEDIA_TIMESTAMPS[idx % NEST_MEDIA_TIMESTAMPS.length],
+        isRealVideoUrl: false,
+      });
+    });
+
+    return items;
+  }, [community, allChannels, serverMembers, showServerInfoModal, usageRevision]);
+
   const openServerInfoModal = () => {
     setEditServerName(community.name);
     setEditServerDescription(community.description || '');
     setCopiedServerLink(false);
     setServerInviteQuery('');
     setPendingInviteMembers([]);
+    setVisibleMediaCount(6);
+    setActiveNestMediaIndex(null);
     setShowServerInfoModal(true);
   };
 
@@ -329,7 +870,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
       setCopiedServerLink(true);
       notificationService.notify({
         id: `server_link_copied_${community.id}_${Date.now()}`,
-        title: 'Server Link Copied',
+        title: 'Nest Link Copied',
         body: `Invite link for ${community.name} copied to clipboard.`,
         avatar: community.avatar,
         type: 'system',
@@ -554,7 +1095,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
       });
       notificationService.notify({
         id: `server_info_saved_${community.id}_${Date.now()}`,
-        title: 'Server Updated',
+        title: 'Nest Updated',
         body: `Saved changes for ${trimmedName}.`,
         avatar: community.avatar,
         type: 'system',
@@ -657,7 +1198,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
         clonedChannels.length === 1 ? 'section' : 'sections'
       } and ${chosenMembers.length} ${
         chosenMembers.length === 1 ? 'member' : 'members'
-      } into a new server.`,
+      } into a new nest.`,
       avatar: clonedCommunity.avatar,
       type: 'system',
     });
@@ -718,16 +1259,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
     if (!quickMessageMember) return;
     const trimmed = quickMessageText.trim();
     if (!trimmed) return;
-    const unlockedConnections = gamificationService.recordMemberMessaged(
-      quickMessageMember.id,
-      trimmed
-    );
-    if (unlockedConnections) {
-      notificationService.notify(
-        'Mission Ready to Claim!',
-        'You completed "Build Meaningful Connections". Open Earn Servers to claim +1 slot!'
-      );
-    }
     handleStartChatWithMember(quickMessageMember, trimmed);
   };
 
@@ -744,7 +1275,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
           <button
             onClick={onBack}
             className="p-1.5 -ml-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors shrink-0 cursor-pointer"
-            title="Back to servers list"
+            title="Back to nests list"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -753,7 +1284,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             type="button"
             onClick={openServerInfoModal}
             className="rounded-full shrink-0 cursor-pointer transition-all hover:ring-2 hover:ring-[#633BF5]/55 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/60 active:scale-95"
-            title="View & edit server name and about"
+            title="View & edit nest name and about"
             aria-label={`Edit ${community.name} name and about`}
           >
             <ServerAvatar
@@ -767,11 +1298,11 @@ export const ServerView: React.FC<ServerViewProps> = ({
           <div className="text-left min-w-0">
             <h2
               title={community.name}
-              className="text-[16px] font-bold text-slate-900 dark:text-white truncate max-w-[175px] font-display leading-tight"
+              className="text-[15.5px] font-bold text-slate-900 dark:text-white truncate max-w-[175px] font-display leading-tight"
             >
               {community.name}
             </h2>
-            <p className="text-[12px] font-medium text-slate-600 dark:text-slate-300 truncate leading-tight mt-0.5 flex items-center gap-1.5">
+            <p className="text-[11.5px] font-medium text-slate-600 dark:text-slate-300 truncate leading-tight mt-0.5 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
               <span>
                 {community.activeMembers}{' '}
@@ -787,7 +1318,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('chat')}
-              className={`h-full px-3.5 text-[13.5px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
+              className={`h-full px-3.5 text-[13px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
                 activeTab === 'chat'
                   ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-indigo-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -798,7 +1329,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('members')}
-              className={`h-full px-3.5 text-[13.5px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
+              className={`h-full px-3.5 text-[13px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
                 activeTab === 'members'
                   ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-indigo-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -817,8 +1348,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 setShowServerMenu((prev) => !prev);
               }}
               className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer select-none"
-              title="Server options"
-              aria-label="Server options"
+              title="Nest options"
+              aria-label="Nest options"
             >
               <MoreVertical className="w-4 h-4" />
             </button>
@@ -842,7 +1373,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2.5 cursor-pointer transition-colors"
                   >
                     <Settings className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
-                    <span>Server Settings</span>
+                    <span>Nest Settings</span>
                   </button>
                   <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
                   {community.joined ? (
@@ -863,7 +1394,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
                     >
                       <Trash2 className="w-4 h-4 text-rose-500" />
-                      <span>Leave Server</span>
+                      <span>Leave Nest</span>
                     </button>
                   ) : (
                     <button
@@ -875,7 +1406,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
                     >
                       <UserPlus className="w-4 h-4 text-indigo-500" />
-                      <span>Join Server</span>
+                      <span>Join Nest</span>
                     </button>
                   )}
                 </div>
@@ -904,7 +1435,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   setSelectedChannel(channel);
                   setActiveTab('chat');
                 }}
-                className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer flex items-center gap-1.5 ${
                   isSelected
                     ? 'bg-[#633BF5] text-white border-[#633BF5] shadow-xs'
                     : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700'
@@ -952,7 +1483,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 value={memberSearchQuery}
                 onChange={(e) => setMemberSearchQuery(e.target.value)}
                 placeholder="Search by name, role, company, or skill..."
-                className="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
+                className="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
               />
               {memberSearchQuery && (
                 <button
@@ -982,7 +1513,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     key={chip.id}
                     type="button"
                     onClick={() => setMemberFilter(chip.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer active:scale-95 ${
+                    className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer active:scale-95 ${
                       isActive
                         ? 'bg-[#633BF5] text-white border-[#633BF5] shadow-xs'
                         : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
@@ -1018,8 +1549,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
               <div className="space-y-3 pb-2">
                 {filteredMembers.map((member) => {
                   const isRequested = connectedUserIds.includes(member.id);
-                  const visibleSkills = member.skills.slice(0, 3);
-                  const remainingSkills = Math.max(0, member.skills.length - 3);
+                  const allMemberInterests = getMemberInterestsList(member);
+                  const isSkillsExpanded = Boolean(expandedMemberSkillIds[member.id]);
+                  const displayedInterests = isSkillsExpanded
+                    ? allMemberInterests
+                    : allMemberInterests.slice(0, 3);
+                  const remainingSkills = Math.max(0, allMemberInterests.length - 3);
                   const sharedCount = member.sharedInterestsCount ?? 3;
 
                   return (
@@ -1057,7 +1592,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         {/* Name, Verified Badge, Role • Company, Location • Shared Interests */}
                         <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
                           <div className="flex items-center gap-1.5">
-                            <h4 className="text-[15.5px] font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            <h4 className="text-[15px] font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                               {member.name}
                             </h4>
                             {member.verified !== false && (() => {
@@ -1073,7 +1608,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             })()}
                           </div>
 
-                          <p className="text-[13px] text-slate-600 dark:text-slate-300 truncate">
+                          <p className="text-[12.5px] text-slate-600 dark:text-slate-300 truncate">
                             <span>{member.role}</span>
                             <span className="text-slate-300 dark:text-slate-600 mx-1">•</span>
                             <span className="font-bold text-slate-900 dark:text-white">
@@ -1081,7 +1616,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             </span>
                           </p>
 
-                          <div className="flex items-center gap-1.5 text-[12px] flex-wrap pt-0.5">
+                          <div className="flex items-center gap-1.5 text-[11.5px] flex-wrap pt-0.5">
                             <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 truncate">
                               <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
                               <span className="truncate">{member.location}</span>
@@ -1096,24 +1631,39 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       </div>
 
                       {/* Clean Bio / Headline Summary */}
-                      <p className="mt-3 text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                      <p className="mt-3 text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
                         {member.headline}
                       </p>
 
-                      {/* Skills Tag Pills + Overflow Counter */}
+                      {/* Interests & Hobbies Tag Pills + Interactive Overflow Counter */}
                       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                        {visibleSkills.map((skill, sIdx) => (
+                        {displayedInterests.map((skill, sIdx) => (
                           <span
-                            key={sIdx}
-                            className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[12px] font-medium"
+                            key={`${member.id}_skill_${sIdx}`}
+                            className="px-2.5 py-1 rounded-lg bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[11.5px] font-medium"
                           >
                             {skill}
                           </span>
                         ))}
                         {remainingSkills > 0 && (
-                          <span className="px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300 text-[12px] font-bold">
-                            +{remainingSkills}
-                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedMemberSkillIds((prev) => ({
+                                ...prev,
+                                [member.id]: !prev[member.id],
+                              }))
+                            }
+                            aria-expanded={isSkillsExpanded}
+                            aria-label={
+                              isSkillsExpanded
+                                ? `Show fewer interests for ${member.name}`
+                                : `Show ${remainingSkills} more interests and hobbies for ${member.name}`
+                            }
+                            className="px-2 py-1 rounded-lg bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[11.5px] font-semibold transition-colors cursor-pointer active:scale-95"
+                          >
+                            {isSkillsExpanded ? 'Show less' : `+${remainingSkills}`}
+                          </button>
                         )}
                       </div>
 
@@ -1125,16 +1675,16 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onToggleConnect?.(member)}
-                          className={`py-2.5 px-3 rounded-full text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
+                          className={`py-2.5 px-3 rounded-full text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
                             isRequested
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/90 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
+                              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200'
                               : 'bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
                           }`}
                           title={isRequested ? `Following ${member.name}` : `Follow ${member.name}`}
                         >
                           {isRequested ? (
                             <>
-                              <Check className="w-3.5 h-3.5 stroke-[2.5] text-emerald-600 dark:text-emerald-400" />
+                              <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#334155] dark:text-slate-200" />
                               <span>Following</span>
                             </>
                           ) : (
@@ -1148,7 +1698,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleOpenQuickMessage(member)}
-                          className="py-2.5 px-3 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:brightness-105 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all active:scale-[0.98] cursor-pointer"
+                          className="py-2.5 px-3 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:brightness-105 text-white text-[12.5px] font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all active:scale-[0.98] cursor-pointer"
                           title={`Send direct message to ${member.name}`}
                         >
                           <MessageCircle className="w-3.5 h-3.5" />
@@ -1264,7 +1814,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Server Profile"
+          aria-label="Nest Profile"
           className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={() => setShowServerInfoModal(false)}
         >
@@ -1283,10 +1833,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     className="!w-12 !h-12 shrink-0 shadow-2xs"
                   />
                   <div className="min-w-0">
-                    <h2 className="text-[20px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                    <h2 className="text-[18.5px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
                       {community.name}
                     </h2>
-                    <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       {community.activeMembers} online · {serverMembers.length + 1} members
                     </p>
                   </div>
@@ -1295,7 +1845,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   type="button"
                   onClick={() => setShowServerInfoModal(false)}
                   className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                  aria-label="Close Server Info"
+                  aria-label="Close Nest Info"
                 >
                   <X className="w-4.5 h-4.5" />
                 </button>
@@ -1308,9 +1858,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
               <div className="space-y-2">
                 <label
                   htmlFor="edit-server-name"
-                  className="block text-[15.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
+                  className="block text-[14px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
                 >
-                  Server Name
+                  Nest Name
                 </label>
                 <input
                   id="edit-server-name"
@@ -1318,8 +1868,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   value={editServerName}
                   onChange={(e) => setEditServerName(e.target.value)}
                   maxLength={60}
-                  placeholder="Enter server name..."
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  placeholder="Enter nest name..."
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
@@ -1328,11 +1878,11 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 <div className="flex items-center justify-between gap-2 px-0.5">
                   <label
                     htmlFor="edit-server-description"
-                    className="block text-[15.5px] font-semibold text-slate-800 dark:text-slate-200"
+                    className="block text-[14px] font-semibold text-slate-800 dark:text-slate-200"
                   >
                     About
                   </label>
-                  <span className="text-[13.5px] text-slate-400 dark:text-slate-500 tabular-nums">
+                  <span className="text-[12.5px] text-slate-400 dark:text-slate-500 tabular-nums">
                     {editServerDescription.length}/240
                   </span>
                 </div>
@@ -1342,10 +1892,101 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   onChange={(e) => setEditServerDescription(e.target.value)}
                   maxLength={240}
                   rows={3}
-                  placeholder="Add details about this server's focus, goals, or community guidelines..."
-                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                  placeholder="Add details about this nest's focus, goals, or community guidelines..."
+                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                 />
               </div>
+
+              {/* Member Images & Videos (2 rows initially, See more to reveal additional items) */}
+              {nestMediaItems.length > 0 && (
+                <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                  <div className="flex items-center justify-between gap-2 px-0.5">
+                    <div className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-800 dark:text-slate-200">
+                      <ImageIcon className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
+                      <span>Media</span>
+                    </div>
+                    <span className="text-[12.5px] text-slate-400 dark:text-slate-500 tabular-nums">
+                      {nestMediaItems.length} items
+                    </span>
+                  </div>
+
+                  {/* Two rows of images and videos only (3 columns × 2 rows initially) */}
+                  <div className="grid grid-cols-3 gap-2">
+                    {nestMediaItems.slice(0, visibleMediaCount).map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveNestMediaIndex(idx);
+                          setIsPreviewVideoPlaying(true);
+                        }}
+                        className="relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#633BF5]/60 active:scale-[0.98] transition-transform"
+                        aria-label={`View ${item.type} shared by ${item.senderName}`}
+                      >
+                        {item.type === 'video' && item.isRealVideoUrl ? (
+                          <video
+                            src={item.url}
+                            muted
+                            playsInline
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                          />
+                        ) : (
+                          <img
+                            src={item.url}
+                            alt={item.caption}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                          />
+                        )}
+
+                        {item.type === 'video' && (
+                          <>
+                            <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/10 transition-colors flex items-center justify-center">
+                              <span className="w-8 h-8 rounded-full bg-slate-950/60 backdrop-blur-[2px] border border-white/25 text-white flex items-center justify-center shadow-sm">
+                                <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
+                              </span>
+                            </div>
+                            {item.duration && (
+                              <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/75 text-white text-[10.5px] font-semibold leading-none tabular-nums">
+                                {item.duration}
+                              </span>
+                            )}
+                          </>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+
+                  {nestMediaItems.length > 6 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (visibleMediaCount < nestMediaItems.length) {
+                          setVisibleMediaCount((prev) =>
+                            Math.min(nestMediaItems.length, prev + 6)
+                          );
+                        } else {
+                          setVisibleMediaCount(6);
+                        }
+                      }}
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#F5F2FF] dark:bg-slate-800/70 dark:hover:bg-violet-950/50 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-[#633BF5] dark:text-violet-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                    >
+                      {visibleMediaCount < nestMediaItems.length ? (
+                        <>
+                          <span>See more</span>
+                          <ChevronDown className="w-4 h-4" />
+                        </>
+                      ) : (
+                        <>
+                          <span>Show less</span>
+                          <ChevronUp className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Copy Link (located directly above Invite People) */}
               <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
@@ -1389,7 +2030,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     <span>Invite People</span>
                   </div>
                   <p className="text-[13.5px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    Add anyone to this server, even outside shared interests.
+                    Add anyone to this nest, even outside shared interests.
                   </p>
                 </div>
 
@@ -1585,7 +2226,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Server Settings"
+          aria-label="Nest Settings"
           className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={closeGroupSettings}
         >
@@ -1606,10 +2247,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       <Settings className="w-4.5 h-4.5" />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="text-[20px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
-                        Server Settings
+                      <h2 className="text-[18.5px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                        Nest Settings
                       </h2>
-                      <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                         {community.name}
                       </p>
                     </div>
@@ -1620,16 +2261,16 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       type="button"
                       onClick={() => setActiveServerSettingsSection(null)}
                       className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-95 shrink-0"
-                      title="Back to Server Settings"
-                      aria-label="Back to Server Settings"
+                      title="Back to Nest Settings"
+                      aria-label="Back to Nest Settings"
                     >
                       <ArrowLeft className="w-4.5 h-4.5" />
                     </button>
                     <div className="min-w-0">
-                      <h2 className="text-[18px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
-                        Create Sub-Server
+                      <h2 className="text-[17.5px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                        Create Sub-Nest
                       </h2>
-                      <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                         From {community.name}
                       </p>
                     </div>
@@ -1639,7 +2280,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   type="button"
                   onClick={closeGroupSettings}
                   className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                  aria-label="Close Server Settings"
+                  aria-label="Close Nest Settings"
                 >
                   <X className="w-4.5 h-4.5" />
                 </button>
@@ -1661,11 +2302,11 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         <GitBranch className="w-[18px] h-[18px] stroke-[2]" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
-                          Create Sub-Server
+                        <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
+                          Create Sub-Nest
                         </span>
-                        <span className="text-[13px] text-slate-500 dark:text-slate-400 block mt-0.5 leading-snug">
-                          Spin off a focused group or project from this server
+                        <span className="text-[12.5px] text-slate-500 dark:text-slate-400 block mt-0.5 leading-snug">
+                          Spin off a focused group or project from this nest
                         </span>
                       </div>
                     </div>
@@ -1683,12 +2324,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         )}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug">
+                        <div className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug">
                           Continuously invite new peers
                         </div>
-                        <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                        <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                           {continuousAutoInvite
-                            ? 'Auto-invite newly matched peers while this server stays open to the public.'
+                            ? 'Auto-invite newly matched peers while this nest stays open to the public.'
                             : 'Paused. Only existing members or direct invites can join.'}
                         </p>
                       </div>
@@ -1720,7 +2361,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       htmlFor="clone-server-name"
                       className="block text-[15.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
                     >
-                      New Server Name
+                      New Nest Name
                     </label>
                     <input
                       id="clone-server-name"
@@ -1728,7 +2369,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       value={cloneServerName}
                       onChange={(e) => setCloneServerName(e.target.value)}
                       maxLength={60}
-                      placeholder="Enter a name for the cloned server..."
+                      placeholder="Enter a name for the cloned nest..."
                       className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                     />
                   </div>
@@ -1748,7 +2389,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       onChange={(e) => setCloneServerDescription(e.target.value)}
                       maxLength={240}
                       rows={3}
-                      placeholder="Optional details about the new server..."
+                      placeholder="Optional details about the new nest..."
                       className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[15.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                     />
                   </div>
@@ -1957,13 +2598,13 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] disabled:opacity-50 disabled:cursor-not-allowed text-white text-[15.5px] font-bold shadow-sm transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
                   >
                     <GitBranch className="w-4.5 h-4.5" />
-                    <span>Create Sub-Server</span>
+                    <span>Create Sub-Nest</span>
                   </button>
                   {!canCloneServer && (
                     <p className="text-[13px] text-center text-slate-500 dark:text-slate-400">
                       {isDuplicateCloneName
-                        ? 'Choose a new name different from the current server.'
-                        : 'Enter a new server name and select at least 1 section and 1 person.'}
+                        ? 'Choose a new name different from the current nest.'
+                        : 'Enter a new nest name and select at least 1 section and 1 person.'}
                     </p>
                   )}
                 </div>
@@ -1972,6 +2613,146 @@ export const ServerView: React.FC<ServerViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* Nest Media Post Preview Lightbox */}
+      {activeNestMediaIndex !== null && nestMediaItems[activeNestMediaIndex] && (() => {
+        const activeItem = nestMediaItems[activeNestMediaIndex];
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Media preview"
+            className="fixed inset-0 z-[60] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
+            onClick={() => setActiveNestMediaIndex(null)}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[420px] rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl overflow-hidden text-left"
+            >
+              {/* Top Sender Bar */}
+              <div className="px-4 py-3 flex items-center justify-between gap-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <img
+                    src={activeItem.senderAvatar}
+                    alt={activeItem.senderName}
+                    referrerPolicy="no-referrer"
+                    className="w-9 h-9 rounded-full object-cover border border-slate-200/80 dark:border-slate-700 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                      {activeItem.senderName}
+                    </p>
+                    <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      #{activeItem.channelName} · {activeItem.timestamp}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveNestMediaIndex(null)}
+                  className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  aria-label="Close media preview"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Media Stage */}
+              <div className="relative bg-slate-950 aspect-[4/3] w-full overflow-hidden flex items-center justify-center">
+                {activeItem.type === 'video' && activeItem.isRealVideoUrl ? (
+                  <video
+                    src={activeItem.url}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <>
+                    <img
+                      src={activeItem.url}
+                      alt={activeItem.caption}
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-cover transition-transform duration-700 ${
+                        activeItem.type === 'video' && isPreviewVideoPlaying ? 'scale-[1.03]' : 'scale-100'
+                      }`}
+                    />
+                    {activeItem.type === 'video' && (
+                      <button
+                        type="button"
+                        onClick={() => setIsPreviewVideoPlaying((p) => !p)}
+                        className="absolute inset-0 bg-slate-950/20 hover:bg-slate-950/30 transition-colors flex flex-col items-center justify-center cursor-pointer"
+                        aria-label={isPreviewVideoPlaying ? 'Pause video' : 'Play video'}
+                      >
+                        <span className="w-12 h-12 rounded-full bg-slate-950/65 backdrop-blur-xs border border-white/30 text-white flex items-center justify-center shadow-lg">
+                          {isPreviewVideoPlaying ? (
+                            <Pause className="w-5 h-5 fill-white" />
+                          ) : (
+                            <Play className="w-5 h-5 fill-white ml-0.5" />
+                          )}
+                        </span>
+                        <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2.5">
+                          <div className="flex-1 h-1 rounded-full bg-white/30 overflow-hidden">
+                            <div
+                              className={`h-full rounded-full bg-[#633BF5] transition-all duration-500 ${
+                                isPreviewVideoPlaying ? 'w-2/3' : 'w-1/3'
+                              }`}
+                            />
+                          </div>
+                          {activeItem.duration && (
+                            <span className="px-2 py-0.5 rounded-md bg-slate-950/75 text-white text-[11px] font-semibold tabular-nums">
+                              {activeItem.duration}
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    )}
+                  </>
+                )}
+
+                {nestMediaItems.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveNestMediaIndex(
+                          (activeNestMediaIndex - 1 + nestMediaItems.length) % nestMediaItems.length
+                        );
+                        setIsPreviewVideoPlaying(true);
+                      }}
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/60 hover:bg-slate-950/80 text-white flex items-center justify-center transition-colors cursor-pointer"
+                      aria-label="Previous media"
+                    >
+                      <ChevronLeft className="w-4.5 h-4.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveNestMediaIndex((activeNestMediaIndex + 1) % nestMediaItems.length);
+                        setIsPreviewVideoPlaying(true);
+                      }}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/60 hover:bg-slate-950/80 text-white flex items-center justify-center transition-colors cursor-pointer"
+                      aria-label="Next media"
+                    >
+                      <ChevronRight className="w-4.5 h-4.5" />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Post Caption Footer */}
+              <div className="px-4 py-3.5 space-y-1.5">
+                <p className="text-[13.5px] text-slate-800 dark:text-slate-200 leading-relaxed">
+                  {activeItem.caption}
+                </p>
+                <p className="text-[11.5px] text-slate-400 dark:text-slate-500 tabular-nums">
+                  {activeNestMediaIndex + 1} of {nestMediaItems.length} · Shared in {community.name}
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Full Professional Member Profile Modal */}
       {selectedMemberForProfile && (

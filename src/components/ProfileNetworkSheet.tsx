@@ -540,7 +540,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                     No communities joined yet
                   </p>
                   <p className="text-[12px] text-slate-500 dark:text-slate-400">
-                    Join matched servers on Home to see your active communities here.
+                    Join matched nests on Home to see your active communities here.
                   </p>
                 </div>
               ) : (
@@ -1059,11 +1059,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                             <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                               {isFreePlan
                                 ? isCommTab
-                                  ? 'Hide selected servers from others with a subscription'
+                                  ? 'Hide selected nests from others with a subscription'
                                   : 'Subscribe to hide connections · At least 1 cannot be hidden'
                                 : isPrivacyActive
                                 ? isCommTab
-                                  ? `${activeHiddenCount} selected server${activeHiddenCount === 1 ? '' : 's'} hidden · Tap to edit`
+                                  ? `${activeHiddenCount} selected nest${activeHiddenCount === 1 ? '' : 's'} hidden · Tap to edit`
                                   : `${activeHiddenCount} selected connection${activeHiddenCount === 1 ? '' : 's'} hidden · At least 1 stays visible`
                                 : isCommTab
                                 ? 'Tap to choose specific communities to hide'
@@ -1312,7 +1312,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
               ) : (
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   {privacyPickerTab === 'communities'
-                    ? `Choose specific servers to hide from other profiles (max ${Math.max(0, communitiesList.length - 1)} of ${communitiesList.length}).`
+                    ? `Choose specific nests to hide from other profiles (max ${Math.max(0, communitiesList.length - 1)} of ${communitiesList.length}).`
                     : `Choose connections to hide from others — at least 1 connection cannot be hidden (max ${Math.max(0, connectionsList.length - 1)} of ${connectionsList.length}).`}
                 </p>
               )}
@@ -1330,8 +1330,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       {communitiesList.length === 0
-                        ? 'Join servers on Home first to manage community visibility.'
-                        : 'Join at least 2 communities to hide selected servers without hiding all of them.'}
+                        ? 'Join nests on Home first to manage community visibility.'
+                        : 'Join at least 2 communities to hide selected nests without hiding all of them.'}
                     </p>
                   </div>
                 ) : (
@@ -1615,7 +1615,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                 <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs mx-auto">
                   {privacyOfferTab === 'connections'
                     ? 'Control who can see your network. Subscribe to selectively hide specific connections from other profile visitors.'
-                    : 'Control which servers appear on your profile. Subscribe to selectively hide specific communities from others.'}
+                    : 'Control which nests appear on your profile. Subscribe to selectively hide specific communities from others.'}
                 </p>
               </div>
 
@@ -1626,7 +1626,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                   <span>
                     {privacyOfferTab === 'connections'
                       ? 'Hide selected connections while keeping your profile active'
-                      : 'Hide selected servers while staying active in every channel'}
+                      : 'Hide selected nests while staying active in every channel'}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">

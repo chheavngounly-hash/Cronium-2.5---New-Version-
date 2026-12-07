@@ -791,7 +791,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   <span className="block text-[10.5px] leading-tight text-slate-400 dark:text-slate-500">
                     Who can see this?
                   </span>
-                  <span className="block text-[13px] font-bold leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
+                  <span className="block text-[13px] font-medium leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
                     {videoAudience}
                   </span>
                 </div>
@@ -1089,7 +1089,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   <span className="block text-[10.5px] leading-tight text-slate-400 dark:text-slate-500">
                     Who can see this?
                   </span>
-                  <span className="block text-[13px] font-bold leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
+                  <span className="block text-[13px] font-medium leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
                     {photoAudience}
                   </span>
                 </div>
@@ -1411,7 +1411,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   <span className="block text-[10.5px] leading-tight text-slate-400 dark:text-slate-500">
                     Who can see this?
                   </span>
-                  <span className="block text-[13px] font-bold leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
+                  <span className="block text-[13px] font-medium leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
                     {storyAudience}
                   </span>
                 </div>

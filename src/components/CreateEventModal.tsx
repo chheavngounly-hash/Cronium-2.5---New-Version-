@@ -422,7 +422,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
               htmlFor="add-event-community"
               className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
             >
-              Server / Community
+              Nest / Community
             </label>
             {joinedCommunities.length > 0 ? (
               <select
@@ -444,7 +444,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 type="text"
                 value={customCommunityName}
                 onChange={(e) => setCustomCommunityName(e.target.value)}
-                placeholder="Enter community or server name..."
+                placeholder="Enter community or nest name..."
                 className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
               />
             )}

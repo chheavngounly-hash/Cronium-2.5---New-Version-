@@ -129,7 +129,7 @@ export const TripleScreenPreview: React.FC<TripleScreenPreviewProps> = ({
               {/* Matched Servers List */}
               <div className="flex-1 space-y-2 overflow-hidden">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                  Top Recommended Servers
+                  Top Recommended Nests
                 </span>
                 {topCommunities.map((comm) => (
                   <div
@@ -248,7 +248,7 @@ export const TripleScreenPreview: React.FC<TripleScreenPreviewProps> = ({
 
             <div className="p-3 bg-slate-950 border-t border-slate-800 text-center">
               <span className="text-[10px] font-bold text-indigo-400 group-hover:underline flex items-center justify-center gap-1">
-                Tap to enter Servers & DMs <ArrowRight className="w-3 h-3" />
+                Tap to enter Nests <ArrowRight className="w-3 h-3" />
               </span>
             </div>
           </div>

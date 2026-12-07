@@ -279,7 +279,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
               if (unlockedDiscussions) {
                 notificationService.notify(
                   'Mission Ready to Claim!',
-                  'You completed "Contribute to Peer Discussions". Open Earn Servers to claim +1 slot!'
+                  'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!'
                 );
               }
             }

@@ -519,7 +519,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
         onNavigateToServers?.();
         notificationService.notify(
           'Milestone: Chat for 15 Minutes',
-          'Have conversations in any server channel or direct chat for 15 minutes to unlock +15 mins.'
+          'Have conversations in any nest channel or direct chat for 15 minutes to unlock +15 mins.'
         );
         break;
       }
@@ -574,7 +574,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
     const res = gamificationService.completeTask(task.id, userPlan);
     if (res.requiresSubscription) {
       showTempNotice(
-        `Free accounts can earn up to ${MAX_FREE_EARNED_SERVER_SLOTS} server slots. Unlock Cronium Subscription to claim more slots!`
+        `Free accounts can earn up to ${MAX_FREE_EARNED_SERVER_SLOTS} nest slots. Unlock Cronium Subscription to claim more slots!`
       );
       onOpenSubscription?.();
       return;
@@ -583,10 +583,10 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       const baseSlots = userPlan === 'pro' ? 10 : userPlan === 'plus' ? 5 : 2;
       notificationService.playSentChime();
       notificationService.notify(
-        `Server Slot Unlocked!`,
-        `You completed "${task.title}" and earned +${task.rewardSlots} extra server ${
+        `Nest Slot Unlocked!`,
+        `You completed "${task.title}" and earned +${task.rewardSlots} extra nest ${
           task.rewardSlots > 1 ? 'slots' : 'slot'
-        }! Total capacity: ${baseSlots + res.totalSlots} servers.`
+        }! Total capacity: ${baseSlots + res.totalSlots} nests.`
       );
     }
   };
@@ -642,7 +642,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 }}
                 className="p-1.5 -ml-1 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                 title="Back"
-                aria-label="Back from Earn Servers"
+                aria-label="Back from Earn Nests"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -656,7 +656,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
             </div>
             <div className="min-w-0 flex-1">
               <h3 className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">
-                {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Servers'}
+                {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Nests'}
               </h3>
               <p className="text-[11.5px] @[440px]:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1 truncate">
                 <span className="truncate">
@@ -714,8 +714,8 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                   {mode === 'feed'
                     ? `Complete quick activities to earn up to +${totalPossibleMinutes} extra daily Seeds minutes!`
                     : isFreePlan
-                    ? `Earn up to ${MAX_FREE_EARNED_SERVER_SLOTS} free server slots · Unlock Cronium for more!`
-                    : 'Complete missions to unlock more server slots!'}
+                    ? `Earn up to ${MAX_FREE_EARNED_SERVER_SLOTS} free nest slots · Unlock Cronium for more!`
+                    : 'Complete missions to unlock more nest slots!'}
                 </p>
                 {/* Progress Track */}
                 <div className="mt-2.5 h-2 w-full rounded-full bg-[#EFEBF9] dark:bg-slate-800 overflow-hidden">
@@ -741,7 +741,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                     ? 'Bonus Mins'
                     : isFreePlan
                     ? `Max ${MAX_FREE_EARNED_SERVER_SLOTS} Free`
-                    : 'Server Slots'}
+                    : 'Nest Slots'}
                 </div>
               </div>
             </div>
@@ -758,7 +758,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                       Free Limit Reached ({MAX_FREE_EARNED_SERVER_SLOTS}/{MAX_FREE_EARNED_SERVER_SLOTS} Slots Claimed)
                     </div>
                     <p className="text-[11px] text-amber-800 dark:text-amber-300 leading-snug mt-0.5">
-                      Unlock the Cronium Subscription to claim additional server slots.
+                      Unlock the Cronium Subscription to claim additional nest slots.
                     </p>
                   </div>
                 </div>
@@ -800,7 +800,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                   <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[11.5px] font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2 animate-in fade-in duration-150 text-left">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>
-                      Mission activity completed! Tap the green Claim button below to unlock your server slots.
+                      Mission activity completed! Tap the green Claim button below to unlock your nest slots.
                     </span>
                   </div>
                 )}
@@ -1173,12 +1173,12 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                       type="button"
                                       onClick={() => {
                                         showTempNotice(
-                                          `Free accounts can earn up to ${MAX_FREE_EARNED_SERVER_SLOTS} server slots. Unlock Cronium Subscription to claim more slots!`
+                                          `Free accounts can earn up to ${MAX_FREE_EARNED_SERVER_SLOTS} nest slots. Unlock Cronium Subscription to claim more slots!`
                                         );
                                         onOpenSubscription?.();
                                       }}
                                       className="h-9 min-w-[112px] px-3.5 rounded-full bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold shadow-[0_4px_14px_rgba(245,158,11,0.3)] inline-flex items-center justify-center gap-1 whitespace-nowrap transition-all cursor-pointer"
-                                      title="Unlock Cronium Subscription to claim more than 3 server slots"
+                                      title="Unlock Cronium Subscription to claim more than 3 nest slots"
                                     >
                                       <Crown className="w-3.5 h-3.5 shrink-0" />
                                       <span>Unlock to Claim</span>
@@ -1291,7 +1291,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                           : `${
                               (userPlan === 'pro' ? 10 : userPlan === 'plus' ? 5 : 2) +
                               displayedBonusSlots
-                            } servers`}
+                            } nests`}
                       </div>
                     </div>
                   </div>
@@ -1306,7 +1306,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                         }}
                         className="h-9 min-w-[112px] px-4 rounded-full bg-[#633BF5] hover:bg-[#552EE8] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap transition-all active:scale-95 cursor-pointer"
                       >
-                        <span>Go to Servers &amp; DMs</span>
+                        <span>Go to Nests</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                       </button>
                     </div>

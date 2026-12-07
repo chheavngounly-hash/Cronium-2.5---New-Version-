@@ -227,6 +227,8 @@ const getPersonaResponse = (user: User, userMessage: string): string => {
   );
 };
 
+const repliedQuickMessageIds = new Set<string>();
+
 export const ChatView: React.FC<ChatViewProps> = ({
   chatId,
   chatTitle,
@@ -289,6 +291,62 @@ export const ChatView: React.FC<ChatViewProps> = ({
     const rawMsgs = cached && cached.length >= initialMessages.length ? cached : initialMessages;
     setMessages(normalizeMessagesAvatars(rawMsgs));
   }, [chatId, initialMessages, isServerChannel, contactUser, safeChatAvatar]);
+
+  // If this DM was just opened via Quick Message / Quick Icebreaker, let the peer reply
+  // naturally AFTER the user's message (so the user's message stays first in the chat).
+  useEffect(() => {
+    if (isServerChannel || !contactUser || isOfflineMode) return;
+    const lastMsg = messages[messages.length - 1];
+    if (
+      !lastMsg ||
+      lastMsg.senderId !== CURRENT_USER.id ||
+      !lastMsg.id.startsWith('msg_quick_') ||
+      repliedQuickMessageIds.has(lastMsg.id)
+    ) {
+      return;
+    }
+    const ageMs = Date.now() - (lastMsg.createdAt || 0);
+    if (ageMs > 15000) return;
+
+    repliedQuickMessageIds.add(lastMsg.id);
+    const targetChatId = chatId;
+    const chosenReply = getPersonaResponse(contactUser, lastMsg.text || '');
+    const typingDurationMs = Math.min(2400, Math.max(1300, 950 + chosenReply.length * 14));
+    const sessionToken = ++typingSessionRef.current;
+
+    const startTimer = window.setTimeout(() => {
+      const peerInfo = { name: contactUser.name, avatar: safeChatAvatar };
+      setTypingPeer(peerInfo);
+      const finishTimer = window.setTimeout(async () => {
+        if (typingSessionRef.current === sessionToken) {
+          setTypingPeer(null);
+        }
+        const peerEncrypted = await encryptText(chosenReply);
+        const peerMsg: Message = {
+          id: 'peer_quick_' + Date.now(),
+          chatId: targetChatId,
+          senderId: contactUser.id,
+          senderName: contactUser.name,
+          senderAvatar: safeChatAvatar,
+          text: chosenReply,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          createdAt: Date.now(),
+          status: 'read',
+          reactions: [],
+          encryptedPayload: peerEncrypted,
+        };
+        notificationService.playSentChime();
+        setMessages((prev) => {
+          const next = [...prev, peerMsg];
+          syncService.saveMessagesToCache(targetChatId, next);
+          return next;
+        });
+        syncService.broadcast('MESSAGE_SENT', peerMsg);
+      }, typingDurationMs);
+      registerTypingTimer(finishTimer);
+    }, 550);
+    registerTypingTimer(startTimer);
+  }, [chatId, messages, isServerChannel, contactUser, isOfflineMode, safeChatAvatar]);
 
   const [inputText, setInputText] = useState('');
   const [activeReference, setActiveReference] = useState<MessageReference | null>(null);
@@ -800,7 +858,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       if (unlockedDiscussions) {
         notificationService.notify(
           'Mission Ready to Claim!',
-          'You completed "Contribute to Peer Discussions". Open Earn Servers to claim +1 slot!'
+          'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!'
         );
       }
     } else if (contactUser || chatId) {
@@ -809,7 +867,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       if (unlockedConnections) {
         notificationService.notify(
           'Mission Ready to Claim!',
-          'You completed "Build Meaningful Connections". Open Earn Servers to claim +1 slot!'
+          'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!'
         );
       }
     }
@@ -1090,7 +1148,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
         if (unlockedDiscussions) {
           notificationService.notify(
             'Mission Ready to Claim!',
-            'You completed "Contribute to Peer Discussions". Open Earn Servers to claim +1 slot!'
+            'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!'
           );
         }
       } else {
@@ -1099,7 +1157,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
         if (unlockedConnections) {
           notificationService.notify(
             'Mission Ready to Claim!',
-            'You completed "Build Meaningful Connections". Open Earn Servers to claim +1 slot!'
+            'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!'
           );
         }
       }
@@ -1460,12 +1518,12 @@ export const ChatView: React.FC<ChatViewProps> = ({
             {/* Name & status (Individual name is non-clickable; dark status font below) */}
             <div className="min-w-0 text-left">
               <div className="flex items-center gap-1.5">
-                <h2 className="text-[15.5px] font-bold text-slate-900 dark:text-white truncate font-display leading-tight select-text">
+                <h2 className="text-[15px] font-bold text-slate-900 dark:text-white truncate font-display leading-tight select-text">
                   {isServerChannel ? `#${chatTitle}` : chatTitle}
                 </h2>
               </div>
 
-              <p className="text-[12px] font-medium text-slate-700 dark:text-slate-300 truncate leading-tight mt-0.5">
+              <p className="text-[11.5px] font-medium text-slate-700 dark:text-slate-300 truncate leading-tight mt-0.5">
                 {typingPeer ? (
                   <span
                     role="status"
@@ -1617,12 +1675,12 @@ export const ChatView: React.FC<ChatViewProps> = ({
         {!isServerChannel && (
           <div className="pt-0.5 pb-1">
             <div className="w-full px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex items-center justify-between gap-2 select-none">
-              <span className="inline-flex items-center gap-1.5 min-w-0 text-[13px] font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 min-w-0 text-[12.5px] font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                 <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#633BF5] shrink-0 stroke-[2]" />
                 <span>AI Context Synced</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-700/90 text-[12px] font-medium text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-700/90 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0 stroke-[2.2]" />
                 <span>End-to-End Encrypted</span>
               </span>
@@ -1696,10 +1754,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   {/* Sender Name & Timestamp above bubble (individual name is non-clickable) */}
                   {!isMe && (
                     <div className="flex items-baseline gap-2 mb-1 px-0.5">
-                      <span className="text-[13.5px] font-bold text-slate-900 dark:text-white text-left truncate max-w-[180px]">
+                      <span className="text-[13px] font-bold text-slate-900 dark:text-white text-left truncate max-w-[180px]">
                         {peerName}
                       </span>
-                      <span className="text-[12px] font-medium text-slate-400 dark:text-slate-500 shrink-0">
+                      <span className="text-[11.5px] font-medium text-slate-400 dark:text-slate-500 shrink-0">
                         {msg.timestamp}
                       </span>
                     </div>
@@ -1710,17 +1768,17 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleScrollToReference(msg.reference!.id)}
-                      className={`text-left p-2 mb-1.5 rounded-xl text-[13px] border transition-all opacity-90 hover:opacity-100 ${
+                      className={`text-left p-2 mb-1.5 rounded-xl text-[12px] border transition-all opacity-90 hover:opacity-100 ${
                         isMe
                           ? 'bg-indigo-700/40 text-indigo-100 border-indigo-300/60'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                       }`}
                     >
-                      <div className="flex items-center gap-1 text-[11.5px] font-bold text-indigo-500 dark:text-indigo-400">
+                      <div className="flex items-center gap-1 text-[11px] font-bold text-indigo-500 dark:text-indigo-400">
                         <CornerUpLeft className="w-3 h-3" />
                         <span>{msg.reference.senderName}</span>
                       </div>
-                      <p className="truncate text-[12px] mt-0.5 line-clamp-1">
+                      <p className="truncate text-[11.5px] mt-0.5 line-clamp-1">
                         {msg.reference.text}
                       </p>
                     </button>
@@ -1731,7 +1789,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     onClick={() => setActiveMobileActionsMsgId(activeMobileActionsMsgId === msg.id ? null : msg.id)}
                     className={`relative ${
                       msg.isVoiceNote ? 'px-3 py-1.5' : 'px-4 py-2.5'
-                    } rounded-2xl text-[14.5px] leading-relaxed transition-all cursor-pointer text-left ${
+                    } rounded-2xl text-[13.5px] leading-[1.5] transition-all cursor-pointer text-left ${
                       isMe
                         ? 'bg-[#633BF5] text-white rounded-tr-md shadow-xs'
                         : isServerChannel
@@ -1877,7 +1935,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                           }}
                           rows={2}
                           autoFocus
-                          className="w-full rounded-xl bg-indigo-700/70 text-white placeholder-indigo-200 border border-indigo-300/60 px-2.5 py-1.5 text-[14px] focus:outline-none focus:border-white resize-none"
+                          className="w-full rounded-xl bg-indigo-700/70 text-white placeholder-indigo-200 border border-indigo-300/60 px-2.5 py-1.5 text-[13.5px] focus:outline-none focus:border-white resize-none"
                           placeholder="Edit your message..."
                         />
                         <div className="flex items-center justify-end gap-1.5">
@@ -2595,7 +2653,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     ? `Message #${chatTitle}...`
                     : `Message ${chatTitle}...`
                 }
-                className="w-full py-2.5 pl-4 pr-10 text-[15px] bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
+                className="w-full py-2.5 pl-4 pr-10 text-[14px] bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
               />
               <button
                 type="button"

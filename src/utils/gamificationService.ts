@@ -167,8 +167,8 @@ export const FEED_MILESTONE_TASKS: FeedMilestoneTask[] = [
   },
   {
     id: 'feed_chat_15m',
-    title: 'Chat in Servers or DMs for 15 Mins',
-    description: 'Have conversations in any server channel or direct chat for 15 minutes.',
+    title: 'Chat in Nests or DMs for 15 Mins',
+    description: 'Have conversations in any nest channel or direct chat for 15 minutes.',
     rewardMinutes: 15,
     tier: 'social',
     iconName: 'MessageCircle',
@@ -188,7 +188,7 @@ export const FEED_MILESTONE_TASKS: FeedMilestoneTask[] = [
   {
     id: 'feed_say_hi',
     title: 'Follow or Say Hi to 2 Peers',
-    description: 'Follow 2 members or drop a quick hello in a server or direct chat.',
+    description: 'Follow 2 members or drop a quick hello in a nest or direct chat.',
     rewardMinutes: 5,
     tier: 'social',
     iconName: 'UserPlus',
@@ -363,7 +363,7 @@ class GamificationService {
           progressText:
             fp.chatActiveSeconds >= 15 * 60
               ? '15/15 mins chatted · Ready to claim +15m'
-              : `${mins}/15 mins in servers or chats`,
+              : `${mins}/15 mins in nests or chats`,
         };
       }
 

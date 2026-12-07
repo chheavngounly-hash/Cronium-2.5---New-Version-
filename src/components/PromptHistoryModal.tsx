@@ -253,7 +253,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search prompts, tags, or servers..."
+                placeholder="Search prompts, tags, or nests..."
                 className="w-full pl-10 pr-8 py-2.5 rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all"
               />
               {searchQuery && (
@@ -447,7 +447,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                         <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
                           <span className="font-semibold text-slate-800 dark:text-slate-200">
                             {item.matchedServers.length} matched{' '}
-                            {item.matchedServers.length === 1 ? 'server' : 'servers'}
+                            {item.matchedServers.length === 1 ? 'nest' : 'nests'}
                           </span>{' '}
                           · {totalOnline.toLocaleString()} online
                         </p>
