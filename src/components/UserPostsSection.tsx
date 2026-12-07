@@ -84,17 +84,17 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
       <div className={`space-y-3 ${className}`}>
         <div className="flex items-center justify-between px-1">
           <div className="flex items-baseline gap-2">
-            <h3 className="text-[15px] font-bold text-slate-900 dark:text-white leading-tight">
+            <h3 className="text-[16px] font-bold text-slate-900 dark:text-white leading-tight">
               Posts
             </h3>
-            <span className="text-xs font-medium text-slate-400 dark:text-slate-500 tabular-nums">
+            <span className="text-[13px] font-medium text-slate-400 dark:text-slate-500 tabular-nums">
               0
             </span>
           </div>
         </div>
         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-1">
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-300">No posts yet</p>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[14px] font-bold text-slate-700 dark:text-slate-300">No posts yet</p>
+          <p className="text-[12.5px] text-slate-400">
             Posts you share with the Cronium network will appear here.
           </p>
         </div>
@@ -122,10 +122,10 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
       {/* Clean Posts Section Header with Recent / Top Pill Toggle */}
       <div className="flex items-center justify-between px-3 pt-1">
         <div className="flex items-baseline gap-2">
-          <h3 className="text-[15px] font-bold text-slate-900 dark:text-white leading-tight">
+          <h3 className="text-[16px] font-bold text-slate-900 dark:text-white leading-tight">
             Posts
           </h3>
-          <span className="text-xs font-medium text-slate-400 dark:text-slate-500 tabular-nums">
+          <span className="text-[13px] font-medium text-slate-400 dark:text-slate-500 tabular-nums">
             {posts.length}
           </span>
         </div>
@@ -134,7 +134,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
           <button
             type="button"
             onClick={() => setSortBy('recent')}
-            className={`px-3.5 py-1 rounded-full text-xs transition-all cursor-pointer ${
+            className={`px-3.5 py-1 rounded-full text-[13px] transition-all cursor-pointer ${
               sortBy === 'recent'
                 ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold shadow-xs'
                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-medium'
@@ -145,7 +145,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
           <button
             type="button"
             onClick={() => setSortBy('top')}
-            className={`px-3.5 py-1 rounded-full text-xs transition-all cursor-pointer ${
+            className={`px-3.5 py-1 rounded-full text-[13px] transition-all cursor-pointer ${
               sortBy === 'top'
                 ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold shadow-xs'
                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-medium'
@@ -178,10 +178,10 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
           <button
             type="button"
             onClick={() => onOpenAllPosts()}
-            className="w-full py-3 px-4 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/90 dark:border-indigo-800/80 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-[0.98] group"
+            className="w-full py-3 px-4 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/90 dark:border-indigo-800/80 text-[13px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-[0.98] group"
           >
             <span>View all posts</span>
-            <span className="px-2 py-0.5 rounded-full bg-indigo-200/80 dark:bg-indigo-800/70 text-[10px] font-bold text-indigo-800 dark:text-indigo-200">
+            <span className="px-2 py-0.5 rounded-full bg-indigo-200/80 dark:bg-indigo-800/70 text-[11.5px] font-bold text-indigo-800 dark:text-indigo-200">
               {posts.length}
             </span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -222,16 +222,16 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
                 <Trash2 className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-[15.5px] font-bold text-slate-900 dark:text-white">
                   Delete this post?
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-[13px] text-slate-500 dark:text-slate-400">
                   This post will be permanently removed from your profile and network feed.
                 </p>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[13px] text-slate-600 dark:text-slate-300 line-clamp-2">
               &ldquo;{postToDelete.content}&rdquo;
             </div>
 
@@ -239,14 +239,14 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setPostToDelete(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md transition-colors active:scale-95 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[13px] font-bold shadow-md transition-colors active:scale-95 cursor-pointer"
               >
                 Delete Permanently
               </button>

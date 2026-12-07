@@ -71,7 +71,7 @@ export const PostReactionControl: React.FC<PostReactionControlProps> = ({
           }
         }}
         title={userReactionObj ? `Remove ${userReactionObj.label} reaction` : 'React to post'}
-        className={`relative z-30 w-full py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+        className={`relative z-30 w-full py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
           userReactionObj
             ? `${userReactionObj.color} ${userReactionObj.activeClass}`
             : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -124,7 +124,7 @@ export const PostReactionControl: React.FC<PostReactionControlProps> = ({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search emojis..."
-                      className="w-full pl-7 pr-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/25"
+                      className="w-full pl-7 pr-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[13px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/25"
                     />
                   </div>
                 </div>

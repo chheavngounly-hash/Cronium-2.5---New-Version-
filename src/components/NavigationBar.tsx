@@ -33,7 +33,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           }`}
         >
           <Home className={`w-5 h-5 ${activeTab === 'home' ? 'stroke-[2.5]' : 'stroke-2'}`} />
-          <span className="text-[10px] mt-0.5">Home</span>
+          <span className="text-[11px] mt-0.5 whitespace-nowrap">Home</span>
         </button>
 
         {/* Servers & DMs Tab */}
@@ -46,7 +46,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           }`}
         >
           <MessageSquare className={`w-5 h-5 ${activeTab === 'servers' ? 'stroke-[2.5]' : 'stroke-2'}`} />
-          <span className="text-[10px] mt-0.5">Servers & DMs</span>
+          <span className="text-[11px] mt-0.5 whitespace-nowrap">Servers & DMs</span>
         </button>
 
         {/* Seeds Tab */}
@@ -59,7 +59,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           }`}
         >
           <Share2 className={`w-5 h-5 ${activeTab === 'feed' ? 'stroke-[2.5]' : 'stroke-2'}`} />
-          <span className="text-[10px] mt-0.5">Seeds</span>
+          <span className="text-[11px] mt-0.5 whitespace-nowrap">Seeds</span>
         </button>
 
         {/* Profile Tab */}
@@ -72,7 +72,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           }`}
         >
           <User className={`w-5 h-5 ${activeTab === 'profile' ? 'stroke-[2.5]' : 'stroke-2'}`} />
-          <span className="text-[10px] mt-0.5">Profile</span>
+          <span className="text-[11px] mt-0.5 whitespace-nowrap">Profile</span>
         </button>
       </div>
     </nav>

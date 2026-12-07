@@ -1281,7 +1281,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     );
                   })()}
                 </div>
-                <span className="text-[13.5px] text-slate-500 dark:text-slate-400 font-normal block mt-0.5">
+                <span className="text-[14px] text-slate-500 dark:text-slate-400 font-normal block mt-0.5">
                   @jennies
                 </span>
               </div>
@@ -1293,10 +1293,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
 
             {/* Role Title & Description */}
-            <p className="text-[14px] sm:text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug mt-4">
+            <p className="text-[15px] font-semibold text-slate-900 dark:text-white leading-snug mt-4">
               {userTitle}
             </p>
-            <p className="text-[13.5px] sm:text-[14px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
+            <p className="text-[14px] sm:text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
               {userBio}
             </p>
 
@@ -1315,7 +1315,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   ? rawSecondary
                   : 'Austin, TX';
               return (
-                <div className="flex items-center flex-nowrap gap-2 mt-3.5 text-[12px] sm:text-[12.5px] text-[#4E5969] dark:text-slate-400 font-normal min-w-0">
+                <div className="flex items-center flex-nowrap gap-2 mt-3.5 text-[13px] text-[#4E5969] dark:text-slate-400 font-normal min-w-0">
                   <span className="inline-flex items-center gap-1.5 min-w-0">
                     <Landmark className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0 stroke-[1.9]" />
                     <span className="truncate">{primaryOrg}</span>
@@ -1344,7 +1344,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                   {displayedCommunitiesCount}
                 </span>
-                <span className="block text-[11.5px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                   Communities
                 </span>
               </button>
@@ -1357,7 +1357,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                   {displayedConnectionsCount.toLocaleString()}
                 </span>
-                <span className="block text-[11.5px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                   Connections
                 </span>
               </button>
@@ -1378,7 +1378,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                   {displayedAchievementsCount}
                 </span>
-                <span className="block text-[11.5px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                   Achievements
                 </span>
               </button>
@@ -1457,7 +1457,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <div className="w-10 h-10 rounded-full bg-[#F2EFFF] dark:bg-indigo-950/70 text-[#5B35F8] dark:text-[#818CF8] flex items-center justify-center shrink-0">
                     <Eye className="w-[18px] h-[18px] stroke-[2]" />
                   </div>
-                  <span className="text-[15px] font-bold text-slate-950 dark:text-white tracking-tight truncate">
+                  <span className="text-[16px] font-bold text-slate-950 dark:text-white tracking-tight truncate">
                     Profile Insights
                   </span>
                 </div>
@@ -1469,7 +1469,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibilityRange('7d')}
-                    className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
                       visibilityRange === '7d'
                         ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -1480,7 +1480,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibilityRange('30d')}
-                    className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
                       visibilityRange === '30d'
                         ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -1504,11 +1504,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F2EFFF] dark:bg-indigo-950/70 text-[#5B35F8] dark:text-[#818CF8] text-[11.5px] font-bold">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F2EFFF] dark:bg-indigo-950/70 text-[#5B35F8] dark:text-[#818CF8] text-[12px] font-bold">
                       <Zap className="w-3 h-3 fill-current" />
                       <span>{tierLabel}</span>
                     </span>
-                    <span className="text-[12px] text-slate-500 dark:text-slate-400 font-normal">
+                    <span className="text-[12.5px] text-slate-500 dark:text-slate-400 font-normal">
                       profile views
                     </span>
                   </div>
@@ -1579,12 +1579,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       )
                     )}
                   </div>
-                  <span className="text-[11.5px] sm:text-[12px] font-medium text-slate-700 dark:text-slate-300 truncate">
+                  <span className="text-[12px] font-medium text-slate-700 dark:text-slate-300 truncate">
                     +14 peers viewed
                   </span>
                 </div>
 
-                <span className="text-[12px] font-semibold text-[#5B35F8] dark:text-[#818CF8] shrink-0 whitespace-nowrap">
+                <span className="text-[13px] font-semibold text-[#5B35F8] dark:text-[#818CF8] shrink-0 whitespace-nowrap">
                   Insights &amp; Boost →
                 </span>
               </div>
@@ -1599,14 +1599,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-xl bg-[#F2EFFF] dark:bg-indigo-950/70 text-[#5B35F8] dark:text-[#818CF8] flex items-center justify-center shrink-0">
                 <Building2 className="w-5 h-5" />
               </div>
-              <span className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight truncate">
+              <span className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight truncate">
                 Verified Links
               </span>
             </div>
             <button
               type="button"
               onClick={() => setShowEditIdentityModal(true)}
-              className="px-2.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-semibold flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors cursor-pointer active:scale-95 shrink-0"
+              className="px-2.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[12px] font-semibold flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors cursor-pointer active:scale-95 shrink-0"
               title="Edit Verified Links"
               aria-label="Edit Verified Links"
             >
@@ -1621,8 +1621,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="flex items-center gap-3 min-w-0">
                 <RealisticBrandIcon kind="email" size="md" />
                 <div className="min-w-0">
-                  <span className="text-[11px] text-slate-400 block">Work Email</span>
-                  <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate block">
+                  <span className="text-[12px] text-slate-400 block">Work Email</span>
+                  <span className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 truncate block">
                     {workEmail}
                   </span>
                 </div>
@@ -1656,12 +1656,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <RealisticBrandIcon kind="linkedin" size="md" />
                   <div className="min-w-0">
-                    <span className="text-[11px] text-slate-400 block">LinkedIn Profile</span>
+                    <span className="text-[12px] text-slate-400 block">LinkedIn Profile</span>
                     <a
                       href={normalizeExternalHref(linkedinUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
+                      className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
                     >
                       {formatDisplayUrl(linkedinUrl)}
                     </a>
@@ -1699,12 +1699,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <RealisticBrandIcon kind="github" size="md" />
                   <div className="min-w-0">
-                    <span className="text-[11px] text-slate-400 block">GitHub Profile</span>
+                    <span className="text-[12px] text-slate-400 block">GitHub Profile</span>
                     <a
                       href={normalizeExternalHref(githubUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
+                      className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
                     >
                       {formatDisplayUrl(githubUrl)}
                     </a>
@@ -1747,14 +1747,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <div className="flex items-center gap-3 min-w-0">
                     <RealisticBrandIcon kind={link.platform} size="md" />
                     <div className="min-w-0">
-                      <span className="text-[11px] text-slate-400 block truncate">
+                      <span className="text-[12px] text-slate-400 block truncate">
                         {link.label}
                       </span>
                       <a
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
+                        className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
                       >
                         {formatDisplayUrl(link.url)}
                       </a>
@@ -1814,7 +1814,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="w-10 h-10 rounded-xl bg-[#F2EFFF] dark:bg-violet-950/70 text-[#5B35F8] dark:text-[#9D78FF] flex items-center justify-center shrink-0">
                 <Trophy className="w-5 h-5 stroke-[2]" />
               </div>
-              <h3 className="text-[15.5px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
+              <h3 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
                 Talent Showcase
               </h3>
             </div>
@@ -1824,7 +1824,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 setEditingAchievementId(null);
                 setShowEditAchievementsModal(true);
               }}
-              className="px-2.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-semibold flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors cursor-pointer active:scale-95 shrink-0"
+              className="px-2.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[12px] font-semibold flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors cursor-pointer active:scale-95 shrink-0"
               title="Edit Talent Showcase"
               aria-label="Edit Talent Showcase"
             >
@@ -1839,7 +1839,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight">
                 {achievementMetrics.honors}
               </span>
-              <span className="block text-[11.5px] font-medium text-slate-500 dark:text-slate-400 mt-1">
+              <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">
                 Honor
               </span>
             </div>
@@ -1847,7 +1847,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                 {achievementMetrics.patents}
               </span>
-              <span className="block text-[11.5px] font-medium text-slate-500 dark:text-slate-400 mt-1">
+              <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">
                 Patents &amp; Papers
               </span>
             </div>
@@ -1855,7 +1855,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[16px] font-bold text-[#5B35F8] dark:text-[#9D78FF] leading-tight">
                 {achievementMetrics.contributor}
               </span>
-              <span className="block text-[11.5px] font-medium text-slate-500 dark:text-slate-400 mt-1">
+              <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">
                 Contributor
               </span>
             </div>
@@ -1873,17 +1873,17 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <TalentShowcaseIcon icon={item.icon} size="sm" className="w-10 h-10 rounded-xl mt-0.5" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-[14px] font-bold text-slate-900 dark:text-white leading-[1.3] group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
+                    <h4 className="text-[15px] font-bold text-slate-900 dark:text-white leading-[1.3] group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
                       {item.title}
                     </h4>
                     <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 shrink-0 tabular-nums pt-0.5">
                       {item.year.replace(/\s*–\s*/g, '–')}
                     </span>
                   </div>
-                  <p className="text-[12px] font-medium text-[#5B35F8] dark:text-[#9D78FF] leading-[1.35] mt-0.5">
+                  <p className="text-[13px] font-medium text-[#5B35F8] dark:text-[#9D78FF] leading-[1.35] mt-0.5">
                     {item.organization}
                   </p>
-                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.45] mt-1 line-clamp-2">
+                  <p className="text-[13.5px] text-slate-500 dark:text-slate-400 leading-[1.45] mt-1 line-clamp-2">
                     {item.description.length > 96 && CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                       ? CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                       : item.description}
@@ -1898,7 +1898,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowAllAchievements((prev) => !prev)}
-              className="w-full py-3 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#F2EFFF]/70 dark:hover:bg-violet-950/30 text-[12.5px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#F2EFFF]/70 dark:hover:bg-violet-950/30 text-[13px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               {showAllAchievements ? (
                 <>
@@ -1966,7 +1966,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
-                  <h3 className="text-[19px] font-extrabold text-slate-900 dark:text-white font-display tracking-[-0.02em] leading-tight">
+                  <h3 className="text-[20px] font-extrabold text-slate-900 dark:text-white font-display tracking-[-0.02em] leading-tight">
                     Settings
                   </h3>
                 </>
@@ -1982,7 +1982,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <ArrowLeft className="w-4 h-4" />
                   </button>
                   <div className="min-w-0">
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
+                    <h3 className="text-[15.5px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
                       {activeSettingsSection === 'account'
                         ? userName
                         : activeSettingsSection === 'security'
@@ -1995,7 +1995,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         ? 'Notifications'
                         : 'Interface Appearance'}
                     </h3>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate">
                       {activeSettingsSection === 'account'
                         ? 'Account details & workspace reset'
                         : activeSettingsSection === 'security'
@@ -2037,7 +2037,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-[14px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                          <span className="text-[15px] font-bold text-slate-900 dark:text-white truncate leading-tight">
                             {userName}
                           </span>
                           {(() => {
@@ -2055,7 +2055,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             );
                           })()}
                         </div>
-                        <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                        <span className="text-[12px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
                           @jennies ·{' '}
                           {userPlan === 'pro'
                             ? 'Pro Executive Plan'
@@ -2066,7 +2066,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold">
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 text-[12px] font-semibold">
                         Verified
                       </span>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -2075,7 +2075,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   {/* Section 1: Account & Mesh Security */}
                   <div>
-                    <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 px-1 mb-2">
+                    <p className="text-[12px] font-medium text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Account &amp; Mesh Security
                     </p>
                     <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">

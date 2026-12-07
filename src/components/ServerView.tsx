@@ -767,11 +767,11 @@ export const ServerView: React.FC<ServerViewProps> = ({
           <div className="text-left min-w-0">
             <h2
               title={community.name}
-              className="text-sm sm:text-[15px] font-bold text-slate-900 dark:text-white truncate max-w-[165px] sm:max-w-xs font-display leading-tight"
+              className="text-[15.5px] sm:text-[16px] font-bold text-slate-900 dark:text-white truncate max-w-[165px] sm:max-w-xs font-display leading-tight"
             >
               {community.name}
             </h2>
-            <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate leading-tight mt-0.5 flex items-center gap-1.5">
+            <p className="text-[12px] font-medium text-slate-600 dark:text-slate-300 truncate leading-tight mt-0.5 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
               <span>
                 {community.activeMembers}{' '}
@@ -787,7 +787,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('chat')}
-              className={`h-full px-3.5 text-xs sm:text-[13px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
+              className={`h-full px-3.5 text-[13px] sm:text-[13.5px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
                 activeTab === 'chat'
                   ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-indigo-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -798,7 +798,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('members')}
-              className={`h-full px-3.5 text-xs sm:text-[13px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
+              className={`h-full px-3.5 text-[13px] sm:text-[13.5px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
                 activeTab === 'members'
                   ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-indigo-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -839,7 +839,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       setShowServerMenu(false);
                       openGroupSettings();
                     }}
-                    className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2.5 cursor-pointer transition-colors"
+                    className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2.5 cursor-pointer transition-colors"
                   >
                     <Settings className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
                     <span>Server Settings</span>
@@ -860,7 +860,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         });
                         onBack();
                       }}
-                      className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
+                      className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
                     >
                       <Trash2 className="w-4 h-4 text-rose-500" />
                       <span>Leave Server</span>
@@ -872,7 +872,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         setShowServerMenu(false);
                         onToggleJoin?.(community.id, community, true);
                       }}
-                      className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
+                      className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
                     >
                       <UserPlus className="w-4 h-4 text-indigo-500" />
                       <span>Join Server</span>
@@ -904,7 +904,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   setSelectedChannel(channel);
                   setActiveTab('chat');
                 }}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer flex items-center gap-1.5 ${
                   isSelected
                     ? 'bg-[#633BF5] text-white border-[#633BF5] shadow-xs'
                     : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700'
@@ -952,7 +952,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 value={memberSearchQuery}
                 onChange={(e) => setMemberSearchQuery(e.target.value)}
                 placeholder="Search by name, role, company, or skill..."
-                className="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
+                className="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
               />
               {memberSearchQuery && (
                 <button
@@ -982,7 +982,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     key={chip.id}
                     type="button"
                     onClick={() => setMemberFilter(chip.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer active:scale-95 ${
+                    className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer active:scale-95 ${
                       isActive
                         ? 'bg-[#633BF5] text-white border-[#633BF5] shadow-xs'
                         : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
@@ -997,10 +997,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
             {/* Single-Column Stacked Member Cards */}
             {filteredMembers.length === 0 ? (
               <div className="py-10 px-4 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2">
-                <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-[15px] font-bold text-slate-800 dark:text-slate-200">
                   No members match your filter
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-[13px] text-slate-500 dark:text-slate-400">
                   Try clearing your search or switching back to All members.
                 </p>
                 <button
@@ -1009,7 +1009,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     setMemberSearchQuery('');
                     setMemberFilter('all');
                   }}
-                  className="mt-1 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 text-xs font-semibold hover:bg-indigo-100 transition-colors cursor-pointer"
+                  className="mt-1 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 text-[13px] font-semibold hover:bg-indigo-100 transition-colors cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -1057,7 +1057,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         {/* Name, Verified Badge, Role • Company, Location • Shared Interests */}
                         <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
                           <div className="flex items-center gap-1.5">
-                            <h4 className="text-[15px] font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            <h4 className="text-[15.5px] font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                               {member.name}
                             </h4>
                             {member.verified !== false && (() => {
@@ -1073,7 +1073,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             })()}
                           </div>
 
-                          <p className="text-xs text-slate-600 dark:text-slate-300 truncate">
+                          <p className="text-[13px] text-slate-600 dark:text-slate-300 truncate">
                             <span>{member.role}</span>
                             <span className="text-slate-300 dark:text-slate-600 mx-1">•</span>
                             <span className="font-bold text-slate-900 dark:text-white">
@@ -1081,7 +1081,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             </span>
                           </p>
 
-                          <div className="flex items-center gap-1.5 text-[11px] flex-wrap pt-0.5">
+                          <div className="flex items-center gap-1.5 text-[12px] flex-wrap pt-0.5">
                             <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 truncate">
                               <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
                               <span className="truncate">{member.location}</span>
@@ -1096,7 +1096,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       </div>
 
                       {/* Clean Bio / Headline Summary */}
-                      <p className="mt-3 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                      <p className="mt-3 text-[13.5px] sm:text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
                         {member.headline}
                       </p>
 
@@ -1105,13 +1105,13 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         {visibleSkills.map((skill, sIdx) => (
                           <span
                             key={sIdx}
-                            className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-medium"
+                            className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[12px] font-medium"
                           >
                             {skill}
                           </span>
                         ))}
                         {remainingSkills > 0 && (
-                          <span className="px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300 text-[11px] font-bold">
+                          <span className="px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300 text-[12px] font-bold">
                             +{remainingSkills}
                           </span>
                         )}
@@ -1125,7 +1125,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onToggleConnect?.(member)}
-                          className={`py-2.5 px-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
+                          className={`py-2.5 px-3 rounded-full text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
                             isRequested
                               ? 'bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/90 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
                               : 'bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
@@ -1148,7 +1148,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleOpenQuickMessage(member)}
-                          className="py-2.5 px-3 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:brightness-105 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all active:scale-[0.98] cursor-pointer"
+                          className="py-2.5 px-3 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:brightness-105 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all active:scale-[0.98] cursor-pointer"
                           title={`Send direct message to ${member.name}`}
                         >
                           <MessageCircle className="w-3.5 h-3.5" />

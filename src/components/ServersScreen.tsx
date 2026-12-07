@@ -182,7 +182,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowEventsModal(true)}
-              className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] flex items-center justify-center gap-2 transition-all cursor-pointer group active:scale-[0.98] whitespace-nowrap shrink-0"
+              className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[14.5px] flex items-center justify-center gap-2 transition-all cursor-pointer group active:scale-[0.98] whitespace-nowrap shrink-0"
               title="Explore community events and meetups"
             >
               <div className="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0">
@@ -196,7 +196,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowCreateGroupModal(true)}
-              className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] transition-all active:scale-[0.98] cursor-pointer group flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+              className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[14.5px] transition-all active:scale-[0.98] cursor-pointer group flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
               title="Create an AI-powered server and auto-invite matched people"
             >
               <div className="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0">
@@ -213,7 +213,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               <span className="w-6 h-6 flex items-center justify-center shrink-0">
                 <Users className="w-5 h-5 text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
               </span>
-              <h2 className="text-[18px] font-bold tracking-tight font-display">
+              <h2 className="text-[19px] font-bold tracking-tight font-display">
                 Your Servers
               </h2>
             </div>
@@ -226,10 +226,10 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 <Users className="w-6 h-6" />
               </div>
               <div className="space-y-1.5 pt-0.5">
-                <h3 className="text-[17px] sm:text-[18px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
+                <h3 className="text-[18px] sm:text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
                   No joined servers yet
                 </h3>
-                <p className="text-[13px] sm:text-[13.5px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
+                <p className="text-[14px] sm:text-[14.5px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
                   Submit your interests and let Cronium find the best communities for you.
                 </p>
               </div>
@@ -238,7 +238,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                   <button
                     type="button"
                     onClick={onNavigateToHome}
-                    className="px-6 py-3 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white font-semibold text-[13.5px] flex items-center justify-center gap-2.5 mx-auto shadow-[0_8px_20px_rgba(91,60,245,0.28)] transition-all active:scale-[0.98] cursor-pointer"
+                    className="px-6 py-3 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white font-semibold text-[14.5px] flex items-center justify-center gap-2.5 mx-auto shadow-[0_8px_20px_rgba(91,60,245,0.28)] transition-all active:scale-[0.98] cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4 shrink-0" />
                     <span>Discover Servers for You</span>
@@ -267,13 +267,13 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                       <div className="min-w-0 flex-1 flex flex-col justify-center">
                         <h3
                           title={community.name}
-                          className="text-[14.5px] sm:text-[15px] font-extrabold text-[#11183E] dark:text-white truncate font-display tracking-tight leading-tight"
+                          className="text-[15.5px] sm:text-[16px] font-extrabold text-[#11183E] dark:text-white truncate font-display tracking-tight leading-tight"
                         >
                           {community.name}
                         </h3>
                         <div className="flex items-center gap-1.5 mt-0.5">
                           <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
-                          <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                          <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 truncate">
                             {Math.min(1000, community.activeMembers)} active members
                           </span>
                         </div>
@@ -291,7 +291,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                       {community.tags.slice(0, 3).map((tag, tagIdx) => (
                         <span
                           key={`${tag}_${tagIdx}`}
-                          className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
+                          className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
                         >
                           {tag}
                         </span>
@@ -311,7 +311,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               <span className="w-6 h-6 flex items-center justify-center shrink-0">
                 <MessageSquare className="w-5 h-5 text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
               </span>
-              <h2 className="text-[18px] font-bold tracking-tight font-display">
+              <h2 className="text-[19px] font-bold tracking-tight font-display">
                 Direct Messages
               </h2>
             </div>
@@ -320,7 +320,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
           {directChats.length === 0 ? (
             <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-2.5 shadow-2xs">
               <MessageSquare className="w-6 h-6 text-slate-300 dark:text-slate-600 mx-auto" />
-              <p className="text-[13px] sm:text-[13.5px] text-slate-500 dark:text-slate-400 leading-[1.55] max-w-[295px] mx-auto">
+              <p className="text-[14px] sm:text-[14.5px] text-slate-500 dark:text-slate-400 leading-[1.55] max-w-[295px] mx-auto">
                 No active direct messages. Connect with members and start a chat!
               </p>
             </div>
@@ -369,14 +369,14 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                     </button>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <h4 className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
+                        <h4 className="text-[15px] font-bold text-slate-900 dark:text-white truncate">
                           {chat.user.name}
                         </h4>
-                        <span className="text-[11px] text-slate-400 font-mono">
+                        <span className="text-[12px] text-slate-400 font-mono">
                           {chat.lastMessageTime}
                         </span>
                       </div>
-                      <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-1">
+                      <p className="text-[14px] text-slate-500 dark:text-slate-400 truncate mt-1">
                         {chat.lastMessage}
                       </p>
                     </div>

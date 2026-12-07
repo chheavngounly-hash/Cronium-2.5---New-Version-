@@ -224,10 +224,10 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h2 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg font-display tracking-tight">
+              <h2 className="font-bold text-slate-900 dark:text-white text-[19px] font-display tracking-tight">
                 Comments
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[12px] text-slate-500 dark:text-slate-400">
                 {totalTopLevel} comments • {totalReplies} replies
               </p>
             </div>
@@ -283,26 +283,26 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                   comment.authorHeadline
                                 )
                               }
-                              className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white hover:underline cursor-pointer truncate"
+                              className="font-bold text-[14px] text-slate-900 dark:text-white hover:underline cursor-pointer truncate"
                             >
                               {comment.authorName}
                             </span>
                             {isCommentByCreator && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
                                 <Sparkles className="w-2.5 h-2.5 text-indigo-500 fill-indigo-500" />
                                 <span>Creator</span>
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-slate-400 shrink-0 font-normal">
+                          <span className="text-[12px] text-slate-400 shrink-0 font-normal">
                             {comment.timestamp}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                           {comment.authorHeadline}
                         </p>
                         {/* 1 to 3 sentences long comment text */}
-                        <p className="text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 mt-2 leading-relaxed whitespace-pre-line">
+                        <p className="text-[13.5px] sm:text-[14px] text-slate-800 dark:text-slate-200 mt-2 leading-relaxed whitespace-pre-line">
                           {comment.text}
                         </p>
                       </div>
@@ -311,7 +311,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                       {(() => {
                         const activeCommentEmoji = getUserActiveReactionEmoji(comment);
                         return (
-                          <div className="flex items-center gap-2.5 mt-2 px-1 text-xs text-slate-600 dark:text-slate-400 font-medium flex-wrap relative">
+                          <div className="flex items-center gap-2.5 mt-2 px-1 text-[12.5px] text-slate-600 dark:text-slate-400 font-medium flex-wrap relative">
                             {/* Interactive Reaction Button with Floating Emoji Tray */}
                             <div className="relative">
                               <button
@@ -508,27 +508,27 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                               reply.authorHeadline
                                             )
                                           }
-                                          className="font-bold text-xs text-slate-900 dark:text-white hover:underline cursor-pointer truncate"
+                                          className="font-bold text-[13px] text-slate-900 dark:text-white hover:underline cursor-pointer truncate"
                                         >
                                           {reply.authorName}
                                         </span>
                                         {/* Creator active engagement badge */}
                                         {isReplyByCreator && (
-                                          <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
+                                          <span className="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
                                             <Sparkles className="w-2.5 h-2.5 text-indigo-500 fill-indigo-500" />
                                             <span>Creator</span>
                                           </span>
                                         )}
                                       </div>
-                                      <span className="text-[10px] text-slate-400 font-normal shrink-0">
+                                      <span className="text-[11.5px] text-slate-400 font-normal shrink-0">
                                         {reply.timestamp}
                                       </span>
                                     </div>
-                                    <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                    <p className="text-[11.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                                       {reply.authorHeadline}
                                     </p>
                                     {/* 1 to 3 sentences long reply */}
-                                    <p className="text-xs text-slate-800 dark:text-slate-200 mt-1.5 leading-relaxed">
+                                    <p className="text-[13px] sm:text-[13.5px] text-slate-800 dark:text-slate-200 mt-1.5 leading-relaxed">
                                       {reply.replyToAuthorName && (
                                         <button
                                           type="button"
@@ -559,7 +559,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                   {(() => {
                                     const activeReplyEmoji = getUserActiveReactionEmoji(reply);
                                     return (
-                                      <div className="flex items-center gap-2 mt-1.5 px-1 text-[11px] text-slate-500 flex-wrap relative">
+                                      <div className="flex items-center gap-2 mt-1.5 px-1 text-[12px] text-slate-500 flex-wrap relative">
                                         <div className="relative">
                                           <button
                                             type="button"
@@ -662,7 +662,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                                     emoji
                                                   );
                                                 }}
-                                                className={`px-1.5 py-0.5 rounded-full text-[10px] flex items-center gap-0.5 border transition-all active:scale-95 cursor-pointer ${
+                                                className={`px-1.5 py-0.5 rounded-full text-[11.5px] flex items-center gap-0.5 border transition-all active:scale-95 cursor-pointer ${
                                                   activeReplyEmoji === emoji
                                                     ? 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 font-bold'
                                                     : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300'
@@ -725,7 +725,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
             <div className="pt-2 pb-4 text-center">
               <button
                 onClick={() => setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, fullComments.length))}
-                className="px-5 py-2.5 rounded-full bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/80 text-indigo-600 dark:text-indigo-300 font-semibold text-xs transition-colors cursor-pointer shadow-2xs border border-indigo-200/80 dark:border-indigo-800"
+                className="px-5 py-2.5 rounded-full bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/80 text-indigo-600 dark:text-indigo-300 font-semibold text-[13px] transition-colors cursor-pointer shadow-2xs border border-indigo-200/80 dark:border-indigo-800"
               >
                 Load more comments ({fullComments.length - visibleCount} remaining) ˅
               </button>
@@ -768,7 +768,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                     ? `Reply to @${replyTarget.authorName}...`
                     : 'Add a thoughtful comment (1-3 sentences)...'
                 }
-                className="w-full bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-full pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 border border-slate-200/70 dark:border-slate-700"
+                className="w-full bg-slate-100 dark:bg-slate-800 text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-full pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 border border-slate-200/70 dark:border-slate-700"
               />
               <button
                 type="button"

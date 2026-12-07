@@ -181,12 +181,12 @@ const CurvedProgressBar: React.FC<{
 
   return (
     <div className="w-full px-2 py-0.5 space-y-1 text-left">
-      <div className="flex items-center justify-between text-[13px] text-slate-500 dark:text-slate-400">
-        <span className="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 text-[13px]">
+      <div className="flex items-center justify-between text-[14px] text-slate-500 dark:text-slate-400">
+        <span className="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 text-[14px]">
           <span className="w-2 h-2 rounded-full bg-[#633BF5] animate-pulse shrink-0" />
           <span>{stepTitle}</span>
         </span>
-        <span className="font-bold text-[#633BF5] dark:text-[#9D78FF] font-mono tabular-nums text-[13px]">
+        <span className="font-bold text-[#633BF5] dark:text-[#9D78FF] font-mono tabular-nums text-[14px]">
           {Math.round(progressPercent)}%
         </span>
       </div>
@@ -1269,7 +1269,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <ArrowLeft className="w-4 h-4" />
             </button>
             <CroniumLogo variant="app-icon" className="w-7 h-7 rounded-xl shadow-2xs" />
-            <span className="text-[18px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
+            <span className="text-[19px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
               Cronium
             </span>
           </div>
@@ -1282,7 +1282,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setPremiumBannerNotice(null);
                   setShowPremiumModal(true);
                 }}
-                className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[12.5px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[13px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 title="Unlock more servers"
               >
                 <Crown className="w-3.5 h-3.5 shrink-0" />
@@ -1295,7 +1295,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setPremiumBannerNotice(null);
                   setShowPremiumModal(true);
                 }}
-                className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[12px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[13px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 title="View Cronium Pro limits"
               >
                 <Crown className="w-3.5 h-3.5 shrink-0" />
@@ -1337,10 +1337,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="px-2 pb-6 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
           <div className="px-2 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
-              <p className="font-display text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
+              <p className="font-display text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
                 AI Community Matchmaker
               </p>
-              <h1 className="text-[22px] sm:text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
+              <h1 className="text-[23px] sm:text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
                 <span className="text-[#0F172A] dark:text-white">Welcome </span>
                 <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
                   jennies
@@ -1364,7 +1364,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
           <div className="px-2.5 py-4 sm:px-3.5 sm:py-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_30px_rgba(15,23,42,0.04)] space-y-3.5 text-left">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-[14px] sm:text-[15px] font-bold text-black dark:text-white flex items-center gap-1.5">
+              <label className="text-[15px] sm:text-[16px] font-bold text-black dark:text-white flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#9D78FF] shrink-0" />
                 <span>What topics could you talk about for hours?</span>
               </label>
@@ -1389,10 +1389,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 }}
                 placeholder="e.g., AI agents, quantum physics, indie game design..."
                 rows={4}
-                className="w-full h-[126px] py-3.5 pl-4 pr-14 text-sm sm:text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+                className="w-full h-[126px] py-3.5 pl-4 pr-14 text-[14.5px] sm:text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
               />
               {isRecording && recordingStage === 'interests' && (
-                <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[11px] font-semibold pointer-events-none animate-in fade-in duration-150">
+                <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
                   <div className="flex items-center gap-0.5 h-4">
                     {audioLevels.map((lvl, idx) => (
                       <span
@@ -1424,7 +1424,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </form>
 
             {promptGuidanceMessage && (
-              <div className="p-2.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-xs font-semibold animate-in fade-in duration-150">
+              <div className="p-2.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-[13px] font-semibold animate-in fade-in duration-150">
                 <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>{promptGuidanceMessage}</span>
               </div>
@@ -1447,7 +1447,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       key={item.name}
                       type="button"
                       onClick={() => toggleInterest(item.name)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                         isSelected
                           ? item.selected
                           : `${item.bg} ${item.text} font-medium`
@@ -1497,7 +1497,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <button
                 type="button"
                 onClick={handleSearchSubmit}
-                className="relative overflow-hidden group w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(91,60,245,0.28)] hover:shadow-[0_10px_26px_rgba(6,182,212,0.32)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+                className="relative overflow-hidden group w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(91,60,245,0.28)] hover:shadow-[0_10px_26px_rgba(6,182,212,0.32)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 cursor-pointer"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <span className="relative z-10">Next: Offline &amp; Fun</span>
@@ -1507,7 +1507,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <button
                 type="button"
                 onClick={handleSkipRemainingPrompts}
-                className="w-full py-2.5 px-4 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold text-[13px] flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
               >
                 <span>Skip the rest &amp; Find my communities</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1580,7 +1580,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <ArrowLeft className="w-4 h-4" />
             </button>
             <CroniumLogo variant="app-icon" className="w-7 h-7 rounded-xl shadow-2xs" />
-            <span className="text-[18px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
+            <span className="text-[19px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
               Cronium
             </span>
           </div>
@@ -1593,7 +1593,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setPremiumBannerNotice(null);
                   setShowPremiumModal(true);
                 }}
-                className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[12.5px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[13px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 title="Unlock more servers"
               >
                 <Crown className="w-3.5 h-3.5 shrink-0" />
@@ -1606,7 +1606,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setPremiumBannerNotice(null);
                   setShowPremiumModal(true);
                 }}
-                className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[12px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[13px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 title="View Cronium Pro limits"
               >
                 <Crown className="w-3.5 h-3.5 shrink-0" />
@@ -1648,10 +1648,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="px-2 pb-6 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
           <div className="px-2 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
-              <p className="font-display text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
+              <p className="font-display text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
                 AI Community Matchmaker
               </p>
-              <h1 className="text-[22px] sm:text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
+              <h1 className="text-[23px] sm:text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
                 <span className="text-[#0F172A] dark:text-white">Welcome </span>
                 <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
                   jennies
@@ -1675,7 +1675,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
           <div className="px-2.5 py-4 sm:px-3.5 sm:py-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_30px_rgba(15,23,42,0.04)] space-y-3.5 text-left">
             <div className="flex items-center justify-between">
-              <label className="text-[14px] sm:text-[15px] font-bold text-black dark:text-white flex items-center gap-1.5">
+              <label className="text-[15px] sm:text-[16px] font-bold text-black dark:text-white flex items-center gap-1.5">
                 <Heart className="w-4 h-4 text-[#633BF5] dark:text-[#9D78FF] shrink-0" />
                 <span>How do you spend your free time?</span>
               </label>
@@ -1700,10 +1700,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 }}
                 placeholder="e.g., weekend hiking, mechanical keyboards, street photography..."
                 rows={4}
-                className="w-full h-[126px] py-3.5 pl-4 pr-14 text-sm sm:text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+                className="w-full h-[126px] py-3.5 pl-4 pr-14 text-[14.5px] sm:text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
               />
               {isRecording && recordingStage === 'hobbies' && (
-                <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[11px] font-semibold pointer-events-none animate-in fade-in duration-150">
+                <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
                   <div className="flex items-center gap-0.5 h-4">
                     {audioLevels.map((lvl, idx) => (
                       <span
@@ -1735,7 +1735,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </form>
 
             {promptGuidanceMessage && (
-              <div className="p-2.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-xs font-semibold animate-in fade-in duration-150">
+              <div className="p-2.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-[13px] font-semibold animate-in fade-in duration-150">
                 <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>{promptGuidanceMessage}</span>
               </div>
@@ -1758,7 +1758,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       key={item.name}
                       type="button"
                       onClick={() => toggleHobby(item.name)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                         isSelected
                           ? item.selected
                           : `${item.bg} ${item.text} font-medium`
@@ -1808,7 +1808,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <button
                 type="button"
                 onClick={handleHobbiesSubmit}
-                className="relative overflow-hidden group w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(91,60,245,0.28)] hover:shadow-[0_10px_26px_rgba(6,182,212,0.32)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+                className="relative overflow-hidden group w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(91,60,245,0.28)] hover:shadow-[0_10px_26px_rgba(6,182,212,0.32)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 cursor-pointer"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <Sparkles className="relative z-10 w-4 h-4" />
@@ -1819,7 +1819,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <button
                 type="button"
                 onClick={handleSkipRemainingPrompts}
-                className="w-full py-2.5 px-4 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold text-[13px] flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
               >
                 <span>Skip &amp; Find my communities</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1880,7 +1880,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Brand */}
         <div className="flex items-center gap-2">
           <CroniumLogo variant="app-icon" className="w-7 h-7 rounded-xl shadow-2xs" />
-          <span className="text-[18px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
+          <span className="text-[19px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
             Cronium
           </span>
         </div>
@@ -1894,7 +1894,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 setPremiumBannerNotice(null);
                 setShowPremiumModal(true);
               }}
-              className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[12.5px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] hover:from-[#8200DB] hover:to-[#432DD7] text-white text-[13px] font-bold shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
               title="Unlock more servers"
             >
               <Crown className="w-3.5 h-3.5 shrink-0" />
@@ -1907,7 +1907,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 setPremiumBannerNotice(null);
                 setShowPremiumModal(true);
               }}
-              className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[12px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[13px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
               title="View Cronium Pro limits"
             >
               <Crown className="w-3.5 h-3.5 shrink-0" />
@@ -1957,10 +1957,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Hero Greeting */}
         <div className="px-2 flex items-center justify-between gap-3 text-left">
           <div className="min-w-0">
-            <p className="font-display text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
+            <p className="font-display text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
               AI Community Matchmaker
             </p>
-            <h1 className="text-[22px] sm:text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
+            <h1 className="text-[23px] sm:text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
               <span className="text-[#0F172A] dark:text-white">Welcome </span>
               <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
                 jennies
@@ -1991,8 +1991,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <div className="fixed top-14 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md pointer-events-auto animate-in fade-in slide-in-from-top-1 duration-200">
             <div className="p-2 px-3 bg-gradient-to-r from-emerald-50/95 via-indigo-50/90 to-emerald-50/95 dark:from-emerald-950/90 dark:via-indigo-950/85 dark:to-emerald-950/90 backdrop-blur-md rounded-xl border border-emerald-200/80 dark:border-emerald-900/60 flex items-center justify-between gap-2 text-left shadow-md">
               <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-xs">✨</span>
-                <p className="text-[11px] font-semibold text-emerald-900 dark:text-emerald-200 truncate">
+                <span className="text-[13px]">✨</span>
+                <p className="text-[12px] font-semibold text-emerald-900 dark:text-emerald-200 truncate">
                   All features unlocked! Continuous prompt loop active.
                 </p>
               </div>
@@ -2000,7 +2000,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {onNavigateToServers && (
                   <button
                     onClick={onNavigateToServers}
-                    className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer"
+                    className="text-[12px] font-bold text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer"
                   >
                     Servers ➔
                   </button>
@@ -2023,14 +2023,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           {hasPrompted ? (
             /* Post-prompt 3-stage unified segmented pill switcher: 1 · Right Now -> 2 · Topics -> 3 · Offline & Fun */
             <div className="space-y-4">
-              <div className="w-full p-1.5 rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700/80 flex items-center justify-between gap-1.5">
+              <div className="w-full p-1.5 rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700/80 flex items-center justify-between gap-1">
                 <button
                   type="button"
                   onClick={() => {
                     setLoopStage('goals');
                     collapseAllBrainstorms();
                   }}
-                  className={`flex-[0.98] min-w-0 py-2.5 px-2.5 sm:px-3 rounded-full font-display text-[11.5px] sm:text-[12.5px] tracking-[-0.015em] leading-none flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap ${
+                  className={`flex-[0.98] min-w-0 py-2.5 px-2 sm:px-2.5 rounded-full font-display text-[12.5px] sm:text-[13.5px] tracking-[-0.015em] leading-none flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap ${
                     (loopStage || 'goals') === 'goals'
                       ? 'bg-white dark:bg-slate-900 text-[#0F172A] dark:text-white font-semibold shadow-[0_1px_4px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:ring-slate-700/60'
                       : 'text-[#475569] dark:text-slate-400 font-medium hover:text-slate-800 dark:hover:text-slate-200'
@@ -2049,7 +2049,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     setLoopStage('interests');
                     collapseAllBrainstorms();
                   }}
-                  className={`flex-[0.88] min-w-0 py-2.5 px-2.5 sm:px-3 rounded-full font-display text-[11.5px] sm:text-[12.5px] tracking-[-0.015em] leading-none flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap ${
+                  className={`flex-[0.86] min-w-0 py-2.5 px-2 sm:px-2.5 rounded-full font-display text-[12.5px] sm:text-[13.5px] tracking-[-0.015em] leading-none flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap ${
                     loopStage === 'interests'
                       ? 'bg-white dark:bg-slate-900 text-[#0F172A] dark:text-white font-semibold shadow-[0_1px_4px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:ring-slate-700/60'
                       : 'text-[#475569] dark:text-slate-400 font-medium hover:text-slate-800 dark:hover:text-slate-200'
@@ -2068,7 +2068,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     setLoopStage('hobbies');
                     collapseAllBrainstorms();
                   }}
-                  className={`flex-[1.18] min-w-0 py-2.5 px-2.5 sm:px-3 rounded-full font-display text-[11.5px] sm:text-[12.5px] tracking-[-0.015em] leading-none flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap ${
+                  className={`flex-[1.2] min-w-0 py-2.5 px-2 sm:px-2.5 rounded-full font-display text-[12.5px] sm:text-[13.5px] tracking-[-0.015em] leading-none flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap ${
                     loopStage === 'hobbies'
                       ? 'bg-white dark:bg-slate-900 text-[#0F172A] dark:text-white font-semibold shadow-[0_1px_4px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:ring-slate-700/60'
                       : 'text-[#475569] dark:text-slate-400 font-medium hover:text-slate-800 dark:hover:text-slate-200'
@@ -2083,7 +2083,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <label className="text-[14px] sm:text-[15px] font-bold text-black dark:text-white flex items-center gap-1.5 min-w-0">
+                <label className="text-[15px] sm:text-[16px] font-bold text-black dark:text-white flex items-center gap-1.5 min-w-0">
                   {loopStage === 'interests' ? (
                     <>
                       <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#9D78FF] shrink-0" />
@@ -2105,7 +2105,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowHistoryModal(true)}
-                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50/90 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 flex items-center gap-1 transition-colors cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+                  className="px-2.5 py-1 rounded-full text-[12px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50/90 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 flex items-center gap-1 transition-colors cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
                   title="View previous prompts and past matched servers"
                 >
                   <History className="w-3 h-3 shrink-0" />
@@ -2115,7 +2115,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
           ) : (
             <div className="flex items-center justify-between gap-2">
-              <label className="text-[14px] sm:text-[15px] font-bold text-black dark:text-white flex items-center gap-1.5">
+              <label className="text-[15px] sm:text-[16px] font-bold text-black dark:text-white flex items-center gap-1.5">
                 <Target className="w-4 h-4 text-[#633BF5] dark:text-[#9D78FF] shrink-0" />
                 <span>What are you hoping to build, learn, or find here?</span>
               </label>
@@ -2192,7 +2192,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   : 'e.g., find a hackathon co-founder, join a study group, meet local hikers...'
               }
               rows={4}
-              className={`w-full h-[118px] sm:h-[124px] py-3.5 pl-4 pr-14 text-sm sm:text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl transition-all resize-none leading-relaxed ${
+              className={`w-full h-[118px] sm:h-[124px] py-3.5 pl-4 pr-14 text-[14.5px] sm:text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl transition-all resize-none leading-relaxed ${
                 activeGuidanceStep === 1
                   ? 'border-2 border-[#7C86FF] dark:border-[#615FFF] ring-4 ring-[#7C86FF]/35 shadow-xl shadow-[#4F39F6]/15'
                   : 'border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-md focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60'
@@ -2214,7 +2214,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               return (
                 <>
                   {isStageRecording && (
-                    <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[11px] font-semibold pointer-events-none animate-in fade-in duration-150">
+                    <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
                       <div className="flex items-center gap-0.5 h-4">
                         {audioLevels.map((lvl, idx) => (
                           <span
@@ -2249,7 +2249,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </form>
 
           {promptGuidanceMessage && (
-            <div className="p-2 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-xs font-semibold animate-in fade-in duration-150">
+            <div className="p-2 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-[13px] font-semibold animate-in fade-in duration-150">
               <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <span>{promptGuidanceMessage}</span>
             </div>
@@ -2290,7 +2290,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         key={item.name}
                         type="button"
                         onClick={() => toggleGoal(item.name)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                           isSelected
                             ? item.selected
                             : `${item.bg} ${item.text} font-medium`
@@ -2358,7 +2358,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       key={item.name}
                       type="button"
                       onClick={() => toggleInterest(item.name)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                         isSelected
                           ? item.selected
                           : `${item.bg} ${item.text} font-medium`
@@ -2425,7 +2425,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       key={item.name}
                       type="button"
                       onClick={() => toggleHobby(item.name)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                         isSelected
                           ? item.selected
                           : `${item.bg} ${item.text} font-medium`
@@ -2499,7 +2499,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       promptTextareaRef.current?.focus();
                     }
                   }}
-                  className="relative overflow-hidden group w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(91,60,245,0.28)] hover:shadow-[0_10px_26px_rgba(6,182,212,0.32)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+                  className="relative overflow-hidden group w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(91,60,245,0.28)] hover:shadow-[0_10px_26px_rgba(6,182,212,0.32)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 cursor-pointer"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                   <Sparkles className="relative z-10 w-4 h-4" />
@@ -2511,7 +2511,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <button
                     type="button"
                     onClick={handleSkipLoopPrompts}
-                    className="w-full py-2.5 px-4 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold text-[13px] flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
                   >
                     <span>Skip the rest &amp; Find my communities</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -2542,14 +2542,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
                             Viewing Past Servers From History
                           </span>
-                          <span className="text-[10px] font-mono text-slate-400">
+                          <span className="text-[11px] font-mono text-slate-400">
                             • {activeHistoryPrompt.timestamp}
                           </span>
                         </div>
-                        <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                        <p className="text-[13px] font-bold text-slate-900 dark:text-white truncate">
                           "{activeHistoryPrompt.title}"
                         </p>
                       </div>
@@ -2560,7 +2560,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         setActiveHistoryPrompt(null);
                         setExtraMatchedCount(0);
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[12px] font-bold transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
                       title="Return to latest live recommended servers"
                     >
                       Reset to Latest
@@ -2580,12 +2580,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <ArrowLeft className="w-4 h-4" />
                     </button>
                     <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400 fill-indigo-600 dark:fill-indigo-400 shrink-0" />
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-display truncate">
+                    <span className="text-[15.5px] sm:text-[16px] font-bold text-slate-900 dark:text-white font-display truncate">
                       Matched Communities for you
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums">
+                    <span className="text-[12px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums">
                       {joinedCount}/{maxAllowedSlots} Servers
                     </span>
                   </div>
@@ -2599,14 +2599,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         <Lock className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-indigo-950 dark:text-indigo-100">
+                        <p className="text-[13px] font-bold text-indigo-950 dark:text-indigo-100">
                           {userPlan === 'pro'
                             ? `Cronium Pro (${maxAllowedSlots} servers allowed)`
                             : userPlan === 'plus'
                             ? `Cronium Plus (${maxAllowedSlots} servers allowed)`
                             : `Free tier (${maxAllowedSlots} servers · ${effectiveBonusSlots}/${MAX_FREE_EARNED_SERVER_SLOTS} earned slots)`}
                         </p>
-                        <p className="text-[11px] text-indigo-700 dark:text-indigo-300 font-medium truncate">
+                        <p className="text-[12px] text-indigo-700 dark:text-indigo-300 font-medium truncate">
                           {userPlan === 'free'
                             ? '2 default servers · Upgrade for 5 or 10 curated servers allowed'
                             : userPlan === 'plus'
@@ -2618,7 +2618,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     {userPlan !== 'pro' && (
                       <button
                         onClick={() => setShowGamificationModal(true)}
-                        className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 transition-transform active:scale-95 shadow-xs cursor-pointer flex items-center gap-1.5"
+                        className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-bold shrink-0 transition-transform active:scale-95 shadow-xs cursor-pointer flex items-center gap-1.5"
                       >
                         <Zap className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
                         <span>Earn Servers</span>
@@ -2646,13 +2646,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         <div className="min-w-0 flex-1 flex flex-col justify-center">
                           <h3
                             title={community.name}
-                            className="text-[14.5px] sm:text-[15px] font-extrabold text-[#11183E] dark:text-white truncate font-display tracking-tight leading-tight"
+                            className="text-[15.5px] sm:text-[16px] font-extrabold text-[#11183E] dark:text-white truncate font-display tracking-tight leading-tight"
                           >
                             {community.name}
                           </h3>
                           <div className="flex items-center gap-1.5 mt-0.5">
                             <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
-                            <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                            <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 truncate">
                               {community.activeMembers} active members
                             </span>
                           </div>
@@ -2663,7 +2663,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <div className="shrink-0">
                         <button
                           onClick={() => handleJoinCommunity(community)}
-                          className="h-9 min-w-[82px] px-4 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer shrink-0"
+                          className="h-9 min-w-[82px] px-4 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[13px] inline-flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer shrink-0"
                         >
                           <span>Join</span>
                           <ChevronRight className="w-3.5 h-3.5 stroke-[2.2]" />
@@ -2676,7 +2676,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         {community.tags.slice(0, 3).map((tag, tagIdx) => (
                           <span
                             key={`${tag}_${tagIdx}`}
-                            className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
+                            className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
                           >
                             {tag}
                           </span>
@@ -2695,7 +2695,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         setPremiumBannerNotice(null);
                         setShowPremiumModal(true);
                       }}
-                      className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
+                      className="text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
                       title="Unlock more communities with Cronium Plus or Pro"
                     >
                       <span>— More communities for you —</span>
@@ -2708,7 +2708,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         setExtraMatchedCount((prev) => Math.min(prev + 5, maxExtra));
                         notificationService.playSentChime();
                       }}
-                      className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
+                      className="text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
                       title={`Load 5 more relevant communities (up to ${maxDiscoverableServers} on ${userPlan === 'pro' ? 'Cronium Pro' : 'Cronium Plus'})`}
                     >
                       <span>— More communities for you —</span>
@@ -2726,7 +2726,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                           });
                           setShowPremiumModal(true);
                         }}
-                        className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
+                        className="text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
                       >
                         <span>— More communities for you —</span>
                       </button>
@@ -2750,7 +2750,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowProLimitsModal(true)}
-                        className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
+                        className="text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
                       >
                         <span>— More communities for you —</span>
                       </button>
@@ -2769,7 +2769,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       />
                     </div>
                   ) : (
-                    <span className="text-[11.5px] font-medium text-slate-400 dark:text-slate-500 py-1 inline-block">
+                    <span className="text-[12.5px] font-medium text-slate-400 dark:text-slate-500 py-1 inline-block">
                       All matched communities shown
                     </span>
                   )}
@@ -2777,13 +2777,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
             ) : (
               <div className="p-4 rounded-3xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900 text-center">
-                <p className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
+                <p className="text-[13px] font-semibold text-indigo-900 dark:text-indigo-200">
                   All recommended communities joined!
                 </p>
                 {onNavigateToServers && (
                   <button
                     onClick={onNavigateToServers}
-                    className="mt-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    className="mt-2 text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>View in Servers & DMs</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -2798,10 +2798,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <MessageSquare className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-xs font-bold text-slate-900 dark:text-white font-display leading-tight">
+                  <h3 className="text-[14.5px] font-bold text-slate-900 dark:text-white font-display leading-tight">
                     Feedback &amp; Comments
                   </h3>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate">
                     Share your feedback or comments
                   </p>
                 </div>
@@ -2821,12 +2821,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     }}
                     placeholder="Write your feedback or comments..."
                     disabled={isSendingFeedback}
-                    className="flex-1 min-w-0 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all disabled:opacity-60"
+                    className="flex-1 min-w-0 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5 text-[14px] sm:text-[14.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all disabled:opacity-60"
                   />
                   <button
                     type="submit"
                     disabled={isSendingFeedback}
-                    className="h-9 min-w-[82px] px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer shrink-0"
+                    className="h-9 min-w-[82px] px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold text-[13px] inline-flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer shrink-0"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{isSendingFeedback ? 'Sending...' : 'Send'}</span>
@@ -2834,13 +2834,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </div>
 
                 {feedbackHint && (
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 px-1">
+                  <p className="text-[12px] font-medium text-slate-500 dark:text-slate-400 px-1">
                     {feedbackHint}
                   </p>
                 )}
 
                 {feedbackSentNotice && (
-                  <div className="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-900 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
+                  <div className="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-900 text-[12px] font-semibold text-indigo-700 dark:text-indigo-300">
                     <Check className="w-3.5 h-3.5 shrink-0" />
                     <span>{feedbackSentNotice}</span>
                   </div>

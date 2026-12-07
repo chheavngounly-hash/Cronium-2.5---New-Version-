@@ -187,7 +187,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
             <div className="w-10 h-10 rounded-[14px] bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-300 flex items-center justify-center shrink-0">
               <History className="w-5 h-5 stroke-[2.1]" />
             </div>
-            <h3 className="text-[19px] font-extrabold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
+            <h3 className="text-[20px] font-extrabold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
               Prompt History
             </h3>
           </div>
@@ -198,7 +198,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('all')}
-            className={`relative overflow-hidden group py-2.5 px-4 rounded-full text-[13px] font-bold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer active:scale-[0.98] ${
+            className={`relative overflow-hidden group py-2.5 px-4 rounded-full text-[14px] font-bold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer active:scale-[0.98] ${
               activeTab === 'all'
                 ? 'bg-[#633BF5] text-white shadow-[0_8px_22px_rgba(99,59,245,0.28)] hover:shadow-[0_10px_26px_rgba(91,60,245,0.36)]'
                 : 'bg-[#F1F5F9] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200/75 dark:hover:bg-slate-700'
@@ -209,7 +209,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
             )}
             <span className="relative z-10">All Prompts</span>
             <span
-              className={`relative z-10 min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center tabular-nums ${
+              className={`relative z-10 min-w-[22px] h-[22px] px-1.5 rounded-full text-[12px] font-bold inline-flex items-center justify-center tabular-nums ${
                 activeTab === 'all'
                   ? 'bg-white/22 text-white'
                   : 'bg-slate-200/85 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
@@ -222,7 +222,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('restored')}
-            className={`relative overflow-hidden group py-2.5 px-4 rounded-full text-[13px] font-bold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer active:scale-[0.98] ${
+            className={`relative overflow-hidden group py-2.5 px-4 rounded-full text-[14px] font-bold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer active:scale-[0.98] ${
               activeTab === 'restored'
                 ? 'bg-[#633BF5] text-white shadow-[0_8px_22px_rgba(99,59,245,0.28)] hover:shadow-[0_10px_26px_rgba(91,60,245,0.36)]'
                 : 'bg-[#F1F5F9] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200/75 dark:hover:bg-slate-700'
@@ -233,7 +233,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
             )}
             <span className="relative z-10">Restored</span>
             <span
-              className={`relative z-10 min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center tabular-nums ${
+              className={`relative z-10 min-w-[22px] h-[22px] px-1.5 rounded-full text-[12px] font-bold inline-flex items-center justify-center tabular-nums ${
                 activeTab === 'restored'
                   ? 'bg-white/22 text-white'
                   : 'bg-slate-200/85 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
@@ -254,7 +254,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search prompts, tags, or servers..."
-                className="w-full pl-10 pr-8 py-2.5 rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[13px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all"
+                className="w-full pl-10 pr-8 py-2.5 rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all"
               />
               {searchQuery && (
                 <button
@@ -299,7 +299,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                     key={opt.id}
                     type="button"
                     onClick={() => setStageFilter(opt.id)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-full text-[12px] font-semibold transition-colors cursor-pointer ${
                       stageFilter === opt.id
                         ? 'bg-[#633BF5] text-white'
                         : 'bg-[#F1F5F9] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700'
@@ -314,7 +314,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 <button
                   type="button"
                   onClick={onClearHistory}
-                  className="text-[11.5px] font-semibold text-rose-500 hover:text-rose-600 px-1.5 py-1 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                  className="text-[12.5px] font-semibold text-rose-500 hover:text-rose-600 px-1.5 py-1 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   Clear all
                 </button>
@@ -331,14 +331,14 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 <RotateCcw className="w-5 h-5" />
               </div>
               <div className="space-y-1 px-4">
-                <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                <h4 className="text-[15px] font-bold text-slate-800 dark:text-slate-200">
                   {searchQuery || stageFilter !== 'all'
                     ? 'No matching prompts found'
                     : activeTab === 'restored'
                     ? 'No restored prompts yet'
                     : 'No prompt history yet'}
                 </h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto leading-relaxed">
+                <p className="text-[13px] text-slate-500 dark:text-slate-400 max-w-xs mx-auto leading-relaxed">
                   {searchQuery || stageFilter !== 'all'
                     ? 'Try adjusting your search keywords or stage filters.'
                     : activeTab === 'restored'
@@ -377,7 +377,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                   {/* Card Top Row: Stage Pill + Timestamp + Delete */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="text-[10.5px] font-extrabold uppercase tracking-[0.04em] px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/65 text-[#633BF5] dark:text-indigo-300 shrink-0">
+                      <span className="text-[11.5px] font-extrabold uppercase tracking-[0.04em] px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/65 text-[#633BF5] dark:text-indigo-300 shrink-0">
                         {stageLabel}
                       </span>
                       <span className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
@@ -406,13 +406,13 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                     {item.title}
                   </h4>
 
-                  {/* Indigo Hashtag Pills + Overflow Counter */}
+                  {/* Interest Hashtag Pills + Overflow Counter (Matched to Server Tag Pill Colors) */}
                   {allTags.length > 0 && (
                     <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
                       {visibleTags.map((tag, tagIdx) => (
                         <span
                           key={`${tag}_${tagIdx}`}
-                          className="px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/50 text-[#633BF5] dark:text-indigo-300 text-[11.5px] font-semibold leading-none"
+                          className="px-2.5 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[12px] font-medium leading-none"
                         >
                           #{tag}
                         </span>
@@ -421,7 +421,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleExpandTags(item.id)}
-                          className="px-2.5 py-1 rounded-full bg-[#ECE5FF] dark:bg-indigo-950/70 hover:bg-[#DDD0FF] dark:hover:bg-indigo-900/70 text-[#633BF5] dark:text-indigo-200 text-[11.5px] font-bold leading-none transition-colors cursor-pointer"
+                          className="px-2.5 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200/60 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[12px] font-semibold leading-none transition-colors cursor-pointer"
                         >
                           {isTagsExpanded ? 'Less' : `+${hiddenTagCount}`}
                         </button>
@@ -444,7 +444,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                             />
                           ))}
                         </div>
-                        <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
+                        <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
                           <span className="font-semibold text-slate-800 dark:text-slate-200">
                             {item.matchedServers.length} matched{' '}
                             {item.matchedServers.length === 1 ? 'server' : 'servers'}
@@ -457,7 +457,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleExpandServers(item.id)}
-                          className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#633BF5] dark:text-indigo-400 hover:text-[#552EE8] dark:hover:text-indigo-300 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                          className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#633BF5] dark:text-indigo-400 hover:text-[#552EE8] dark:hover:text-indigo-300 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                         >
                           <span>View {item.matchedServers.length}</span>
                           {isServersExpanded ? (
@@ -484,13 +484,13 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                                 shape="circle"
                                 className="w-6.5 h-6.5 ring-1 ring-slate-200/80 dark:ring-slate-700"
                               />
-                              <span className="text-[12.5px] font-medium text-slate-800 dark:text-slate-100 truncate">
+                              <span className="text-[13.5px] font-medium text-slate-800 dark:text-slate-100 truncate">
                                 {server.name}
                               </span>
                             </div>
                             <div className="flex items-center gap-1.5 shrink-0">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                              <span className="text-[11.5px] text-slate-500 dark:text-slate-400 tabular-nums">
+                              <span className="text-[12.5px] text-slate-500 dark:text-slate-400 tabular-nums">
                                 {server.activeMembers} online
                               </span>
                             </div>
@@ -511,7 +511,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                             shape="circle"
                             className="w-7 h-7 ring-1 ring-slate-200/80 dark:ring-slate-700 shrink-0"
                           />
-                          <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate">
+                          <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate">
                             Top:{' '}
                             <span className="font-bold text-slate-900 dark:text-white">
                               {topServer.name}
@@ -525,7 +525,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleRestorePrompt(item)}
-                        className="px-4 py-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white text-[12px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(5,150,105,0.28)] transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+                        className="px-4 py-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(5,150,105,0.28)] transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
                       >
                         <Check className="w-3.5 h-3.5 stroke-[2.8]" />
                         <span>Active on Home</span>
@@ -534,7 +534,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleRestorePrompt(item)}
-                        className="relative overflow-hidden group px-4 py-2 rounded-full bg-[#633BF5] text-white text-[12px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_8px_22px_rgba(99,59,245,0.28)] hover:shadow-[0_10px_26px_rgba(91,60,245,0.36)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+                        className="relative overflow-hidden group px-4 py-2 rounded-full bg-[#633BF5] text-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_8px_22px_rgba(99,59,245,0.28)] hover:shadow-[0_10px_26px_rgba(91,60,245,0.36)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
                       >
                         <span className="absolute inset-0 bg-gradient-to-r from-[#4F32E6] to-[#5C2DE8] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                         <RotateCcw className="relative z-10 w-3.5 h-3.5 stroke-[2.3]" />
