@@ -198,17 +198,17 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200`}
+      className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-3 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200`}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[min(calc(100vw-1.5rem),436px)] h-full max-h-[92vh] sm:h-[min(88vh,868px)] sm:max-h-[868px] bg-white dark:bg-slate-950 rounded-[28px] sm:rounded-[34px] shadow-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 flex flex-col text-left animate-in zoom-in-95 duration-200"
+        className="w-full max-w-[min(calc(100vw-1.5rem),436px)] h-[min(90vh,868px)] max-h-[868px] bg-white dark:bg-slate-950 rounded-[30px] shadow-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 flex flex-col text-left animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Scrollable Profile Container matching Jennies Vance ProfileScreen structure */}
         <div className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-slate-950">
           {/* Full-Bleed Architectural Cover Banner */}
-          <div className="relative w-full h-[176px] sm:h-[186px] bg-slate-900 overflow-hidden shrink-0 group">
+          <div className="relative w-full h-[184px] bg-slate-900 overflow-hidden shrink-0 group">
             <img
               src={profile.coverUrl}
               alt={`${profile.name} Cover Background`}
@@ -265,7 +265,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 </div>
 
                 {/* Action Pills matching Jennies ProfileScreen pill geometry */}
-                <div className="flex items-center gap-1.5 sm:gap-2 pt-3 flex-wrap justify-end">
+                <div className="flex items-center gap-2 pt-3 flex-wrap justify-end">
                   {showFollowButton && onToggleFollow && (
                     <button
                       type="button"
@@ -338,7 +338,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h2 className="text-[23px] sm:text-[25px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
+                      <h2 className="text-[24px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
                         {profile.name}
                       </h2>
                       <span
@@ -366,7 +366,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   </p>
                 )}
                 {profile.bio && (
-                  <p className="text-[14px] sm:text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
+                  <p className="text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
                     {profile.bio}
                   </p>
                 )}
@@ -412,7 +412,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s communities`}
                   >
-                    <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                       {profile.communitiesCount}
                     </span>
                     <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -425,7 +425,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s connections`}
                   >
-                    <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                       {(profile.connectionsCount ?? 0).toLocaleString()}
                     </span>
                     <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -446,7 +446,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`Jump to ${profile.name}'s achievements below`}
                   >
-                    <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                       {displayedAchievementsCount}
                     </span>
                     <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">

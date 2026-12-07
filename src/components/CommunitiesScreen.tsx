@@ -82,7 +82,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
         <div className="flex items-center gap-2">
           <span className="text-indigo-600 dark:text-indigo-400 font-bold text-lg">➔</span>
           <div className="text-left">
-            <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-1.5 font-display">
+            <h1 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-1.5 font-display">
               Explore your communities
               <Sparkles className="w-4 h-4 text-indigo-500 fill-indigo-500" />
             </h1>
@@ -123,7 +123,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
             <div
               key={`${community.id}_${idx}`}
               onClick={() => onSelectCommunity(community)}
-              className="px-3 py-3 sm:px-3.5 sm:py-3.5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/70 shadow-2xs hover:shadow-[0_4px_16px_rgba(99,102,241,0.09)] transition-all flex flex-col gap-2 cursor-pointer group text-left"
+              className="px-3.5 py-3.5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/70 shadow-2xs hover:shadow-[0_4px_16px_rgba(99,102,241,0.09)] transition-all flex flex-col gap-2 cursor-pointer group text-left"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -135,7 +135,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
                   <div className="min-w-0 flex-1 flex flex-col justify-center">
                     <h2
                       title={community.name}
-                      className="text-[14.5px] sm:text-[15px] font-extrabold text-[#11183E] dark:text-white truncate font-display tracking-tight leading-tight"
+                      className="text-[16px] font-bold text-black dark:text-white truncate leading-snug"
                     >
                       {community.name}
                     </h2>

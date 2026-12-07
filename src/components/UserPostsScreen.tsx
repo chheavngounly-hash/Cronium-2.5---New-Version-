@@ -120,7 +120,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
             title="Return to profile"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Back to Profile</span>
+            <span>Back to Profile</span>
           </button>
 
           <div className="flex items-center gap-2.5">
@@ -160,7 +160,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
       </header>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-4 max-w-xl mx-auto w-full space-y-4">
+      <div className="flex-1 overflow-y-auto px-3.5 py-4 max-w-xl mx-auto w-full space-y-4">
         {/* Search & Filter Toolbar */}
         <div className="space-y-2">
           <div className="relative">

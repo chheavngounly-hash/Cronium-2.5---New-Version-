@@ -257,11 +257,11 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Events"
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-3 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[465px] bg-white dark:bg-slate-900 rounded-[22px] px-[11px] pt-4 pb-3.5 sm:px-3 sm:pt-4 sm:pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-[#ECEAF6] dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
+        className="w-full max-w-[440px] bg-white dark:bg-slate-900 rounded-[24px] px-3 pt-4 pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-[#ECEAF6] dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header Row */}
@@ -279,7 +279,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             <div className="w-10 h-10 rounded-[13px] bg-[#DDD0FF]/85 dark:bg-indigo-950/90 text-[#633BF5] dark:text-indigo-300 flex items-center justify-center shrink-0">
               <CalendarCheck className="w-5 h-5 stroke-[2.2]" />
             </div>
-            <h2 className="text-[19px] sm:text-[21px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">
+            <h2 className="text-[20px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">
               Events
             </h2>
           </div>
@@ -320,7 +320,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               </div>
 
               {/* Contextual Heading & Message */}
-              <h3 className="text-[19px] sm:text-[20px] font-bold text-[#14112C] dark:text-white tracking-tight leading-snug max-w-[300px]">
+              <h3 className="text-[20px] font-bold text-[#14112C] dark:text-white tracking-tight leading-snug max-w-[300px]">
                 Join a server to{' '}
                 <span className="text-[#633BF5] dark:text-indigo-400">unlock events</span>
               </h3>
@@ -590,7 +590,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                   className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#ECEAF6] dark:border-slate-800 shadow-[0_10px_30px_-14px_rgba(30,24,72,0.14)] hover:shadow-[0_14px_34px_-12px_rgba(91,53,248,0.18)] hover:border-[#DDD0FF] dark:hover:border-indigo-700/80 transition-all overflow-hidden cursor-pointer group"
                 >
                   {/* Event Hero Cover Photo */}
-                  <div className="h-[184px] sm:h-[202px] w-full relative overflow-hidden rounded-[20px] bg-gradient-to-br from-[#ECE5FF] via-[#ECE5FF] to-[#F1F5F9] dark:from-indigo-950 dark:via-slate-900 dark:to-slate-800">
+                  <div className="h-[196px] w-full relative overflow-hidden rounded-[20px] bg-gradient-to-br from-[#ECE5FF] via-[#ECE5FF] to-[#F1F5F9] dark:from-indigo-950 dark:via-slate-900 dark:to-slate-800">
                     {!hasImgError && evt.coverImage ? (
                       <img
                         src={evt.coverImage}
@@ -640,9 +640,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                   </div>
 
                   {/* Card Details Content */}
-                  <div className="px-4 pt-4 pb-4.5 sm:px-5 sm:pt-4.5 sm:pb-5 space-y-3">
+                  <div className="px-4.5 pt-4.5 pb-5 space-y-3">
                     {/* Event Title */}
-                    <h3 className="text-[18px] sm:text-[19px] font-bold text-[#14112C] dark:text-white leading-snug tracking-tight line-clamp-2">
+                    <h3 className="text-[19px] font-bold text-[#14112C] dark:text-white leading-snug tracking-tight line-clamp-2">
                       {evt.title}
                     </h3>
 

@@ -139,7 +139,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`${name} QR Pass`}
-      className={`fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-150 transition-colors ${
+      className={`fixed inset-0 z-[90] flex items-center justify-center p-3 animate-in fade-in duration-150 transition-colors ${
         maxBrightness ? 'bg-slate-950/85 backdrop-blur-sm' : 'bg-slate-950/55 backdrop-blur-[2px]'
       }`}
       onClick={(e) => {
@@ -148,7 +148,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
       }}
     >
       <div
-        className={`w-full max-w-[496px] min-h-[82dvh] sm:min-h-[700px] max-h-[94dvh] sm:max-h-[790px] rounded-t-[34px] sm:rounded-[34px] px-4 sm:px-6 pt-2.5 pb-6 relative transition-all text-center flex flex-col justify-between overflow-y-auto ${
+        className={`w-full max-w-[430px] max-h-[90dvh] rounded-[30px] px-5 pt-2.5 pb-6 relative transition-all text-center flex flex-col justify-between overflow-y-auto ${
           maxBrightness
             ? 'bg-white text-slate-950 border border-white shadow-[0_0_60px_rgba(255,255,255,0.5)]'
             : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200/80 dark:border-slate-800 shadow-2xl'
@@ -245,7 +245,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
 
         {/* Middle Section: Clean Framed QR Pass Container */}
         <div
-          className={`my-5 px-4 sm:px-5 pt-5 pb-7 rounded-[28px] border flex flex-col items-center ${
+          className={`my-5 px-4.5 pt-5 pb-7 rounded-[28px] border flex flex-col items-center ${
             maxBrightness
               ? 'bg-[#F8FAFD] border-slate-200/75'
               : 'bg-[#F8FAFD] dark:bg-slate-800/45 border-slate-200/75 dark:border-slate-800'
@@ -290,7 +290,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
           </div>
 
           {/* Elevated Pure White Square QR Card */}
-          <div className="mt-6 w-[272px] h-[272px] sm:w-[292px] sm:h-[292px] rounded-[26px] bg-white p-5 shadow-[0_10px_32px_rgba(15,23,42,0.06)] border border-slate-100/80 flex items-center justify-center relative">
+          <div className="mt-6 w-[280px] h-[280px] rounded-[26px] bg-white p-5 shadow-[0_10px_32px_rgba(15,23,42,0.06)] border border-slate-100/80 flex items-center justify-center relative">
             <svg
               viewBox={`0 0 ${QR_SIZE * 10} ${QR_SIZE * 10}`}
               className="w-full h-full"

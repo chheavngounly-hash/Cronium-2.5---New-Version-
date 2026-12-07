@@ -1138,7 +1138,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         }}
         title="Click to edit background image"
         aria-label="Edit profile cover background"
-        className="relative w-full h-[186px] sm:h-[196px] bg-slate-900 overflow-hidden shrink-0 group cursor-pointer focus:outline-hidden"
+        className="relative w-full h-[192px] bg-slate-900 overflow-hidden shrink-0 group cursor-pointer focus:outline-hidden"
       >
         <img
           src={coverUrl}
@@ -1263,7 +1263,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[24px] sm:text-[25px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
+                  <h2 className="text-[24px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
                     {userName}
                   </h2>
                   {(() => {
@@ -1296,7 +1296,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <p className="text-[15px] font-semibold text-slate-900 dark:text-white leading-snug mt-4">
               {userTitle}
             </p>
-            <p className="text-[14px] sm:text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
+            <p className="text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
               {userBio}
             </p>
 
@@ -1341,7 +1341,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`View ${displayedCommunitiesCount} joined communities`}
               >
-                <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                   {displayedCommunitiesCount}
                 </span>
                 <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -1354,7 +1354,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`View ${displayedConnectionsCount.toLocaleString()} verified connections`}
               >
-                <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                   {displayedConnectionsCount.toLocaleString()}
                 </span>
                 <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -1375,7 +1375,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`Jump to ${displayedAchievementsCount} achievements below`}
               >
-                <span className="block text-[18px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                   {displayedAchievementsCount}
                 </span>
                 <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -1931,14 +1931,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* Profile Settings Menu & Section Detail Modal */}
       {showSettingsMenu && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/60 flex items-end sm:items-center justify-center sm:p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 animate-in fade-in duration-150"
           onClick={() => {
             setShowSettingsMenu(false);
             setActiveSettingsSection(null);
           }}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-[28px] sm:rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 max-h-[88dvh] flex flex-col overflow-hidden text-left"
+            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 max-h-[88dvh] flex flex-col overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Grab Handle */}
@@ -2790,7 +2790,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {showCoverModal &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-200"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-200"
             onClick={(e) => {
               if (e.target === e.currentTarget) setShowCoverModal(false);
             }}
@@ -2835,7 +2835,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
               <div className="px-5 py-4 space-y-3 flex-1 min-h-0 overflow-y-auto overscroll-contain">
               {/* Current Cover Live Preview */}
-              <div className="relative w-full h-36 sm:h-40 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-900 shadow-xs">
+              <div className="relative w-full h-38 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-900 shadow-xs">
                 <img
                   src={coverUrl}
                   alt="Current Profile Cover Preview"
@@ -2951,7 +2951,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {showAvatarModal &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in duration-150"
+            className="fixed inset-0 z-[100] bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-3 animate-in fade-in duration-150"
             onClick={(e) => {
               if (e.target === e.currentTarget) setShowAvatarModal(false);
             }}
@@ -3183,7 +3183,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {isEditing &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in duration-150"
+            className="fixed inset-0 z-[100] bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-3 animate-in fade-in duration-150"
             onClick={(e) => {
               if (e.target === e.currentTarget) setIsEditing(false);
             }}
@@ -3232,7 +3232,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditDisplayName(e.target.value)}
                     placeholder="Jennies Vance"
                     maxLength={100}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[16px] sm:text-[14px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
                   />
                 </div>
 
@@ -3246,7 +3246,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditRoleTitle(e.target.value)}
                     placeholder="Head of AI Product & Systems Architecture"
                     maxLength={160}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[16px] sm:text-[14px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
                   />
                 </div>
 
@@ -3260,7 +3260,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditBioText(e.target.value)}
                     placeholder="Write a short bio..."
                     maxLength={600}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[16px] sm:text-[14px] text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:border-[#6C2CF6] transition-colors resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:border-[#6C2CF6] transition-colors resize-none"
                   />
                 </div>
 
@@ -3278,7 +3278,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onChange={(e) => setEditInstitutionPrimary(e.target.value)}
                         placeholder="Cronium Infrastructure Core"
                         maxLength={95}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[16px] sm:text-[14px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
                       />
                     </div>
                     <div className="relative flex items-center">
@@ -3289,7 +3289,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onChange={(e) => setEditInstitutionSecondary(e.target.value)}
                         placeholder="Austin, TX"
                         maxLength={95}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[16px] sm:text-[14px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
                       />
                     </div>
                   </div>
@@ -3370,11 +3370,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
         return (
           <div
-            className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-150"
+            className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-3 animate-in fade-in duration-150"
             onClick={() => setShowImpressionsModal(false)}
           >
             <div
-              className="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-[28px] sm:rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden text-left flex flex-col max-h-[88vh]"
+              className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden text-left flex flex-col max-h-[88vh]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Drag Handle */}

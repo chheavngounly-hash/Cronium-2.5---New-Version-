@@ -39,7 +39,7 @@ export const MediaViewerModal: React.FC<MediaViewerModalProps> = ({
       /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(mediaSrc));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4 animate-in fade-in duration-200">
       {/* Background click to close */}
       <div className="absolute inset-0 cursor-pointer" onClick={onClose} />
 

@@ -738,7 +738,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
       } text-slate-900 dark:text-slate-100 overflow-hidden`}
     >
       {/* Top Header Bar */}
-      <div className="px-3 sm:px-4 pt-11 pb-2.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 z-20 shrink-0">
+      <div className="px-3.5 pt-11 pb-2.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 z-20 shrink-0">
         {/* Left: Back Arrow + Circular Server Avatar + Title & Green Online Status */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <button
@@ -767,7 +767,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
           <div className="text-left min-w-0">
             <h2
               title={community.name}
-              className="text-[15.5px] sm:text-[16px] font-bold text-slate-900 dark:text-white truncate max-w-[165px] sm:max-w-xs font-display leading-tight"
+              className="text-[16px] font-bold text-slate-900 dark:text-white truncate max-w-[175px] font-display leading-tight"
             >
               {community.name}
             </h2>
@@ -787,7 +787,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('chat')}
-              className={`h-full px-3.5 text-[13px] sm:text-[13.5px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
+              className={`h-full px-3.5 text-[13.5px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
                 activeTab === 'chat'
                   ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-indigo-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -798,7 +798,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('members')}
-              className={`h-full px-3.5 text-[13px] sm:text-[13.5px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
+              className={`h-full px-3.5 text-[13.5px] font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center justify-center ${
                 activeTab === 'members'
                   ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-indigo-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -1096,7 +1096,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       </div>
 
                       {/* Clean Bio / Headline Summary */}
-                      <p className="mt-3 text-[13.5px] sm:text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                      <p className="mt-3 text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
                         {member.headline}
                       </p>
 
@@ -1167,13 +1167,13 @@ export const ServerView: React.FC<ServerViewProps> = ({
       {/* Quick Direct Message Bottom Sheet Modal (triggered from Members "Message" CTA) */}
       {quickMessageMember && (
         <div
-          className="fixed inset-0 z-[45] bg-slate-900/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-[45] bg-slate-900/45 backdrop-blur-[2px] flex items-center justify-center p-3 animate-in fade-in duration-150"
           onClick={() => setQuickMessageMember(null)}
         >
           <form
             onSubmit={handleSubmitQuickMessage}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-[28px] sm:rounded-[28px] px-5 pt-3 pb-6 shadow-2xl border-t sm:border border-slate-200/80 dark:border-slate-800 animate-in slide-in-from-bottom-6 duration-200 text-left"
+            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-[28px] px-5 pt-3 pb-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-in zoom-in-95 duration-200 text-left"
           >
             {/* Top Drag Handle */}
             <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-5" />
@@ -1265,20 +1265,15 @@ export const ServerView: React.FC<ServerViewProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Server Profile"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-2 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={() => setShowServerInfoModal(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-[520px] max-h-[90vh] flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left"
+            className="w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left"
           >
-            {/* Mobile grab handle */}
-            <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center shrink-0">
-              <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
-            </div>
-
             {/* Header */}
-            <div className="px-2.5 sm:px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+            <div className="px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
               <div className="flex items-center justify-between gap-3 px-0.5">
                 <div className="flex items-center gap-3 min-w-0">
                   <ServerAvatar
@@ -1308,7 +1303,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             </div>
 
             {/* Server Name, About, Copy Link & Invite People */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden px-2.5 sm:px-3.5 py-4 space-y-4 no-scrollbar">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden px-3.5 py-4 space-y-4 no-scrollbar">
               {/* Server Name */}
               <div className="space-y-2">
                 <label
@@ -1571,7 +1566,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="px-2.5 sm:px-3.5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+            <div className="px-3.5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
               <button
                 type="button"
                 onClick={handleSaveServerInfo}
@@ -1591,24 +1586,19 @@ export const ServerView: React.FC<ServerViewProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Server Settings"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-2 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={closeGroupSettings}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full sm:max-w-[520px] ${
+            className={`w-full max-w-[440px] ${
               activeServerSettingsSection === 'clone'
-                ? 'h-[93vh] sm:h-auto sm:max-h-[93vh]'
+                ? 'max-h-[90vh]'
                 : 'max-h-[86vh]'
-            } flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left`}
+            } flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left`}
           >
-            {/* Mobile grab handle */}
-            <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center shrink-0">
-              <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
-            </div>
-
             {/* Header */}
-            <div className="px-2.5 sm:px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+            <div className="px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
               <div className="flex items-center justify-between gap-3 px-0.5">
                 {activeServerSettingsSection === null ? (
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -1657,7 +1647,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             </div>
 
             {/* Settings Content */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden px-2.5 sm:px-3.5 py-4 space-y-4 no-scrollbar">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden px-3.5 py-4 space-y-4 no-scrollbar">
               {activeServerSettingsSection === null ? (
                 <>
                   {/* Clickable Create Sub-Server Row (Profile Settings style) */}
@@ -1949,7 +1939,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="px-2.5 sm:px-3.5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+            <div className="px-3.5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
               {activeServerSettingsSection === null ? (
                 <button
                   type="button"

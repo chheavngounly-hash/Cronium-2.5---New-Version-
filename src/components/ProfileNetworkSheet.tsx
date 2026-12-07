@@ -459,11 +459,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
       <div
         role="dialog"
         aria-modal="true"
-        className={`fixed inset-0 ${zIndexClass} flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150`}
+        className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-3 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150`}
         onClick={onClose}
       >
         <div
-          className="w-full max-w-[436px] bg-[#F8FAFC] dark:bg-slate-950 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[min(85dvh,736px)] flex flex-col overflow-hidden text-left"
+          className="w-full max-w-[436px] bg-[#F8FAFC] dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[min(85dvh,736px)] flex flex-col overflow-hidden text-left"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -478,7 +478,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                   <ArrowLeft className="w-4 h-4" />
                 </TapButton>
                 <div className="min-w-0">
-                  <h3 className="text-[16px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
+                  <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
                     {profileName}
                   </h3>
                   <p className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
@@ -627,7 +627,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         {/* Details — blurred in bottom 1/3 for non-Jennies profiles */}
                         <div className={`min-w-0 flex-1 ${isBlurred ? 'blur-[5px] select-none pointer-events-none opacity-80' : ''}`}>
                           <div className="flex items-center gap-1.5">
-                            <h4 className="text-[13.5px] sm:text-[14px] font-bold text-slate-900 dark:text-white truncate">
+                            <h4 className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
                               {community.name}
                             </h4>
                             {(() => {
@@ -820,7 +820,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                       {/* Details — blurred in bottom 1/3 for non-Jennies profiles */}
                       <div className={`min-w-0 flex-1 ${isBlurred ? 'blur-[5px] select-none pointer-events-none opacity-80' : ''}`}>
                         <div className="flex items-center gap-1.5">
-                          <h4 className="text-[13.5px] sm:text-[14px] font-bold text-slate-900 dark:text-white truncate">
+                          <h4 className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
                             {person.name}
                           </h4>
                           {(() => {
@@ -1107,11 +1107,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={() => setOfferPreview(null)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden text-left"
+            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
@@ -1172,7 +1172,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-amber-500 text-white flex items-center justify-center mx-auto shadow-md shadow-indigo-500/25">
                   <Crown className="w-6 h-6" />
                 </div>
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
+                <h2 className="text-[19px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
                   See Every Community &amp; Connection
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs mx-auto">
@@ -1191,7 +1191,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                     <Sparkles className="w-4 h-4 text-amber-300" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-sm sm:text-[15px] font-extrabold tracking-tight block leading-snug">
+                    <span className="text-[15px] font-extrabold tracking-tight block leading-snug">
                       Your first month is on us — $0
                     </span>
                     <span className="text-[11px] text-indigo-100 font-medium block mt-0.5">
@@ -1235,11 +1235,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-[75] flex items-center justify-center p-3 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-150"
           onClick={() => setPrivacyPickerTab(null)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[86dvh] flex flex-col overflow-hidden text-left"
+            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[86dvh] flex flex-col overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Picker Header */}
@@ -1569,11 +1569,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={privacyOfferTab === 'connections' ? 'Hide my connections subscription' : 'Hide my communities subscription'}
-          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={() => setPrivacyOfferTab(null)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden text-left animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
+            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden text-left animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -1607,12 +1607,12 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                     <Lock className="w-3 h-3 stroke-[2.5]" />
                   </span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
+                <h2 className="text-[19px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
                   {privacyOfferTab === 'connections'
                     ? 'Subscribe to Hide Your Connections'
                     : 'Subscribe to Hide Your Communities'}
                 </h2>
-                <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs mx-auto">
+                <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs mx-auto">
                   {privacyOfferTab === 'connections'
                     ? 'Control who can see your network. Subscribe to selectively hide specific connections from other profile visitors.'
                     : 'Control which servers appear on your profile. Subscribe to selectively hide specific communities from others.'}
@@ -1650,7 +1650,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                     <Sparkles className="w-4 h-4 text-amber-300" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-sm sm:text-[15px] font-extrabold tracking-tight block leading-snug">
+                    <span className="text-[15px] font-extrabold tracking-tight block leading-snug">
                       Try it free for one month
                     </span>
                     <span className="text-[11px] text-indigo-100 font-medium block mt-0.5">

@@ -666,20 +666,20 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="AI Group Creation"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-2 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-[520px] h-[93vh] sm:h-auto sm:max-h-[93vh] flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left"
+        className="w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left"
       >
         {/* Mobile grab handle */}
-        <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center shrink-0">
+        <div className="hidden pt-2.5 pb-0.5 justify-center shrink-0">
           <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
         </div>
 
         {/* Sticky Modal Header */}
-        <div className="px-3.5 sm:px-4 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -725,7 +725,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
           onScroll={(e) => {
             savedScrollTopRef.current = e.currentTarget.scrollTop;
           }}
-          className="flex-1 overflow-y-auto overflow-x-hidden px-2.5 sm:px-3.5 py-4 space-y-4"
+          className="flex-1 overflow-y-auto overflow-x-hidden px-3.5 py-4 space-y-4"
         >
           {errorMessage && (
             <div className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/70 text-rose-700 dark:text-rose-300 text-[15px] flex items-start gap-2.5">
@@ -1399,7 +1399,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         </div>
 
         {/* Sticky Bottom CTA Footer */}
-        <div className="px-3.5 sm:px-4 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+        <div className="px-4 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
           {step === 'compose' ? (
             <button
               type="button"

@@ -43,7 +43,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <h4 className="text-xs sm:text-[13.5px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
+              <h4 className="text-[13.5px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
                 Cronium Plus Limit Reached
               </h4>
               <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums">
@@ -79,7 +79,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
     <div className="mt-2.5 p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs text-left space-y-3 animate-in fade-in duration-200">
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="text-[14px] sm:text-[15px] font-extrabold text-slate-950 dark:text-white font-display tracking-tight">
+          <h4 className="text-[15px] font-extrabold text-slate-950 dark:text-white font-display tracking-tight">
             Cronium Pro Usage
           </h4>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums shrink-0">
@@ -178,7 +178,7 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200">
       <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 relative overflow-hidden max-h-[90vh] flex flex-col text-left">
         {/* Decorative top glow */}
         <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-64 bg-gradient-to-b from-amber-400/15 via-[#AD46FF]/15 to-transparent rounded-full blur-3xl pointer-events-none" />
@@ -199,7 +199,7 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
+                <h2 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
                   Cronium Pro Limitations
                 </h2>
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
@@ -279,7 +279,7 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
                   onClose();
                   onRefinePrompt();
                 }}
-                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-[#8200DB] hover:from-[#8200DB] hover:to-[#432DD7] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-[#9810FA]/20 transition-all active:scale-[0.98] cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-[#8200DB] hover:from-[#8200DB] hover:to-[#432DD7] text-white font-extrabold text-[13.5px] flex items-center justify-center gap-2 shadow-md shadow-[#9810FA]/20 transition-all active:scale-[0.98] cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Refine Prompt for Fresh Communities</span>

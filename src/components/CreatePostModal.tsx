@@ -489,10 +489,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       : VIDEO_STUDIO_CLIPS.slice(0, 4);
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2 sm:p-3 animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
         <div className="absolute inset-0" onClick={onClose} />
 
-        <div className="relative z-10 w-full max-w-[408px] sm:max-w-[444px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
+        <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
           {/* Header */}
           <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
             <button
@@ -860,10 +860,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       : PHOTO_GALLERY_PRESETS.slice(0, 4);
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2 sm:p-3 animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
         <div className="absolute inset-0" onClick={onClose} />
 
-        <div className="relative z-10 w-full max-w-[408px] sm:max-w-[444px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
+        <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
           {/* Header */}
           <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
             <button
@@ -1161,10 +1161,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       : STORY_COVER_PRESETS.slice(0, 4);
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2 sm:p-3 animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
         <div className="absolute inset-0" onClick={onClose} />
 
-        <div className="relative z-10 w-full max-w-[408px] sm:max-w-[444px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
+        <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
           {/* Header parallel to Photo & Video */}
           <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
             <button
@@ -1483,7 +1483,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   // 4. STANDARD TEXT POST COMPOSER (Quick Thought + Mode Switchers)
   // =========================================================================
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4 animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 animate-in fade-in duration-150">
       <div className="absolute inset-0" onClick={onClose} />
 
       <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">

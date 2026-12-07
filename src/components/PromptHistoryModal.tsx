@@ -162,11 +162,11 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
       aria-modal="true"
       aria-label="Prompt History"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-[2px] animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-[2px] animate-in fade-in duration-150"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[496px] min-h-[82dvh] sm:min-h-[700px] max-h-[94dvh] sm:max-h-[790px] bg-white dark:bg-slate-900 rounded-t-[34px] sm:rounded-[34px] shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden flex flex-col"
+        className="w-full max-w-[440px] min-h-[78dvh] max-h-[90dvh] bg-white dark:bg-slate-900 rounded-[30px] shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden flex flex-col"
       >
         {/* Top Grab Handle */}
         <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mt-2.5 shrink-0" />

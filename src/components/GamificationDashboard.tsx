@@ -1348,7 +1348,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       <div
         role="dialog"
         aria-modal="true"
-        className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-3 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-200"
+        className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-200"
         onClick={onClose}
       >
         <div

@@ -205,16 +205,16 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Comments"
-      className="fixed inset-0 z-[70] flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
       {/* Dedicated Comments View matched to iPhone 15 / Events screen dimensions */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative z-10 w-full max-w-[440px] sm:max-w-[465px] h-[92vh] sm:max-h-[820px] rounded-[28px] sm:rounded-[32px] bg-white dark:bg-slate-900 shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans animate-in zoom-in-95 duration-200"
+        className="relative z-10 w-full max-w-[440px] h-[90vh] max-h-[820px] rounded-[28px] bg-white dark:bg-slate-900 shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans animate-in zoom-in-95 duration-200"
       >
         {/* Top Sticky Header */}
-        <div className="px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between shrink-0">
+        <div className="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
@@ -237,7 +237,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
         {/* Scrollable Comments List: Allows seeing all other comments instead of four */}
         <div
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 space-y-4"
+          className="flex-1 overflow-y-auto px-5 py-4 space-y-4"
         >
           {visibleComments.length === 0 ? (
             <div className="py-16 text-center text-slate-400">
@@ -302,7 +302,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                           {comment.authorHeadline}
                         </p>
                         {/* 1 to 3 sentences long comment text */}
-                        <p className="text-[13.5px] sm:text-[14px] text-slate-800 dark:text-slate-200 mt-2 leading-relaxed whitespace-pre-line">
+                        <p className="text-[14px] text-slate-800 dark:text-slate-200 mt-2 leading-relaxed whitespace-pre-line">
                           {comment.text}
                         </p>
                       </div>
@@ -528,7 +528,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                       {reply.authorHeadline}
                                     </p>
                                     {/* 1 to 3 sentences long reply */}
-                                    <p className="text-[13px] sm:text-[13.5px] text-slate-800 dark:text-slate-200 mt-1.5 leading-relaxed">
+                                    <p className="text-[13.5px] text-slate-800 dark:text-slate-200 mt-1.5 leading-relaxed">
                                       {reply.replyToAuthorName && (
                                         <button
                                           type="button"
@@ -750,7 +750,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
         )}
 
         {/* Bottom Input Composer */}
-        <div className="p-3 sm:p-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+        <div className="p-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
           <form onSubmit={handleSubmit} className="flex items-center gap-2.5">
             <img
               src={CURRENT_USER.avatar}

@@ -957,7 +957,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-sm shadow-indigo-500/25 shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <h2 className="font-sans text-[19px] sm:text-[20px] font-bold text-slate-900 dark:text-white leading-tight tracking-normal truncate">
+              <h2 className="font-sans text-[20px] font-bold text-slate-900 dark:text-white leading-tight tracking-normal truncate">
                 Seeds
               </h2>
             </div>
@@ -1036,7 +1036,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                       setShowSavedOnly(false);
                       setActiveFilter(filter.id);
                     }}
-                    className={`relative py-2.5 font-sans text-[13.5px] sm:text-[14px] tracking-normal leading-relaxed whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                    className={`relative py-2.5 font-sans text-[14px] tracking-normal leading-relaxed whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                       isActive
                         ? 'text-slate-900 dark:text-white font-semibold'
                         : 'text-slate-600 dark:text-slate-400 font-normal hover:text-slate-800 dark:hover:text-slate-200'
@@ -1079,7 +1079,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
       {/* Feed Stream */}
       {!canViewFeed ? (
         <div className="max-w-lg mx-auto w-full px-2 pt-14 pb-6 flex-1 flex items-center justify-center">
-          <div className="w-full bg-white dark:bg-slate-900 rounded-[26px] border border-slate-200/80 dark:border-slate-800 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] dark:shadow-2xl px-6 py-8 sm:px-7 sm:py-9 text-center flex flex-col items-center">
+          <div className="w-full bg-white dark:bg-slate-900 rounded-[26px] border border-slate-200/80 dark:border-slate-800 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] dark:shadow-2xl px-7 py-9 text-center flex flex-col items-center">
             {/* Custom Checklist + Plus Badge Illustration */}
             <div className="mb-4 select-none" aria-hidden="true">
               <svg
@@ -1179,7 +1179,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               </svg>
             </div>
 
-            <h3 className="text-[20px] sm:text-[21px] font-bold font-sans text-slate-900 dark:text-white leading-snug">
+            <h3 className="text-[20px] font-bold font-sans text-slate-900 dark:text-white leading-snug">
               Join a{' '}
               <span className="bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] dark:from-[#9D78FF] dark:to-[#C4ADFF] bg-clip-text text-transparent">
                 server
@@ -1187,7 +1187,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               first
             </h3>
 
-            <p className="mt-2 text-[13px] sm:text-sm font-sans font-normal text-slate-500 dark:text-slate-400 leading-relaxed max-w-[245px]">
+            <p className="mt-2 text-[14px] font-sans font-normal text-slate-500 dark:text-slate-400 leading-relaxed max-w-[245px]">
               Join or create a server to unlock your Seeds.
             </p>
 
@@ -1309,7 +1309,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 className="relative isolate feed-card-opt bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-visible transition-shadow duration-150 hover:shadow-sm"
               >
                 {/* Author & Community Header */}
-                <div className="p-3.5 sm:p-4 pb-2 flex items-start justify-between gap-3">
+                <div className="p-4 pb-2 flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3 min-w-0 flex-1">
                     <img
                       src={post.authorAvatar}
@@ -1324,7 +1324,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <h3
                           onClick={() => handleOpenProfile(post.authorId, post.authorName, post.authorAvatar, post.authorHeadline)}
-                          className="text-[15px] font-bold text-slate-900 dark:text-white truncate cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                          className="text-[16px] font-bold text-slate-900 dark:text-white truncate cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                         >
                           {post.authorName}
                         </h3>
@@ -1365,18 +1365,18 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                         {post.authorHeadline}
                       </p>
 
-                      <div className="flex items-center gap-2 mt-1 text-[12px] text-slate-400">
-                        <span>{post.timestamp}</span>
+                      <div className="flex items-center gap-1.5 mt-1 text-[12px] text-slate-400 min-w-0 flex-nowrap">
+                        <span className="whitespace-nowrap shrink-0 leading-none">{post.timestamp}</span>
                         {post.communityName && (
                           <>
-                            <span>•</span>
+                            <span className="shrink-0 leading-none" aria-hidden="true">•</span>
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setActiveHashtag(post.communityName!);
                               }}
-                              className={`px-2 py-0.5 rounded-md font-medium border text-[12px] truncate max-w-[200px] hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer ${
+                              className={`min-w-0 max-w-full px-2 py-0.5 rounded-md font-medium border text-[12px] leading-tight truncate hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer ${
                                 post.communityColor ||
                                 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                               }`}
@@ -1391,7 +1391,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   </div>
 
                   {/* Post Bookmark + Options Menu Dropdown Container */}
-                  <div className="relative flex items-center gap-0.5 post-options-dropdown-container">
+                  <div className="relative flex items-center gap-0.5 shrink-0 post-options-dropdown-container">
                     <button
                       type="button"
                       onClick={(e) => {
@@ -1471,7 +1471,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 </div>
 
                 {/* Post Content Text with "See More" (Default) and "See Less" at bottom */}
-                <div className="px-3.5 sm:px-4 py-2 text-[14px] sm:text-[15px] text-slate-800 dark:text-slate-200 leading-[1.5]">
+                <div className="px-4 py-2 text-[15px] text-slate-800 dark:text-slate-200 leading-[1.5]">
                   {isLongPost && !isContentExpanded ? (
                     <div>
                       <HashtagText
@@ -1514,7 +1514,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
 
                 {/* Hashtags Bar */}
                 {post.tags && post.tags.length > 0 && (
-                  <div className="px-3.5 sm:px-4 pb-2.5 flex items-center gap-1.5 flex-wrap">
+                  <div className="px-4 pb-2.5 flex items-center gap-1.5 flex-wrap">
                     {post.tags.map((t) => (
                       <button
                         key={t}
@@ -1637,7 +1637,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 )}
 
                 {/* Reactions Count & Summary */}
-                <div className="px-3.5 sm:px-4 py-2 flex items-center justify-between text-[13px] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
+                <div className="px-4 py-2 flex items-center justify-between text-[13px] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
                   <div className="flex items-center gap-1.5">
                     <div className="flex -space-x-1">
                       <span className="w-4 h-4 rounded-full bg-indigo-500 text-white text-[9px] flex items-center justify-center shadow-xs">
@@ -1709,7 +1709,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
 
         {/* Daily Limit Reached Panel at Bottom of Seeds */}
         {!showSavedOnly && visiblePosts.length > 0 && (
-          <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-indigo-50/95 via-white to-purple-50/95 dark:from-slate-900 dark:via-slate-850 dark:to-indigo-950/40 border border-indigo-200/90 dark:border-indigo-800/70 shadow-lg text-center space-y-4 my-4">
+          <div className="p-6 rounded-3xl bg-gradient-to-br from-indigo-50/95 via-white to-purple-50/95 dark:from-slate-900 dark:via-slate-850 dark:to-indigo-950/40 border border-indigo-200/90 dark:border-indigo-800/70 shadow-lg text-center space-y-4 my-4">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-indigo-600 text-white flex items-center justify-center mx-auto shadow-md shadow-indigo-600/20">
               <Crown className="w-6 h-6 fill-white" />
             </div>
@@ -1722,7 +1722,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 </span>
               </div>
 
-              <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white font-display leading-snug">
+              <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                 {`You've used today's ${FEED_LIMIT} minutes`}
               </h3>
 
@@ -1764,7 +1764,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowUpgradeModal(true)}
-                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-indigo-600 to-violet-600 hover:from-amber-600 hover:to-violet-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
+                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-indigo-600 to-violet-600 hover:from-amber-600 hover:to-violet-700 text-white font-bold text-[13.5px] flex items-center gap-2 shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
                 >
                   <Crown className="w-4 h-4 fill-white" />
                   <span>{userPlan === 'plus' ? 'Upgrade to Cronium Pro' : 'Upgrade Plan'}</span>

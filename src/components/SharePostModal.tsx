@@ -138,14 +138,14 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
       aria-modal="true"
       aria-label="Share to Network"
       onClick={onClose}
-      className="fixed inset-0 z-[75] bg-slate-950/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-[75] bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-3 animate-in fade-in duration-150"
     >
       <div
         onClick={(e) => {
           e.stopPropagation();
           if (showAudienceMenu) setShowAudienceMenu(false);
         }}
-        className="w-full max-w-[464px] bg-white dark:bg-slate-900 rounded-t-[32px] sm:rounded-[32px] border border-slate-200/80 dark:border-slate-800 shadow-2xl overflow-hidden text-left animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
+        className="w-full max-w-[430px] bg-white dark:bg-slate-900 rounded-[28px] border border-slate-200/80 dark:border-slate-800 shadow-2xl overflow-hidden text-left animate-in zoom-in-95 duration-200"
       >
         {/* Top Grab Handle */}
         <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mt-3 shrink-0" />

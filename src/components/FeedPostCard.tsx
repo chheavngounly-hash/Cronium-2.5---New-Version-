@@ -114,7 +114,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
       className={`feed-card-opt bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-visible transition-shadow duration-150 hover:shadow-sm text-left ${className}`}
     >
       {/* Author & Community Header (Exact match to image_4ac67c5e.png) */}
-      <div className="p-3.5 sm:p-4 pb-2 flex items-start justify-between gap-3">
+      <div className="p-4 pb-2 flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0 flex-1">
           <img
             src={post.authorAvatar}
@@ -143,7 +143,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                     post.authorHeadline
                   )
                 }
-                className="text-[15px] font-bold text-slate-900 dark:text-white truncate cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                className="text-[16px] font-bold text-slate-900 dark:text-white truncate cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
               >
                 {post.authorName}
               </h3>
@@ -185,18 +185,18 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
               {post.authorHeadline}
             </p>
 
-            <div className="flex items-center gap-2 mt-1 text-[12px] text-slate-400">
-              <span>{post.timestamp}</span>
+            <div className="flex items-center gap-1.5 mt-1 text-[12px] text-slate-400 min-w-0 flex-nowrap">
+              <span className="whitespace-nowrap shrink-0 leading-none">{post.timestamp}</span>
               {post.communityName && (
                 <>
-                  <span>•</span>
+                  <span className="shrink-0 leading-none" aria-hidden="true">•</span>
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       onOpenHashtag?.(post.communityName!);
                     }}
-                    className={`px-2 py-0.5 rounded-md font-medium border text-[12px] truncate max-w-[200px] hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer ${
+                    className={`min-w-0 max-w-full px-2 py-0.5 rounded-md font-medium border text-[12px] leading-tight truncate hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer ${
                       post.communityColor ||
                       'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                     }`}
@@ -211,7 +211,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
         </div>
 
         {/* Post Options Menu Dropdown Container */}
-        <div className="relative">
+        <div className="relative shrink-0">
           <button
             type="button"
             onClick={(e) => {
@@ -286,7 +286,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
       </div>
 
       {/* Post Content Text with "See More" and "See Less" (Exact match) */}
-      <div className="px-3.5 sm:px-4 py-2 text-[14px] sm:text-[15px] text-slate-800 dark:text-slate-200 leading-[1.5]">
+      <div className="px-4 py-2 text-[15px] text-slate-800 dark:text-slate-200 leading-[1.5]">
         {isLongPost && !isContentExpanded ? (
           <div>
             <HashtagText
@@ -326,7 +326,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
 
       {/* Hashtags Bar */}
       {post.tags && post.tags.length > 0 && (
-        <div className="px-3.5 sm:px-4 pb-2.5 flex items-center gap-1.5 flex-wrap">
+        <div className="px-4 pb-2.5 flex items-center gap-1.5 flex-wrap">
           {post.tags.map((t) => (
             <button
               key={t}
@@ -410,7 +410,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
       )}
 
       {/* Reactions Count & Summary Bar (Exact match to image_4ac67c5e.png) */}
-      <div className="px-3.5 sm:px-4 py-2 flex items-center justify-between text-[13px] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
+      <div className="px-4 py-2 flex items-center justify-between text-[13px] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
         <div className="flex items-center gap-1.5">
           <div className="flex -space-x-1">
             <span className="w-4 h-4 rounded-full bg-indigo-500 text-white text-[9px] flex items-center justify-center shadow-xs">

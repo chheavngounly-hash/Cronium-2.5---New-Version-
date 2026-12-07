@@ -1013,7 +1013,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`${pageTitle} page`}
-      className="fixed inset-0 z-[60] flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 animate-in fade-in duration-150"
     >
       {/* Dedicated Backdrop so nested child modals never bubble clicks to close this page */}
       <div
@@ -1023,7 +1023,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       />
 
       {/* iPhone 15 Screen-Sized Container (exact same size as Events modal) */}
-      <div className="relative z-10 w-full max-w-[440px] sm:max-w-[465px] h-[92vh] sm:max-h-[820px] bg-[#F5F8FF] dark:bg-slate-950 rounded-[28px] sm:rounded-[32px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans animate-in zoom-in-95 duration-200">
+      <div className="relative z-10 w-full max-w-[440px] h-[90vh] max-h-[820px] bg-[#F5F8FF] dark:bg-slate-950 rounded-[28px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans animate-in zoom-in-95 duration-200">
         {/* Minimal Top Navigation Bar */}
         <header className="shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-3.5 py-2 flex items-center justify-between gap-2">
           <button
@@ -1069,7 +1069,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h2 className="text-[17px] sm:text-[18px] font-extrabold text-slate-900 dark:text-white tracking-tight font-display leading-snug truncate">
+                        <h2 className="text-[18px] font-extrabold text-slate-900 dark:text-white tracking-tight font-display leading-snug truncate">
                           {meta.brand.name}
                         </h2>
                         {meta.brand.verified && (() => {
@@ -1109,7 +1109,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h2 className="text-[17px] sm:text-[18px] font-extrabold text-slate-900 dark:text-white tracking-tight font-display leading-snug truncate">
+                      <h2 className="text-[18px] font-extrabold text-slate-900 dark:text-white tracking-tight font-display leading-snug truncate">
                         {meta.displayTag}
                       </h2>
                       <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">

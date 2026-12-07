@@ -226,10 +226,10 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 <Users className="w-6 h-6" />
               </div>
               <div className="space-y-1.5 pt-0.5">
-                <h3 className="text-[18px] sm:text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
+                <h3 className="text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
                   No joined servers yet
                 </h3>
-                <p className="text-[14px] sm:text-[14.5px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
+                <p className="text-[14.5px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
                   Submit your interests and let Cronium find the best communities for you.
                 </p>
               </div>
@@ -254,7 +254,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 <div
                   key={`${community.id}_${idx}`}
                   onClick={() => onSelectCommunity(community)}
-                  className="w-full px-4 py-3.5 sm:px-4.5 sm:py-4 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/70 shadow-2xs hover:shadow-[0_4px_16px_rgba(99,102,241,0.09)] transition-shadow duration-150 flex flex-col gap-2.5 cursor-pointer group text-left active:scale-[0.99]"
+                  className="w-full px-4 py-4 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/70 shadow-2xs hover:shadow-[0_4px_16px_rgba(99,102,241,0.09)] transition-shadow duration-150 flex flex-col gap-2.5 cursor-pointer group text-left active:scale-[0.99]"
                 >
                   <div className="flex items-center justify-between gap-3">
                     {/* Left: Server Icon + Name + Active Members */}
@@ -267,7 +267,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                       <div className="min-w-0 flex-1 flex flex-col justify-center">
                         <h3
                           title={community.name}
-                          className="text-[15.5px] sm:text-[16px] font-extrabold text-[#11183E] dark:text-white truncate font-display tracking-tight leading-tight"
+                          className="text-[16px] font-bold text-black dark:text-white truncate leading-snug"
                         >
                           {community.name}
                         </h3>
@@ -320,7 +320,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
           {directChats.length === 0 ? (
             <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-2.5 shadow-2xs">
               <MessageSquare className="w-6 h-6 text-slate-300 dark:text-slate-600 mx-auto" />
-              <p className="text-[14px] sm:text-[14.5px] text-slate-500 dark:text-slate-400 leading-[1.55] max-w-[295px] mx-auto">
+              <p className="text-[14.5px] text-slate-500 dark:text-slate-400 leading-[1.55] max-w-[295px] mx-auto">
                 No active direct messages. Connect with members and start a chat!
               </p>
             </div>
@@ -330,7 +330,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 <div
                   key={chat.id}
                   onClick={() => onSelectChat(chat.id)}
-                  className="w-full px-4 py-4 sm:px-4.5 sm:py-[18px] min-h-[84px] rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/70 shadow-2xs hover:shadow-[0_4px_16px_rgba(99,102,241,0.09)] transition-shadow duration-150 flex items-center justify-between gap-3.5 cursor-pointer group text-left active:scale-[0.99]"
+                  className="w-full px-4 py-[18px] min-h-[84px] rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/70 shadow-2xs hover:shadow-[0_4px_16px_rgba(99,102,241,0.09)] transition-shadow duration-150 flex items-center justify-between gap-3.5 cursor-pointer group text-left active:scale-[0.99]"
                 >
                   <div className="flex items-center gap-3.5 flex-1 min-w-0">
                     <button

@@ -462,7 +462,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -484,7 +484,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
             <Building2 className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-[16px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
+            <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
               Edit Verified Links
             </h3>
             <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate">
@@ -692,7 +692,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                             <X className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div className="grid grid-cols-2 gap-2">
                           <input
                             type="text"
                             value={draft.label}
@@ -933,7 +933,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -955,7 +955,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
             <Trophy className="w-[19px] h-[19px] stroke-[2]" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-[16px] sm:text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
+            <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
               Edit Talent Showcase
             </h3>
             <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate">
@@ -1275,7 +1275,7 @@ export const EditProfileMetricsModal: React.FC<EditProfileMetricsModalProps> = (
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -1298,7 +1298,7 @@ export const EditProfileMetricsModal: React.FC<EditProfileMetricsModalProps> = (
             <BarChart3 className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
+            <h3 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
               Edit Profile Metrics
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">

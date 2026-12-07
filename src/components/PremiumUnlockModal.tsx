@@ -103,14 +103,14 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
   };
 
   return (
-    <div className={`fixed inset-0 ${zIndexClassName} bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200`}>
+    <div className={`fixed inset-0 ${zIndexClassName} bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200`}>
       <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 relative overflow-hidden max-h-[90vh] flex flex-col transition-all duration-300">
         {/* Subtle decorative glow */}
         <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-80 bg-gradient-to-b from-[#615FFF]/20 via-[#AD46FF]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         {/* State 1: Active Subscription Overview */}
         {unlockedPlan ? (
-          <div className="p-5 sm:p-6 overflow-y-auto space-y-4 relative z-10 text-left">
+          <div className="p-5 overflow-y-auto space-y-4 relative z-10 text-left">
             <button
               type="button"
               onClick={onClose}
@@ -321,7 +321,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 onClick={() => {
                   handleSelectAndUnlock('pro');
                 }}
-                className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-[#8200DB] hover:from-[#8200DB] hover:to-[#432DD7] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#9810FA]/25 transition-transform active:scale-95 cursor-pointer mt-2"
+                className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-[#8200DB] hover:from-[#8200DB] hover:to-[#432DD7] text-white font-extrabold text-[13.5px] flex items-center justify-center gap-2 shadow-lg shadow-[#9810FA]/25 transition-transform active:scale-95 cursor-pointer mt-2"
               >
                 <Sparkles className="w-4 h-4 fill-white" />
                 <span>Upgrade to Cronium Pro — $0 first month, then $9.99 / month</span>
@@ -340,7 +340,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
             {/* Done CTA */}
             <button
               onClick={onClose}
-              className="w-full py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-[13.5px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>Continue with {PLAN_CONFIGS[unlockedPlan].name}</span>
               <ArrowRight className="w-4 h-4" />
@@ -364,7 +364,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   <Crown className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
+                  <h2 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
                     Choose Your Membership Tier
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
@@ -375,7 +375,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
             </div>
 
             {/* Vertical Stacked Subscription Plan Cards */}
-            <div className="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1 text-left relative z-10">
+            <div className="p-4.5 space-y-3.5 overflow-y-auto flex-1 text-left relative z-10">
               {bannerNotice && (
                 <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#FAF5FF] via-[#EEF2FF] to-[#FAF5FF] dark:from-[#3C0366]/60 dark:via-[#1E1A4D]/60 dark:to-[#3C0366]/60 border border-[#C27AFF] dark:border-[#9810FA] shadow-xs flex items-start gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#9810FA] to-[#4F39F6] text-white flex items-center justify-center shrink-0">
@@ -428,7 +428,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   {currentPlan === 'free' ? (
                     <div
                       aria-disabled="true"
-                      className="w-full py-2.5 px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-2 border-[#7C86FF] dark:border-[#615FFF] text-[#432DD7] dark:text-[#A3B3FF] shadow-2xs cursor-default select-none pointer-events-none"
+                      className="w-full py-2.5 px-4 rounded-full font-bold text-[13.5px] flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-2 border-[#7C86FF] dark:border-[#615FFF] text-[#432DD7] dark:text-[#A3B3FF] shadow-2xs cursor-default select-none pointer-events-none"
                     >
                       <span>Current Plan ✓</span>
                     </div>
@@ -436,7 +436,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSelectAndUnlock('free')}
-                      className="w-full py-2.5 px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200"
+                      className="w-full py-2.5 px-4 rounded-full font-bold text-[13.5px] flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200"
                     >
                       <span>Select Free tier</span>
                     </button>
@@ -497,7 +497,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   {currentPlan === 'plus' ? (
                     <div
                       aria-disabled="true"
-                      className="w-full py-2.5 px-4 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-2 border-[#615FFF] text-[#432DD7] dark:text-[#A3B3FF] shadow-2xs cursor-default select-none pointer-events-none"
+                      className="w-full py-2.5 px-4 rounded-full font-extrabold text-[13.5px] flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-2 border-[#615FFF] text-[#432DD7] dark:text-[#A3B3FF] shadow-2xs cursor-default select-none pointer-events-none"
                     >
                       <span>Current Plan ✓</span>
                     </div>
@@ -505,7 +505,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSelectAndUnlock('plus')}
-                      className="w-full py-2.5 px-4 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-[#4F39F6] hover:bg-[#432DD7] text-white shadow-md shadow-[#4F39F6]/20"
+                      className="w-full py-2.5 px-4 rounded-full font-extrabold text-[13.5px] flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-[#4F39F6] hover:bg-[#432DD7] text-white shadow-md shadow-[#4F39F6]/20"
                     >
                       <span>Switch to Cronium Plus</span>
                     </button>
@@ -573,7 +573,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   {currentPlan === 'pro' ? (
                     <div
                       aria-disabled="true"
-                      className="w-full py-2.5 px-4 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-2 border-[#AD46FF] text-[#8200DB] dark:text-[#DAB2FF] shadow-2xs cursor-default select-none pointer-events-none"
+                      className="w-full py-2.5 px-4 rounded-full font-extrabold text-[13.5px] flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-2 border-[#AD46FF] text-[#8200DB] dark:text-[#DAB2FF] shadow-2xs cursor-default select-none pointer-events-none"
                     >
                       <span>Current Plan ✓</span>
                     </div>
@@ -581,7 +581,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSelectAndUnlock('pro')}
-                      className="w-full py-2.5 px-4 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-[#8200DB] hover:from-[#8200DB] hover:to-[#432DD7] text-white shadow-md shadow-[#9810FA]/25"
+                      className="w-full py-2.5 px-4 rounded-full font-extrabold text-[13.5px] flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-[#8200DB] hover:from-[#8200DB] hover:to-[#432DD7] text-white shadow-md shadow-[#9810FA]/25"
                     >
                       <span>Switch to Cronium Pro</span>
                     </button>

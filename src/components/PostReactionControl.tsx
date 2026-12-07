@@ -107,7 +107,7 @@ export const PostReactionControl: React.FC<PostReactionControlProps> = ({
           >
             {/* Expanded Emoji Picker when "+" is toggled */}
             {isMoreOpen && (
-              <div className="w-[272px] sm:w-[296px] max-w-[calc(100vw-2rem)] p-2.5 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 animate-in fade-in slide-in-from-bottom-2 duration-150">
+              <div className="w-[288px] max-w-[calc(100vw-2rem)] p-2.5 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 animate-in fade-in slide-in-from-bottom-2 duration-150">
                 <div className="flex items-center gap-1.5 mb-2">
                   <button
                     type="button"

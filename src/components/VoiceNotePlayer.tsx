@@ -110,7 +110,7 @@ export const VoiceNotePlayer: React.FC<VoiceNotePlayerProps> = ({
   const progress = duration > 0 ? currentTime / duration : 0;
 
   return (
-    <div className="flex flex-col gap-1 w-56 sm:w-64 select-none">
+    <div className="flex flex-col gap-1 w-60 select-none">
       {/* Top row: Play/Pause button + Slim Waveform + Speed control */}
       <div className="flex items-center gap-2">
         {/* Play/Pause Button */}

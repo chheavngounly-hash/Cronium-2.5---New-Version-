@@ -1617,12 +1617,12 @@ export const ChatView: React.FC<ChatViewProps> = ({
         {!isServerChannel && (
           <div className="pt-0.5 pb-1">
             <div className="w-full px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex items-center justify-between gap-2 select-none">
-              <span className="inline-flex items-center gap-1.5 min-w-0 text-[12.5px] sm:text-[13px] font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 min-w-0 text-[13px] font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                 <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#633BF5] shrink-0 stroke-[2]" />
                 <span>AI Context Synced</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-700/90 text-[11.5px] sm:text-[12px] font-medium text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-700/90 text-[12px] font-medium text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0 stroke-[2.2]" />
                 <span>End-to-End Encrypted</span>
               </span>
@@ -1671,7 +1671,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
             >
               {/* Message Container matching attached image: Avatar + Name/Time header above white rounded bubble */}
               <div
-                className={`flex items-start gap-2.5 max-w-[92%] sm:max-w-[85%] ${
+                className={`flex items-start gap-2.5 max-w-[88%] ${
                   isMe ? 'flex-row-reverse' : 'flex-row'
                 }`}
               >
@@ -1731,7 +1731,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     onClick={() => setActiveMobileActionsMsgId(activeMobileActionsMsgId === msg.id ? null : msg.id)}
                     className={`relative ${
                       msg.isVoiceNote ? 'px-3 py-1.5' : 'px-4 py-2.5'
-                    } rounded-2xl text-[14px] sm:text-[14.5px] leading-relaxed transition-all cursor-pointer text-left ${
+                    } rounded-2xl text-[14.5px] leading-relaxed transition-all cursor-pointer text-left ${
                       isMe
                         ? 'bg-[#633BF5] text-white rounded-tr-md shadow-xs'
                         : isServerChannel
@@ -1860,7 +1860,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       />
                     ) : editingMessageId === msg.id ? (
                       <div
-                        className="min-w-[210px] sm:min-w-[260px] space-y-2"
+                        className="min-w-[235px] space-y-2"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <textarea
@@ -2148,7 +2148,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
             role="status"
             aria-live="polite"
             aria-label={`${typingPeer.name} is typing`}
-            className="flex items-start gap-2.5 max-w-[92%] sm:max-w-[85%] animate-in fade-in slide-in-from-bottom-2 duration-200"
+            className="flex items-start gap-2.5 max-w-[88%] animate-in fade-in slide-in-from-bottom-2 duration-200"
           >
             <div className="relative shrink-0 mt-0.5">
               <img
@@ -2309,7 +2309,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 Select emoji to send with text
               </span>
             </div>
-            <div className="grid grid-cols-8 gap-1 text-xl sm:text-2xl p-1 max-h-36 overflow-y-auto">
+            <div className="grid grid-cols-8 gap-1 text-2xl p-1 max-h-36 overflow-y-auto">
               {CHAT_INPUT_EMOJIS.map((emoji) => (
                 <button
                   key={emoji}
@@ -2437,10 +2437,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   className="aspect-square rounded-[18px] bg-[#F5F2FF] dark:bg-violet-950/50 hover:bg-[#ECE5FF] dark:hover:bg-violet-950/80 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
                   title="Browse photos from device"
                 >
-                  <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-center text-[#633BF5] dark:text-violet-300">
+                  <span className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-center text-[#633BF5] dark:text-violet-300">
                     <Plus className="w-4 h-4 stroke-[2.4]" />
                   </span>
-                  <span className="text-[11.5px] sm:text-[12px] font-semibold text-[#633BF5] dark:text-violet-300 leading-none">
+                  <span className="text-[12px] font-semibold text-[#633BF5] dark:text-violet-300 leading-none">
                     Browse
                   </span>
                 </button>
@@ -2472,10 +2472,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   className="aspect-square rounded-[18px] bg-[#F5F2FF] dark:bg-violet-950/50 hover:bg-[#ECE5FF] dark:hover:bg-violet-950/80 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
                   title="Browse files from device"
                 >
-                  <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-center text-[#633BF5] dark:text-violet-300">
+                  <span className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-center text-[#633BF5] dark:text-violet-300">
                     <Plus className="w-4 h-4 stroke-[2.4]" />
                   </span>
-                  <span className="text-[11.5px] sm:text-[12px] font-semibold text-[#633BF5] dark:text-violet-300 leading-none">
+                  <span className="text-[12px] font-semibold text-[#633BF5] dark:text-violet-300 leading-none">
                     Browse
                   </span>
                 </button>
@@ -2528,7 +2528,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
               </div>
 
               {/* Dynamic Live Waveform Animation */}
-              <div className="flex-1 flex items-center justify-center gap-[2.5px] h-5 mx-2 sm:mx-3 overflow-hidden">
+              <div className="flex-1 flex items-center justify-center gap-[2.5px] h-5 mx-2.5 overflow-hidden">
                 {liveWaveform.map((amp, idx) => {
                   const heightPct = Math.max(16, Math.min(100, Math.round(amp * 100)));
                   return (
@@ -2595,7 +2595,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     ? `Message #${chatTitle}...`
                     : `Message ${chatTitle}...`
                 }
-                className="w-full py-2.5 pl-4 pr-10 text-[14px] sm:text-[15px] bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
+                className="w-full py-2.5 pl-4 pr-10 text-[15px] bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
               />
               <button
                 type="button"

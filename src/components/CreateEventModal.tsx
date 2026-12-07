@@ -289,16 +289,16 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Add Event"
-      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-2 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-2.5 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-[500px] h-[93vh] sm:h-auto sm:max-h-[92vh] bg-white dark:bg-slate-900 rounded-t-[26px] sm:rounded-[24px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-[#ECEAF6] dark:border-slate-800 flex flex-col text-left overflow-hidden font-sans"
+        className="w-full max-w-[440px] max-h-[92vh] bg-white dark:bg-slate-900 rounded-[24px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-[#ECEAF6] dark:border-slate-800 flex flex-col text-left overflow-hidden font-sans"
       >
         {/* Mobile grab handle */}
-        <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center shrink-0">
+        <div className="hidden pt-2.5 pb-0.5 justify-center shrink-0">
           <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
         </div>
 
