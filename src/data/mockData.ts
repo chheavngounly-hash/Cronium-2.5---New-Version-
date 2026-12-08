@@ -372,7 +372,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     statements: [
       '2 default nests',
       'Only 20 minutes Seeds time / day',
-      'No more than 20 connections per day',
+      '20 connections/week',
       'Featured achievements limitations',
       'Silver badge verification',
       'Ads',

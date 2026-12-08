@@ -89,10 +89,13 @@
   }
 
   /* Lock pinch & double-tap zoom only on smartphones while preserving fluid X/Y scrolling */
-  @media (pointer: coarse) and (max-width: 767px) {
+  @media (pointer: coarse) and (max-width: 767px), (max-width: 480px) {
     html,
     body,
     #root {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
       touch-action: pan-x pan-y;
     }
   }
@@ -104,6 +107,7 @@
   button,
   a,
   [role="button"],
+  label,
   input,
   textarea,
   select {
@@ -115,6 +119,16 @@
   textarea {
     -webkit-user-select: text;
     user-select: text;
+  }
+}
+
+/* Unlayered mobile safeguard: guarantee >=16px computed font size on all text inputs, textareas, and selects
+   so iOS Safari / SFSafariViewController NEVER auto-zooms or locks the screen at an enlarged scale */
+@media (pointer: coarse) and (max-width: 767px), (max-width: 480px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
   }
 }
 

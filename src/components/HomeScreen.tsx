@@ -756,7 +756,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
     if (toGoals.length === 0 && !goalInput.trim()) {
       setPromptGuidanceMessage('Enter what you are looking for right now or tap Popular right now');
-      promptTextareaRef.current?.focus();
+      promptTextareaRef.current?.focus({ preventScroll: true });
       return;
     }
 
@@ -778,7 +778,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
     if (toPrompt.length === 0 && !interestInput.trim()) {
       setPromptGuidanceMessage('Enter your topics above, tap Popular topics, or skip to continue');
-      interestStepTextareaRef.current?.focus();
+      interestStepTextareaRef.current?.focus({ preventScroll: true });
       return;
     }
 
@@ -799,7 +799,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
     if (toHobbies.length === 0 && !hobbyInput.trim()) {
       setPromptGuidanceMessage('Enter your hobbies above, tap Popular offline & fun, or skip to finish');
-      hobbyTextareaRef.current?.focus();
+      hobbyTextareaRef.current?.focus({ preventScroll: true });
       return;
     }
 
@@ -947,7 +947,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       toSave = parsed.length > 0 ? parsed : selectedGoals;
       if (toSave.length === 0 && !goalInput.trim()) {
         setPromptGuidanceMessage('Enter what you are looking for right now or tap Popular right now');
-        promptTextareaRef.current?.focus();
+        promptTextareaRef.current?.focus({ preventScroll: true });
         return;
       }
     } else if (activeStage === 'interests') {
@@ -955,7 +955,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       toSave = parsed.length > 0 ? parsed : selectedInterests;
       if (toSave.length === 0 && !interestInput.trim()) {
         setPromptGuidanceMessage('Enter your topics above, tap Popular topics, or skip the rest');
-        promptTextareaRef.current?.focus();
+        promptTextareaRef.current?.focus({ preventScroll: true });
         return;
       }
     } else {
@@ -963,7 +963,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       toSave = parsed.length > 0 ? parsed : selectedHobbies;
       if (toSave.length === 0 && !hobbyInput.trim()) {
         setPromptGuidanceMessage('Enter your hobbies above, tap Popular offline & fun, or skip the rest');
-        promptTextareaRef.current?.focus();
+        promptTextareaRef.current?.focus({ preventScroll: true });
         return;
       }
     }
@@ -2438,7 +2438,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     } else if (goalInput.trim() || selectedGoals.length > 0) {
                       handleGoalsSubmit();
                     } else {
-                      promptTextareaRef.current?.focus();
+                      promptTextareaRef.current?.focus({ preventScroll: true });
                     }
                   }}
                   className="relative overflow-hidden group w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(91,60,245,0.28)] hover:shadow-[0_10px_26px_rgba(6,182,212,0.32)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 cursor-pointer"
@@ -2513,12 +2513,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <div className="flex items-center justify-between gap-2 px-1.5 py-1">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <Sparkles className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 fill-indigo-600 dark:fill-indigo-400 shrink-0" />
-                    <span className="text-[16px] font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white font-display truncate">
+                    <span className="text-[15px] font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white font-display truncate">
                       Matched Communities for you
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="px-3.5 py-1.5 min-w-[112px] rounded-full text-[13px] font-medium bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 inline-flex items-center justify-center tabular-nums whitespace-nowrap">
+                    <span className="px-3.5 py-1.5 min-w-[112px] rounded-full text-[13px] font-medium bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 text-[#334155] dark:text-slate-200 shadow-2xs inline-flex items-center justify-center tabular-nums whitespace-nowrap">
                       {joinedCount}/{maxAllowedSlots} Nests
                     </span>
                   </div>
@@ -2579,13 +2579,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         <div className="min-w-0 flex-1 flex flex-col justify-center">
                           <h3
                             title={community.name}
-                            className="text-[16px] font-bold text-black dark:text-white truncate leading-snug"
+                            className="text-[15px] font-bold text-black dark:text-white truncate leading-snug"
                           >
                             {community.name}
                           </h3>
                           <div className="flex items-center gap-1.5 mt-0.5">
                             <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
-                            <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                            <span className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
                               {community.activeMembers} active members
                             </span>
                           </div>
@@ -2609,7 +2609,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         {community.tags.slice(0, 3).map((tag, tagIdx) => (
                           <span
                             key={`${tag}_${tagIdx}`}
-                            className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
+                            className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
                           >
                             {tag}
                           </span>

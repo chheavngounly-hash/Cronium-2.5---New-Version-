@@ -146,6 +146,34 @@ if (typeof window !== 'undefined') {
 
   // Keep the app root synced to the real visible viewport across iOS Safari, Android Chrome,
   // portrait/landscape rotation, tablet split-view, desktop resize, and virtual keyboard toggles.
+  const VIEWPORT_LOCKED_CONTENT =
+    'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover';
+
+  let lastZoomResetAt = 0;
+  const resetSmartphoneViewportZoomIfNeeded = () => {
+    if (!isSmartphoneDevice()) return;
+    const vv = window.visualViewport;
+    if (!vv || vv.scale <= 1.01) return;
+    if (isInsideZoomableMedia(document.activeElement)) return;
+    const now = Date.now();
+    if (now - lastZoomResetAt < 250) return;
+    lastZoomResetAt = now;
+
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+    if (meta) {
+      meta.setAttribute(
+        'content',
+        'width=device-width, initial-scale=1.0, maximum-scale=1.01, user-scalable=no, viewport-fit=cover'
+      );
+      window.requestAnimationFrame(() => {
+        meta.setAttribute('content', VIEWPORT_LOCKED_CONTENT);
+        window.scrollTo(0, 0);
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  };
+
   let viewportSyncRaf: number | null = null;
   const syncAppViewport = () => {
     if (viewportSyncRaf !== null) {
@@ -154,7 +182,13 @@ if (typeof window !== 'undefined') {
     viewportSyncRaf = window.requestAnimationFrame(() => {
       viewportSyncRaf = null;
       const vv = window.visualViewport;
-      const isZoomedIn = Boolean(vv && vv.scale > 1.02);
+      const onPhone = isSmartphoneDevice();
+      const isZoomedIn = Boolean(vv && vv.scale > 1.01);
+
+      if (onPhone && isZoomedIn) {
+        resetSmartphoneViewportZoomIfNeeded();
+      }
+
       const nextHeight =
         vv && !isZoomedIn ? Math.round(vv.height) : Math.round(window.innerHeight);
 
@@ -162,8 +196,8 @@ if (typeof window !== 'undefined') {
         document.documentElement.style.setProperty('--app-height', `${nextHeight}px`);
       }
 
-      // Prevent iOS Safari from leaving the locked shell shifted under the status bar after scrolling/keyboard close
-      if (!isZoomedIn && (window.scrollY !== 0 || window.scrollX !== 0)) {
+      // Prevent iOS Safari from leaving the fixed shell shifted horizontally or vertically
+      if ((onPhone || !isZoomedIn) && (window.scrollY !== 0 || window.scrollX !== 0)) {
         window.scrollTo(0, 0);
       }
     });
@@ -178,9 +212,21 @@ if (typeof window !== 'undefined') {
   window.visualViewport?.addEventListener('resize', syncAppViewport, { passive: true });
   window.visualViewport?.addEventListener('scroll', syncAppViewport, { passive: true });
   document.addEventListener(
+    'focusin',
+    () => {
+      if (isSmartphoneDevice()) {
+        window.setTimeout(syncAppViewport, 60);
+      }
+    },
+    { passive: true }
+  );
+  document.addEventListener(
     'focusout',
     () => {
-      window.setTimeout(syncAppViewport, 120);
+      window.setTimeout(() => {
+        resetSmartphoneViewportZoomIfNeeded();
+        syncAppViewport();
+      }, 120);
     },
     { passive: true }
   );

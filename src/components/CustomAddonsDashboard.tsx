@@ -40,9 +40,10 @@ export type AlgorithmTier = 'none' | 'moderate' | 'excellent';
 export type AiJobTier = 'none' | 'starter' | 'pro';
 
 export interface CustomAddonsSelection {
-  curatedServersQty: number; // $0.49/mo each (1+1 early subscriber bonus)
-  extraFeedPacksQty: number; // $0.99/mo each (+10 mins/day)
-  extraConnectionsPacksQty: number; // $0.99/mo each (+10 connections/day)
+  curatedServersQty: number; // $0.49 each (1+1 early subscriber bonus)
+  createCuratedNestQty: number; // $0.49 each (Create 1 curated nest)
+  extraFeedPacksQty: number; // $0.49/mo each (+10 mins/day)
+  extraConnectionsPacksQty: number; // $0.99/week each (+10 connections/week)
   adsBadgeTier: AdsBadgeTier; // blue: $1.49/mo, gold: $2.99/mo
   impressionsTier: ImpressionsTier; // medium: $0.99/mo, superb: $1.99/mo
   algorithmTier: AlgorithmTier; // moderate: $0.99/mo, excellent: $1.49/mo
@@ -55,6 +56,7 @@ export interface CustomAddonsSelection {
 
 export const EMPTY_ADDONS_SELECTION: CustomAddonsSelection = {
   curatedServersQty: 0,
+  createCuratedNestQty: 0,
   extraFeedPacksQty: 0,
   extraConnectionsPacksQty: 0,
   adsBadgeTier: 'none',
@@ -69,6 +71,7 @@ export const EMPTY_ADDONS_SELECTION: CustomAddonsSelection = {
 
 const ALL_DEFAULT_ADDONS_SELECTION: CustomAddonsSelection = {
   curatedServersQty: 1,
+  createCuratedNestQty: 1,
   extraFeedPacksQty: 1,
   extraConnectionsPacksQty: 1,
   adsBadgeTier: 'blue',
@@ -97,20 +100,25 @@ export function saveActiveCustomAddons(selection: CustomAddonsSelection): void {
 }
 
 export function calculateAddonsTotals(sel: CustomAddonsSelection) {
+  let oneTime = 0;
   let monthly = 0;
   let weekly = 0;
   let selectedCount = 0;
 
   if (sel.curatedServersQty > 0) {
-    monthly += sel.curatedServersQty * 0.49;
+    oneTime += sel.curatedServersQty * 0.49;
+    selectedCount += 1;
+  }
+  if (sel.createCuratedNestQty > 0) {
+    oneTime += sel.createCuratedNestQty * 0.49;
     selectedCount += 1;
   }
   if (sel.extraFeedPacksQty > 0) {
-    monthly += sel.extraFeedPacksQty * 0.99;
+    monthly += sel.extraFeedPacksQty * 0.49;
     selectedCount += 1;
   }
   if (sel.extraConnectionsPacksQty > 0) {
-    monthly += sel.extraConnectionsPacksQty * 0.99;
+    weekly += sel.extraConnectionsPacksQty * 0.99;
     selectedCount += 1;
   }
   if (sel.adsBadgeTier === 'blue') {
@@ -155,6 +163,7 @@ export function calculateAddonsTotals(sel: CustomAddonsSelection) {
   }
 
   return {
+    oneTime: Number(oneTime.toFixed(2)),
     monthly: Number(monthly.toFixed(2)),
     weekly: Number(weekly.toFixed(2)),
     selectedCount,
@@ -179,6 +188,7 @@ export function resolveUnlockedPlanFromAddons(
     sel.algorithmTier === 'excellent' ||
     sel.impressionsTier === 'superb' ||
     sel.curatedServersQty >= 3 ||
+    sel.createCuratedNestQty >= 3 ||
     sel.extraFeedPacksQty >= 2 ||
     sel.extraConnectionsPacksQty >= 4 ||
     totals.selectedCount >= 4;
@@ -330,7 +340,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 </div>
                 <p className="text-[12px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
                   Pick small, separate dashboards individually or buy multiple at once — starting at{' '}
-                  <span className="font-bold text-[#633BF5] dark:text-violet-300">$0.49/mo</span>.
+                  <span className="font-bold text-[#633BF5] dark:text-violet-300">$0.49</span>.
                 </p>
               </div>
             </div>
@@ -343,13 +353,13 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
           <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-indigo-100/80 dark:border-slate-800">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                Curated Servers
+                Curated Nests
               </span>
               <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
                 AI Jobs 3-in-1
               </span>
               <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                +7 more
+                +9 more
               </span>
             </div>
             <span className="inline-flex items-center gap-1 text-[12px] font-extrabold text-[#633BF5] dark:text-violet-300 shrink-0">
@@ -401,10 +411,11 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   type="button"
                   onClick={() =>
                     onChangeDraft((prev) =>
-                      draftTotals.selectedCount === 10
+                      draftTotals.selectedCount === 11
                         ? { ...EMPTY_ADDONS_SELECTION }
                         : {
                             curatedServersQty: Math.max(1, prev.curatedServersQty),
+                            createCuratedNestQty: Math.max(1, prev.createCuratedNestQty),
                             extraFeedPacksQty: Math.max(1, prev.extraFeedPacksQty),
                             extraConnectionsPacksQty: Math.max(1, prev.extraConnectionsPacksQty),
                             adsBadgeTier:
@@ -430,14 +441,14 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                           }
                     )
                   }
-                  aria-pressed={draftTotals.selectedCount === 10}
+                  aria-pressed={draftTotals.selectedCount === 11}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
-                    draftTotals.selectedCount === 10
+                    draftTotals.selectedCount === 11
                       ? 'bg-[#633BF5] hover:bg-[#552EE8] text-white border-[#633BF5] shadow-2xs'
                       : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border-slate-200/80 dark:border-slate-700'
                   }`}
                 >
-                  Select All (10)
+                  Select All (11)
                 </button>
                 {draftTotals.selectedCount > 0 && (
                   <button
@@ -452,7 +463,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             </div>
           </div>
 
-          {/* 1. Curated Server ($0.49/mo, 1+1 for early subscribers) */}
+          {/* 1. Curated Nests ($0.49, 1+1 for early subscribers) */}
           <div
             className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
               draft.curatedServersQty > 0
@@ -470,14 +481,14 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
-                      Curated Servers
+                      Curated Nests
                     </h4>
                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 border border-[#633BF5]/20 dark:border-violet-700/60">
                       1+1 Early Bonus
                     </span>
                   </div>
                   <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    $0.49/mo each · 1+1 free for early subscribers
+                    $0.49 each · 1+1 free for early subscribers
                   </p>
                 </div>
               </div>
@@ -489,7 +500,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     curatedServersQty: prev.curatedServersQty > 0 ? 0 : 1,
                   }))
                 }
-                label="Curated Servers"
+                label="Curated Nests"
               />
             </div>
 
@@ -499,8 +510,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               onChange={(qty) => onChangeDraft((prev) => ({ ...prev, curatedServersQty: qty }))}
               unitText={
                 draft.curatedServersQty > 0
-                  ? `${draft.curatedServersQty} + ${draft.curatedServersQty} bonus = ${draft.curatedServersQty * 2} servers`
-                  : 'Default: 1 + 1 free (2 servers)'
+                  ? `${draft.curatedServersQty} + ${draft.curatedServersQty} bonus = ${draft.curatedServersQty * 2} nests`
+                  : 'Default: 1 + 1 free (2 nests)'
               }
             />
 
@@ -508,11 +519,11 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.curatedServersQty > 0 ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                    Active: {active.curatedServersQty * 2} servers ({active.curatedServersQty}+
+                    Active: {active.curatedServersQty * 2} nests ({active.curatedServersQty}+
                     {active.curatedServersQty})
                   </span>
                 ) : (
-                  'Subtotal: ' + formatPrice(draft.curatedServersQty * 0.49) + '/mo'
+                  'Subtotal: ' + formatPrice(draft.curatedServersQty * 0.49)
                 )}
               </span>
               <RetailGapHolidayAccent kind="presentsFree" />
@@ -524,8 +535,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   triggerSingleBuy(
                     'servers',
                     { curatedServersQty: qty },
-                    `${qty * 2} Curated Servers (${qty}+${qty} bonus)`,
-                    `${formatPrice(qty * 0.49)}/mo`
+                    `${qty * 2} Curated Nests (${qty}+${qty} bonus)`,
+                    `${formatPrice(qty * 0.49)}`
                   );
                 }}
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
@@ -536,13 +547,97 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               >
                 {recentlyBoughtKey === 'servers'
                   ? 'Purchased ✓'
-                  : `Buy ${formatPrice(Math.max(1, draft.curatedServersQty) * 0.49)}/mo`}
+                  : `Buy ${formatPrice(Math.max(1, draft.curatedServersQty) * 0.49)}`}
               </button>
             </div>
             </div>
           </div>
 
-          {/* 2. Additional 10 minutes/day of feed ($0.99/mo) */}
+          {/* 2. Create 1 Curated Nest ($0.49) */}
+          <div
+            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
+              draft.createCuratedNestQty > 0
+                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
+                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            }`}
+          >
+            <RetailCardSnowDecor seed={2} />
+            <div className="relative z-10 space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                    Create 1 Curated Nest
+                  </h4>
+                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                    $0.49 · Create 1 curated nest with Auto-Invite
+                  </p>
+                </div>
+              </div>
+              <SelectToggleButton
+                selected={draft.createCuratedNestQty > 0}
+                onToggle={() =>
+                  onChangeDraft((prev) => ({
+                    ...prev,
+                    createCuratedNestQty: prev.createCuratedNestQty > 0 ? 0 : 1,
+                  }))
+                }
+                label="Create 1 Curated Nest"
+              />
+            </div>
+
+            <StepperControl
+              value={draft.createCuratedNestQty}
+              max={10}
+              onChange={(qty) => onChangeDraft((prev) => ({ ...prev, createCuratedNestQty: qty }))}
+              unitText={
+                draft.createCuratedNestQty > 0
+                  ? `Create ${draft.createCuratedNestQty} curated ${draft.createCuratedNestQty === 1 ? 'nest' : 'nests'}`
+                  : 'Default: Create 1 curated nest ($0.49)'
+              }
+            />
+
+            <div className="flex items-center justify-between gap-2 pt-0.5">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+                {active.createCuratedNestQty > 0 ? (
+                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                    Active: {active.createCuratedNestQty} curated {active.createCuratedNestQty === 1 ? 'nest' : 'nests'}
+                  </span>
+                ) : (
+                  'Subtotal: ' + formatPrice(draft.createCuratedNestQty * 0.49)
+                )}
+              </span>
+              <RetailGapHolidayAccent kind="presentsPlus" />
+              <button
+                type="button"
+                onClick={() => {
+                  const qty = Math.max(1, draft.createCuratedNestQty);
+                  onChangeDraft((prev) => ({ ...prev, createCuratedNestQty: qty }));
+                  triggerSingleBuy(
+                    'createCuratedNest',
+                    { createCuratedNestQty: qty },
+                    `Create ${qty} Curated ${qty === 1 ? 'Nest' : 'Nests'}`,
+                    `${formatPrice(qty * 0.49)}`
+                  );
+                }}
+                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                  recentlyBoughtKey === 'createCuratedNest'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
+                }`}
+              >
+                {recentlyBoughtKey === 'createCuratedNest'
+                  ? 'Purchased ✓'
+                  : `Buy ${formatPrice(Math.max(1, draft.createCuratedNestQty) * 0.49)}`}
+              </button>
+            </div>
+            </div>
+          </div>
+
+          {/* 3. Additional 10 minutes/day of feed ($0.49/mo) */}
           <div
             className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
               draft.extraFeedPacksQty > 0
@@ -562,7 +657,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     Extra Daily Feed Time
                   </h4>
                   <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    $0.99/mo · +10 minutes every day of feed
+                    $0.49/mo · +10 minutes every day of feed
                   </p>
                 </div>
               </div>
@@ -596,7 +691,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     Active: +{active.extraFeedPacksQty * 10} mins/day
                   </span>
                 ) : (
-                  'Subtotal: ' + formatPrice(draft.extraFeedPacksQty * 0.99) + '/mo'
+                  'Subtotal: ' + formatPrice(draft.extraFeedPacksQty * 0.49) + '/mo'
                 )}
               </span>
               <RetailGapHolidayAccent kind="snowman" />
@@ -609,7 +704,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     'feed',
                     { extraFeedPacksQty: qty },
                     `+${qty * 10} mins/day Feed Time`,
-                    `${formatPrice(qty * 0.99)}/mo`
+                    `${formatPrice(qty * 0.49)}/mo`
                   );
                 }}
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
@@ -620,13 +715,13 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               >
                 {recentlyBoughtKey === 'feed'
                   ? 'Purchased ✓'
-                  : `Buy ${formatPrice(Math.max(1, draft.extraFeedPacksQty) * 0.99)}/mo`}
+                  : `Buy ${formatPrice(Math.max(1, draft.extraFeedPacksQty) * 0.49)}/mo`}
               </button>
             </div>
             </div>
           </div>
 
-          {/* 3. Extra 10 connections/day per month ($0.99/mo) */}
+          {/* 4. Extra 10 connections/week ($0.99/week) */}
           <div
             className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
               draft.extraConnectionsPacksQty > 0
@@ -643,10 +738,10 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
-                    Extra Daily Connections
+                    Extra Weekly Connections
                   </h4>
                   <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    $0.99/mo · +10 connections per day
+                    $0.99/week · +10 connections/week
                   </p>
                 </div>
               </div>
@@ -658,7 +753,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     extraConnectionsPacksQty: prev.extraConnectionsPacksQty > 0 ? 0 : 1,
                   }))
                 }
-                label="Extra Daily Connections"
+                label="Extra Weekly Connections"
               />
             </div>
 
@@ -670,8 +765,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               }
               unitText={
                 draft.extraConnectionsPacksQty > 0
-                  ? `+${draft.extraConnectionsPacksQty * 10} connections / day`
-                  : 'Default: +10 connections/day'
+                  ? `+${draft.extraConnectionsPacksQty * 10} connections/week`
+                  : 'Default: +10 connections/week'
               }
             />
 
@@ -679,10 +774,10 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.extraConnectionsPacksQty > 0 ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                    Active: +{active.extraConnectionsPacksQty * 10}/day
+                    Active: +{active.extraConnectionsPacksQty * 10}/week
                   </span>
                 ) : (
-                  'Subtotal: ' + formatPrice(draft.extraConnectionsPacksQty * 0.99) + '/mo'
+                  'Subtotal: ' + formatPrice(draft.extraConnectionsPacksQty * 0.99) + '/week'
                 )}
               </span>
               <RetailGapHolidayAccent kind="spruce" />
@@ -694,8 +789,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   triggerSingleBuy(
                     'connections',
                     { extraConnectionsPacksQty: qty },
-                    `+${qty * 10} Daily Connections`,
-                    `${formatPrice(qty * 0.99)}/mo`
+                    `+${qty * 10} connections/week`,
+                    `${formatPrice(qty * 0.99)}/week`
                   );
                 }}
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
@@ -706,7 +801,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               >
                 {recentlyBoughtKey === 'connections'
                   ? 'Purchased ✓'
-                  : `Buy ${formatPrice(Math.max(1, draft.extraConnectionsPacksQty) * 0.99)}/mo`}
+                  : `Buy ${formatPrice(Math.max(1, draft.extraConnectionsPacksQty) * 0.99)}/week`}
               </button>
             </div>
             </div>
@@ -1546,6 +1641,14 @@ export const CustomAddonsStickyCheckoutBar: React.FC<CustomAddonsStickyCheckoutB
             </span>
           </div>
           <div className="flex items-baseline gap-1.5 flex-wrap mt-0.5">
+            {totals.oneTime > 0 && (
+              <span className="text-[15.5px] font-black text-slate-900 dark:text-white tabular-nums">
+                {formatPrice(totals.oneTime)}
+              </span>
+            )}
+            {totals.oneTime > 0 && (totals.monthly > 0 || totals.weekly > 0) && (
+              <span className="text-xs font-bold text-slate-400">+</span>
+            )}
             {totals.monthly > 0 && (
               <span className="text-[15.5px] font-black text-slate-900 dark:text-white tabular-nums">
                 {formatPrice(totals.monthly)}
@@ -1561,7 +1664,7 @@ export const CustomAddonsStickyCheckoutBar: React.FC<CustomAddonsStickyCheckoutB
               <span className="text-[15.5px] font-black text-[#633BF5] dark:text-violet-300 tabular-nums">
                 {formatPrice(totals.weekly)}
                 <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  /{draft.aiJobWeeks === 1 ? 'wk' : `${draft.aiJobWeeks} wks`}
+                  /wk
                 </span>
               </span>
             )}

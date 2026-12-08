@@ -326,7 +326,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
     setShowScrollToBottom(false);
     isNearBottomRef.current = true;
     setIsScrolledUp(false);
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    scrollToBottom('smooth');
   };
 
   const normalizedServerChannelName = (selectedChannel?.name || chatTitle || '')
@@ -875,13 +875,16 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
   const handleAddEmojiToInput = (emoji: string) => {
     setInputText((prev) => prev + emoji);
-    inputFieldRef.current?.focus();
+    inputFieldRef.current?.focus({ preventScroll: true });
   };
 
   // Auto scroll to bottom only when message count grows or chat switches
   const prevMsgCountRef = useRef(messages.length);
   const scrollToBottom = (behavior: ScrollBehavior = 'smooth') => {
-    messagesEndRef.current?.scrollIntoView({ behavior });
+    const container = messagesContainerRef.current;
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior });
+    }
   };
 
   useEffect(() => {

@@ -123,14 +123,9 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
     setActiveAddons(draftAddons);
     saveActiveCustomAddons(draftAddons);
     const parts: string[] = [];
+    if (totals.oneTime > 0) parts.push(`${formatPrice(totals.oneTime)}`);
     if (totals.monthly > 0) parts.push(`${formatPrice(totals.monthly)}/mo`);
-    if (totals.weekly > 0) {
-      parts.push(
-        `${formatPrice(totals.weekly)}/${
-          draftAddons.aiJobWeeks === 1 ? 'wk' : `${draftAddons.aiJobWeeks} wks`
-        }`
-      );
-    }
+    if (totals.weekly > 0) parts.push(`${formatPrice(totals.weekly)}/wk`);
     const priceText = parts.join(' + ');
     const resolvedPlan = resolveUnlockedPlanFromAddons(draftAddons, currentPlan);
     const planLabel = resolvedPlan === 'pro' ? 'Cronium Pro' : 'Cronium Plus';
@@ -268,7 +263,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     ? 'Unlimited connections'
                     : unlockedPlan === 'plus'
                     ? 'Up to 50 connections / day'
-                    : 'No more than 20 connections per day'}
+                    : '20 connections/week'}
                 </span>
               </div>
               <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">

@@ -15,6 +15,8 @@ import {
   ChevronUp,
   MapPin,
   Globe,
+  Crown,
+  Gift,
 } from 'lucide-react';
 import { Community, CommunityChannel, Message, ServerMember, UserPlan } from '../types';
 import {
@@ -31,6 +33,7 @@ import { CURRENT_USER } from '../data/mockData';
 import { syncService } from '../services/sync';
 import { followService } from '../utils/followService';
 import { PremiumUnlockModal } from './PremiumUnlockModal';
+import { loadActiveCustomAddons } from './CustomAddonsDashboard';
 import { MemberProfileModal } from './MemberProfileModal';
 import { ServerAvatar } from './ServerAvatar';
 
@@ -71,6 +74,39 @@ type PresetCategoryTab = 'interests' | 'hobbies' | 'goals';
 
 const INITIAL_BARS_COUNT = 9;
 const EXPAND_STEP = 10;
+const AUTO_INVITE_POINTS_COST = 200;
+
+// Session-only prototype state (resets cleanly on every page refresh)
+let sessionHasUsedAutoInviteTrial = false;
+let sessionCroniumPoints = 120;
+let sessionCompletedPointActivityIds: string[] = [];
+
+const FUN_POINTS_ACTIVITIES = [
+  {
+    id: 'daily_checkin',
+    title: 'Daily Check-In',
+    description: 'Tap once to say hello on Cronium today',
+    points: 40,
+  },
+  {
+    id: 'react_seed',
+    title: 'React to a Seed Post',
+    description: 'Leave a quick reaction on a community story',
+    points: 40,
+  },
+  {
+    id: 'vibe_poll',
+    title: 'Join Today’s Mini Poll',
+    description: 'Vote in a fun 1-tap community question',
+    points: 50,
+  },
+  {
+    id: 'wave_peer',
+    title: 'Send a Friendly Wave',
+    description: 'Say hi to a new peer in any Nest',
+    points: 50,
+  },
+];
 
 export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   isOpen,
@@ -94,9 +130,27 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     hobbies: INITIAL_BARS_COUNT,
     goals: INITIAL_BARS_COUNT,
   });
-  const [autoInviteEnabled, setAutoInviteEnabled] = useState(true);
+
+  const [hasUsedAutoInviteTrial, setHasUsedAutoInviteTrial] = useState<boolean>(
+    () => sessionHasUsedAutoInviteTrial
+  );
+  const [unlockedAutoInviteWithPoints, setUnlockedAutoInviteWithPoints] = useState(false);
+  const [croniumPoints, setCroniumPoints] = useState<number>(() => sessionCroniumPoints);
+  const [completedActivityIds, setCompletedActivityIds] = useState<string[]>(
+    () => [...sessionCompletedPointActivityIds]
+  );
+  const [showComposeAutoInviteOptions, setShowComposeAutoInviteOptions] = useState(false);
+  const [showReviewAutoInviteOptions, setShowReviewAutoInviteOptions] = useState(false);
+  const [showPointsActivitiesTarget, setShowPointsActivitiesTarget] = useState<'compose' | 'review' | null>(null);
+  const [pendingToggleTarget, setPendingToggleTarget] = useState<'compose' | 'review' | null>(null);
+
+  const [autoInviteEnabled, setAutoInviteEnabled] = useState<boolean>(
+    () => !sessionHasUsedAutoInviteTrial || userPlan !== 'free'
+  );
   const [accessMode, setAccessMode] = useState<'public' | 'private'>('public');
-  const [continuousAutoInvite, setContinuousAutoInvite] = useState(true);
+  const [continuousAutoInvite, setContinuousAutoInvite] = useState<boolean>(
+    () => !sessionHasUsedAutoInviteTrial || userPlan !== 'free'
+  );
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [isGeneratingInviteNote, setIsGeneratingInviteNote] = useState(false);
@@ -111,12 +165,61 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   const [selectedInviteIds, setSelectedInviteIds] = useState<Set<string>>(new Set());
   const [showAllPeers, setShowAllPeers] = useState(false);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+  const [subscriptionNoticeMode, setSubscriptionNoticeMode] = useState<'peers' | 'autoinvite'>('peers');
   const [viewingMemberProfile, setViewingMemberProfile] = useState<ServerMember | null>(null);
 
   const scrollBodyRef = useRef<HTMLDivElement | null>(null);
   const savedScrollTopRef = useRef<number>(0);
 
   const isFreePlan = userPlan === 'free';
+  const hasCuratedNestAddon = loadActiveCustomAddons().createCuratedNestQty > 0;
+  const isAutoInviteLocked =
+    isFreePlan &&
+    hasUsedAutoInviteTrial &&
+    !unlockedAutoInviteWithPoints &&
+    !hasCuratedNestAddon;
+
+  const handleToggleAutoInvite = () => {
+    if (!autoInviteEnabled && isAutoInviteLocked) {
+      setShowComposeAutoInviteOptions(true);
+      return;
+    }
+    setAutoInviteEnabled((prev) => !prev);
+  };
+
+  const handleToggleContinuousAutoInvite = () => {
+    if (!continuousAutoInvite && isAutoInviteLocked) {
+      setShowReviewAutoInviteOptions(true);
+      return;
+    }
+    setContinuousAutoInvite((prev) => !prev);
+  };
+
+  const handleCompleteFunActivity = (activityId: string, points: number) => {
+    if (completedActivityIds.includes(activityId)) return;
+    const nextCompleted = [...completedActivityIds, activityId];
+    const nextPoints = croniumPoints + points;
+    sessionCompletedPointActivityIds = nextCompleted;
+    sessionCroniumPoints = nextPoints;
+    setCompletedActivityIds(nextCompleted);
+    setCroniumPoints(nextPoints);
+  };
+
+  const handleRedeemPointsForAutoInvite = (source: 'compose' | 'review') => {
+    if (croniumPoints < AUTO_INVITE_POINTS_COST) {
+      setShowPointsActivitiesTarget((prev) => (prev === source ? null : source));
+      return;
+    }
+    const remaining = croniumPoints - AUTO_INVITE_POINTS_COST;
+    sessionCroniumPoints = remaining;
+    setCroniumPoints(remaining);
+    setUnlockedAutoInviteWithPoints(true);
+    setAutoInviteEnabled(true);
+    setContinuousAutoInvite(true);
+    setShowComposeAutoInviteOptions(false);
+    setShowReviewAutoInviteOptions(false);
+    setShowPointsActivitiesTarget(null);
+  };
 
   // Preserve the user's exact step, inputs, and scroll position when closing & reopening
   useEffect(() => {
@@ -637,13 +740,29 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
       syncService.saveMessagesToCache(generalChannel.id, seededMessages);
     }
 
+    // After users try Auto-invite / Continuous invite once, turn both off by default next time
+    if (autoInviteEnabled || continuousAutoInvite) {
+      sessionHasUsedAutoInviteTrial = true;
+      setHasUsedAutoInviteTrial(true);
+    }
+
     onCreateServer(newCommunity, invitedMembers, finalInviteNote);
+
+    const nextTrialUsed = sessionHasUsedAutoInviteTrial;
+    const nextLockedByDefault =
+      isFreePlan && nextTrialUsed && loadActiveCustomAddons().createCuratedNestQty <= 0;
 
     // Clear form after successful launch
     setPrompt('');
     setCustomName('');
     setAccessMode('public');
-    setContinuousAutoInvite(true);
+    setUnlockedAutoInviteWithPoints(false);
+    setShowComposeAutoInviteOptions(false);
+    setShowReviewAutoInviteOptions(false);
+    setShowPointsActivitiesTarget(null);
+    setPendingToggleTarget(null);
+    setAutoInviteEnabled(!nextLockedByDefault);
+    setContinuousAutoInvite(!nextLockedByDefault);
     setSelectedInterests([]);
     setSelectedHobbies([]);
     setSelectedGoals([]);
@@ -941,31 +1060,135 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
               </div>
 
               {/* Auto-Invite Toggle */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="text-[14.5px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <UserPlus className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
-                    <span>Auto-invite matched people</span>
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[14.5px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <UserPlus className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                      <span>Auto-invite matched people</span>
+                    </div>
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                      {isAutoInviteLocked
+                        ? 'Your free first trial is used. You can still create nests normally, or unlock Auto-Invite below.'
+                        : 'Automatically match and invite peers sharing your interests, hobbies, and goals.'}
+                    </p>
                   </div>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                    Automatically match and invite peers sharing your interests, hobbies, and goals.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={autoInviteEnabled}
-                  onClick={() => setAutoInviteEnabled((prev) => !prev)}
-                  className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
-                    autoInviteEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                      autoInviteEnabled ? 'translate-x-5' : 'translate-x-0'
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={autoInviteEnabled}
+                    onClick={handleToggleAutoInvite}
+                    className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
+                      autoInviteEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                     }`}
-                  />
-                </button>
+                  >
+                    <span
+                      className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                        autoInviteEnabled ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {showComposeAutoInviteOptions && isAutoInviteLocked && (
+                  <div className="space-y-2.5 animate-in fade-in duration-150">
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {/* Left: Subscription Plan Bar */}
+                      <div className="p-3 rounded-2xl border border-[#633BF5]/35 bg-[#F5F2FF]/85 dark:bg-violet-950/35 flex flex-col justify-between gap-2.5">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#4C24D6] dark:text-violet-200">
+                            <Crown className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-300 shrink-0" />
+                            <span>Subscription Plan</span>
+                          </div>
+                          <p className="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug">
+                            Turn on Auto-Invite anytime with a plan or 1 curated nest ($0.49).
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPendingToggleTarget('compose');
+                            setSubscriptionNoticeMode('autoinvite');
+                            setShowSubscriptionModal(true);
+                          }}
+                          className="w-full py-2 px-2.5 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[12px] font-bold transition-colors cursor-pointer"
+                        >
+                          View Plans
+                        </button>
+                      </div>
+
+                      {/* Right: Alternative Option — Save Cronium Points */}
+                      <div className="p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#F8FAFC] dark:bg-slate-800/70 flex flex-col justify-between gap-2.5">
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="flex items-center gap-1 text-[12.5px] font-bold text-slate-900 dark:text-white">
+                              <Gift className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-300 shrink-0" />
+                              <span>Save Points</span>
+                            </span>
+                            <span className="text-[10.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#EFF3F8] dark:bg-slate-700 text-[#334155] dark:text-slate-200 tabular-nums shrink-0">
+                              {croniumPoints}/{AUTO_INVITE_POINTS_COST}
+                            </span>
+                          </div>
+                          <p className="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug">
+                            Save points by interacting with Cronium via easy, fun activities.
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleRedeemPointsForAutoInvite('compose')}
+                          className="w-full py-2 px-2.5 rounded-xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 text-[#334155] dark:text-slate-100 text-[12px] font-bold transition-colors cursor-pointer"
+                        >
+                          {croniumPoints >= AUTO_INVITE_POINTS_COST ? 'Use 200 pts' : 'Earn Points'}
+                        </button>
+                      </div>
+                    </div>
+
+                    {showPointsActivitiesTarget === 'compose' && (
+                      <div className="p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/90 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[12px] font-bold text-slate-800 dark:text-slate-100">
+                            Easy &amp; Fun Ways to Save Points
+                          </span>
+                          <span className="text-[11px] font-bold text-[#633BF5] dark:text-violet-300 tabular-nums">
+                            {croniumPoints} / {AUTO_INVITE_POINTS_COST} pts
+                          </span>
+                        </div>
+                        <div className="space-y-1.5">
+                          {FUN_POINTS_ACTIVITIES.map((act) => {
+                            const isDone = completedActivityIds.includes(act.id);
+                            return (
+                              <div
+                                key={act.id}
+                                className="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60"
+                              >
+                                <div className="min-w-0">
+                                  <div className="text-[12px] font-semibold text-slate-900 dark:text-white truncate">
+                                    {act.title}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                                    {act.description}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  disabled={isDone}
+                                  onClick={() => handleCompleteFunActivity(act.id, act.points)}
+                                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition-colors cursor-pointer ${
+                                    isDone
+                                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 cursor-default'
+                                      : 'bg-[#633BF5] hover:bg-[#552EE8] text-white'
+                                  }`}
+                                >
+                                  {isDone ? 'Done ✓' : `+${act.points} pts`}
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Access Settings: Public vs Private Dashboards */}
@@ -1158,7 +1381,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   <h3 className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
                     <span>
-                      Matched Peers to Auto-Invite ({selectedInviteIds.size}/{unlockedMatchedRows.length})
+                      {!autoInviteEnabled && hasUsedAutoInviteTrial
+                        ? 'Invite Peers'
+                        : `Matched Peers to Auto-Invite (${selectedInviteIds.size}/${unlockedMatchedRows.length})`}
                     </span>
                   </h3>
                   {unlockedMatchedRows.length > 0 && (
@@ -1204,7 +1429,10 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                               <button
                                 key={member.id}
                                 type="button"
-                                onClick={() => setShowSubscriptionModal(true)}
+                                onClick={() => {
+                                  setSubscriptionNoticeMode('peers');
+                                  setShowSubscriptionModal(true);
+                                }}
                                 className="w-full px-4 py-3.5 flex items-center gap-3.5 text-left transition-colors cursor-pointer bg-slate-50/80 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800"
                               >
                                 <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
@@ -1325,34 +1553,138 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
               </div>
 
               {/* Continuous Public Auto-Invite Toggle (below See all matched peers) */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="text-[14.5px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <Globe className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
-                    <span>Continuously invite new peers</span>
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[14.5px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <Globe className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                      <span>Continuously invite new peers</span>
+                    </div>
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                      {continuousAutoInvite
+                        ? 'Auto-invite future matched peers while public. Change in Nest Settings.'
+                        : isAutoInviteLocked
+                        ? 'Invite selected peers only. Unlock below to keep auto-inviting new peers.'
+                        : 'Invite selected peers only. Turn on anytime in Nest Settings.'}
+                    </p>
                   </div>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                    {continuousAutoInvite
-                      ? 'Auto-invite future matched peers while public. Change in Nest Settings.'
-                      : 'Invite selected peers only. Turn on anytime in Nest Settings.'}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={continuousAutoInvite}
-                  aria-label="Continuously invite new peers"
-                  onClick={() => setContinuousAutoInvite((prev) => !prev)}
-                  className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
-                    continuousAutoInvite ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                      continuousAutoInvite ? 'translate-x-5' : 'translate-x-0'
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={continuousAutoInvite}
+                    aria-label="Continuously invite new peers"
+                    onClick={handleToggleContinuousAutoInvite}
+                    className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
+                      continuousAutoInvite ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                     }`}
-                  />
-                </button>
+                  >
+                    <span
+                      className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                        continuousAutoInvite ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {showReviewAutoInviteOptions && isAutoInviteLocked && (
+                  <div className="space-y-2.5 animate-in fade-in duration-150">
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {/* Left: Subscription Plan Bar */}
+                      <div className="p-3 rounded-2xl border border-[#633BF5]/35 bg-[#F5F2FF]/85 dark:bg-violet-950/35 flex flex-col justify-between gap-2.5">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#4C24D6] dark:text-violet-200">
+                            <Crown className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-300 shrink-0" />
+                            <span>Subscription Plan</span>
+                          </div>
+                          <p className="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug">
+                            Turn on continuous invites with a plan or 1 curated nest ($0.49).
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPendingToggleTarget('review');
+                            setSubscriptionNoticeMode('autoinvite');
+                            setShowSubscriptionModal(true);
+                          }}
+                          className="w-full py-2 px-2.5 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[12px] font-bold transition-colors cursor-pointer"
+                        >
+                          View Plans
+                        </button>
+                      </div>
+
+                      {/* Right: Alternative Option — Save Cronium Points */}
+                      <div className="p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#F8FAFC] dark:bg-slate-800/70 flex flex-col justify-between gap-2.5">
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="flex items-center gap-1 text-[12.5px] font-bold text-slate-900 dark:text-white">
+                              <Gift className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-300 shrink-0" />
+                              <span>Save Points</span>
+                            </span>
+                            <span className="text-[10.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#EFF3F8] dark:bg-slate-700 text-[#334155] dark:text-slate-200 tabular-nums shrink-0">
+                              {croniumPoints}/{AUTO_INVITE_POINTS_COST}
+                            </span>
+                          </div>
+                          <p className="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug">
+                            Save points by interacting with Cronium via easy, fun activities.
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleRedeemPointsForAutoInvite('review')}
+                          className="w-full py-2 px-2.5 rounded-xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 text-[#334155] dark:text-slate-100 text-[12px] font-bold transition-colors cursor-pointer"
+                        >
+                          {croniumPoints >= AUTO_INVITE_POINTS_COST ? 'Use 200 pts' : 'Earn Points'}
+                        </button>
+                      </div>
+                    </div>
+
+                    {showPointsActivitiesTarget === 'review' && (
+                      <div className="p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/90 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[12px] font-bold text-slate-800 dark:text-slate-100">
+                            Easy &amp; Fun Ways to Save Points
+                          </span>
+                          <span className="text-[11px] font-bold text-[#633BF5] dark:text-violet-300 tabular-nums">
+                            {croniumPoints} / {AUTO_INVITE_POINTS_COST} pts
+                          </span>
+                        </div>
+                        <div className="space-y-1.5">
+                          {FUN_POINTS_ACTIVITIES.map((act) => {
+                            const isDone = completedActivityIds.includes(act.id);
+                            return (
+                              <div
+                                key={act.id}
+                                className="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60"
+                              >
+                                <div className="min-w-0">
+                                  <div className="text-[12px] font-semibold text-slate-900 dark:text-white truncate">
+                                    {act.title}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                                    {act.description}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  disabled={isDone}
+                                  onClick={() => handleCompleteFunActivity(act.id, act.points)}
+                                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition-colors cursor-pointer ${
+                                    isDone
+                                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 cursor-default'
+                                      : 'bg-[#633BF5] hover:bg-[#552EE8] text-white'
+                                  }`}
+                                >
+                                  {isDone ? 'Done ✓' : `+${act.points} pts`}
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Editable Auto-Invite Message with Friendly Short Placeholder + AI Generate Option */}
@@ -1448,26 +1780,44 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         </div>
       </div>
 
-      {/* Subscription Plan Modal for Unlocking Blurred Matched Peers */}
+      {/* Subscription Plan Modal for Unlocking Blurred Matched Peers or Auto-Invite */}
       <PremiumUnlockModal
         isOpen={showSubscriptionModal}
         onClose={() => setShowSubscriptionModal(false)}
         onUnlock={(plan) => {
+          const unlockedAddon = loadActiveCustomAddons().createCuratedNestQty > 0;
           if (plan) {
             onUnlockPlan?.(plan);
-            if (plan !== 'free' && autoInviteEnabled) {
-              setSelectedInviteIds(new Set(matchedMemberRows.map((r) => r.member.id)));
+            if (plan !== 'free' || unlockedAddon) {
+              if (pendingToggleTarget === 'compose' || subscriptionNoticeMode === 'autoinvite') {
+                setAutoInviteEnabled(true);
+                setContinuousAutoInvite(true);
+                setShowComposeAutoInviteOptions(false);
+                setShowReviewAutoInviteOptions(false);
+              }
+              if (autoInviteEnabled || pendingToggleTarget === 'compose') {
+                setSelectedInviteIds(new Set(matchedMemberRows.map((r) => r.member.id)));
+              }
             }
           }
+          setPendingToggleTarget(null);
           setShowSubscriptionModal(false);
         }}
         currentPlan={userPlan}
         zIndexClassName="z-[70]"
-        bannerNotice={{
-          title: 'Unlock All Matched Peers',
-          subtitle:
-            'Subscribe to unblur every matched profile and invite your full group at once.',
-        }}
+        bannerNotice={
+          subscriptionNoticeMode === 'autoinvite'
+            ? {
+                title: 'Unlock Auto-Invite & Curated Nests',
+                subtitle:
+                  'Choose a plan or get 1 curated nest ($0.49) to turn on Auto-Invite and continuous peer matching.',
+              }
+            : {
+                title: 'Unlock All Matched Peers',
+                subtitle:
+                  'Subscribe to unblur every matched profile and invite your full group at once.',
+              }
+        }
       />
 
       {/* Full Member Profile Viewer when clicking a visible matched peer */}
