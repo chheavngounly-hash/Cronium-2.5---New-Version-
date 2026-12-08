@@ -157,7 +157,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
             {justLeveledUp && (
               <div className="mt-2.5 py-1 px-3 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5 animate-in fade-in zoom-in-95">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Status XP Recalibrated Dynamically!</span>
+                <span>Your status level has been updated!</span>
               </div>
             )}
           </div>

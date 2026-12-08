@@ -31,10 +31,19 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({ onSelectCh
       if (dismissTimer) {
         clearTimeout(dismissTimer);
       }
-      // Auto dismiss after 4.5 seconds
+      const lowerNotice = `${data.title || ''} ${data.body || ''}`.toLowerCase();
+      const isUnlockNotification =
+        lowerNotice.includes('unlock') ||
+        lowerNotice.includes('earned') ||
+        lowerNotice.includes('claimed') ||
+        lowerNotice.includes('slot') ||
+        lowerNotice.includes('minutes') ||
+        lowerNotice.includes('custom plan') ||
+        lowerNotice.includes('subscription');
+      // Dismiss unlock notifications quickly (1.8s) and other notices promptly (2.8s)
       dismissTimer = setTimeout(() => {
         setToast((current) => (current?.id === newToast.id ? null : current));
-      }, 4500);
+      }, isUnlockNotification ? 1800 : 2800);
     });
 
     return () => {
@@ -46,7 +55,7 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({ onSelectCh
   if (!toast) return null;
 
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm px-3 pointer-events-none animate-in slide-in-from-top-6 duration-300">
+    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm px-3 pointer-events-none animate-in slide-in-from-top-6 duration-200">
       <div
         onClick={() => {
           if (toast.chatId && onSelectChat) {
@@ -92,7 +101,7 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({ onSelectCh
               </span>
             ) : (
               <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium flex items-center gap-0.5 shrink-0">
-                <Shield className="w-2.5 h-2.5" /> E2EE
+                <Shield className="w-2.5 h-2.5" /> Private
               </span>
             )}
           </div>

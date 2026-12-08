@@ -64,9 +64,7 @@
     min-height: 100%;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
     overflow-x: clip;
-    overscroll-behavior: none;
     overscroll-behavior-x: none;
     font-family: var(--font-sans);
   }
@@ -77,9 +75,7 @@
     min-height: 100%;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
     overflow-x: clip;
-    overscroll-behavior: none;
     overscroll-behavior-x: none;
   }
 
@@ -88,12 +84,12 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Lock screen zoom only on smartphones (laptops, desktops & tablets keep normal zoom) */
+  /* Lock pinch & double-tap zoom only on smartphones while preserving fluid X/Y scrolling */
   @media (pointer: coarse) and (max-width: 767px) {
     html,
     body,
     #root {
-      touch-action: pan-y;
+      touch-action: pan-x pan-y;
     }
   }
 
@@ -118,16 +114,15 @@
   }
 }
 
-/* Smooth momentum vertical scrolling & zero horizontal side-to-side drift on smartphones */
+/* Smooth momentum vertical scrolling without iOS Safari boundary scroll-lock */
 .overflow-y-auto {
   -webkit-overflow-scrolling: touch;
   overflow-x: hidden;
-  overscroll-behavior-y: contain;
   overscroll-behavior-x: none;
   touch-action: pan-y;
 }
 
-/* Preserve deliberate horizontal chip/channel strips without allowing parent viewport drift */
+/* Preserve deliberate horizontal chip/channel strips without blocking parent vertical scroll */
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
@@ -153,6 +148,22 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.5);
+}
+
+/* Slightly bigger scrollbar exclusively inside conversational nests */
+.nest-chat-scrollbar::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.nest-chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nest-chat-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.42);
+  border-radius: 9999px;
+}
+.nest-chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.62);
 }
 
 @media (pointer: coarse) {

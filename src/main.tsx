@@ -1,3 +1,4 @@
+import './utils/resetSessionStorage';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
@@ -85,7 +86,7 @@ if (typeof window !== 'undefined') {
   };
 
   const preventSmartphoneGestureZoom = (event: Event) => {
-    if (isSmartphoneDevice() && !isInsideZoomableMedia(event.target)) {
+    if (event.cancelable && isSmartphoneDevice() && !isInsideZoomableMedia(event.target)) {
       event.preventDefault();
     }
   };
@@ -93,35 +94,55 @@ if (typeof window !== 'undefined') {
   document.addEventListener('gesturechange', preventSmartphoneGestureZoom, { passive: false });
   document.addEventListener('gestureend', preventSmartphoneGestureZoom, { passive: false });
 
+  // Attach a non-passive touchmove guard ONLY while 2+ fingers are on screen on a smartphone.
+  // Keeping single-finger scrolling completely free of non-passive document touch listeners
+  // prevents mobile Safari / Chrome compositor scroll stalls and screen locks during navigation.
+  let multiTouchGuardAttached = false;
+
+  const preventSmartphonePinchMove = (event: TouchEvent) => {
+    if (
+      event.touches.length > 1 &&
+      event.cancelable &&
+      isSmartphoneDevice() &&
+      !isInsideZoomableMedia(event.target)
+    ) {
+      event.preventDefault();
+    }
+  };
+
+  const detachMultiTouchGuard = () => {
+    if (!multiTouchGuardAttached) return;
+    document.removeEventListener('touchmove', preventSmartphonePinchMove);
+    multiTouchGuardAttached = false;
+  };
+
   document.addEventListener(
-    'touchmove',
+    'touchstart',
     (event: TouchEvent) => {
-      if (isSmartphoneDevice() && event.touches.length > 1 && !isInsideZoomableMedia(event.target)) {
-        event.preventDefault();
+      if (
+        event.touches.length > 1 &&
+        isSmartphoneDevice() &&
+        !isInsideZoomableMedia(event.target)
+      ) {
+        if (!multiTouchGuardAttached) {
+          document.addEventListener('touchmove', preventSmartphonePinchMove, { passive: false });
+          multiTouchGuardAttached = true;
+        }
+      } else {
+        detachMultiTouchGuard();
       }
     },
-    { passive: false }
+    { passive: true }
   );
 
-  let lastTouchEndTs = 0;
-  document.addEventListener(
-    'touchend',
-    (event: TouchEvent) => {
-      if (!isSmartphoneDevice() || isInsideZoomableMedia(event.target)) return;
-      const now = Date.now();
-      if (now - lastTouchEndTs <= 300) {
-        const target = event.target;
-        const isInteractiveInput =
-          target instanceof Element &&
-          Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
-        if (!isInteractiveInput) {
-          event.preventDefault();
-        }
-      }
-      lastTouchEndTs = now;
-    },
-    { passive: false }
-  );
+  const handleTouchRelease = (event: TouchEvent) => {
+    if (event.touches.length <= 1) {
+      detachMultiTouchGuard();
+    }
+  };
+
+  document.addEventListener('touchend', handleTouchRelease, { passive: true });
+  document.addEventListener('touchcancel', handleTouchRelease, { passive: true });
 }
 
 const rootElement = document.getElementById('root');

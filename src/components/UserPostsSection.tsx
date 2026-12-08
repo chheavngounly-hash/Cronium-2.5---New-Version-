@@ -178,10 +178,10 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
           <button
             type="button"
             onClick={() => onOpenAllPosts()}
-            className="w-full py-3 px-4 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/90 dark:border-indigo-800/80 text-[13px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-[0.98] group"
+            className="w-full py-3 px-4 rounded-2xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700 text-[13px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-[0.98] group"
           >
             <span>View all posts</span>
-            <span className="px-2 py-0.5 rounded-full bg-indigo-200/80 dark:bg-indigo-800/70 text-[11.5px] font-bold text-indigo-800 dark:text-indigo-200">
+            <span className="px-2 py-0.5 rounded-full bg-[#DCE4EE] dark:bg-slate-700 text-[11.5px] font-bold text-[#334155] dark:text-slate-100">
               {posts.length}
             </span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

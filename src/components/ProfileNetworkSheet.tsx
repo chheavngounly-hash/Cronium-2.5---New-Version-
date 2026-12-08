@@ -32,6 +32,7 @@ import { getUniqueConnectionsForProfile } from '../data/uniqueServerRoster';
 import { PremiumUnlockModal } from './PremiumUnlockModal';
 import { getProfileBadgeStyle } from '../utils/profileBadge';
 import { TapButton } from '../utils/mobileTap';
+import { getServerAvatarImageScaleClass } from './ServerAvatar';
 
 interface ProfileNetworkSheetProps {
   isOpen: boolean;
@@ -45,6 +46,7 @@ interface ProfileNetworkSheetProps {
   onUnlockPlan?: (plan: UserPlan) => void;
   isOwnProfile?: boolean;
   ownCommunities?: Community[];
+  onOpenCommunity?: (community: Community) => void;
   onMessageUser?: (user: User) => void;
   onOpenProfile?: (person: {
     id: string;
@@ -302,6 +304,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
   onUnlockPlan,
   isOwnProfile = false,
   ownCommunities,
+  onOpenCommunity,
   onMessageUser,
   onOpenProfile,
   zIndexClass = 'z-[60]',
@@ -547,6 +550,25 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                     privacySettings.hideCommunitiesEnabled &&
                     privacySettings.hiddenCommunityIds.includes(community.id);
 
+                  const matchedOwnCommunity =
+                    isOwnProfile && ownCommunities
+                      ? ownCommunities.find(
+                          (c) =>
+                            c.id === community.id ||
+                            c.name.trim().toLowerCase() === community.name.trim().toLowerCase()
+                        )
+                      : undefined;
+                  const canOpenOwnNest = Boolean(
+                    isOwnProfile && !isBlurred && matchedOwnCommunity && onOpenCommunity
+                  );
+
+                  const handleOpenOwnNest = () => {
+                    if (matchedOwnCommunity && onOpenCommunity) {
+                      onClose();
+                      onOpenCommunity(matchedOwnCommunity);
+                    }
+                  };
+
                   return (
                     <div
                       key={community.id}
@@ -558,6 +580,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                             avatar: community.avatar,
                             kind: 'community',
                           });
+                          return;
+                        }
+                        if (canOpenOwnNest) {
+                          handleOpenOwnNest();
                         }
                       }}
                       className={`py-2.5 px-3 rounded-2xl border flex items-center justify-between gap-3 transition-colors ${
@@ -565,8 +591,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           ? 'bg-slate-50/90 dark:bg-slate-900/70 border-slate-200/90 dark:border-slate-800/90'
                           : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800'
                       } ${
-                        isBlurred
-                          ? 'cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-700'
+                        isBlurred || canOpenOwnNest
+                          ? 'cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/25 dark:hover:bg-slate-800/60 active:scale-[0.99]'
                           : ''
                       }`}
                     >
@@ -583,14 +609,21 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                                 avatar: community.avatar,
                                 kind: 'community',
                               });
+                              return;
+                            }
+                            if (canOpenOwnNest) {
+                              e.stopPropagation();
+                              handleOpenOwnNest();
                             }
                           }}
-                          className={`relative w-12 h-12 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 ${
-                            isBlurred ? 'cursor-pointer group' : 'cursor-default'
+                          className={`relative w-12 h-12 rounded-[10px] overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 ${
+                            isBlurred || canOpenOwnNest ? 'cursor-pointer group' : 'cursor-default'
                           }`}
                           aria-label={
                             isBlurred
                               ? `Unlock ${community.name} details`
+                              : canOpenOwnNest
+                              ? `Open ${community.name} nest`
                               : community.name
                           }
                         >
@@ -601,9 +634,9 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                             className={`w-full h-full object-cover transition-transform ${
                               isBlurred
                                 ? 'blur-[6px] scale-110 select-none'
-                                : isHiddenFromOthers
-                                ? 'opacity-65'
-                                : ''
+                                : `${getServerAvatarImageScaleClass(community.avatar, 'rounded')} ${
+                                    isHiddenFromOthers ? 'opacity-65' : ''
+                                  }`
                             }`}
                           />
                           {isBlurred && (
@@ -681,24 +714,19 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           <Lock className="w-3.5 h-3.5" />
                           <span>Unlock</span>
                         </button>
-                      ) : isOwnProfile ? (
-                        <span className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[12px] font-bold flex items-center gap-1 shrink-0">
-                          <Check className="w-3.5 h-3.5" />
-                          <span>Joined</span>
-                        </span>
-                      ) : (
+                      ) : isOwnProfile ? null : (
                         <button
                           type="button"
                           onClick={() => toggleRequestCommunity(community.id)}
                           className={`px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer transition-colors ${
                             isRequested
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                              : 'bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-700'
+                              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-slate-200/90 dark:border-slate-700'
+                              : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white border border-slate-200/90 dark:border-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
                           }`}
                         >
                           {isRequested ? (
                             <>
-                              <Check className="w-3.5 h-3.5" />
+                              <Check className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 stroke-[2.4]" />
                               <span>Requested</span>
                             </>
                           ) : (
@@ -906,18 +934,18 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         }}
                         className={`px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer transition-colors ${
                           isFollowing
-                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                            : 'bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
+                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-slate-200/90 dark:border-slate-700'
+                            : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white border border-slate-200/90 dark:border-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
                         }`}
                       >
                         {isFollowing ? (
                           <>
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 stroke-[2.4]" />
                             <span>Following</span>
                           </>
                         ) : (
                           <>
-                            <UserPlus className="w-3.5 h-3.5" />
+                            <UserPlus className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                             <span>Follow</span>
                           </>
                         )}
@@ -1135,14 +1163,18 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
                 <div
                   className={`relative w-12 h-12 overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 ${
-                    offerPreview.kind === 'community' ? 'rounded-2xl' : 'rounded-full'
+                    offerPreview.kind === 'community' ? 'rounded-[10px]' : 'rounded-full'
                   }`}
                 >
                   <img
                     src={offerPreview.avatar}
                     alt={offerPreview.name}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover blur-[5px] scale-110"
+                    className={`w-full h-full object-cover blur-[5px] ${
+                      offerPreview.kind === 'community'
+                        ? getServerAvatarImageScaleClass(offerPreview.avatar, 'rounded') || 'scale-110'
+                        : 'scale-110'
+                    }`}
                   />
                   <div className="absolute inset-0 bg-indigo-950/30 flex items-center justify-center">
                     <Lock className="w-4 h-4 text-white" />
@@ -1375,14 +1407,17 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <img
-                            src={community.avatar}
-                            alt={community.name}
-                            referrerPolicy="no-referrer"
-                            className={`w-10 h-10 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0 ${
-                              isSelectedHidden ? 'opacity-65' : ''
-                            }`}
-                          />
+                          <div className="w-10 h-10 rounded-[9px] overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
+                            <img
+                              src={community.avatar}
+                              alt={community.name}
+                              referrerPolicy="no-referrer"
+                              className={`w-full h-full object-cover ${getServerAvatarImageScaleClass(
+                                community.avatar,
+                                'rounded'
+                              )} ${isSelectedHidden ? 'opacity-65' : ''}`}
+                            />
+                          </div>
                           <div className="min-w-0 flex-1">
                             <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                               {community.name}

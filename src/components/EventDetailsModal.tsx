@@ -799,7 +799,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                               : 'Google Meet Live Room'}
                           </span>
                           <span className="text-[11.5px] text-emerald-600 dark:text-emerald-400 font-medium block">
-                            {event.attendeesCount} attending live • E2EE stream
+                            {event.attendeesCount} attending live • Private stream
                           </span>
                         </div>
                       </div>

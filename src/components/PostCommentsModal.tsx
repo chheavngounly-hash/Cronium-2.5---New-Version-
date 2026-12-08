@@ -128,11 +128,9 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
     };
     if (isOpen) {
       document.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
     }
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
     };
   }, [isOpen, onClose]);
 
@@ -302,7 +300,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                           {comment.authorHeadline}
                         </p>
                         {/* 1 to 3 sentences long comment text */}
-                        <p className="text-[13.5px] text-slate-800 dark:text-slate-200 mt-2 leading-relaxed whitespace-pre-line">
+                        <p className="font-sans text-[14px] text-slate-800 dark:text-slate-200 mt-2 leading-[1.5] whitespace-pre-line">
                           {comment.text}
                         </p>
                       </div>
@@ -528,7 +526,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                       {reply.authorHeadline}
                                     </p>
                                     {/* 1 to 3 sentences long reply */}
-                                    <p className="text-[13px] text-slate-800 dark:text-slate-200 mt-1.5 leading-relaxed">
+                                    <p className="font-sans text-[14px] text-slate-800 dark:text-slate-200 mt-1.5 leading-[1.5] whitespace-pre-line">
                                       {reply.replyToAuthorName && (
                                         <button
                                           type="button"

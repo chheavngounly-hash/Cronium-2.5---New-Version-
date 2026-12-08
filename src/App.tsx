@@ -318,7 +318,7 @@ export function App() {
     )
   );
   const activeCommunity = communities.find((c) => c.id === activeCommunityId) || null;
-  // Messages are hidden initially; users can only see them when they try to connect and DM people
+  // Direct Messages starts empty until the user clicks Message on someone
   const [directChats, setDirectChats] = useState<DirectChat[]>([]);
 
   // Tracks whether the user has submitted their prompts (used for Feed post gating & Home matched results)
@@ -361,31 +361,61 @@ export function App() {
     }
   }, [darkMode]);
 
-  // Restore saved scroll position synchronously whenever switching back to a tab or closing a subview
+  // Restore saved scroll position synchronously whenever switching back to a tab or closing a subview,
+  // and clear any lingering body scroll lock so navigation can never freeze the viewport.
   useLayoutEffect(() => {
+    cancelActiveScrollAnim();
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    }
+
     const pane = tabPaneRefs.current[activeTab];
     if (!pane) return;
 
-    const restore = () => {
+    let userInteracted = false;
+    const markUserInteracted = () => {
+      userInteracted = true;
+    };
+
+    const getTargetScroller = (): { el: HTMLElement; targetTop: number } | null => {
       if (activeTab === 'servers' && (activeChatId || activeCommunityId)) {
         const subviewKey = activeChatId ? `chat:${activeChatId}` : `server:${activeCommunityId}`;
         const subScroller = pane.querySelector<HTMLElement>('[data-subview-scroller]');
-        if (subScroller && subviewScrollPositionsRef.current[subviewKey] !== undefined) {
-          subScroller.scrollTop = subviewScrollPositionsRef.current[subviewKey];
+        const savedSubTop = subviewScrollPositionsRef.current[subviewKey];
+        if (subScroller && savedSubTop !== undefined) {
+          return { el: subScroller, targetTop: savedSubTop };
         }
-        return;
+        return null;
       }
 
       const scroller = pane.querySelector<HTMLElement>(`[data-tab-scroller="${activeTab}"]`);
       if (scroller) {
-        const savedTop = tabScrollPositionsRef.current[activeTab] ?? 0;
-        scroller.scrollTop = savedTop;
+        return { el: scroller, targetTop: tabScrollPositionsRef.current[activeTab] ?? 0 };
+      }
+      return null;
+    };
+
+    const restore = () => {
+      if (userInteracted) return;
+      const target = getTargetScroller();
+      if (target) {
+        target.el.scrollTop = target.targetTop;
       }
     };
 
     restore();
+    pane.addEventListener('touchstart', markUserInteracted, { passive: true, once: true });
+    pane.addEventListener('wheel', markUserInteracted, { passive: true, once: true });
+    pane.addEventListener('pointerdown', markUserInteracted, { passive: true, once: true });
+
     const rafId = requestAnimationFrame(restore);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      pane.removeEventListener('touchstart', markUserInteracted);
+      pane.removeEventListener('wheel', markUserInteracted);
+      pane.removeEventListener('pointerdown', markUserInteracted);
+    };
   }, [activeTab, activeChatId, activeCommunityId, viewMode]);
 
   const captureCurrentScrollPosition = (tab: NavTab) => {
@@ -490,9 +520,11 @@ export function App() {
   };
 
   const handleTabScrollCapture = (tab: NavTab, e: React.UIEvent<HTMLDivElement>) => {
+    if (tab !== activeTab) return;
     const target = e.target as HTMLElement | null;
     if (!target) return;
     if (target.dataset?.tabScroller === tab) {
+      if (tab === 'servers' && (activeChatId || activeCommunityId)) return;
       tabScrollPositionsRef.current[tab] = target.scrollTop;
     } else if (tab === 'servers' && target.dataset?.subviewScroller) {
       const subviewKey = activeChatId
@@ -875,11 +907,57 @@ export function App() {
     );
     const trimmedGreeting = initialGreeting?.trim();
 
+    // Deterministically decide whether this person already messaged Jennies first when opening Message (~50%)
+    const buildIncomingFirstMessageIfEligible = (): Message[] => {
+      if (exactInitial.length > 0) {
+        return exactInitial;
+      }
+      let h = 2166136261;
+      for (let i = 0; i < normalizedName.length; i++) {
+        h ^= normalizedName.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const shouldMessageFirst = (h >>> 0) % 2 === 0;
+      if (!shouldMessageFirst) return [];
+
+      const roleHint = (normalizedUser.customStatus || normalizedUser.bio || '')
+        .replace(/[^\w\s,&/-]+/g, '')
+        .trim();
+      const firstName = normalizedUser.name.split(' ')[0] || normalizedUser.name;
+      const templates = [
+        `Hey Jennies! Loved your recent insights on Cronium — would be great to compare notes when you have a moment.`,
+        roleHint
+          ? `Hi Jennies! I saw we share overlapping interests around ${roleHint.slice(0, 56)}${roleHint.length > 56 ? '…' : ''}. Happy to connect here!`
+          : `Hi Jennies! Really glad we crossed paths on Cronium — let me know what you're building right now.`,
+        `Hey Jennies, ${firstName} here! I meant to reach out after seeing your profile — are you open to a quick chat this week?`,
+        `Hi Jennies! Saw your profile in our mutual network and wanted to say hello first. What projects are top of mind for you lately?`,
+      ];
+      const openingText = templates[((h >>> 3) % templates.length + templates.length) % templates.length];
+      const minutesAgo = 8 + ((h >>> 7) % 34);
+      const sentAt = new Date(Date.now() - minutesAgo * 60_000);
+      const sentTimestamp = sentAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+      return [
+        {
+          id: `msg_incoming_first_${targetChat!.id}`,
+          chatId: targetChat!.id,
+          senderId: targetChat!.user.id,
+          senderName: targetChat!.user.name,
+          senderAvatar: targetChat!.user.avatar,
+          text: openingText,
+          timestamp: sentTimestamp,
+          createdAt: sentAt.getTime(),
+          status: 'read',
+          reactions: [],
+        },
+      ];
+    };
+
     if (trimmedGreeting) {
-      // User composed a message or picked a Quick Icebreaker — ensure it appears first
-      // whenever starting a fresh conversation (no prior user messages yet).
-      const hasPriorUserConversation = realCached.some((m) => m.senderId === CURRENT_USER.id);
-      const baseMessages = hasPriorUserConversation ? realCached : [];
+      // Preserve incoming messages from someone who already messaged the user first,
+      // or prior conversation messages, before appending the user's new message.
+      const baseMessages =
+        realCached.length > 0 ? realCached : buildIncomingFirstMessageIfEligible();
       const nowTime = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       const outgoingMsg: Message = {
         id: `msg_quick_${Date.now()}`,
@@ -918,17 +996,15 @@ export function App() {
         targetChat.lastMessage = lastMsg.text || targetChat.lastMessage;
         targetChat.lastMessageTime = lastMsg.timestamp;
       }
-    } else if (exactInitial.length > 0) {
-      INITIAL_MESSAGES_MAP[targetChat.id] = exactInitial;
-      const lastMsg = exactInitial[exactInitial.length - 1];
-      if (lastMsg) {
+    } else {
+      const incomingStarter = buildIncomingFirstMessageIfEligible();
+      INITIAL_MESSAGES_MAP[targetChat.id] = incomingStarter;
+      syncService.saveMessagesToCache(targetChat.id, incomingStarter);
+      if (incomingStarter.length > 0) {
+        const lastMsg = incomingStarter[incomingStarter.length - 1];
         targetChat.lastMessage = lastMsg.text || targetChat.lastMessage;
         targetChat.lastMessageTime = lastMsg.timestamp;
       }
-    } else {
-      // Fresh direct chat with no prior conversation: leave empty so user's first message is #1
-      INITIAL_MESSAGES_MAP[targetChat.id] = [];
-      syncService.saveMessagesToCache(targetChat.id, []);
     }
 
     // 4. Update directChats state so this exact individual appears in Direct Messages
@@ -1197,7 +1273,7 @@ export function App() {
               <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
                 {/* Active Feature Screen - all 4 primary tabs stay mounted to preserve exact state & scroll position */}
                 <div className="flex-1 overflow-hidden relative min-h-0">
-                  <div className="h-full w-full overflow-hidden relative">
+                  <div className="h-full w-full overflow-hidden relative flex flex-col min-h-0">
                     {/* Home Tab Pane */}
                     <div
                       ref={(el) => {
@@ -1207,8 +1283,8 @@ export function App() {
                       onScrollCapture={(e) => handleTabScrollCapture('home', e)}
                       className={
                         activeTab === 'home'
-                          ? 'h-full w-full flex flex-col'
-                          : 'invisible pointer-events-none absolute inset-0 -z-10 h-full w-full flex flex-col'
+                          ? 'h-full w-full flex flex-col min-h-0'
+                          : 'hidden'
                       }
                     >
                       <HomeScreen
@@ -1233,7 +1309,7 @@ export function App() {
 
                     {/* Communities Tab Pane (legacy route if activated) */}
                     {activeTab === 'communities' && (
-                      <div className="h-full w-full flex flex-col">
+                      <div className="h-full w-full flex flex-col min-h-0">
                         <CommunitiesScreen
                           communities={communities}
                           onSelectCommunity={handleOpenCommunity}
@@ -1244,7 +1320,7 @@ export function App() {
                       </div>
                     )}
 
-                    {/* Servers & DMs Tab Pane (mounted on first visit, kept layout-alive to preserve exact state & scroll) */}
+                    {/* Servers & DMs Tab Pane (mounted on first visit, hidden via display:none when inactive to avoid WebKit stacked scroll-layer locks) */}
                     {(visitedTabs.has('servers') || activeTab === 'servers') && (
                       <div
                         ref={(el) => {
@@ -1254,16 +1330,16 @@ export function App() {
                         onScrollCapture={(e) => handleTabScrollCapture('servers', e)}
                         className={
                           activeTab === 'servers'
-                            ? 'h-full w-full flex flex-col'
-                            : 'invisible pointer-events-none absolute inset-0 -z-10 h-full w-full flex flex-col'
+                            ? 'h-full w-full flex flex-col min-h-0'
+                            : 'hidden'
                         }
                       >
                         <div
                           aria-hidden={Boolean(activeChat || activeCommunity)}
                           className={
                             !activeChat && !activeCommunity
-                              ? 'h-full w-full flex flex-col'
-                              : 'invisible pointer-events-none absolute inset-0 -z-10 h-full w-full flex flex-col'
+                              ? 'h-full w-full flex flex-col min-h-0'
+                              : 'hidden'
                           }
                         >
                           <ServersScreen
@@ -1287,7 +1363,7 @@ export function App() {
                         </div>
 
                         {activeChat ? (
-                          <div className="h-full w-full flex flex-col">
+                          <div className="h-full w-full flex flex-col min-h-0">
                             <ChatView
                               chatId={activeChat.id}
                               chatTitle={activeChat.user.name}
@@ -1320,7 +1396,7 @@ export function App() {
                             />
                           </div>
                         ) : activeCommunity ? (
-                          <div className="h-full w-full flex flex-col">
+                          <div className="h-full w-full flex flex-col min-h-0">
                             <ServerView
                               community={activeCommunity}
                               initialCollapsed={serverInitialCollapsed}
@@ -1358,8 +1434,8 @@ export function App() {
                         onScrollCapture={(e) => handleTabScrollCapture('feed', e)}
                         className={
                           activeTab === 'feed'
-                            ? 'h-full w-full flex flex-col'
-                            : 'invisible pointer-events-none absolute inset-0 -z-10 h-full w-full flex flex-col'
+                            ? 'h-full w-full flex flex-col min-h-0'
+                            : 'hidden'
                         }
                       >
                         <SocialFeedScreen
@@ -1387,8 +1463,8 @@ export function App() {
                         onScrollCapture={(e) => handleTabScrollCapture('profile', e)}
                         className={
                           activeTab === 'profile'
-                            ? 'h-full w-full flex flex-col'
-                            : 'invisible pointer-events-none absolute inset-0 -z-10 h-full w-full flex flex-col'
+                            ? 'h-full w-full flex flex-col min-h-0'
+                            : 'hidden'
                         }
                       >
                         <ProfileScreen
@@ -1408,6 +1484,7 @@ export function App() {
                           onStartDirectChatWithUser={handleStartDirectChatWithUser}
                           onNavigateToFeed={() => navigateToTab('feed')}
                           onNavigateToServers={() => navigateToTab('servers')}
+                          onOpenCommunity={handleOpenCommunity}
                           onBack={() => navigateToTab(previousTabRef.current)}
                         />
                       </div>

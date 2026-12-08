@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Sun, ArrowLeft, Check, Link2, Share } from 'lucide-react';
 import { UserPlan } from '../types';
 import { notificationService } from '../services/notifications';
+import { getProfileBadgeStyle } from '../utils/profileBadge';
 
 interface ProfileQrModalProps {
   isOpen: boolean;
@@ -75,6 +76,8 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
   title,
   status = 'online',
   meshKey,
+  isCurrentUser,
+  userPlan,
 }) => {
   const [activeTab, setActiveTab] = useState<'connect' | 'handshake'>('connect');
   const [maxBrightness, setMaxBrightness] = useState(false);
@@ -225,12 +228,17 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
               >
                 {name}
               </h3>
-              <span
-                title="Verified Cronium Pass"
-                className="w-[20px] h-[20px] rounded-full inline-flex items-center justify-center shrink-0 text-white bg-[#633BF5]"
-              >
-                <Check className="w-3 h-3 stroke-[3]" />
-              </span>
+              {(() => {
+                const badge = getProfileBadgeStyle(name, { isCurrentUser, userPlan });
+                return (
+                  <span
+                    title={badge.title}
+                    className={`w-[20px] h-[20px] rounded-full inline-flex items-center justify-center shrink-0 text-white ${badge.bgClass}`}
+                  >
+                    <Check className="w-3 h-3 stroke-[3]" />
+                  </span>
+                );
+              })()}
             </div>
 
             <p

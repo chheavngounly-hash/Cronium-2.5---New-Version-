@@ -15,7 +15,9 @@ export const TapButton: React.FC<TapButtonProps> = ({
   disabled,
   type = 'button',
   onTouchStart,
+  onTouchMove,
   onTouchEnd,
+  onTouchCancel,
   onMouseDown,
   children,
   ...rest
@@ -49,26 +51,41 @@ export const TapButton: React.FC<TapButtonProps> = ({
 
   const handleTouchStart = (e: React.TouchEvent<HTMLButtonElement>) => {
     onTouchStart?.(e);
-    if (disabled) return;
+    if (disabled || e.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
     const t = e.touches[0];
     if (t) {
       touchStartRef.current = { x: t.clientX, y: t.clientY };
     }
   };
 
+  const handleTouchMove = (e: React.TouchEvent<HTMLButtonElement>) => {
+    onTouchMove?.(e);
+    const start = touchStartRef.current;
+    const t = e.touches[0];
+    if (!start || !t) return;
+    if (Math.abs(t.clientX - start.x) > 10 || Math.abs(t.clientY - start.y) > 10) {
+      touchStartRef.current = null;
+    }
+  };
+
+  const handleTouchCancel = (e: React.TouchEvent<HTMLButtonElement>) => {
+    onTouchCancel?.(e);
+    touchStartRef.current = null;
+  };
+
   const handleTouchEnd = (e: React.TouchEvent<HTMLButtonElement>) => {
     onTouchEnd?.(e);
-    if (disabled) {
-      touchStartRef.current = null;
-      return;
-    }
     const start = touchStartRef.current;
     touchStartRef.current = null;
+    if (disabled || !start) return;
     const t = e.changedTouches[0];
-    if (start && t) {
+    if (t) {
       const dx = Math.abs(t.clientX - start.x);
       const dy = Math.abs(t.clientY - start.y);
-      if (dx > 18 || dy > 18) return;
+      if (dx > 12 || dy > 12) return;
     }
     e.preventDefault();
     e.stopPropagation();
@@ -94,7 +111,9 @@ export const TapButton: React.FC<TapButtonProps> = ({
       disabled={disabled}
       onMouseDown={handleMouseDown}
       onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
       onClick={handleClick}
       {...rest}
     >

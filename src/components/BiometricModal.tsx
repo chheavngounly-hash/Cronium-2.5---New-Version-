@@ -91,7 +91,7 @@ export const BiometricModal: React.FC<BiometricModalProps> = ({
         {/* Security badge */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 rounded-full text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-4">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>E2EE Hardware Vault</span>
+          <span>Private &amp; Protected</span>
         </div>
 
         <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1 font-display">

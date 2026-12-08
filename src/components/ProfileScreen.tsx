@@ -424,6 +424,7 @@ interface ProfileScreenProps {
   onStartDirectChatWithUser?: (user: User) => void;
   onNavigateToFeed?: () => void;
   onNavigateToServers?: () => void;
+  onOpenCommunity?: (community: Community) => void;
   onBack?: () => void;
   bottomNav?: React.ReactNode;
 }
@@ -445,6 +446,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onStartDirectChatWithUser,
   onNavigateToFeed,
   onNavigateToServers,
+  onOpenCommunity,
   onBack: _onBack,
   bottomNav,
 }) => {
@@ -534,7 +536,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
   useEffect(() => {
     if (!metricToast) return;
-    const t = setTimeout(() => setMetricToast(null), 3000);
+    const t = setTimeout(() => setMetricToast(null), 2000);
     return () => clearTimeout(t);
   }, [metricToast]);
 
@@ -2036,7 +2038,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         : activeSettingsSection === 'devices'
                         ? 'Connected Devices'
                         : activeSettingsSection === 'vault'
-                        ? 'Offline Mesh Vault'
+                        ? 'Offline Storage'
                         : activeSettingsSection === 'notifications'
                         ? 'Notifications'
                         : 'Interface Appearance'}
@@ -2045,11 +2047,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       {activeSettingsSection === 'account'
                         ? 'Account details & workspace reset'
                         : activeSettingsSection === 'security'
-                        ? 'Passkeys, biometrics & session lock'
+                        ? 'Face ID, Touch ID & screen lock'
                         : activeSettingsSection === 'devices'
-                        ? 'Synced hardware & multi-device mesh'
+                        ? 'Your signed-in devices & sync'
                         : activeSettingsSection === 'vault'
-                        ? 'Encrypted offline cache & connectivity'
+                        ? 'Offline access & saved data'
                         : activeSettingsSection === 'notifications'
                         ? 'Push alerts, channels & audio preferences'
                         : 'Light & dark workspace display theme'}
@@ -2119,10 +2121,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </div>
                   </button>
 
-                  {/* Section 1: Account & Mesh Security */}
+                  {/* Section 1: Account & Privacy */}
                   <div>
                     <p className="text-[12px] font-medium text-slate-500 dark:text-slate-400 px-1 mb-2">
-                      Account &amp; Mesh Security
+                      Account &amp; Privacy
                     </p>
                     <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
                       {/* 1. Security & Authentication */}
@@ -2141,8 +2143,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             </span>
                             <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
                               {biometricsEnabled
-                                ? 'Biometric Passkey · Enclave active'
-                                : 'Passkey disabled · PIN unlock available'}
+                                ? 'Face ID & Touch ID active'
+                                : 'Screen lock off · PIN ready'}
                             </span>
                           </div>
                         </div>
@@ -2173,7 +2175,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
 
-                      {/* 3. Offline Mesh Vault */}
+                      {/* 3. Offline Storage */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('vault')}
@@ -2185,10 +2187,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           </div>
                           <div className="min-w-0">
                             <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Offline Mesh Vault
+                              Offline Storage
                             </span>
                             <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
-                              {isOfflineMode ? 'Offline Mode' : 'Online Mode'} · 32.4 MB cache
+                              {isOfflineMode ? 'Offline' : 'Online'} · 32.4 MB saved
                             </span>
                           </div>
                         </div>
@@ -2273,7 +2275,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       Sign Out
                     </button>
                     <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                      Cronium v2.4 · End-to-End Encrypted
+                      Cronium v2.4 · Private &amp; Protected
                     </p>
                   </div>
                 </>
@@ -2368,10 +2370,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         <Fingerprint className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                         <div className="min-w-0">
                           <span className="text-xs font-bold text-slate-900 dark:text-white block">
-                            Biometric Passkey Auth
+                            Face ID &amp; Touch ID Sign-In
                           </span>
                           <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
-                            Touch ID &amp; Face ID secure enclave
+                            Quick, secure sign-in with Touch ID or Face ID
                           </span>
                         </div>
                       </div>
@@ -2415,28 +2417,28 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </div>
                   </div>
 
-                  {/* Cryptographic Enclave Details */}
+                  {/* Account Protection Details */}
                   <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs">
                     <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider text-[11px]">
                       <ShieldCheck className="w-4 h-4" />
-                      <span>Hardware Enclave Protection</span>
+                      <span>Account Protection</span>
                     </div>
                     <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 dark:text-slate-400">Passkey Status</span>
+                      <span className="text-slate-500 dark:text-slate-400">Sign-in Protection</span>
                       <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                        {biometricsEnabled ? 'Verified & Active' : 'Standby'}
+                        {biometricsEnabled ? 'Active & Ready' : 'Not Enabled'}
                       </span>
                     </div>
                     <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 dark:text-slate-400">Cipher Suite</span>
-                      <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
-                        X25519 · AES-256-GCM
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 dark:text-slate-400">Session Policy</span>
+                      <span className="text-slate-500 dark:text-slate-400">Message Privacy</span>
                       <span className="font-semibold text-slate-800 dark:text-slate-200">
-                        Zero-Log Forward Secrecy
+                        Private &amp; Encrypted
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-500 dark:text-slate-400">Privacy Mode</span>
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        Private · No activity logs
                       </span>
                     </div>
                   </div>
@@ -2519,12 +2521,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <span className="text-xs font-bold text-slate-900 dark:text-white block">
-                          Mesh Connection Mode
+                          Connection Status
                         </span>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
                           {isOfflineMode
-                            ? 'Simulating offline local encrypted queue'
-                            : 'Live peer relay synchronized in real time'}
+                            ? 'Working offline — updates will sync once reconnected'
+                            : 'Connected and syncing live'}
                         </span>
                       </div>
                       <button
@@ -2541,19 +2543,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         ) : (
                           <Wifi className="w-3.5 h-3.5 text-emerald-500" />
                         )}
-                        <span>{isOfflineMode ? 'Simulate Offline' : 'Online Mode'}</span>
+                        <span>{isOfflineMode ? 'Offline' : 'Online'}</span>
                       </button>
                     </div>
 
                     <div className="flex items-center justify-between gap-3 border-t border-slate-200/70 dark:border-slate-700/70 pt-3">
                       <div className="min-w-0">
                         <span className="text-xs font-bold text-slate-900 dark:text-white block">
-                          Local Encrypted Cache
+                          Saved Offline Data
                         </span>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
                           {cacheCleared
-                            ? '0.0 MB cached · Local vault refreshed'
-                            : '32.4 MB encrypted messages in secure storage'}
+                            ? '0.0 MB saved · Storage cleared'
+                            : '32.4 MB of messages saved for offline viewing'}
                         </span>
                       </div>
                       <button
@@ -2562,7 +2564,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         className="px-3 py-1.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-xl font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-rose-200 dark:border-rose-900 shrink-0"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                        <span>{cacheCleared ? 'Cleared!' : 'Clear Cache'}</span>
+                        <span>{cacheCleared ? 'Cleared!' : 'Clear Storage'}</span>
                       </button>
                     </div>
                   </div>
@@ -2571,22 +2573,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs">
                     <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-bold uppercase tracking-wider text-[11px]">
                       <Database className="w-4 h-4" />
-                      <span>Vault Storage Breakdown</span>
+                      <span>Storage Breakdown</span>
                     </div>
                     <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 dark:text-slate-400">Encrypted Messages</span>
+                      <span className="text-slate-500 dark:text-slate-400">Saved Messages</span>
                       <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                         {cacheCleared ? '0.0 MB' : '18.6 MB'}
                       </span>
                     </div>
                     <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 dark:text-slate-400">Cached Media Previews</span>
+                      <span className="text-slate-500 dark:text-slate-400">Saved Photos &amp; Previews</span>
                       <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                         {cacheCleared ? '0.0 MB' : '11.2 MB'}
                       </span>
                     </div>
                     <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 dark:text-slate-400">Mesh Routing Keys</span>
+                      <span className="text-slate-500 dark:text-slate-400">Sync Data</span>
                       <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                         {cacheCleared ? '0.0 MB' : '2.6 MB'}
                       </span>
@@ -3883,6 +3885,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           onUnlockPlan={onUnlockPlan}
           isOwnProfile
           ownCommunities={communities}
+          onOpenCommunity={(community) => {
+            setNetworkSheetTab(null);
+            onOpenCommunity?.(community);
+          }}
           onMessageUser={onStartDirectChatWithUser}
           onOpenProfile={(person) => {
             const detail = getMemberProfile(person.id, person.name, person.avatar, person.headline, {

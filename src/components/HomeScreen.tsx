@@ -1269,10 +1269,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setPremiumBannerNotice(null);
                   setShowPremiumModal(true);
                 }}
-                className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[13px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 border border-amber-200 dark:border-amber-800/80 text-amber-700 dark:text-amber-300 text-[13px] font-bold shadow-2xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 title="View Cronium Pro limits"
               >
-                <Crown className="w-3.5 h-3.5 shrink-0" />
+                <Crown className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span>Cronium Pro</span>
               </button>
             )}
@@ -1580,10 +1580,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setPremiumBannerNotice(null);
                   setShowPremiumModal(true);
                 }}
-                className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[13px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 border border-amber-200 dark:border-amber-800/80 text-amber-700 dark:text-amber-300 text-[13px] font-bold shadow-2xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 title="View Cronium Pro limits"
               >
-                <Crown className="w-3.5 h-3.5 shrink-0" />
+                <Crown className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span>Cronium Pro</span>
               </button>
             )}
@@ -1881,10 +1881,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 setPremiumBannerNotice(null);
                 setShowPremiumModal(true);
               }}
-              className="px-3 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 text-[13px] font-bold transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 border border-amber-200 dark:border-amber-800/80 text-amber-700 dark:text-amber-300 text-[13px] font-bold shadow-2xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
               title="View Cronium Pro limits"
             >
-              <Crown className="w-3.5 h-3.5 shrink-0" />
+              <Crown className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <span>Cronium Pro</span>
             </button>
           )}
@@ -2047,7 +2047,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowHistoryModal(true)}
-                  className="px-2.5 py-1 rounded-full text-[12px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50/90 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 flex items-center gap-1 transition-colors cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+                  className="px-2.5 py-1 rounded-full text-[12px] font-semibold text-indigo-600 dark:text-indigo-400 bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center gap-1 transition-colors cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
                   title="View previous prompts and past matched nests"
                 >
                   <History className="w-3 h-3 shrink-0" />
@@ -2513,12 +2513,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <div className="flex items-center justify-between gap-2 px-1.5 py-1">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <Sparkles className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 fill-indigo-600 dark:fill-indigo-400 shrink-0" />
-                    <span className="text-[17px] font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white font-display truncate">
+                    <span className="text-[16px] font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white font-display truncate">
                       Matched Communities for you
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[12.5px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums whitespace-nowrap">
+                    <span className="text-[12.5px] font-bold px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 tabular-nums whitespace-nowrap">
                       {joinedCount}/{maxAllowedSlots} Nests
                     </span>
                   </div>

@@ -14,19 +14,19 @@ const BADGE_STYLES: Record<ProfileBadgeTier, ProfileBadgeStyle> = {
     tier: 'standard',
     bgClass: 'bg-[#7C869B] dark:bg-slate-500',
     iconClass: 'text-[#7C869B] dark:text-slate-400',
-    title: 'Cryptographically Verified Identity',
+    title: 'Silver badge verification · Free tier',
   },
   green: {
     tier: 'green',
-    bgClass: 'bg-[#10B981]',
+    bgClass: 'bg-emerald-500',
     iconClass: 'text-emerald-500 dark:text-emerald-400',
-    title: 'Green badge verification active',
+    title: 'Green badge verification · Cronium Plus',
   },
   gold: {
     tier: 'gold',
     bgClass: 'bg-amber-500',
     iconClass: 'text-amber-500 dark:text-amber-400',
-    title: 'Gold badge verification active',
+    title: 'Gold badge verification · Cronium Pro',
   },
 };
 
@@ -63,7 +63,7 @@ function hashSeed(input: string): number {
 }
 
 /**
- * Returns ONE permanent, deterministic badge colour (green, gold, or original slate)
+ * Returns ONE permanent, deterministic badge colour (green for Plus, gold for Pro, or silver for Free)
  * for each person across the entire platform—never changing between screens or reloads.
  */
 export function getProfileBadgeStyle(

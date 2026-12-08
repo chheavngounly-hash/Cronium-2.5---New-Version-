@@ -439,8 +439,8 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                               key={`${server.id || server.name}_${sIdx}`}
                               community={server}
                               size="xs"
-                              shape="circle"
-                              className="w-7 h-7 ring-2 ring-white dark:ring-slate-900"
+                              shape="rounded"
+                              className="w-7 h-7 rounded-[7px] ring-2 ring-white dark:ring-slate-900"
                             />
                           ))}
                         </div>
@@ -481,8 +481,8 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                               <ServerAvatar
                                 community={server}
                                 size="xs"
-                                shape="circle"
-                                className="w-6.5 h-6.5 ring-1 ring-slate-200/80 dark:ring-slate-700"
+                                shape="rounded"
+                                className="w-6.5 h-6.5 rounded-[7px] ring-1 ring-slate-200/80 dark:ring-slate-700"
                               />
                               <span className="text-[13.5px] font-medium text-slate-800 dark:text-slate-100 truncate">
                                 {server.name}
@@ -508,8 +508,8 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                           <ServerAvatar
                             community={topServer}
                             size="xs"
-                            shape="circle"
-                            className="w-7 h-7 ring-1 ring-slate-200/80 dark:ring-slate-700 shrink-0"
+                            shape="rounded"
+                            className="w-7 h-7 rounded-[7px] ring-1 ring-slate-200/80 dark:ring-slate-700 shrink-0"
                           />
                           <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate">
                             Top:{' '}

@@ -345,13 +345,13 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 </span>
               </div>
               {/* Floating Format Badge */}
-              <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#DDD0FF]/95 dark:bg-indigo-950/90 text-[#552EE8] dark:text-indigo-200 text-xs font-semibold flex items-center gap-1.5 shadow-xs">
+              <span className="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm text-[#14112C] dark:text-white text-xs font-semibold flex items-center gap-1.5 shadow-[0_4px_14px_-4px_rgba(15,23,42,0.2)]">
                 {format === 'online' ? (
-                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 ) : format === 'in-person' ? (
-                  <MapPin className="w-3 h-3 shrink-0" />
+                  <MapPin className="w-3 h-3 shrink-0 text-[#633BF5] dark:text-indigo-400" />
                 ) : (
-                  <Globe className="w-3 h-3 shrink-0" />
+                  <Globe className="w-3 h-3 shrink-0 text-emerald-500" />
                 )}
                 <span>
                   {format === 'online' ? 'Online' : format === 'in-person' ? 'In-Person' : 'Hybrid'}
@@ -633,7 +633,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ECE5FF] dark:bg-indigo-950/80 text-[#552EE8] dark:text-indigo-300 text-xs font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-xs font-semibold"
                   >
                     <span>#{tag}</span>
                     <button

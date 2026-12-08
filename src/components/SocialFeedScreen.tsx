@@ -347,7 +347,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   // Toast auto-clear
   useEffect(() => {
     if (toastMessage) {
-      const timer = setTimeout(() => setToastMessage(null), 3000);
+      const timer = setTimeout(() => setToastMessage(null), 2000);
       return () => clearTimeout(timer);
     }
   }, [toastMessage]);
@@ -1962,7 +1962,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 ? 'Cronium Plus Active: Up to 30 minutes Seeds time / day!'
                 : 'Free tier Active: Only 20 minutes Seeds time / day'
             );
-            setTimeout(() => setToastMessage(null), 3500);
+            setTimeout(() => setToastMessage(null), 2000);
           }}
           currentPlan={userPlan}
           initialPlanTab="plus"

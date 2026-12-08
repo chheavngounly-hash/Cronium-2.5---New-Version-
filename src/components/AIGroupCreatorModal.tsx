@@ -32,6 +32,7 @@ import { syncService } from '../services/sync';
 import { followService } from '../utils/followService';
 import { PremiumUnlockModal } from './PremiumUnlockModal';
 import { MemberProfileModal } from './MemberProfileModal';
+import { ServerAvatar } from './ServerAvatar';
 
 interface AIGroupCreatorModalProps {
   isOpen: boolean;
@@ -1096,15 +1097,16 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
               {/* Step 2: Review Generated Server Blueprint */}
               <div className="space-y-3.5">
                 <div className="flex items-start gap-3.5">
-                  <img
-                    src={pickServerAvatarForCategory(
+                  <ServerAvatar
+                    name={editableServerName}
+                    avatar={pickServerAvatarForCategory(
                       blueprint.category,
                       blueprint.tags,
                       `${prompt} ${editableServerName}`
                     )}
-                    alt={editableServerName}
-                    referrerPolicy="no-referrer"
-                    className="w-[60px] h-[60px] rounded-2xl object-cover shrink-0 border border-slate-200 dark:border-slate-700 shadow-xs"
+                    size="xl"
+                    shape="rounded"
+                    className="!w-[60px] !h-[60px] rounded-[12px] border border-slate-200 dark:border-slate-700 shadow-xs shrink-0"
                   />
                   <div className="flex-1 min-w-0 space-y-1.5">
                     <input

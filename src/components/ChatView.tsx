@@ -41,8 +41,7 @@ import { MemberProfileModal } from './MemberProfileModal';
 import {
   getMemberDirectMessageResponse,
   getChannelDynamicResponse,
-  extractContextTopic,
-  pickUniqueReply,
+  ReplyContextOptions,
   findKnownServerMemberByName,
 } from '../utils/serverDomainData';
 
@@ -87,144 +86,30 @@ export function resetSessionServerIcebreakers() {
   });
 }
 
-const PERSONA_DOMAINS: Array<{ match: string[]; focus: string; opener: string }> = [
-  { match: ['hiroshi', 'tanaka'], focus: 'quantum ML & topological manifolds', opener: 'Greetings Jennies!' },
-  { match: ['anna', 'san'], focus: 'multimodal agents & neural audio', opener: 'Hey Jennies!' },
-  { match: ['marcus'], focus: 'propulsion telemetry & flight simulations', opener: 'Hey Jennies!' },
-  { match: ['priya'], focus: 'clean microgrids & resilient networks', opener: 'Hello Jennies!' },
-  { match: ['liam', 'chen'], focus: 'Vulkan raytracing & real-time shaders', opener: 'Hey Jennies!' },
-  { match: ['alexander', 'patrick'], focus: 'autonomous robotics & trajectory planning', opener: 'Hi Jennies!' },
-  { match: ['elena', 'rostova'], focus: 'neuromorphic silicon & spiking networks', opener: 'Hello Jennies!' },
-  { match: ['classie', 'willey'], focus: 'safe generative systems & alignment', opener: 'Hey Jennies!' },
-  { match: ['george', 'allan'], focus: 'GPU fabrics & low-latency networking', opener: 'Hey Jennies!' },
-  { match: ['mac', 'roseville'], focus: 'WebAssembly crypto & peer meshes', opener: 'Hi Jennies!' },
+const PERSONA_DOMAINS: Array<{ match: string[]; focus: string }> = [
+  { match: ['hiroshi', 'tanaka'], focus: 'science & future tech' },
+  { match: ['anna', 'san'], focus: 'AI music & creative audio tools' },
+  { match: ['marcus'], focus: 'space & rocket projects' },
+  { match: ['priya'], focus: 'clean energy & sustainability' },
+  { match: ['liam', 'chen'], focus: '3D game art & interactive visuals' },
+  { match: ['alexander', 'patrick'], focus: 'robotics & hands-on engineering' },
+  { match: ['elena', 'rostova'], focus: 'brain-inspired tech & research' },
+  { match: ['classie', 'willey'], focus: 'thoughtful AI products & design' },
+  { match: ['george', 'allan'], focus: 'faster, smoother tech systems' },
+  { match: ['mac', 'roseville'], focus: 'online privacy & everyday security' },
 ];
 
-const getPersonaResponse = (user: User, userMessage: string): string => {
+const getPersonaResponse = (
+  user: User,
+  userMessage: string,
+  options?: ReplyContextOptions
+): string => {
   const name = user.name.toLowerCase();
   const matchedPersona = PERSONA_DOMAINS.find((p) => p.match.some((m) => name.includes(m)));
-
-  if (!matchedPersona) {
-    return getMemberDirectMessageResponse(user, userMessage);
-  }
-
-  const chatKey = `dm_persona::${user.id || name}`;
-  const msgLower = userMessage.toLowerCase().trim();
-  const topic = extractContextTopic(userMessage);
-  const { focus, opener } = matchedPersona;
-
-  // Voice Note context
-  const voiceMatch = userMessage.match(/(\d+)\s*s/i);
-  if (msgLower.includes('voice note') || msgLower.includes('voice snippet') || msgLower.includes('🎙️')) {
-    const secs = voiceMatch ? `${voiceMatch[1]}s` : 'quick';
-    return pickUniqueReply(
-      chatKey,
-      userMessage,
-      [
-        `${opener} Just listened to your ${secs} voice note—crystal clear! That connects right into what I'm exploring in ${focus}.`,
-        `${opener} Appreciate the ${secs} audio update—much easier to catch the nuance by voice. Want to compare notes on ${focus} next?`,
-        `${opener} Played your voice message right away! Solid direction—I'll run a quick check on my side and send back my thoughts.`,
-        `${opener} Loud and clear on your ${secs} voice clip! Let's build on that idea when we sync up.`,
-      ],
-      (t) => `${opener} Caught voice note #${t}—super clear! Happy to keep riffing on this.`
-    );
-  }
-
-  // Attachment context
-  if (
-    msgLower.startsWith('[image:') ||
-    msgLower.startsWith('[code:') ||
-    msgLower.startsWith('[file:') ||
-    msgLower.includes('[attachment:')
-  ) {
-    const itemName = userMessage.match(/:\s*([^\]]+)\]/)?.[1]?.trim() || 'your attachment';
-    return pickUniqueReply(
-      chatKey,
-      userMessage,
-      [
-        `${opener} Just opened ${itemName}—looks super clean! Which part do you want feedback on first?`,
-        `${opener} Thanks for sharing ${itemName}! I'm comparing it against our ${focus} notes right now.`,
-        `${opener} Got ${itemName}—really clear layout. Give me a moment and I'll send over a few specific suggestions.`,
-      ],
-      (t) => `${opener} Received ${itemName} (#${t})! Reviewing the details now.`
-    );
-  }
-
-  // Greeting / Icebreaker context
-  if (
-    /\b(hi|hey|hello|greetings|great to connect|nice to meet|happy to chat)\b/i.test(msgLower) &&
-    msgLower.length < 80
-  ) {
-    return pickUniqueReply(
-      chatKey,
-      userMessage,
-      [
-        `${opener} Wonderful connecting directly—I've been deep into ${focus} today. What's been keeping you excited lately?`,
-        `${opener} So glad we connected! Happy to swap notes on ${focus} or whatever you're exploring right now.`,
-        `${opener} Great hearing from you! Anything new on your roadmap this week?`,
-      ],
-      (t) => `${opener} Good catching up (#${t})—what are you diving into next?`
-    );
-  }
-
-  // Question context
-  if (msgLower.includes('?') || /\b(tell me more|how|why|what|thoughts|opinion|recommend|help)\b/i.test(msgLower)) {
-    const subject = topic || focus;
-    return pickUniqueReply(
-      chatKey,
-      userMessage,
-      [
-        `${opener} Great question about ${subject}. From my work in ${focus}, isolating the core bottleneck early makes the biggest difference.`,
-        `${opener} Happy to dig into ${subject}—are you optimizing more for speed, simplicity, or scale right now?`,
-        `${opener} That's a sharp question on ${subject}! We just tested two approaches around that in ${focus}; happy to share what worked best.`,
-        `${opener} On ${subject}, I usually start with a minimal benchmark before adding complexity. What trade-offs are you weighing?`,
-      ],
-      (t) => `${opener} Thoughtful question on ${subject} (#${t})—let's unpack it together!`
-    );
-  }
-
-  // Agreement / short positive message
-  if (
-    /\b(sounds good|makes sense|agreed|awesome|great|thanks|thank you|cool|perfect|got it)\b/i.test(msgLower) &&
-    msgLower.length < 55
-  ) {
-    return pickUniqueReply(
-      chatKey,
-      userMessage,
-      [
-        `${opener} Awesome—glad we're on the same page! Ping me anytime you want to review the next step.`,
-        `${opener} Sounds like a plan! I'll keep you posted once our next ${focus} run wraps up.`,
-        `${opener} Perfect! Really enjoying trading ideas with you here.`,
-      ],
-      (t) => `${opener} All set (#${t})—talk soon whenever you're ready!`
-    );
-  }
-
-  // Custom topic context
-  if (topic) {
-    return pickUniqueReply(
-      chatKey,
-      userMessage,
-      [
-        `${opener} Really interesting take on ${topic}—it overlaps nicely with what I've been testing in ${focus}.`,
-        `${opener} Sharp observation about ${topic}! Have you noticed any unexpected edge cases with it yet?`,
-        `${opener} Love that angle on ${topic}. Let's definitely explore how it holds up in a real test run!`,
-        `${opener} Glad you brought up ${topic}—I hadn't approached it from that direction in ${focus} before.`,
-      ],
-      (t) => `${opener} Appreciate your note on ${topic} (#${t})—curious where you take it next!`
-    );
-  }
-
-  return pickUniqueReply(
-    chatKey,
-    userMessage,
-    [
-      `${opener} Thanks for reaching out! I'm wrapping up a sprint on ${focus}—what's top of mind for you today?`,
-      `${opener} Always great hearing from you. Let me know if you want to brainstorm or compare benchmarks!`,
-      `${opener} Got your message—let's keep the conversation rolling whenever you have a minute.`,
-    ],
-    (t) => `${opener} Message received (#${t})—happy to jump into whatever's next!`
-  );
+  return getMemberDirectMessageResponse(user, userMessage, {
+    ...options,
+    personaFocus: matchedPersona?.focus || options?.personaFocus,
+  });
 };
 
 const repliedQuickMessageIds = new Set<string>();
@@ -1175,9 +1060,18 @@ export const ChatView: React.FC<ChatViewProps> = ({
           ? `[${attachmentToSend.type === 'image' ? 'Image' : attachmentToSend.type === 'code' ? 'Code' : 'File'}: ${attachmentToSend.name}]`
           : '');
 
+      const lastPeerMessage = [...messages]
+        .reverse()
+        .find((m) => m.senderId !== CURRENT_USER.id && m.text)?.text;
+      const replyOptions: ReplyContextOptions = {
+        quotedText: refToAttach?.text,
+        quotedSenderName: refToAttach?.senderName,
+        previousPeerMessage: lastPeerMessage,
+      };
+
       // Personalized peer response for direct messages
       if (!isServerChannel && contactUser) {
-        const chosenReply = getPersonaResponse(contactUser, replyContext);
+        const chosenReply = getPersonaResponse(contactUser, replyContext, replyOptions);
         const typingDurationMs = Math.min(2500, Math.max(1400, 1050 + chosenReply.length * 14));
         const sessionToken = ++typingSessionRef.current;
 
@@ -1242,7 +1136,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
           serverCommunity,
           selectedChannel,
           replyContext,
-          serverMembers
+          serverMembers,
+          replyOptions
         );
         const typingDurationMs = Math.min(2500, Math.max(1400, 1050 + text.length * 14));
         const sessionToken = ++typingSessionRef.current;
@@ -1458,10 +1353,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
         <div className="bg-amber-500 text-amber-950 px-3 py-1.5 text-xs font-semibold flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-1.5">
             <WifiOff className="w-3.5 h-3.5" />
-            <span>Offline Mode — Messages are cached locally and will sync when reconnected</span>
+            <span>You're offline — Messages will send automatically when you reconnect</span>
           </div>
-          <span className="text-[10px] bg-amber-600/30 px-2 py-0.5 rounded font-mono">
-            Local Cache Active
+          <span className="text-[10px] bg-amber-600/30 px-2 py-0.5 rounded font-medium">
+            Saved Offline
           </span>
         </div>
       )}
@@ -1544,21 +1439,21 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                       Online
                     </span>
-                    <span> • End-to-End Encrypted</span>
+                    <span> • Private chat</span>
                   </>
                 ) : contactUser?.status === 'away' ? (
                   <>
                     <span className="text-orange-600 dark:text-orange-400 font-semibold">
                       Just Away
                     </span>
-                    <span> • End-to-End Encrypted</span>
+                    <span> • Private chat</span>
                   </>
                 ) : (
                   <>
                     <span className="text-slate-500 dark:text-slate-400 font-semibold">
                       Offline
                     </span>
-                    <span> • End-to-End Encrypted</span>
+                    <span> • Private chat</span>
                   </>
                 )}
               </p>
@@ -1668,8 +1563,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
         ref={messagesContainerRef}
         onScroll={handleMessagesScroll}
         data-subview-scroller="chat"
-        className={`flex-1 overflow-y-auto overflow-x-hidden px-3.5 py-3.5 space-y-4 ${
-          isServerChannel ? 'bg-white dark:bg-slate-950' : ''
+        className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3.5 py-3.5 space-y-4 ${
+          isServerChannel ? 'bg-white dark:bg-slate-950 nest-chat-scrollbar' : ''
         }`}
       >
         {/* AI Context Synced & End-to-End Encrypted outline bar (shown in DMs, non-clickable) */}
@@ -1683,7 +1578,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-700/90 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0 stroke-[2.2]" />
-                <span>End-to-End Encrypted</span>
+                <span>Private &amp; Encrypted</span>
               </span>
             </div>
           </div>
@@ -2108,7 +2003,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                             setShowE2EEModal(true);
                           }}
                           className="p-0.5 text-slate-400 hover:text-emerald-500 cursor-pointer"
-                          title="Inspect WebCrypto AES-GCM Cipher"
+                          title="View message privacy details"
                         >
                           <Lock className="w-3.5 h-3.5" />
                         </button>
