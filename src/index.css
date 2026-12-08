@@ -46,6 +46,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Keep smartphone viewports (<440px) proportionally identical to the 440px laptop frame */
+  @media (max-width: 435px) {
+    html {
+      font-size: clamp(14px, 3.636vw, 16px);
+    }
+  }
+
   html,
   body {
     height: 100%;

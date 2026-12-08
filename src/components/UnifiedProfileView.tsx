@@ -235,17 +235,17 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-3 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200`}
+      className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-2 sm:p-3 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200`}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[min(calc(100vw-1.5rem),436px)] h-[min(90vh,868px)] max-h-[868px] bg-white dark:bg-slate-950 rounded-[30px] shadow-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 flex flex-col text-left animate-in zoom-in-95 duration-200"
+        className="w-full max-w-[min(calc(100vw-1rem),436px)] h-[min(92dvh,868px)] max-h-[868px] bg-white dark:bg-slate-950 rounded-[28px] sm:rounded-[30px] shadow-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 flex flex-col text-left animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Scrollable Profile Container matching Jennies Vance ProfileScreen structure */}
         <div className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-slate-950">
           {/* Full-Bleed Architectural Cover Banner */}
-          <div className="relative w-full h-[184px] bg-slate-900 overflow-hidden shrink-0 group">
+          <div className="relative w-full h-[168px] min-[410px]:h-[184px] bg-slate-900 overflow-hidden shrink-0 group">
             <img
               src={profile.coverUrl}
               alt={`${profile.name} Cover Background`}
@@ -286,28 +286,28 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
 
           {/* Overlapping Curved White Hero Surface */}
           <div className="relative z-10 -mt-5 rounded-t-[24px] bg-white dark:bg-slate-900 dark:border-b dark:border-slate-800/80 shrink-0">
-            <div className="px-5 pt-0 pb-2 text-left">
-              {/* Avatar + Right Action Pills */}
-              <div className="flex items-start justify-between gap-2.5">
-                <div className="relative -mt-[46px] z-20 shrink-0">
+            <div className="px-4 sm:px-5 pt-0 pb-2 text-left">
+              {/* Avatar + Right Action Pills (locked to a single horizontal row on every screen width) */}
+              <div className="flex items-start justify-between gap-1.5 min-[410px]:gap-2.5">
+                <div className="relative -mt-[38px] min-[380px]:-mt-[41px] min-[410px]:-mt-[46px] z-20 shrink-0">
                   <img
                     src={profile.avatar}
                     alt={profile.name}
-                    className="w-[92px] h-[92px] rounded-full object-cover object-top border-[4px] border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
+                    className="w-[76px] h-[76px] min-[380px]:w-[82px] min-[380px]:h-[82px] min-[410px]:w-[92px] min-[410px]:h-[92px] rounded-full object-cover object-top border-[3.5px] min-[410px]:border-[4px] border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
                   />
                   <span
-                    className={`absolute bottom-0.5 right-0.5 w-[18px] h-[18px] ${statusDotClass} rounded-full border-[3px] border-white dark:border-slate-900 shadow-2xs`}
+                    className={`absolute bottom-0.5 right-0.5 w-[16px] h-[16px] min-[410px]:w-[18px] min-[410px]:h-[18px] ${statusDotClass} rounded-full border-[2.5px] min-[410px]:border-[3px] border-white dark:border-slate-900 shadow-2xs`}
                     title={`Status: ${statusLabel}`}
                   />
                 </div>
 
-                {/* Action Pills matching Jennies ProfileScreen pill geometry */}
-                <div className="flex items-center gap-2 pt-3 flex-wrap justify-end">
+                {/* Action Pills matching Jennies ProfileScreen pill geometry (strictly single-row) */}
+                <div className="flex items-center gap-1.5 min-[410px]:gap-2 pt-2.5 min-[410px]:pt-3 flex-nowrap justify-end shrink-0">
                   {showFollowButton && onToggleFollow && (
                     <button
                       type="button"
                       onClick={onToggleFollow}
-                      className={`px-3.5 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 ${
+                      className={`px-2.5 min-[380px]:px-3 min-[410px]:px-3.5 py-[7px] min-[410px]:py-2 rounded-full text-[12px] min-[410px]:text-[13px] font-semibold flex items-center gap-1 min-[410px]:gap-1.5 whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 ${
                         isFollowing
                           ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200'
                           : 'bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white'
@@ -315,12 +315,12 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     >
                       {isFollowing ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 stroke-[2.4]" />
+                          <Check className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 stroke-[2.4] shrink-0" />
                           <span>Following</span>
                         </>
                       ) : (
                         <>
-                          <UserPlus className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 stroke-[2]" />
+                          <UserPlus className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 stroke-[2] shrink-0" />
                           <span>Follow</span>
                         </>
                       )}
@@ -331,10 +331,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     <button
                       type="button"
                       onClick={onMessage}
-                      className="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#5B4DF7] to-[#7C3AED] hover:from-[#4F46E5] hover:to-[#6D28D9] text-white text-[13px] font-semibold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer active:scale-95"
+                      className="px-2.5 min-[380px]:px-3 min-[410px]:px-3.5 py-[7px] min-[410px]:py-2 rounded-full bg-gradient-to-r from-[#5B4DF7] to-[#7C3AED] hover:from-[#4F46E5] hover:to-[#6D28D9] text-white text-[12px] min-[410px]:text-[13px] font-semibold flex items-center gap-1 min-[410px]:gap-1.5 whitespace-nowrap shrink-0 shadow-xs transition-all cursor-pointer active:scale-95"
                       title={`Message ${profile.name}`}
                     >
-                      <MessageSquare className="w-3.5 h-3.5 stroke-[2]" />
+                      <MessageSquare className="w-3.5 h-3.5 stroke-[2] shrink-0" />
                       <span>Message</span>
                     </button>
                   )}
@@ -342,17 +342,18 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowQrModal(true)}
-                    className="w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 shrink-0"
+                    className="w-[33px] h-[33px] min-[380px]:w-[35px] min-[380px]:h-[35px] min-[410px]:w-9 min-[410px]:h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 shrink-0"
                     title="View Public QR Card"
                     aria-label="View Public QR Card"
                   >
                     <svg
-                      width="17"
-                      height="17"
+                      width="16"
+                      height="16"
                       viewBox="0 0 20 20"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
                       aria-hidden="true"
+                      className="min-[410px]:w-[17px] min-[410px]:h-[17px]"
                     >
                       <rect x="2.25" y="2.25" width="5.75" height="5.75" rx="1.15" stroke="currentColor" strokeWidth="1.65" />
                       <rect x="4.5" y="4.5" width="1.25" height="1.25" rx="0.35" fill="currentColor" />
@@ -370,27 +371,27 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               </div>
 
               {/* Profile Info */}
-              <div className="mt-3.5">
+              <div className="mt-3 min-[410px]:mt-3.5">
                 {/* Name, Verified Checkmark, Handle & Status Pill */}
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-[24px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
+                    <div className="flex items-center gap-1.5 min-[410px]:gap-2">
+                      <h2 className="text-[21px] min-[410px]:text-[24px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
                         {profile.name}
                       </h2>
                       <span
                         title={badgeStyle.title}
-                        className={`w-[20px] h-[20px] rounded-full inline-flex items-center justify-center shrink-0 text-white ${badgeStyle.bgClass}`}
+                        className={`w-[18px] h-[18px] min-[410px]:w-[20px] min-[410px]:h-[20px] rounded-full inline-flex items-center justify-center shrink-0 text-white ${badgeStyle.bgClass}`}
                       >
-                        <Check className="w-3 h-3 stroke-[3]" />
+                        <Check className="w-2.5 h-2.5 min-[410px]:w-3 min-[410px]:h-3 stroke-[3]" />
                       </span>
                     </div>
-                    <span className="text-[14px] text-slate-500 dark:text-slate-400 font-normal block mt-0.5">
+                    <span className="text-[13.5px] min-[410px]:text-[14px] text-slate-500 dark:text-slate-400 font-normal block mt-0.5">
                       {normalizedHandle}
                     </span>
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3F5F8] dark:bg-slate-800 text-[12px] font-medium text-slate-700 dark:text-slate-200 shrink-0 mt-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 min-[410px]:px-3 py-1 rounded-full bg-[#F3F5F8] dark:bg-slate-800 text-[11.5px] min-[410px]:text-[12px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0 mt-0.5 min-[410px]:mt-1">
                     <span className={`w-2 h-2 rounded-full ${statusDotClass} shrink-0`} />
                     <span>{statusLabel}</span>
                   </div>
@@ -447,17 +448,17 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   return (
                     <>
                       {displayTitle && (
-                        <p className="text-[15px] font-semibold text-slate-900 dark:text-white leading-snug mt-4">
+                        <p className="text-[14.5px] min-[410px]:text-[15px] font-semibold text-slate-900 dark:text-white leading-snug mt-3 min-[410px]:mt-4">
                           {displayTitle}
                         </p>
                       )}
                       {profile.bio && (
-                        <p className="text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.55] mt-1.5 font-normal">
+                        <p className="text-[14px] min-[410px]:text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.52] min-[410px]:leading-[1.55] mt-1.5 font-normal">
                           {profile.bio}
                         </p>
                       )}
                       {(displayedOrg || displayLocation) && (
-                        <div className="flex items-center flex-nowrap gap-2 mt-3.5 text-[13px] text-[#4E5969] dark:text-slate-400 font-normal min-w-0">
+                        <div className="flex items-center flex-nowrap gap-2 mt-3 min-[410px]:mt-3.5 text-[12.5px] min-[410px]:text-[13px] text-[#4E5969] dark:text-slate-400 font-normal min-w-0">
                           {displayedOrg && (
                             <span className="inline-flex items-center gap-1.5 min-w-0">
                               {useGraduationCap ? (
@@ -490,7 +491,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               </div>
 
               {/* Monochrome 3-Column Metrics Summary Card */}
-              <div className="mt-4 -mx-3 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 py-3 px-1">
+              <div className="mt-3.5 min-[410px]:mt-4 -mx-2 sm:-mx-3 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 py-2.5 min-[410px]:py-3 px-1">
                 <div className="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-700/80 text-center">
                   <button
                     type="button"
@@ -498,10 +499,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s communities`}
                   >
-                    <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                       {profile.communitiesCount}
                     </span>
-                    <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                    <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                       Communities
                     </span>
                   </button>
@@ -511,10 +512,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s connections`}
                   >
-                    <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                       {(profile.connectionsCount ?? 0).toLocaleString()}
                     </span>
-                    <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                    <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                       Connections
                     </span>
                   </button>
@@ -532,10 +533,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`Jump to ${profile.name}'s achievements below`}
                   >
-                    <span className="block text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
                       {displayedAchievementsCount}
                     </span>
-                    <span className="block text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                    <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                       Achievements
                     </span>
                   </button>
