@@ -68,6 +68,7 @@
     overflow-x: clip;
     overscroll-behavior: none;
     overscroll-behavior-x: none;
+    touch-action: pan-y;
     font-family: var(--font-sans);
   }
 
@@ -81,12 +82,17 @@
     overflow-x: clip;
     overscroll-behavior: none;
     overscroll-behavior-x: none;
+    touch-action: pan-y;
   }
 
   body {
     -webkit-tap-highlight-color: transparent;
     touch-action: pan-y;
     text-rendering: optimizeLegibility;
+  }
+
+  [data-allow-zoom="true"] {
+    touch-action: none;
   }
 
   button,

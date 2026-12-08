@@ -31,6 +31,7 @@ import { getUserPosts } from '../data/userPostsData';
 import { TapButton } from '../utils/mobileTap';
 import { TalentShowcaseIcon } from './TalentShowcaseIcon';
 import { RealisticBrandIcon } from './RealisticBrandIcons';
+import { ZoomableImageModal } from './MediaViewerModal';
 
 export interface UnifiedProfileAchievement {
   id?: string;
@@ -130,6 +131,12 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
   const [selectedAchievement, setSelectedAchievement] = useState<UnifiedProfileAchievement | null>(null);
   const [showAllPostsScreen, setShowAllPostsScreen] = useState(false);
   const [targetPostId, setTargetPostId] = useState<string | null>(null);
+  const [zoomedImage, setZoomedImage] = useState<{
+    src: string;
+    alt: string;
+    label: string;
+    circular?: boolean;
+  } | null>(null);
   const achievementsSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -141,6 +148,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
     setNestedConnectionProfile(null);
     setNestedFollowing(false);
     setShowQrModal(false);
+    setZoomedImage(null);
     setCopiedField(null);
   }, [profile.id]);
 
@@ -244,8 +252,30 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
       >
         {/* Scrollable Profile Container matching Jennies Vance ProfileScreen structure */}
         <div className="overflow-y-auto flex-1 min-h-0 bg-white dark:bg-slate-950">
-          {/* Full-Bleed Architectural Cover Banner */}
-          <div className="relative w-full h-[168px] min-[410px]:h-[184px] bg-slate-900 overflow-hidden shrink-0 group">
+          {/* Full-Bleed Architectural Cover Banner (Tap to zoom) */}
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() =>
+              setZoomedImage({
+                src: profile.coverUrl,
+                alt: `${profile.name} Cover Background`,
+                label: `${profile.name}'s Background`,
+              })
+            }
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setZoomedImage({
+                  src: profile.coverUrl,
+                  alt: `${profile.name} Cover Background`,
+                  label: `${profile.name}'s Background`,
+                });
+              }
+            }}
+            title="Tap to view and zoom background"
+            className="relative w-full h-[168px] min-[410px]:h-[184px] bg-slate-900 overflow-hidden shrink-0 group cursor-zoom-in"
+          >
             <img
               src={profile.coverUrl}
               alt={`${profile.name} Cover Background`}
@@ -256,7 +286,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             <div className="absolute inset-0 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-950/25 pointer-events-none" />
 
             {/* Floating Top-Left Frosted Circular Back Arrow */}
-            <div className="absolute left-4 top-4 z-20">
+            <div className="absolute left-4 top-4 z-20" onClick={(e) => e.stopPropagation()}>
               <TapButton
                 onAction={onClose}
                 className="w-9 h-9 rounded-full bg-slate-700/65 hover:bg-slate-800/85 backdrop-blur-md text-white flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer"
@@ -268,7 +298,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             </div>
 
             {/* Floating Top-Right Frosted Circular Share Control */}
-            <div className="absolute right-4 top-4 z-20 flex items-center gap-2">
+            <div className="absolute right-4 top-4 z-20 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
               <TapButton
                 onAction={handleShareProfile}
                 className="w-9 h-9 rounded-full bg-slate-700/65 hover:bg-slate-800/85 backdrop-blur-md text-white flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer"
@@ -290,13 +320,29 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               {/* Avatar + Right Action Pills (locked to a single horizontal row on every screen width) */}
               <div className="flex items-start justify-between gap-1.5 min-[410px]:gap-2.5">
                 <div className="relative -mt-[38px] min-[380px]:-mt-[41px] min-[410px]:-mt-[46px] z-20 shrink-0">
-                  <img
-                    src={profile.avatar}
-                    alt={profile.name}
-                    className="w-[76px] h-[76px] min-[380px]:w-[82px] min-[380px]:h-[82px] min-[410px]:w-[92px] min-[410px]:h-[92px] rounded-full object-cover object-top border-[3.5px] min-[410px]:border-[4px] border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
-                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setZoomedImage({
+                        src: profile.avatar,
+                        alt: profile.name,
+                        label: `${profile.name}'s Profile Photo`,
+                        circular: true,
+                      })
+                    }
+                    className="block rounded-full cursor-zoom-in focus:outline-hidden focus:ring-2 focus:ring-indigo-500 active:scale-95 transition-transform"
+                    title="Tap to view and zoom profile photo"
+                    aria-label={`View and zoom ${profile.name}'s profile photo`}
+                  >
+                    <img
+                      src={profile.avatar}
+                      alt={profile.name}
+                      referrerPolicy="no-referrer"
+                      className="w-[76px] h-[76px] min-[380px]:w-[82px] min-[380px]:h-[82px] min-[410px]:w-[92px] min-[410px]:h-[92px] rounded-full object-cover object-top border-[3.5px] min-[410px]:border-[4px] border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
+                    />
+                  </button>
                   <span
-                    className={`absolute bottom-0.5 right-0.5 w-[16px] h-[16px] min-[410px]:w-[18px] min-[410px]:h-[18px] ${statusDotClass} rounded-full border-[2.5px] min-[410px]:border-[3px] border-white dark:border-slate-900 shadow-2xs`}
+                    className={`absolute bottom-0.5 right-0.5 w-[16px] h-[16px] min-[410px]:w-[18px] min-[410px]:h-[18px] ${statusDotClass} rounded-full border-[2.5px] min-[410px]:border-[3px] border-white dark:border-slate-900 shadow-2xs pointer-events-none`}
                     title={`Status: ${statusLabel}`}
                   />
                 </div>
@@ -823,6 +869,15 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
         meshKey={meshKey}
         isCurrentUser={isCurrentUserProfile}
         userPlan={userPlan}
+      />
+
+      {/* Zoomable Lightbox for Member Profile Image & Background */}
+      <ZoomableImageModal
+        src={zoomedImage?.src || null}
+        alt={zoomedImage?.alt}
+        label={zoomedImage?.label}
+        circular={zoomedImage?.circular}
+        onClose={() => setZoomedImage(null)}
       />
 
       {/* Achievement Detail Modal */}

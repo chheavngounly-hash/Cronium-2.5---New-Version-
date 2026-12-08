@@ -5,6 +5,7 @@ import { UserPostsSection } from './UserPostsSection';
 import { UserPostsScreen } from './UserPostsScreen';
 import { GamificationDashboard } from './GamificationDashboard';
 import { gamificationService } from '../utils/gamificationService';
+import { ZoomableImageModal } from './MediaViewerModal';
 import {
   ShieldCheck,
   Fingerprint,
@@ -551,6 +552,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     () => syncedProfile.avatarFrame
   );
   const avatarFileInputRef = useRef<HTMLInputElement>(null);
+  const [zoomedProfileMedia, setZoomedProfileMedia] = useState<{
+    src: string;
+    alt: string;
+    label: string;
+    circular?: boolean;
+  } | null>(null);
 
   // Dynamic Brand Level Status state (Mobile Legends-inspired tier structure)
   const [showBrandLevelModal, setShowBrandLevelModal] = useState(false);
@@ -2835,17 +2842,42 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
 
               <div className="px-5 py-4 space-y-3 flex-1 min-h-0 overflow-y-auto overscroll-contain">
-              {/* Current Cover Live Preview */}
-              <div className="relative w-full h-38 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-900 shadow-xs">
+              {/* Current Cover Live Preview (Tap to zoom) */}
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() =>
+                  setZoomedProfileMedia({
+                    src: coverUrl,
+                    alt: 'Current Profile Cover Background',
+                    label: 'Profile Background',
+                  })
+                }
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setZoomedProfileMedia({
+                      src: coverUrl,
+                      alt: 'Current Profile Cover Background',
+                      label: 'Profile Background',
+                    });
+                  }
+                }}
+                className="relative w-full h-38 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-900 shadow-xs cursor-zoom-in group"
+                title="Tap to zoom background"
+              >
                 <img
                   src={coverUrl}
                   alt="Current Profile Cover Preview"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent pointer-events-none" />
                 <span className="absolute left-3.5 bottom-3 text-[11px] font-bold uppercase tracking-wider text-white/95 bg-slate-950/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
                   Current Background
+                </span>
+                <span className="absolute right-3 bottom-3 text-[11px] font-semibold text-white/95 bg-slate-950/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                  Tap to Zoom
                 </span>
               </div>
 
@@ -2997,14 +3029,27 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="px-5 py-4 space-y-4 overflow-y-auto overscroll-contain flex-1 min-h-0">
               {/* Live Circular Preview + Upload Actions */}
               <div className="pb-4 flex flex-col items-center gap-3 border-b border-slate-100 dark:border-slate-800">
-                <div className="relative w-28 h-28 rounded-full overflow-hidden border-[4px] border-slate-100 dark:border-slate-800 shadow-lg bg-slate-100 dark:bg-slate-800">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomedProfileMedia({
+                      src: draftAvatarUrl,
+                      alt: userName,
+                      label: `${userName}'s Profile Photo`,
+                      circular: true,
+                    })
+                  }
+                  title="Tap to zoom profile photo"
+                  className="relative w-28 h-28 rounded-full overflow-hidden border-[4px] border-slate-100 dark:border-slate-800 shadow-lg bg-slate-100 dark:bg-slate-800 cursor-zoom-in group active:scale-95 transition-transform"
+                >
                   <img
                     src={draftAvatarUrl}
                     alt={userName}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
                   />
                   <AvatarFrameOverlay frameId={draftAvatarFrame} uid="preview" />
-                </div>
+                </button>
 
                 <div className="flex items-center gap-2">
                   <button
@@ -3835,6 +3880,15 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           zIndexClass="z-[70]"
         />
       )}
+
+      {/* Zoomable Lightbox for Own Profile Photo & Background */}
+      <ZoomableImageModal
+        src={zoomedProfileMedia?.src || null}
+        alt={zoomedProfileMedia?.alt}
+        label={zoomedProfileMedia?.label}
+        circular={zoomedProfileMedia?.circular}
+        onClose={() => setZoomedProfileMedia(null)}
+      />
     </div>
   );
 };

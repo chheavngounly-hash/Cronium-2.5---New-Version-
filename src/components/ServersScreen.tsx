@@ -211,9 +211,9 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
           <div className="flex items-center justify-between px-[17px] pt-1">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white">
               <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                <Users className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                <Users className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
               </span>
-              <h2 className="text-[16px] font-bold tracking-tight font-display">
+              <h2 className="text-[15px] font-bold tracking-tight font-display">
                 Your Nests
               </h2>
             </div>
@@ -267,7 +267,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                       <div className="min-w-0 flex-1 flex flex-col justify-center">
                         <h3
                           title={community.name}
-                          className="text-[15.5px] font-bold text-black dark:text-white truncate leading-snug"
+                          className="text-[15px] font-bold text-black dark:text-white truncate leading-snug"
                         >
                           {community.name}
                         </h3>
@@ -309,9 +309,9 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
           <div className="flex items-center justify-between px-[17px]">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white">
               <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                <MessageSquare className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                <MessageSquare className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
               </span>
-              <h2 className="text-[16px] font-bold tracking-tight font-display">
+              <h2 className="text-[15px] font-bold tracking-tight font-display">
                 Direct Messages
               </h2>
             </div>

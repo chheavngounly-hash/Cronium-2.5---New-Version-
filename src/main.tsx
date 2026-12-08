@@ -91,6 +91,61 @@ if (typeof window !== 'undefined') {
       attemptStaleChunkRecovery();
     }
   });
+
+  // Lock screen in place: block browser pinch/double-tap/wheel zoom everywhere
+  // EXCEPT inside explicit zoomable media viewers (post photos/videos, profile images, cover backgrounds).
+  const isInsideZoomableMedia = (target: EventTarget | null): boolean => {
+    return target instanceof Element && Boolean(target.closest('[data-allow-zoom="true"]'));
+  };
+
+  const preventGestureZoom = (event: Event) => {
+    if (!isInsideZoomableMedia(event.target)) {
+      event.preventDefault();
+    }
+  };
+  document.addEventListener('gesturestart', preventGestureZoom, { passive: false });
+  document.addEventListener('gesturechange', preventGestureZoom, { passive: false });
+  document.addEventListener('gestureend', preventGestureZoom, { passive: false });
+
+  document.addEventListener(
+    'touchmove',
+    (event: TouchEvent) => {
+      if (event.touches.length > 1 && !isInsideZoomableMedia(event.target)) {
+        event.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  let lastTouchEndTs = 0;
+  document.addEventListener(
+    'touchend',
+    (event: TouchEvent) => {
+      if (isInsideZoomableMedia(event.target)) return;
+      const now = Date.now();
+      if (now - lastTouchEndTs <= 300) {
+        const target = event.target;
+        const isInteractiveInput =
+          target instanceof Element &&
+          Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+        if (!isInteractiveInput) {
+          event.preventDefault();
+        }
+      }
+      lastTouchEndTs = now;
+    },
+    { passive: false }
+  );
+
+  window.addEventListener(
+    'wheel',
+    (event: WheelEvent) => {
+      if ((event.ctrlKey || event.metaKey) && !isInsideZoomableMedia(event.target)) {
+        event.preventDefault();
+      }
+    },
+    { passive: false }
+  );
 }
 
 const rootElement = document.getElementById('root');
