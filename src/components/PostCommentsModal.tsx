@@ -235,6 +235,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
         {/* Scrollable Comments List: Allows seeing all other comments instead of four */}
         <div
           ref={scrollContainerRef}
+          data-preserve-scroll="comments"
           className="flex-1 overflow-y-auto px-5 py-4 space-y-4"
         >
           {visibleComments.length === 0 ? (

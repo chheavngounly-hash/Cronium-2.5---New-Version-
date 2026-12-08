@@ -32,6 +32,7 @@ import { TapButton } from '../utils/mobileTap';
 import { TalentShowcaseIcon } from './TalentShowcaseIcon';
 import { RealisticBrandIcon } from './RealisticBrandIcons';
 import { ZoomableImageModal } from './MediaViewerModal';
+import { VerificationBadge } from './VerificationBadge';
 
 export interface UnifiedProfileAchievement {
   id?: string;
@@ -447,12 +448,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       <h2 className="text-[21px] min-[410px]:text-[24px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
                         {profile.name}
                       </h2>
-                      <span
-                        title={badgeStyle.title}
-                        className={`w-[18px] h-[18px] min-[410px]:w-[20px] min-[410px]:h-[20px] rounded-full inline-flex items-center justify-center shrink-0 text-white ${badgeStyle.bgClass}`}
-                      >
-                        <Check className="w-2.5 h-2.5 min-[410px]:w-3 min-[410px]:h-3 stroke-[3]" />
-                      </span>
+                      <VerificationBadge tier={badgeStyle.tier} size={22} title={badgeStyle.title} />
                     </div>
                     <span className="text-[13.5px] min-[410px]:text-[14px] text-slate-500 dark:text-slate-400 font-normal block mt-0.5">
                       {normalizedHandle}

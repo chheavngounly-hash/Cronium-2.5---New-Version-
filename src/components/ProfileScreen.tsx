@@ -6,6 +6,7 @@ import { UserPostsScreen } from './UserPostsScreen';
 import { GamificationDashboard } from './GamificationDashboard';
 import { gamificationService } from '../utils/gamificationService';
 import { ZoomableImageModal } from './MediaViewerModal';
+import { VerificationBadge } from './VerificationBadge';
 import {
   ShieldCheck,
   Fingerprint,
@@ -536,7 +537,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
   useEffect(() => {
     if (!metricToast) return;
-    const t = setTimeout(() => setMetricToast(null), 2000);
+    const t = setTimeout(() => setMetricToast(null), 1000);
     return () => clearTimeout(t);
   }, [metricToast]);
 
@@ -597,7 +598,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     notificationService.playSentChime();
     setShareCopied(true);
     setMetricToast('Profile link copied!');
-    window.setTimeout(() => setShareCopied(false), 2000);
+    window.setTimeout(() => setShareCopied(false), 1000);
   };
 
   const profileMetricsOverride = syncedProfile.profileMetricsOverride;
@@ -1113,7 +1114,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     try {
       localStorage.removeItem('cronium_cached_messages');
       setCacheCleared(true);
-      setTimeout(() => setCacheCleared(false), 2000);
+      setTimeout(() => setCacheCleared(false), 1000);
     } catch {
       // ignore
     }
@@ -1123,7 +1124,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     try {
       navigator.clipboard.writeText(text);
       setCopiedField(label);
-      setTimeout(() => setCopiedField(null), 2000);
+      setTimeout(() => setCopiedField(null), 1000);
     } catch {
       // ignore
     }
@@ -1282,12 +1283,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       userPlan,
                     });
                     return (
-                      <span
-                        title={badge.title}
-                        className={`w-[18px] h-[18px] min-[410px]:w-[20px] min-[410px]:h-[20px] rounded-full inline-flex items-center justify-center shrink-0 text-white ${badge.bgClass}`}
-                      >
-                        <Check className="w-2.5 h-2.5 min-[410px]:w-3 min-[410px]:h-3 stroke-[3]" />
-                      </span>
+                      <VerificationBadge tier={badge.tier} size={22} title={badge.title} />
                     );
                   })()}
                 </div>
@@ -2094,12 +2090,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               userPlan,
                             });
                             return (
-                              <span
-                                className={`inline-flex items-center justify-center w-4 h-4 rounded-full shrink-0 text-white ${badge.bgClass}`}
-                                title={badge.title}
-                              >
-                                <Check className="w-2.5 h-2.5 stroke-[3.2]" />
-                              </span>
+                              <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
                             );
                           })()}
                         </div>
@@ -2306,12 +2297,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               userPlan,
                             });
                             return (
-                              <span
-                                className={`inline-flex items-center justify-center w-4 h-4 rounded-full shrink-0 text-white ${badge.bgClass}`}
-                                title={badge.title}
-                              >
-                                <Check className="w-2.5 h-2.5 stroke-[3.2]" />
-                              </span>
+                              <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
                             );
                           })()}
                         </div>
@@ -2832,6 +2818,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         }}
         currentPlan={userPlan}
         initialPlanTab={planModalTargetTab}
+        zIndexClassName="z-[70]"
       />
 
       {/* Professional Cover Background Selector Modal (Portaled for Smartphone Reliability) */}
@@ -3502,7 +3489,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
 
               {/* Scrollable Content */}
-              <div className="px-5 py-4 space-y-5 overflow-y-auto">
+              <div data-preserve-scroll="insights" className="px-5 py-4 space-y-5 overflow-y-auto">
                 {/* Visibility Multiplier */}
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
@@ -3578,7 +3565,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => {
-                          setShowImpressionsModal(false);
                           setPlanModalTargetTab('plus');
                           setShowPlanModal(true);
                         }}
@@ -3623,7 +3609,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               type="button"
                               onClick={() => {
                                 if (isFreePlan) return;
-                                setShowImpressionsModal(false);
                                 onStartDirectChatWithUser?.({
                                   id: viewer.id,
                                   name: viewer.name,

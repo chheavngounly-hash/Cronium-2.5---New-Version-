@@ -1,11 +1,12 @@
 import { UserPlan } from '../types';
 
-export type ProfileBadgeTier = 'standard' | 'green' | 'gold';
+export type ProfileBadgeTier = 'standard' | 'blue' | 'gold';
 
 export interface ProfileBadgeStyle {
   tier: ProfileBadgeTier;
   bgClass: string;
   iconClass: string;
+  fillClass: string;
   title: string;
 }
 
@@ -14,23 +15,26 @@ const BADGE_STYLES: Record<ProfileBadgeTier, ProfileBadgeStyle> = {
     tier: 'standard',
     bgClass: 'bg-[#7C869B] dark:bg-slate-500',
     iconClass: 'text-[#7C869B] dark:text-slate-400',
+    fillClass: 'fill-slate-100 dark:fill-slate-800',
     title: 'Silver badge verification · Free tier',
   },
-  green: {
-    tier: 'green',
-    bgClass: 'bg-emerald-500',
-    iconClass: 'text-emerald-500 dark:text-emerald-400',
-    title: 'Green badge verification · Cronium Plus',
+  blue: {
+    tier: 'blue',
+    bgClass: 'bg-blue-500',
+    iconClass: 'text-blue-500 dark:text-blue-400',
+    fillClass: 'fill-blue-50 dark:fill-blue-950/60',
+    title: 'Blue badge verification · Cronium Plus',
   },
   gold: {
     tier: 'gold',
     bgClass: 'bg-amber-500',
     iconClass: 'text-amber-500 dark:text-amber-400',
+    fillClass: 'fill-amber-50 dark:fill-amber-950/60',
     title: 'Gold badge verification · Cronium Pro',
   },
 };
 
-const TIER_CYCLE: ProfileBadgeTier[] = ['green', 'gold', 'standard'];
+const TIER_CYCLE: ProfileBadgeTier[] = ['blue', 'gold', 'standard'];
 
 let activeCurrentUserPlan: UserPlan = 'free';
 
@@ -63,7 +67,7 @@ function hashSeed(input: string): number {
 }
 
 /**
- * Returns ONE permanent, deterministic badge colour (green for Plus, gold for Pro, or silver for Free)
+ * Returns ONE permanent, deterministic badge colour (blue for Plus, gold for Pro, or silver for Free)
  * for each person across the entire platform—never changing between screens or reloads.
  */
 export function getProfileBadgeStyle(
@@ -81,7 +85,7 @@ export function getProfileBadgeStyle(
   if (isJennies) {
     const plan = options?.userPlan ?? activeCurrentUserPlan;
     if (plan === 'pro') return BADGE_STYLES.gold;
-    if (plan === 'plus') return BADGE_STYLES.green;
+    if (plan === 'plus') return BADGE_STYLES.blue;
     return BADGE_STYLES.standard;
   }
 

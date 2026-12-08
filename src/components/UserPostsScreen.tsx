@@ -14,6 +14,7 @@ import { PostCommentsModal } from './PostCommentsModal';
 import { SharePostModal } from './SharePostModal';
 import { HashtagPageView } from './HashtagPageView';
 import { UserProfileModal } from './UserProfileModal';
+import { VerificationBadge } from './VerificationBadge';
 import { CURRENT_USER } from '../data/mockData';
 import { getMemberProfile, MemberProfileDetail } from '../data/mockMemberProfiles';
 import { followService } from '../utils/followService';
@@ -65,7 +66,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 2600);
+    setTimeout(() => setToastMessage(null), 1000);
   };
 
   const filteredPosts = useMemo(() => {
@@ -136,12 +137,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
                 {(() => {
                   const badge = getProfileBadgeStyle(user.name);
                   return (
-                    <span
-                      title={badge.title}
-                      className={`w-4 h-4 rounded-full text-white inline-flex items-center justify-center shrink-0 ${badge.bgClass}`}
-                    >
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
+                    <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
                   );
                 })()}
               </h2>

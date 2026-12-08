@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { Community, CommunityChannel, Message, ServerMember, User, UserPlan } from '../types';
 import { ChatView } from './ChatView';
+import { VerificationBadge } from './VerificationBadge';
 import { ServerAvatar } from './ServerAvatar';
 import { MemberProfileModal } from './MemberProfileModal';
 import { getServerMembers, getChannelInitialMessages } from '../utils/serverDomainData';
@@ -1252,7 +1253,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
         avatar: community.avatar,
         type: 'system',
       });
-      window.setTimeout(() => setCopiedServerLink(false), 2200);
+      window.setTimeout(() => setCopiedServerLink(false), 1000);
     };
 
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -2035,12 +2036,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             {member.verified !== false && (() => {
                               const badge = getProfileBadgeStyle(member.name);
                               return (
-                                <span
-                                  className={`w-4 h-4 rounded-full text-white inline-flex items-center justify-center shrink-0 ${badge.bgClass}`}
-                                  title={badge.title}
-                                >
-                                  <Check className="w-2.5 h-2.5 stroke-[3]" />
-                                </span>
+                                <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
                               );
                             })()}
                           </div>

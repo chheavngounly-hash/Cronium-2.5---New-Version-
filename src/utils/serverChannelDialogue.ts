@@ -139,174 +139,174 @@ interface DomainVocab {
 
 const DOMAIN_VOCAB: Record<DomainKey | 'dynamic', DomainVocab> = {
   deeplearning: {
-    focusNoun: 'multi-node GPU training',
-    artifact: 'Triton kernel patch',
-    toolA: 'PyTorch FSDP-2',
-    toolB: 'NCCL all-reduce',
-    metric: '91.8% MFU',
-    challenge: 'KV-cache memory fragmentation',
-    meetupSpot: 'systems benchmark night',
-    emojis: ['⚡', '🖥️', '🔥', '📐', '💾', '🚀'],
+    focusNoun: 'faster AI projects',
+    artifact: 'weekend AI experiment',
+    toolA: 'lightweight models',
+    toolB: 'clean test runs',
+    metric: 'twice the speed',
+    challenge: 'keeping models fast on regular laptops',
+    meetupSpot: 'casual AI coffee chat',
+    emojis: ['⚡', '💡', '🔥', '✨', '🙌', '🚀'],
   },
   ml: {
-    focusNoun: 'applied model evaluation',
-    artifact: 'retrieval eval harness',
-    toolA: 'PyTorch Lightning',
-    toolB: 'LoRA fine-tuning',
-    metric: '+6.4% pass@1 recall',
-    challenge: 'silent distribution drift in eval sets',
-    meetupSpot: 'paper reading & eval roundtable',
-    emojis: ['🧠', '📊', '⚡', '🔬', '🎯', '🚀'],
+    focusNoun: 'everyday AI tools',
+    artifact: 'helpful prototype',
+    toolA: 'small custom models',
+    toolB: 'simple quality checks',
+    metric: 'much clearer answers',
+    challenge: 'spotting mistakes before sharing with friends',
+    meetupSpot: 'study group & coffee meetup',
+    emojis: ['🧠', '✨', '⚡', '💡', '🎯', '🚀'],
   },
   startup: {
-    focusNoun: 'early-stage shipping',
-    artifact: 'customer onboarding flow',
-    toolA: 'design partner interviews',
-    toolB: 'weekly ship logs',
-    metric: '38% week-4 retention lift',
-    challenge: 'cutting scope before launch Friday',
-    meetupSpot: 'founder demo & pitch teardown',
+    focusNoun: 'building new ideas',
+    artifact: 'first-time user flow',
+    toolA: 'friendly user chats',
+    toolB: 'weekly progress notes',
+    metric: 'happier returning users',
+    challenge: 'keeping launch plans simple and doable',
+    meetupSpot: 'founder coffee & demo night',
     emojis: ['🚀', '💡', '📈', '🛠️', '🎯', '🥂'],
   },
-  robotics: {
-    focusNoun: 'embodied perception & control',
-    artifact: 'ROS2 Nav2 trajectory node',
-    toolA: 'Isaac Sim',
-    toolB: 'CAN-bus motor firmware',
-    metric: '1.2ms closed-loop jitter',
-    challenge: 'sim-to-real friction mismatch on tile floors',
-    meetupSpot: 'hardware bench & test arena night',
-    emojis: ['🤖', '⚙️', '🛠️', '📡', '🔋', '🚀'],
-  },
-  space: {
-    focusNoun: 'orbital mission engineering',
-    artifact: 'CubeSat attitude-control simulation',
-    toolA: 'GMAT trajectory solver',
-    toolB: 'S-band telemetry decoder',
-    metric: '0.04° pointing accuracy',
-    challenge: 'thermal cycling across LEO eclipse passes',
-    meetupSpot: 'dark-sky telescope & telemetry night',
-    emojis: ['🛰️', '🚀', '🌌', '🔭', '☄️', '✨'],
-  },
   art: {
-    focusNoun: 'visual craft & shaders',
-    artifact: 'procedural WebGL study',
-    toolA: 'Blender geometry nodes',
-    toolB: 'GLSL fragment shaders',
-    metric: 'locked 60 FPS at 4K',
-    challenge: 'balancing rim lighting with subtle film grain',
-    meetupSpot: 'sketch walk & shader critique circle',
-    emojis: ['🎨', '✨', '🌀', '📐', '📷', '🔥'],
+    focusNoun: 'visual storytelling',
+    artifact: 'color & layout study',
+    toolA: 'digital brushwork',
+    toolB: 'warm lighting tweaks',
+    metric: 'smooth, balanced visuals',
+    challenge: 'finding the right color mood without overworking a piece',
+    meetupSpot: 'sketchbook & cafe hangout',
+    emojis: ['🎨', '✨', '🖌️', '🌈', '🔥', '🤩'],
   },
   physics: {
-    focusNoun: 'quantum & condensed-matter theory',
-    artifact: 'Hamiltonian solver notebook',
-    toolA: 'Julia tensor networks',
-    toolB: 'Qiskit pulse calibration',
-    metric: '10^-11 ground-state convergence',
-    challenge: 'suppressing quasiparticle leakage at low temp',
-    meetupSpot: 'preprint seminar & blackboard hangout',
-    emojis: ['⚛️', '🔬', '📐', '🧪', '🌌', '💡'],
+    focusNoun: 'everyday science curiosities',
+    artifact: 'visual science explainer',
+    toolA: 'interactive demos',
+    toolB: 'clear diagrams',
+    metric: 'instant lightbulb moments',
+    challenge: 'explaining big ideas in plain language',
+    meetupSpot: 'science cafe & Q&A night',
+    emojis: ['⚛️', '✨', '🌌', '🔭', '💡', '🤩'],
+  },
+  space: {
+    focusNoun: 'night-sky watching',
+    artifact: 'stargazing photo',
+    toolA: 'backyard telescope',
+    toolB: 'sky-tracker app',
+    metric: 'crystal-clear star trails',
+    challenge: 'finding dark skies away from city lights',
+    meetupSpot: 'stargazing park night',
+    emojis: ['🚀', '🌌', '🔭', '🛰️', '✨', '🌠'],
+  },
+  robotics: {
+    focusNoun: 'hands-on maker builds',
+    artifact: 'small robot prototype',
+    toolA: '3D-printed parts',
+    toolB: 'simple motion sensors',
+    metric: 'smooth, steady movement',
+    challenge: 'balancing battery life with smooth motion',
+    meetupSpot: 'maker workshop & show-and-tell',
+    emojis: ['🤖', '⚙️', '🛠️', '⚡', '🔥', '🙌'],
   },
   music: {
-    focusNoun: 'sound design & mixing',
-    artifact: 'modular patch stem bounce',
-    toolA: 'Ableton Live 12',
-    toolB: 'Eurorack granular delay',
-    metric: '-9.2 LUFS with clean transient punch',
-    challenge: 'carving sub-bass headroom below 70 Hz',
-    meetupSpot: 'listening room & synth jam session',
-    emojis: ['🎧', '🎹', '🔊', '🎛️', '🎵', '✨'],
+    focusNoun: 'making and sharing music',
+    artifact: 'fresh track demo',
+    toolA: 'warm acoustic layers',
+    toolB: 'clean home recording',
+    metric: 'a cozy, balanced mix',
+    challenge: 'keeping melodies fresh without overcrowding the beat',
+    meetupSpot: 'listening session & jam night',
+    emojis: ['🎵', '🎧', '🎹', '🔥', '✨', '❤️'],
   },
   travel: {
-    focusNoun: 'alpine trekking & routecraft',
-    artifact: 'GPX ridge traverse log',
-    toolA: 'CalTopo topo layers',
-    toolB: 'ultralight bivouac kit',
-    metric: '2,100m vertical gain over 19 km',
-    challenge: 'timing snowmelt stream crossings before noon',
-    meetupSpot: 'dawn trailhead carpool & coffee',
-    emojis: ['🏔️', '🥾', '🗺️', '🌄', '⛺', '🌲'],
+    focusNoun: 'weekend adventures',
+    artifact: 'favorite trail map',
+    toolA: 'offline route notes',
+    toolB: 'lightweight daypack',
+    metric: 'unforgettable sunrise views',
+    challenge: 'packing light for sudden weather shifts',
+    meetupSpot: 'morning hike & bakery stop',
+    emojis: ['🏔️', '🥾', '📸', '🧭', '🌲', '✨'],
   },
   greentech: {
-    focusNoun: 'clean energy & microgrids',
-    artifact: 'solar-plus-storage dispatch model',
-    toolA: 'LFP battery telemetry',
-    toolB: 'grid-forming inverters',
-    metric: '24% peak-shaving cost reduction',
-    challenge: 'forecasting cloud-transient irradiance dips',
-    meetupSpot: 'climate hardware field tour',
-    emojis: ['🌱', '☀️', '🔋', '⚡', '🌍', '💡'],
+    focusNoun: 'greener everyday living',
+    artifact: 'neighborhood green project',
+    toolA: 'home solar trackers',
+    toolB: 'community garden guides',
+    metric: 'meaningful energy savings',
+    challenge: 'making eco-friendly habits easy for everyone',
+    meetupSpot: 'park cleanup & coffee chat',
+    emojis: ['🌍', '☀️', '🌱', '⚡', '🤝', '💚'],
   },
   gaming: {
-    focusNoun: 'competitive play & engine craft',
-    artifact: 'rollback netcode replay clip',
-    toolA: 'Unreal Engine 5 profiler',
-    toolB: 'custom aim/frame telemetry',
-    metric: 'sub-9ms input-to-photon latency',
-    challenge: 'fixing micro-stutters during particle-heavy fights',
-    meetupSpot: 'late-night LAN & co-op raid night',
-    emojis: ['🎮', '🕹️', '🏆', '⚡', '🔥', '👾'],
+    focusNoun: 'co-op & indie games',
+    artifact: 'favorite game moment',
+    toolA: 'friendly squad nights',
+    toolB: 'cozy weekend campaigns',
+    metric: 'nonstop laughs with the team',
+    challenge: 'finding a game everyone in the group can jump into',
+    meetupSpot: 'casual game night & trivia',
+    emojis: ['🎮', '🔥', '🏆', '😄', '✨', '🙌'],
   },
   chess: {
-    focusNoun: 'positional chess & calculation',
-    artifact: 'annotated endgame study',
-    toolA: 'Lichess opening tree',
-    toolB: 'Stockfish NNUE depth-34 line',
-    metric: '+1.85 positional edge out of move 16',
-    challenge: 'converting opposite-colored bishop endgames under time trouble',
-    meetupSpot: 'OTB blitz & post-mortem club night',
-    emojis: ['♟️', '👑', '🧠', '⏱️', '🏆', '💡'],
+    focusNoun: 'friendly chess games',
+    artifact: 'daily puzzle streak',
+    toolA: 'simple opening ideas',
+    toolB: 'quick game reviews',
+    metric: 'fewer rushed mistakes',
+    challenge: 'staying calm when the clock gets low',
+    meetupSpot: 'cafe chess & pastries meetup',
+    emojis: ['♟️', '🧠', '🔥', '🏆', '☕', '👏'],
   },
   culinary: {
-    focusNoun: 'fermentation & kitchen technique',
-    artifact: '78% hydration sourdough crumb test',
-    toolA: 'digital probe thermometer',
-    toolB: 'koji lacto-fermentation jar',
-    metric: '4.1 pH tangy flavor balance',
-    challenge: 'keeping oven spring high without scorching the crust',
-    meetupSpot: 'tasting potluck & spice market walk',
-    emojis: ['🍳', '🍞', '🔥', '🌿', '🍜', '✨'],
+    focusNoun: 'home cooking & baking',
+    artifact: 'favorite comfort recipe',
+    toolA: 'fresh seasonal ingredients',
+    toolB: 'slow-simmered sauces',
+    metric: 'empty plates every time',
+    challenge: 'getting big flavor on a busy weeknight',
+    meetupSpot: 'potluck & bakery walk',
+    emojis: ['🍳', '🥖', '🔥', '😋', '🌶️', '❤️'],
   },
   biotech: {
-    focusNoun: 'computational biology & lab ops',
-    artifact: 'protein binder folding run',
-    toolA: 'ESM-3 structure embeddings',
-    toolB: 'Opentrons pipetting protocol',
-    metric: '0.89 pLDDT backbone confidence',
-    challenge: 'reducing reagent dead-volume in 384-well plates',
-    meetupSpot: 'bio-design journal club',
-    emojis: ['🧬', '🔬', '🧪', '📊', '💡', '✨'],
+    focusNoun: 'health & life sciences',
+    artifact: 'plain-English health study summary',
+    toolA: 'visual guides',
+    toolB: 'community study notes',
+    metric: 'clear, trustworthy takeaways',
+    challenge: 'sorting helpful science from internet hype',
+    meetupSpot: 'health & science coffee chat',
+    emojis: ['🧬', '🌿', '🔬', '✨', '💡', '🤝'],
   },
   security: {
-    focusNoun: 'applied cryptography & hardening',
-    artifact: 'eBPF syscall anomaly policy',
-    toolA: 'Rust memory-safe parser',
-    toolB: 'cargo-fuzz differential harness',
-    metric: '0 critical findings across 4M fuzz inputs',
-    challenge: 'verifying constant-time scalar multiplication on ARM64',
-    meetupSpot: 'CTF tabletop & threat-modeling night',
-    emojis: ['🛡️', '🔐', '🔍', '⚡', '💻', '✅'],
+    focusNoun: 'everyday online safety',
+    artifact: 'simple privacy checklist',
+    toolA: 'password managers',
+    toolB: 'two-step sign-in',
+    metric: 'peace of mind online',
+    challenge: 'staying safe without making apps annoying to use',
+    meetupSpot: 'digital safety & coffee meetup',
+    emojis: ['🛡️', '🔐', '✨', '⚡', '💡', '🙌'],
   },
   systems: {
-    focusNoun: 'high-throughput OSS infrastructure',
-    artifact: 'lock-free ring buffer benchmark',
-    toolA: 'io_uring async I/O',
-    toolB: 'flamegraph perf profiler',
-    metric: '1.4M ops/sec at P99 < 420µs',
-    challenge: 'eliminating false sharing across NUMA cache lines',
-    meetupSpot: 'systems hacking & kernel profiling night',
-    emojis: ['⚙️', '⚡', '💻', '📊', '🛠️', '🚀'],
+    focusNoun: 'building reliable apps',
+    artifact: 'clean starter project',
+    toolA: 'helpful open-source tools',
+    toolB: 'easy setup guides',
+    metric: 'snappy, smooth performance',
+    challenge: 'keeping code simple as a project grows',
+    meetupSpot: 'builders coffee & coworking morning',
+    emojis: ['🛠️', '⚡', '🚀', '💡', '✨', '🙌'],
   },
   dynamic: {
-    focusNoun: 'hands-on craft & exploration',
-    artifact: 'working field prototype',
-    toolA: 'open community toolkit',
-    toolB: 'reproducible workflow notes',
-    metric: '2.6x faster iteration cycle',
-    challenge: 'catching subtle edge cases before sharing with the group',
-    meetupSpot: 'local community coffee & show-and-tell',
-    emojis: ['✨', '💡', '🛠️', '🚀', '🤝', '🎯'],
+    focusNoun: 'shared hobbies & ideas',
+    artifact: 'community project',
+    toolA: 'friendly group check-ins',
+    toolB: 'shared starter notes',
+    metric: 'steady weekly progress',
+    challenge: 'finding the best first step as a beginner',
+    meetupSpot: 'neighborhood coffee hangout',
+    emojis: ['✨', '🚀', '💡', '🔥', '🤝', '🙌'],
   },
 };
 
@@ -315,8 +315,8 @@ const REGIONAL_CITIES = [
   { city: 'London', spot: 'Shoreditch', flag: '🇬🇧' },
   { city: 'Tokyo', spot: 'Shibuya', flag: '🗼' },
   { city: 'Berlin', spot: 'Kreuzberg', flag: '🇩🇪' },
-  { city: 'New York', spot: 'DUMBO Brooklyn', flag: '🗽' },
-  { city: 'Zurich', spot: 'Zurich West', flag: '🇨🇭' },
+  { city: 'New York', spot: 'Brooklyn', flag: '🗽' },
+  { city: 'Zurich', spot: 'Lakefront', flag: '🇨🇭' },
   { city: 'Seattle', spot: 'Capitol Hill', flag: '🌲' },
   { city: 'Toronto', spot: 'King West', flag: '🍁' },
   { city: 'Singapore', spot: 'Tiong Bahru', flag: '🇸🇬' },
@@ -391,7 +391,7 @@ export function buildDomainChannelMessages(
     entries = entries.slice(0, targetCount);
   }
 
-  // Enforce strict global non-repetition across ALL servers & channels while preserving topic alignment
+  // Enforce strict global non-repetition across ALL servers & channels while preserving friendly tone
   const uniqueEntries = entries.map((entry, idx) => ({
     ...entry,
     text: claimGloballyUniqueTopicLine(
@@ -416,11 +416,10 @@ export function buildDomainChannelMessages(
 
 /**
  * Guarantees no two servers or channels ever share an identical conversation message.
- * If another server already claimed a line from a shared domain bank, synthesizes a fresh,
- * deeply topic-aligned message anchored directly to this server's name, tags, and channel.
+ * Keeps every synthesized line warm, conversational, and easy for anyone to read.
  */
 function claimGloballyUniqueTopicLine(
-  candidate: string,
+  originalText: string,
   community: Community,
   channel: CommunityChannel,
   domain: DomainKey | 'dynamic',
@@ -429,87 +428,87 @@ function claimGloballyUniqueTopicLine(
   secondaryTopic: string,
   tertiaryTopic: string,
   getMember: (idx: number) => ServerMember,
-  idx: number,
+  msgIdx: number,
   seed: number
 ): string {
-  const fp = normalizeFingerprint(candidate);
-  if (!claimedDialogueFingerprints.has(fp)) {
-    claimedDialogueFingerprints.add(fp);
-    return candidate;
+  const norm = normalizeFingerprint(originalText);
+  if (!claimedDialogueFingerprints.has(norm)) {
+    claimedDialogueFingerprints.add(norm);
+    return originalText;
   }
 
   const vocab = DOMAIN_VOCAB[domain];
-  const peerFirst = getMember((idx + 2) % 6)?.name.split(' ')[0] || 'Alex';
-  const chLabel = `#${channel.name}`;
   const commName = community.name;
-  const cityPick = REGIONAL_CITIES[(seed + idx * 3) % REGIONAL_CITIES.length];
-  const weekNum = 4 + ((seed + idx) % 19);
-  const pctGain = 14 + ((seed + idx * 7) % 41);
+  const chTag = `#${channel.name}`;
+  const peer = getMember((msgIdx + 2) % 12)?.name.split(' ')[0] || 'everyone';
+  const cityInfo = REGIONAL_CITIES[(seed + msgIdx * 3) % REGIONAL_CITIES.length];
 
-  const sectionGenerators: Record<SectionKey, (() => string)[]> = {
+  const templatesBySection: Record<SectionKey, string[]> = {
     general: [
-      () => `Welcome to ${chLabel} inside ${commName}! Folks here are comparing real-world notes on ${primaryTopic}, ${secondaryTopic}, and ${vocab.focusNoun}.`,
-      () => `Quick temperature check for ${commName}: has anyone paired ${vocab.toolA} with ${primaryTopic} workflows to cut down ${vocab.challenge}?`,
-      () => `@${peerFirst} that point on ${secondaryTopic} resonates — once we tightened our ${vocab.artifact} loop, we saw a ${pctGain}% cleaner signal.`,
-      () => `Spent the morning stress-testing ${primaryTopic} setups for ${commName}. Moving our core config onto ${vocab.toolB} removed almost all edge-case drift.`,
-      () => `Curious how other ${commName} builders handle ${tertiaryTopic} trade-offs when ${vocab.challenge} starts creeping in under real workloads?`,
-      () => `In our group's sprint #${weekNum} on ${primaryTopic}, switching from ad-hoc scripts to ${vocab.toolA} saved nearly two evenings of debugging.`,
-      () => `Love how specific the discussions in ${chLabel} stay — comparing actual ${vocab.metric} numbers beats vague theory every single time.`,
-      () => `Anyone else exploring how ${secondaryTopic} intersects with ${tertiaryTopic} right now? Happy to compare notes with fellow ${commName} regulars.`,
-      () => `Just wrapped an experiment for ${primaryTopic}: tuning ${vocab.toolB} gave us ${pctGain}% more consistency without adding extra overhead.`,
-      () => `One lesson from this week's ${commName} thread: verify your ${vocab.artifact} assumptions early before scaling ${secondaryTopic}.`,
-      () => `Shoutout to @${peerFirst} for flagging that ${vocab.challenge} gotcha in ${chLabel} — saved our entire weekend build!`,
-      () => `Before we head into tomorrow's ${commName} sync, drop any open questions about ${primaryTopic} or ${vocab.toolA} right here.`,
+      `Hey ${commName}! Anyone else spending some time on ${primaryTopic} this week? Would love to hear what you are trying out.`,
+      `Quick tip for folks in ${chTag}: keeping ${vocab.toolA} simple made a huge difference for me on ${secondaryTopic}.`,
+      `@${peer} completely agree — having friendly feedback in ${commName} makes learning ${primaryTopic} way less intimidating.`,
+      `Has anyone found a good beginner-friendly way to handle ${vocab.challenge}? Always curious how others approach it.`,
+      `Small win today: my ${vocab.artifact} finally came together and gave me ${vocab.metric}!`,
+      `I love how welcoming ${chTag} is — I always leave with at least one practical idea for ${tertiaryTopic}.`,
+      `Curious question for ${commName}: what first got you interested in ${primaryTopic}?`,
+      `@${peer} that suggestion about ${vocab.toolB} saved me so much trial and error this afternoon. Thank you!`,
+      `Anyone up for a quick 15-minute chat to swap notes on ${secondaryTopic}? Happy to help however I can.`,
+      `Just joined ${commName} recently and already feel right at home — everyone explains ${primaryTopic} so clearly.`,
+      `Trying a fresh approach to ${tertiaryTopic} this weekend and will share how it turns out right here in ${chTag}.`,
+      `What is one small habit that helped you get better at ${vocab.focusNoun} without feeling overwhelmed?`,
     ],
     showcase: [
-      () => `Welcome to ${chLabel} in ${commName}! Share your latest ${primaryTopic} builds, ${vocab.artifact} demos, and honest before/after metrics.`,
-      () => `Sharing build #${weekNum} for ${commName}: a ${primaryTopic} prototype powered by ${vocab.toolA} that hit ${vocab.metric} on its first full run!`,
-      () => `@${peerFirst} the polish on that ${secondaryTopic} demo is unreal — how did you keep ${vocab.challenge} under control?`,
-      () => `Just published my weekend ${tertiaryTopic} experiment for ${commName}: trimmed latency by ${pctGain}% after refactoring around ${vocab.toolB}.`,
-      () => `Live walkthrough from our ${primaryTopic} bench: stress-tested the ${vocab.artifact} for 12 straight hours with zero regressions.`,
-      () => `Feedback welcome in ${chLabel}! Comparing two ${secondaryTopic} approaches side-by-side — variant B outperformed by ${pctGain}% on our test rig.`,
-      () => `Finally wrapped v0.${weekNum} of our open ${commName} starter demo for ${primaryTopic}. Screenshots and reproduction steps are pinned above!`,
-      () => `Tested @${peerFirst}'s ${vocab.artifact} locally — worked on the first run and immediately exposed a hidden bottleneck in our ${tertiaryTopic} flow.`,
-      () => `Mini milestone for ${commName}: our ${primaryTopic} sandbox crossed ${120 + ((seed + idx * 13) % 240)} community test runs with rock-solid telemetry.`,
-      () => `Next up for ${chLabel}: pairing ${vocab.toolA} with ${vocab.toolB} to push ${secondaryTopic} reliability even further.`,
+      `Just finished a new ${vocab.artifact} for ${primaryTopic} and wanted to share it with ${commName} first!`,
+      `@${peer} love how clean your latest ${secondaryTopic} update looks — the polish really shows!`,
+      `Here is a quick before-and-after from my ${primaryTopic} project — switching to ${vocab.toolA} made it so much smoother.`,
+      `Thank you to everyone in ${chTag} who shared kind feedback last week! It really helped me finish this version.`,
+      `Sharing a work-in-progress on ${tertiaryTopic} today — would love honest, friendly thoughts before I wrap it up.`,
+      `Seeing everyone's ${vocab.focusNoun} projects in ${commName} always gives me a boost of motivation.`,
+      `Tried a simpler layout for my ${vocab.artifact} and friends could follow it right away without any extra explanation.`,
+      `@${peer} this looks awesome! How long did it take you to pull the ${primaryTopic} pieces together?`,
+      `Little weekend milestone for ${commName}: finally turned my rough ${secondaryTopic} sketch into something I can actually use.`,
+      `Drop a quick photo or update of whatever ${primaryTopic} idea is on your desk right now — early drafts are always welcome!`,
     ],
     resources: [
-      () => `${commName} ${chLabel} archive: pinned ${primaryTopic} references, ${vocab.toolA} templates, and peer-tested guides for ${secondaryTopic}.`,
-      () => `Added a step-by-step ${primaryTopic} checklist for ${commName} members — covers ${vocab.toolA}, ${vocab.toolB}, and avoiding ${vocab.challenge}.`,
-      () => `Bookmarking this deep-dive notes deck on ${secondaryTopic} & ${tertiaryTopic}: the diagnostic table in section 3 is gold.`,
-      () => `Just pushed a clean ${vocab.artifact} starter template tailored for ${commName} newcomers so setup takes under 3 minutes.`,
-      () => `@${peerFirst} thanks for curating that ${primaryTopic} benchmark sheet! Comparing ${vocab.metric} across setups clarified our next decision.`,
-      () => `For anyone debugging ${vocab.challenge} in ${primaryTopic}, pinned a concise troubleshooting matrix right at the top of ${chLabel}.`,
-      () => `Compiled ${5 + (idx % 6)} high-signal papers and hands-on walkthroughs on ${secondaryTopic} specifically vetted by ${commName} members.`,
-      () => `Quick tip for ${commName} folks using ${vocab.toolB}: enable deterministic seed logging early so others in ${chLabel} can reproduce your results.`,
-      () => `Drop any underrated ${tertiaryTopic} books, repos, or field notes below so we can keep the ${commName} vault sharp!`,
+      `Just added a beginner-friendly ${primaryTopic} guide to our ${commName} pins — super clear and easy to follow.`,
+      `Anyone have a favorite short video or article on ${secondaryTopic} that explains things without heavy jargon?`,
+      `Put together a simple checklist for ${vocab.toolA} and ${vocab.toolB} so newcomers in ${chTag} can jump right in.`,
+      `@${peer} thank you for sharing that ${tertiaryTopic} walkthrough — I understood it in five minutes flat!`,
+      `Pinned a handy list of free tools and starter templates for ${commName} members getting started with ${primaryTopic}.`,
+      `Bookmarking this ${vocab.focusNoun} guide for the weekend — looks like the clearest overview I have seen all year.`,
+      `If you are new to ${commName}, start with the pinned welcome sheet in ${chTag} and ask any question you like!`,
+      `Shared my favorite tips for avoiding ${vocab.challenge} — hope it saves someone a headache this week.`,
+      `Always appreciate how generous everyone in ${commName} is with sharing helpful ${primaryTopic} resources.`,
+      `Updated our shared ${secondaryTopic} notes with a few extra everyday examples from this week's chats.`,
     ],
     local: [
-      () => `Welcome to ${chLabel} for ${commName}! Meet fellow ${primaryTopic} enthusiasts in your city for coffee, demos, and ${vocab.meetupSpot}s.`,
-      () => `${cityPick.flag} ${cityPick.city} ${commName} chapter: hosting a casual ${vocab.meetupSpot} near ${cityPick.spot} this Thursday at 6:30 PM!`,
-      () => `Count me in for ${cityPick.city}, @${peerFirst}! I'll bring my ${primaryTopic} ${vocab.artifact} to compare notes in person.`,
-      () => `Any ${commName} members around ${REGIONAL_CITIES[(seed + idx * 5 + 1) % REGIONAL_CITIES.length].city} free for a Saturday morning ${secondaryTopic} coffee & co-work?`,
-      () => `Just wrapped a great ${REGIONAL_CITIES[(seed + idx * 5 + 2) % REGIONAL_CITIES.length].city} meetup — ${6 + (idx % 9)} of us geeked out over ${primaryTopic} and ${vocab.toolA} for three hours!`,
-      () => `${REGIONAL_CITIES[(seed + idx * 5 + 3) % REGIONAL_CITIES.length].flag} ${REGIONAL_CITIES[(seed + idx * 5 + 3) % REGIONAL_CITIES.length].city} folks in ${commName}: planning a weekend ${tertiaryTopic} hangout near ${REGIONAL_CITIES[(seed + idx * 5 + 3) % REGIONAL_CITIES.length].spot}. DM to join!`,
-      () => `If you're traveling through ${cityPick.city} this month, ping our ${commName} local crew — always happy to grab espresso and talk ${primaryTopic}.`,
-      () => `What city are you joining ${commName} from today? Say hello in ${chLabel} and link up with nearby ${secondaryTopic} peers!`,
+      `${cityInfo.flag} Anyone around ${cityInfo.city} free for a relaxed ${commName} coffee near ${cityInfo.spot} this weekend?`,
+      `Had the best time at our last ${vocab.meetupSpot} — meeting ${commName} folks in person makes everything even more fun!`,
+      `@${peer} count me in for the ${cityInfo.city} hangout! I can bring a few ${primaryTopic} notes to share over coffee.`,
+      `New to ${cityInfo.city} or just visiting? Say hello in ${chTag} — we always love welcoming new faces.`,
+      `Thinking of hosting a casual ${secondaryTopic} walk-and-talk around ${cityInfo.spot} next Saturday morning.`,
+      `Thank you to everyone who came out to our local ${commName} meetup — already looking forward to the next one!`,
+      `Drop your city in ${chTag} if you want to find a local buddy to chat about ${primaryTopic} or grab coffee together.`,
+      `We still have a couple of open seats for Thursday's ${cityInfo.city} ${vocab.meetupSpot} — beginners totally welcome!`,
+      `Love seeing real friendships grow out of ${commName} chapters across so many cities.`,
+      `Reminder for this weekend's ${cityInfo.spot} meetup: no need to prepare anything fancy, just bring yourself and say hi!`,
     ],
   };
 
-  const pool = sectionGenerators[section];
-  for (let attempt = 0; attempt < pool.length; attempt++) {
-    const generated = pool[(seed + idx + attempt) % pool.length]();
-    const genFp = normalizeFingerprint(generated);
-    if (!claimedDialogueFingerprints.has(genFp)) {
-      claimedDialogueFingerprints.add(genFp);
-      return generated;
+  const candidates = templatesBySection[section];
+  for (let attempt = 0; attempt < candidates.length; attempt++) {
+    const candidate = candidates[(seed + msgIdx + attempt) % candidates.length];
+    const candNorm = normalizeFingerprint(candidate);
+    if (!claimedDialogueFingerprints.has(candNorm)) {
+      claimedDialogueFingerprints.add(candNorm);
+      return candidate;
     }
   }
 
-  // Final deterministic tie-breaker guaranteed unique for this exact server+channel+slot
-  const finalUnique = `${commName} (${chLabel}) note on ${primaryTopic}: testing a fresh ${vocab.artifact} angle with ${vocab.toolA} cut ${vocab.challenge} by ${pctGain}% in sprint #${weekNum}.`;
-  claimedDialogueFingerprints.add(normalizeFingerprint(finalUnique));
-  return finalUnique;
+  const fallback = `Checking in with ${commName} (${chTag}) — really enjoying everyone's warm ideas around ${primaryTopic} and ${vocab.focusNoun} today!`;
+  claimedDialogueFingerprints.add(normalizeFingerprint(fallback));
+  return fallback;
 }
 
 function getDomainSectionDialogue(
@@ -523,808 +522,643 @@ function getDomainSectionDialogue(
   tertiaryTopic: string,
   serverHash: number
 ): RawDialogueEntry[] {
+  const m0 = getMember(0).name.split(' ')[0];
+  const m1 = getMember(1).name.split(' ')[0];
+  const m2 = getMember(2).name.split(' ')[0];
+  const m3 = getMember(3).name.split(' ')[0];
+  const m4 = getMember(4).name.split(' ')[0];
+  const m5 = getMember(5).name.split(' ')[0];
   const chTag = `#${channelName}`;
-  const m1 = getMember(1)?.name.split(' ')[0] || 'Alex';
-  const m2 = getMember(2)?.name.split(' ')[0] || 'Maya';
 
-  // 1. DEEP LEARNING SYSTEMS
+  const c1 = REGIONAL_CITIES[serverHash % REGIONAL_CITIES.length];
+  const c2 = REGIONAL_CITIES[(serverHash + 3) % REGIONAL_CITIES.length];
+  const c3 = REGIONAL_CITIES[(serverHash + 7) % REGIONAL_CITIES.length];
+  const c4 = REGIONAL_CITIES[(serverHash + 11) % REGIONAL_CITIES.length];
+
+  // =========================================================================
+  // 1. DEEP LEARNING / AI COMPUTE
+  // =========================================================================
   if (domain === 'deeplearning') {
     if (section === 'general') {
       return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! This room is dedicated to multi-node training clusters, custom CUDA/Triton kernels, distributed parallelism, and inference engine scaling.`, minutesAgo: 1440, reactions: [{ emoji: '⚡', count: 14 }, { emoji: '🖥️', count: 9 }] },
-        { senderIdx: 1, text: `Just finished scaling our PyTorch 2.5 FSDP training run to 512 H100 SXM5 GPUs. We hit 91.4% MFU across all nodes!`, minutesAgo: 1380, reactions: [{ emoji: '🔥', count: 12 }, { emoji: '🚀', count: 8 }] },
-        { senderIdx: 2, text: `91.4% MFU is remarkable! Did you overlap all-gather collective communications with GEMM forward computations?`, minutesAgo: 1320 },
-        { senderIdx: 1, text: `Yes, we enabled torch.compile with custom stream assignment so backward reduce-scatter overlaps cleanly with the gradient calculation.`, minutesAgo: 1260, reactions: [{ emoji: '💡', count: 8 }] },
-        { senderIdx: 3, text: `What InfiniBand topology are you running? NDR 400Gbps with fat-tree rail-optimized switches?`, minutesAgo: 1190 },
-        { senderIdx: 4, text: `We are running 8x NDR NICs per server node with dual-rail fat-tree routing. Eliminating leaf switch oversubscription made NCCL ring all-reduce rock steady.`, minutesAgo: 1110, reactions: [{ emoji: '🌐', count: 6 }] },
-        { senderIdx: 5, text: `Has anyone benchmarked FP8 GEMM kernels on Blackwell B200 compared to Hopper? Tensor core throughput is supposed to double.`, minutesAgo: 1030, reactions: [{ emoji: '📈', count: 7 }] },
-        { senderIdx: 0, text: `Early lab runs show Blackwell FP8 matrix engines sustaining 1.95x speedups on 4096-dim feedforward projections with dynamic per-tensor scaling.`, minutesAgo: 950, reactions: [{ emoji: '🤯', count: 10 }] },
-        { senderIdx: 2, text: `How are teams handling asynchronous checkpoint saving for trillion-token runs without stalling compute cycles?`, minutesAgo: 870 },
-        { senderIdx: 3, text: `We implemented async non-blocking checkpoint offloading to node-local NVMe-oF arrays: checkpointing a 70B model takes only 380ms of GPU lock time.`, minutesAgo: 790, reactions: [{ emoji: '💾', count: 7 }] },
-        { senderIdx: 4, text: `Are people standardizing on Megatron-LM or DeepSpeed for pipeline parallelism when sequence lengths exceed 64k?`, minutesAgo: 710 },
-        { senderIdx: 1, text: `Megatron-Core 3D parallelism (Tensor + Sequence + Pipeline) gives much cleaner bubble scheduling with 1F1B.`, minutesAgo: 630, reactions: [{ emoji: '📐', count: 6 }] },
-        { senderIdx: 5, text: `We just rewrote our cross-entropy loss in Triton: saved 4.2GB of VRAM per GPU by avoiding full logits materialization in HBM.`, minutesAgo: 550, reactions: [{ emoji: '⚡', count: 9 }] },
-        { senderIdx: 0, text: `Avoiding logits materialization in high-vocab tokenizers is huge. Did you use online softmax normalization?`, minutesAgo: 470 },
-        { senderIdx: 5, text: `Exactly! Online softmax accumulation in SRAM registers before writing the single scalar loss back to global memory.`, minutesAgo: 390, reactions: [{ emoji: '🎯', count: 8 }] },
-        { senderIdx: 2, text: `Anyone profiling RoCE v2 vs InfiniBand for multi-node clusters in cloud deployments?`, minutesAgo: 310 },
-        { senderIdx: 3, text: `RoCE v2 works well if you strictly tune PFC and ECN thresholds on your spine switches; otherwise packet drops trigger head-of-line blocking.`, minutesAgo: 240, reactions: [{ emoji: '🛡️', count: 5 }] },
-        { senderIdx: 4, text: `For inference: we benchmarked TensorRT-LLM against vLLM on 8x L40S GPUs. Chunked prefill cut our P99 time-to-first-token by 60%.`, minutesAgo: 170, reactions: [{ emoji: '🏎️', count: 7 }] },
-        { senderIdx: 1, text: `Chunked prefill is essential when serving live interactive chat streams alongside long-context document ingestion.`, minutesAgo: 110, reactions: [{ emoji: '🤝', count: 6 }] },
-        { senderIdx: 2, text: `What thermal throttling levels are you seeing under continuous 700W TDP on SXM5 sockets?`, minutesAgo: 70 },
-        { senderIdx: 0, text: `With closed-loop liquid cooling manifolds, GPU hotspot temps stay locked under 68°C even during 48-hour matrix GEMM burns.`, minutesAgo: 40, reactions: [{ emoji: '❄️', count: 9 }] },
-        { senderIdx: 3, text: `Dropping our latest cluster performance graphs for ${commName} into the showcase channel right now!`, minutesAgo: 12, reactions: [{ emoji: '🚀', count: 6 }] },
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A friendly space to talk about smart AI tools, everyday experiments, and making tech faster and simpler.`, minutesAgo: 1440, reactions: [{ emoji: '⚡', count: 16 }, { emoji: '👋', count: 11 }] },
+        { senderIdx: 1, text: `Just got a small AI assistant running right on my laptop with no internet needed — replies feel instant and super smooth!`, minutesAgo: 1380, reactions: [{ emoji: '🔥', count: 12 }, { emoji: '🚀', count: 8 }] },
+        { senderIdx: 2, text: `That is awesome @${m1}! Did your laptop fan go crazy, or did it stay pretty quiet?`, minutesAgo: 1320, reactions: [{ emoji: '😄', count: 5 }] },
+        { senderIdx: 1, text: `Surprisingly quiet! Trimming the model down to a lighter version cut the memory use in half without losing quality.`, minutesAgo: 1260, reactions: [{ emoji: '💡', count: 10 }] },
+        { senderIdx: 3, text: `I love seeing AI tools become light enough for everyday devices instead of needing giant data centers.`, minutesAgo: 1140, reactions: [{ emoji: '🙌', count: 9 }] },
+        { senderIdx: 4, text: `Has anyone tried using a local AI helper to organize messy study notes or recipes? Thinking of building one this weekend.`, minutesAgo: 1020, reactions: [{ emoji: '✨', count: 7 }] },
+        { senderIdx: 5, text: `@${m4} I made one last month for my reading notes! Keeping the summaries short and bulleted made it way more useful.`, minutesAgo: 940, reactions: [{ emoji: '❤️', count: 8 }] },
+        { senderIdx: 0, text: `Reminder: we have our casual Friday show-and-tell at 4 PM! Even a tiny 2-minute demo is welcome.`, minutesAgo: 860, reactions: [{ emoji: '📅', count: 14 }] },
+        { senderIdx: 2, text: `Count me in! I want to show a simple voice-to-checklist helper I put together for grocery runs.`, minutesAgo: 780, reactions: [{ emoji: '🛒', count: 9 }] },
+        { senderIdx: 4, text: `Honestly, practical everyday tools like that are my favorite thing in this whole Nest.`, minutesAgo: 680, reactions: [{ emoji: '👏', count: 11 }] },
+        { senderIdx: 3, text: `Quick tip for newcomers: you do not need fancy hardware to learn here — free starter notebooks work great for almost everything.`, minutesAgo: 560, reactions: [{ emoji: '💡', count: 12 }] },
+        { senderIdx: 5, text: `Anyone else find that testing an idea with one real friend teaches you more than reading ten long guides?`, minutesAgo: 440, reactions: [{ emoji: '🎯', count: 10 }] },
+        { senderIdx: 1, text: `100% yes @${m5}! My sister tried my app for two minutes and spotted three confusing buttons I never noticed.`, minutesAgo: 340, reactions: [{ emoji: '😂', count: 13 }] },
+        { senderIdx: 0, text: `That is why fresh eyes are gold! Drop a quick note below if you want someone to test your latest idea.`, minutesAgo: 220, reactions: [{ emoji: '🤝', count: 9 }] },
       ];
     }
     if (section === 'showcase') {
       return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Drop your cluster benchmarks, custom Triton/CUDA kernels, and inference throughput wins here.`, minutesAgo: 1440, reactions: [{ emoji: '🚀', count: 12 }] },
-        { senderIdx: 1, text: `Showcasing our 1,024-H100 cluster benchmark: trained a 40B dense transformer with Megatron-Core across 128 nodes at 92.1% weak scaling efficiency!`, minutesAgo: 1370, reactions: [{ emoji: '🏆', count: 15 }, { emoji: '🔥', count: 9 }] },
-        { senderIdx: 2, text: `Incredible weak scaling! Did you hit any silent data corruption or single-bit ECC faults during the multi-day run?`, minutesAgo: 1290 },
-        { senderIdx: 1, text: `Our health-check daemon caught 2 transient memory ECC flips on node 47; automatic checkpoint rollback resumed within 90 seconds.`, minutesAgo: 1210, reactions: [{ emoji: '🛡️', count: 7 }] },
-        { senderIdx: 3, text: `Open-sourced our Triton FlashAttention-3 kernel with FP8 accumulation: sustains 1,180 TFLOPs per H100!`, minutesAgo: 1120, reactions: [{ emoji: '⚡', count: 11 }, { emoji: '⭐', count: 8 }] },
-        { senderIdx: 4, text: `Cloned your repo and ran pytest on our DGX node — numerically exact against PyTorch reference with a 2.1x speedup!`, minutesAgo: 1040, reactions: [{ emoji: '👏', count: 6 }] },
-        { senderIdx: 5, text: `Demoing our heterogeneous GPU scheduler: dynamically balances microbatch sizes across mixed A100 and H100 pools.`, minutesAgo: 960, reactions: [{ emoji: '📊', count: 7 }] },
-        { senderIdx: 0, text: `The live Grafana dashboard tracking NCCL bus bandwidth per switch port is crisp. Pinned!`, minutesAgo: 880, reactions: [{ emoji: '📌', count: 5 }] },
-        { senderIdx: 2, text: `Released our distributed checkpoint sharding tool: splits 70B+ parameter tensors into zero-copy safetensors chunks.`, minutesAgo: 790, reactions: [{ emoji: '💾', count: 8 }] },
-        { senderIdx: 3, text: `Benchmarking vLLM with speculative decoding on 2x H100: hit 2,800 tokens/sec throughput for our production gateway.`, minutesAgo: 700, reactions: [{ emoji: '🏎️', count: 9 }] },
-        { senderIdx: 4, text: `Showcasing our CUDA kernel for block-sparse rotary embeddings: cuts kernel launch overhead from 42µs down to 8µs.`, minutesAgo: 610, reactions: [{ emoji: '⚙️', count: 8 }] },
-        { senderIdx: 5, text: `What shared memory footprint did your block-sparse kernel need per streaming multiprocessor?`, minutesAgo: 520 },
-        { senderIdx: 4, text: `Only 48KB per SM, leaving plenty of occupancy for concurrent warp scheduling across Hopper's 132 SMs!`, minutesAgo: 430, reactions: [{ emoji: '📐', count: 6 }] },
-        { senderIdx: 1, text: `Open-sourced our Slurm pre-flight script that verifies every InfiniBand rail before allocating multi-node jobs.`, minutesAgo: 340, reactions: [{ emoji: '🛡️', count: 9 }] },
-        { senderIdx: 2, text: `Uploaded our FP8 dynamic quantization calibration configs for Llama-3-70B — zero perplexity regression on WikiText-2!`, minutesAgo: 60, reactions: [{ emoji: '✨', count: 8 }] },
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share your favorite AI demos, mini apps, or weekend experiments — rough drafts totally welcome.`, minutesAgo: 1200, reactions: [{ emoji: '🚀', count: 12 }] },
+        { senderIdx: 2, text: `Just built a tiny study buddy that turns messy photos of handwritten notes into neat flashcards in about three seconds!`, minutesAgo: 1040, reactions: [{ emoji: '🔥', count: 17 }, { emoji: '✨', count: 9 }] },
+        { senderIdx: 3, text: `@${m2} wait, does it handle sloppy handwriting too? Asking for my own coffee-stained notebooks 😂`, minutesAgo: 920, reactions: [{ emoji: '😄', count: 8 }] },
+        { senderIdx: 2, text: `Haha yes! It still guesses a couple of words wrong if I write super fast, so I added a quick tap-to-fix button.`, minutesAgo: 820, reactions: [{ emoji: '💡', count: 11 }] },
+        { senderIdx: 4, text: `Sharing my weekend project too: a gentle writing coach that highlights long sentences and suggests clearer phrasing.`, minutesAgo: 680, reactions: [{ emoji: '👏', count: 13 }] },
+        { senderIdx: 5, text: `Love that @${m4}! Simple tools that help people communicate clearly always feel like magic.`, minutesAgo: 540, reactions: [{ emoji: '❤️', count: 9 }] },
+        { senderIdx: 1, text: `Just posted a short clip of my smart recipe finder — you type what is left in your fridge and it plans dinner in ten seconds.`, minutesAgo: 420, reactions: [{ emoji: '🍳', count: 15 }] },
+        { senderIdx: 0, text: `This channel is making me want to start three new weekend projects at once — awesome work everyone!`, minutesAgo: 280, reactions: [{ emoji: '🙌', count: 10 }] },
       ];
     }
     if (section === 'resources') {
       return [
-        { senderIdx: 0, text: `${commName} ${chTag} Vault: Pinned kernel repos, NCCL tuning flags, cluster orchestration templates, and hardware specs.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 12 }] },
-        { senderIdx: 1, text: `Cheat sheet: Essential NCCL env vars for InfiniBand clusters (NCCL_IB_HCA, NCCL_IB_TC, NCCL_NET_GDR_LEVEL=5).`, minutesAgo: 1370, reactions: [{ emoji: '🛠️', count: 10 }] },
-        { senderIdx: 2, text: `Paper breakdown: 'Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism' with annotated 3D parallel diagrams.`, minutesAgo: 1290, reactions: [{ emoji: '📄', count: 8 }] },
-        { senderIdx: 3, text: `GitHub template for multi-node Slurm job submission with automated PyTorch Elastic rendezvous and watchdog restarts.`, minutesAgo: 1200, reactions: [{ emoji: '💻', count: 9 }] },
-        { senderIdx: 4, text: `Hardware spec table: H100 vs H200 vs B200 SXM memory bandwidth, TDP, FP8 TFLOPs, and NVLink generations side by side.`, minutesAgo: 1110, reactions: [{ emoji: '📊', count: 11 }] },
-        { senderIdx: 5, text: `Deep-dive post: 'Understanding Hopper TMA (Tensor Memory Accelerator) and Asynchronous Data Copies in CUDA C++.'`, minutesAgo: 1010, reactions: [{ emoji: '📖', count: 8 }] },
-        { senderIdx: 0, text: `Guide to RoCE v2 DSCP-to-COS priority mapping and PFC watchdogs on ConnectX-6 / ConnectX-7 NICs.`, minutesAgo: 910, reactions: [{ emoji: '🌐', count: 7 }] },
-        { senderIdx: 1, text: `Repo: PyTorch FSDP-2 mixed-precision recipes with activation checkpointing and selective CPU offload.`, minutesAgo: 820, reactions: [{ emoji: '⚡', count: 9 }] },
-        { senderIdx: 2, text: `Reference notes on FlashAttention-3 warp-specialized ping-pong GEMMs and FP8 tensor core accumulation.`, minutesAgo: 710, reactions: [{ emoji: '📐', count: 8 }] },
-        { senderIdx: 3, text: `Production Dockerfiles with pre-built CUDA 12.4, FlashAttention-3, vLLM, and PyTorch 2.5 multi-arch wheels.`, minutesAgo: 210, reactions: [{ emoji: '🐳', count: 9 }] },
-        { senderIdx: 5, text: `If anyone has fresh benchmarks comparing CXL memory pooling for KV-cache expansion, drop links below!`, minutesAgo: 35, reactions: [{ emoji: '💬', count: 4 }] },
+        { senderIdx: 0, text: `Welcome to ${chTag}! Our shared shelf of beginner-friendly guides, starter templates, and plain-English explainers.`, minutesAgo: 1100, reactions: [{ emoji: '📚', count: 14 }] },
+        { senderIdx: 1, text: `Pinned a 10-minute visual guide explaining how modern AI learns from examples — zero heavy math required!`, minutesAgo: 960, reactions: [{ emoji: '✨', count: 13 }] },
+        { senderIdx: 3, text: `Thank you @${m1}! I shared that with a friend who just started learning this week and they loved how clear it was.`, minutesAgo: 840, reactions: [{ emoji: '🙌', count: 8 }] },
+        { senderIdx: 4, text: `Added a simple checklist for picking the right free tools before you spend a dollar on cloud credits.`, minutesAgo: 680, reactions: [{ emoji: '💡', count: 11 }] },
+        { senderIdx: 2, text: `Does anyone have a favorite short video on making AI responses more accurate and less repetitive?`, minutesAgo: 540, reactions: [{ emoji: '🤔', count: 6 }] },
+        { senderIdx: 5, text: `@${m2} yes! Just dropped a great 8-minute walkthrough in the pins — showing two clear examples makes a huge difference.`, minutesAgo: 420, reactions: [{ emoji: '🔥', count: 9 }] },
       ];
     }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Connect with GPU cluster architects and kernel engineers in your city.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 12 }] },
-      { senderIdx: 1, text: `Bay Area Systems Cohort: informal GPU cluster & Triton kernel night at South Park in San Francisco this Thursday at 6:30 PM!`, minutesAgo: 1370, reactions: [{ emoji: '🌉', count: 11 }, { emoji: '☕', count: 8 }] },
-      { senderIdx: 2, text: `I'll be there! Bringing thermal imaging plots from our 256-node liquid-cooled training rack.`, minutesAgo: 1290, reactions: [{ emoji: '🙌', count: 7 }] },
-      { senderIdx: 3, text: `Seattle HPC Chapter: meeting at South Lake Union for coffee and a walkthrough of fast checkpoint recovery.`, minutesAgo: 1200, reactions: [{ emoji: '🌲', count: 8 }] },
-      { senderIdx: 4, text: `Count me in for Seattle! Would love to compare Slurm multi-node allocation scripts.`, minutesAgo: 1110, reactions: [{ emoji: '👍', count: 6 }] },
-      { senderIdx: 5, text: `Austin AI Silicon crew: co-working hack session on FPGA accelerator emulation next Tuesday evening.`, minutesAgo: 1020, reactions: [{ emoji: '🤠', count: 9 }] },
-      { senderIdx: 0, text: `Zurich Systems Circle: ETH HPC datacenter tour and dinner on the 18th. DM to grab a spot!`, minutesAgo: 930, reactions: [{ emoji: '🇨🇭', count: 10 }] },
-      { senderIdx: 1, text: `Tokyo AI Systems group: anyone going to HPC Asia in Akihabara next month? Let's organize a community dinner!`, minutesAgo: 840, reactions: [{ emoji: '🗼', count: 7 }] },
-      { senderIdx: 3, text: `London Systems Engineers: pints and distributed training chats in Shoreditch this Friday evening.`, minutesAgo: 660, reactions: [{ emoji: '🇬🇧', count: 8 }] },
-      { senderIdx: 4, text: `Boston / Cambridge group: ArXiv reading circle on distributed inference at MIT Stata Center Saturday afternoon.`, minutesAgo: 520, reactions: [{ emoji: '🏛️', count: 7 }] },
-    ];
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'AI projects & coffee');
   }
 
-  // 2. MACHINE LEARNING & APPLIED AI
+  // =========================================================================
+  // 2. MACHINE LEARNING
+  // =========================================================================
   if (domain === 'ml') {
     if (section === 'general') {
       return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Dive into ${primaryTopic}, model evaluation, RAG architecture, fine-tuning, and production ML engineering.`, minutesAgo: 1440, reactions: [{ emoji: '🧠', count: 14 }, { emoji: '⚡', count: 9 }] },
-        { senderIdx: 1, text: `Just swapped our dense bi-encoder retriever for hybrid BM25 + ColBERT reranking — recall@10 on technical docs jumped from 74% to 89.2%!`, minutesAgo: 1380, reactions: [{ emoji: '📈', count: 13 }, { emoji: '🔥', count: 8 }] },
-        { senderIdx: 2, text: `What latency hit did ColBERT add at P95? We are trying to keep total retrieval under 95ms.`, minutesAgo: 1310 },
-        { senderIdx: 1, text: `Only +28ms on CPU after quantizing the token vectors to int8 and capping first-stage candidates to top-60.`, minutesAgo: 1240, reactions: [{ emoji: '💡', count: 9 }] },
-        { senderIdx: 3, text: `Has anyone compared DPO vs GRPO for teaching smaller 7B models structured JSON tool-calling without hurting general reasoning?`, minutesAgo: 1160, reactions: [{ emoji: '🤔', count: 7 }] },
-        { senderIdx: 4, text: `GRPO with deterministic schema + unit-test rewards crushed DPO in our evals — hallucinated parameter names dropped by 71%.`, minutesAgo: 1080, reactions: [{ emoji: '🎯', count: 11 }] },
-        { senderIdx: 5, text: `Curious how folks here prevent benchmark contamination when curating synthetic fine-tuning datasets?`, minutesAgo: 990 },
-        { senderIdx: 0, text: `We run 13-gram MinHash deduplication against every held-out eval suite plus semantic cosine filtering above 0.88.`, minutesAgo: 910, reactions: [{ emoji: '🛡️', count: 8 }] },
-        { senderIdx: 2, text: `PSA for PyTorch 2.5 users: setting deterministic cuBLAS workspaces fixed a subtle gradient NaN we only saw on A10G instances.`, minutesAgo: 820, reactions: [{ emoji: '🙏', count: 10 }] },
-        { senderIdx: 3, text: `Anyone experimenting with Matryoshka embeddings to shrink vector DB RAM bills by 4x?`, minutesAgo: 730 },
-        { senderIdx: 4, text: `Truncating from 1536d down to 384d lost less than 0.6% nDCG@10 on our domain corpus while cutting memory by 75%!`, minutesAgo: 640, reactions: [{ emoji: '⚡', count: 9 }] },
-        { senderIdx: 5, text: `How often are teams refreshing golden human-labeled eval sets for live LLM agents?`, minutesAgo: 540 },
-        { senderIdx: 1, text: `We sample 50 real production edge failures every Monday and promote the trickiest 15 into our permanent regression harness.`, minutesAgo: 450, reactions: [{ emoji: '✅', count: 8 }] },
-        { senderIdx: 0, text: `That weekly failure-harvesting cadence is honestly the highest-ROI habit in applied ML.`, minutesAgo: 350, reactions: [{ emoji: '💯', count: 11 }] },
-        { senderIdx: 2, text: `Testing Qwen2.5-14B quantized to Q4_K_M on a laptop M3 Max — getting 46 tokens/sec locally for offline coding workflows!`, minutesAgo: 210, reactions: [{ emoji: '💻', count: 9 }] },
-        { senderIdx: 3, text: `What ${primaryTopic} bottlenecks is everyone debugging this week in ${commName}? Drop your eval plots!`, minutesAgo: 45, reactions: [{ emoji: '🚀', count: 7 }] },
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Come chat about helpful AI apps, fun side projects, and learning together at your own pace.`, minutesAgo: 1440, reactions: [{ emoji: '🧠', count: 15 }, { emoji: '✨', count: 11 }] },
+        { senderIdx: 1, text: `Finally tested our new note-search helper with real everyday questions — finding old meeting notes now takes two seconds instead of ten minutes!`, minutesAgo: 1360, reactions: [{ emoji: '🔥', count: 13 }] },
+        { senderIdx: 2, text: `@${m1} that is such a relief! Did you have to clean up your notes first, or did it handle messy folders okay?`, minutesAgo: 1290, reactions: [{ emoji: '😄', count: 6 }] },
+        { senderIdx: 1, text: `Adding a short title and date to each note made a giant difference. Simple organization still beats fancy tricks!`, minutesAgo: 1220, reactions: [{ emoji: '💡', count: 11 }] },
+        { senderIdx: 3, text: `Just joined this week! Anyone else learning AI mainly to build small personal tools that save time during the day?`, minutesAgo: 1100, reactions: [{ emoji: '👋', count: 14 }] },
+        { senderIdx: 4, text: `Welcome @${m3}! Most of us started the exact same way — automating little daily tasks is the best way to learn.`, minutesAgo: 1020, reactions: [{ emoji: '🤝', count: 9 }] },
+        { senderIdx: 5, text: `What is one everyday problem you wish a smart app could solve for you this year?`, minutesAgo: 900, reactions: [{ emoji: '💭', count: 8 }] },
+        { senderIdx: 2, text: `Honestly, sorting my 4,000 phone screenshots into folders I can actually find later 😂`, minutesAgo: 820, reactions: [{ emoji: '😂', count: 16 }] },
+        { senderIdx: 4, text: `Haha @${m2} I would pay for that tomorrow! Half my camera roll is recipes and book covers I forgot about.`, minutesAgo: 740, reactions: [{ emoji: '📚', count: 10 }] },
+        { senderIdx: 0, text: `Weekend challenge idea: pick one tiny daily annoyance and sketch a friendly 1-screen solution to share on Sunday!`, minutesAgo: 620, reactions: [{ emoji: '🚀', count: 13 }] },
+        { senderIdx: 3, text: `I love that idea @${m0}! Feels way less scary than trying to build something huge right away.`, minutesAgo: 520, reactions: [{ emoji: '✨', count: 9 }] },
+        { senderIdx: 5, text: `Count me in too — happy to pair up with anyone who wants a buddy to brainstorm with!`, minutesAgo: 380, reactions: [{ emoji: '🙌', count: 11 }] },
       ];
     }
     if (section === 'showcase') {
       return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Share your trained checkpoints, eval dashboards, RAG pipelines, and ML prototypes.`, minutesAgo: 1440, reactions: [{ emoji: '🚀', count: 13 }] },
-        { senderIdx: 1, text: `Showcasing my compact 1.5B domain classifier distilled from a 70B teacher: 96.8% F1 at 4ms inference on a single T4 GPU!`, minutesAgo: 1360, reactions: [{ emoji: '🏆', count: 14 }, { emoji: '⚡', count: 9 }] },
-        { senderIdx: 2, text: `4ms latency at 96.8% F1 is wild @${m1}! Did you use soft logit KL-divergence loss or hard pseudo-labels?`, minutesAgo: 1280 },
-        { senderIdx: 1, text: `Temperature-scaled KL divergence (T=2.5) blended 70/30 with hard ground-truth cross-entropy — way smoother calibration.`, minutesAgo: 1200, reactions: [{ emoji: '💡', count: 8 }] },
-        { senderIdx: 3, text: `Built an open-source prompt & retrieval diff viewer that highlights exactly which retrieved chunk shifted the model's answer.`, minutesAgo: 1110, reactions: [{ emoji: '🔍', count: 12 }] },
-        { senderIdx: 4, text: `Demoing our audio-to-structured-notes Whisper-Turbo pipeline: processes a 60-minute lecture in 19 seconds locally.`, minutesAgo: 1010, reactions: [{ emoji: '🎙️', count: 10 }] },
-        { senderIdx: 5, text: `Trained a tiny tabular gradient-boosted + neural ensemble for bike-share demand prediction — beat our previous RMSE by 18%!`, minutesAgo: 900, reactions: [{ emoji: '📊', count: 8 }] },
-        { senderIdx: 0, text: `Uploaded an interactive UMAP embedding explorer for visualizing cluster drift across 500k customer support tickets.`, minutesAgo: 760, reactions: [{ emoji: '🌌', count: 9 }] },
-        { senderIdx: 2, text: `Just open-sourced our synthetic math-word-problem verifier built with SymPy: filters out 100% of flawed reasoning traces before SFT.`, minutesAgo: 610, reactions: [{ emoji: '✅', count: 11 }] },
-        { senderIdx: 3, text: `Running real-time pose estimation at 120 FPS in WebGPU via ONNX Runtime Web — zero backend GPU cost!`, minutesAgo: 420, reactions: [{ emoji: '🔥', count: 12 }] },
-        { senderIdx: 4, text: `Incredible wave of lean, fast ML builds in ${commName} this week. Keep sharing notebooks and eval curves!`, minutesAgo: 90, reactions: [{ emoji: '👏', count: 9 }] },
+        { senderIdx: 0, text: `Welcome to ${chTag}! Show off what you are building — screenshots, short clips, and early ideas are all celebrated here.`, minutesAgo: 1200, reactions: [{ emoji: '✨', count: 12 }] },
+        { senderIdx: 1, text: `Just shared a tiny plant-care helper I made over the weekend! Snap a photo of a leaf and it gives gentle watering reminders.`, minutesAgo: 1050, reactions: [{ emoji: '🌿', count: 18 }, { emoji: '❤️', count: 10 }] },
+        { senderIdx: 2, text: `@${m1} my ferns desperately need this! Love how warm and friendly the design looks too.`, minutesAgo: 940, reactions: [{ emoji: '🌱', count: 9 }] },
+        { senderIdx: 3, text: `Here is my small demo: a travel-packing assistant that checks the weather at your destination and builds a simple checklist.`, minutesAgo: 780, reactions: [{ emoji: '🧳', count: 14 }] },
+        { senderIdx: 4, text: `@${m3} tried it for a weekend trip to Seattle and it immediately reminded me to pack a rain shell — super handy!`, minutesAgo: 640, reactions: [{ emoji: '☔', count: 10 }] },
+        { senderIdx: 5, text: `Seeing everyone focus on real, helpful tools makes this my favorite channel to check with morning coffee.`, minutesAgo: 460, reactions: [{ emoji: '☕', count: 11 }] },
       ];
     }
     if (section === 'resources') {
       return [
-        { senderIdx: 0, text: `${commName} ${chTag} Library: Curated ML papers, reproducible PyTorch recipes, evaluation suites, and dataset links.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 13 }] },
-        { senderIdx: 1, text: `Pinned our clean LoRA / QLoRA hyperparameter guide: rank selection, learning-rate warmup schedules, and target linear projections.`, minutesAgo: 1360, reactions: [{ emoji: '📌', count: 11 }] },
-        { senderIdx: 2, text: `Must-read paper notes: 'Evaluating Retrieval-Augmented Generation Beyond Exact Match' — great breakdown of faithfulness vs completeness.`, minutesAgo: 1260, reactions: [{ emoji: '📄', count: 9 }] },
-        { senderIdx: 3, text: `Minimal Python template for running bootstrapped confidence intervals on your model A/B evals so you don't chase noise.`, minutesAgo: 1140, reactions: [{ emoji: '📊', count: 10 }] },
-        { senderIdx: 4, text: `Curated list of clean, permissively licensed datasets for instruction tuning, code reasoning, and multimodal grounding.`, minutesAgo: 990, reactions: [{ emoji: '🗂️', count: 8 }] },
-        { senderIdx: 5, text: `Visual explainer on Rotary Positional Embeddings (RoPE) and YaRN context length extension — best intuitive math walk I've seen.`, minutesAgo: 830, reactions: [{ emoji: '📐', count: 9 }] },
-        { senderIdx: 0, text: `Quick comparison chart: FAISS HNSW vs DiskANN vs pgvectorscale recall/latency curves at 10M vectors.`, minutesAgo: 640, reactions: [{ emoji: '⚡', count: 11 }] },
-        { senderIdx: 1, text: `Pinned our zero-bloat Dockerfile for reproducible CUDA + PyTorch + uv Python environments.`, minutesAgo: 380, reactions: [{ emoji: '🐳', count: 8 }] },
-        { senderIdx: 2, text: `Drop any standout ${primaryTopic} repos or lecture series below so we can index them for ${commName}!`, minutesAgo: 70, reactions: [{ emoji: '💬', count: 6 }] },
+        { senderIdx: 0, text: `Welcome to ${chTag}! Friendly tutorials, starter kits, and plain-English reads recommended by the community.`, minutesAgo: 1100, reactions: [{ emoji: '📖', count: 13 }] },
+        { senderIdx: 2, text: `Dropped a free 30-minute beginner course in the pins that walks through building your very first smart app step by step.`, minutesAgo: 940, reactions: [{ emoji: '🔥', count: 14 }] },
+        { senderIdx: 3, text: `@${m2} thank you! Just finished lesson one on my lunch break and everything actually clicked.`, minutesAgo: 800, reactions: [{ emoji: '💡', count: 10 }] },
+        { senderIdx: 4, text: `Added a cheat sheet of simple ways to write clearer prompts — great for getting more natural, helpful answers.`, minutesAgo: 620, reactions: [{ emoji: '✨', count: 12 }] },
+        { senderIdx: 5, text: `If anyone wants a friendly study buddy for the weekend lessons, reply here and we can keep each other on track!`, minutesAgo: 450, reactions: [{ emoji: '🤝', count: 9 }] },
       ];
     }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Link up with ML researchers, data scientists, and AI builders in your city.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 11 }] },
-      { senderIdx: 1, text: `San Francisco ML Builders: paper reading circle & espresso at Mission Dolores this Saturday at 10 AM!`, minutesAgo: 1350, reactions: [{ emoji: '🌉', count: 10 }] },
-      { senderIdx: 2, text: `Toronto & Waterloo AI crew: informal evening hack night near Vector Institute next Wednesday. Bring a laptop!`, minutesAgo: 1220, reactions: [{ emoji: '🍁', count: 9 }] },
-      { senderIdx: 3, text: `London Applied AI meetup: lightning talks on small language models in King's Cross this Thursday at 6:30 PM.`, minutesAgo: 1080, reactions: [{ emoji: '🇬🇧', count: 8 }] },
-      { senderIdx: 4, text: `Berlin PyData & ML circle: weekend eval-engineering workshop at Kreuzberg — 4 seats left!`, minutesAgo: 910, reactions: [{ emoji: '🇩🇪', count: 7 }] },
-      { senderIdx: 5, text: `Singapore AI practitioners: kopi & RAG architecture swap near Marina Bay this Friday afternoon.`, minutesAgo: 730, reactions: [{ emoji: '🇸🇬', count: 8 }] },
-      { senderIdx: 0, text: `New York ML chapter: co-working sprint in SoHo this Tuesday — DM if you want to compare fine-tuning setups.`, minutesAgo: 490, reactions: [{ emoji: '🗽', count: 9 }] },
-    ];
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'AI ideas & casual coffee');
   }
 
-  // 3. STARTUPS, FOUNDERS, VENTURE & HACKATHONS
-  if (domain === 'startup') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Honest founder lessons, product teardowns, ${primaryTopic} experiments, and zero-fluff shipping updates.`, minutesAgo: 1440, reactions: [{ emoji: '🚀', count: 15 }, { emoji: '💡', count: 10 }] },
-        { senderIdx: 1, text: `We just cut our onboarding flow from 7 screens down to 1 live interactive sandbox — activation jumped from 29% to 61% in 72 hours!`, minutesAgo: 1370, reactions: [{ emoji: '🔥', count: 14 }, { emoji: '📈', count: 9 }] },
-        { senderIdx: 2, text: `Huge jump @${m1}! Did you still ask for email signup up front, or defer account creation until after the aha moment?`, minutesAgo: 1300 },
-        { senderIdx: 1, text: `Deferred signup completely until they hit Save or Export. People happily type their email once they see real output.`, minutesAgo: 1230, reactions: [{ emoji: '🎯', count: 12 }] },
-        { senderIdx: 3, text: `Pricing sanity check for B2B dev-tools founders: are you seeing better close rates with usage-based tiers or simple flat seat pricing?`, minutesAgo: 1140 },
-        { senderIdx: 4, text: `Flat predictable base tier + soft overage buffer closed 2x faster for us. Engineering managers hate unpredictable surprise invoices.`, minutesAgo: 1050, reactions: [{ emoji: '💯', count: 11 }] },
-        { senderIdx: 5, text: `What is everyone's favorite tactic for landing the first 10 design partners without spending a dollar on paid ads?`, minutesAgo: 960, reactions: [{ emoji: '🤝', count: 8 }] },
-        { senderIdx: 0, text: `Sending 90-second custom Loom teardown videos showing a prospect's exact workflow fixed with our prototype got a 44% reply rate!`, minutesAgo: 870, reactions: [{ emoji: '🎥', count: 13 }] },
-        { senderIdx: 2, text: `Just wrapped 14 customer discovery calls this week — wild how 11 of them cared more about audit logs than our shiny AI sidebar.`, minutesAgo: 770, reactions: [{ emoji: '👀', count: 9 }] },
-        { senderIdx: 3, text: `Classic truth: ship the boring workflow glue that saves teams 4 hours every Monday, then layer the magic on top.`, minutesAgo: 680, reactions: [{ emoji: '🛠️', count: 10 }] },
-        { senderIdx: 4, text: `Anyone prepping for a 48-hour ${primaryTopic} hackathon sprint this weekend? Looking to bounce scope-cutting ideas.`, minutesAgo: 580 },
-        { senderIdx: 5, text: `Rule #1 for 48-hour builds: lock your 2-minute demo script on Friday night so you don't spend Saturday writing auth boilerplate!`, minutesAgo: 480, reactions: [{ emoji: '⚡', count: 11 }] },
-        { senderIdx: 1, text: `How are tiny 2–3 person teams handling customer support without breaking deep-work coding blocks?`, minutesAgo: 360 },
-        { senderIdx: 0, text: `Rotating daily "on-call captain" — one founder handles all user tickets & bug triage while the other two stay 100% heads-down.`, minutesAgo: 240, reactions: [{ emoji: '🙌', count: 9 }] },
-        { senderIdx: 2, text: `Friday ship check-in for ${commName}: what single user-facing feature are you pushing to production before 5 PM?`, minutesAgo: 55, reactions: [{ emoji: '🚢', count: 10 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Pitch your MVP, drop a 60-second demo, and get brutally helpful founder feedback.`, minutesAgo: 1440, reactions: [{ emoji: '🚀', count: 14 }] },
-        { senderIdx: 1, text: `Launched our beta invoicing reconciler for indie hardware studios — landed 4 paying customers ($1.2k MRR) in our very first week!`, minutesAgo: 1360, reactions: [{ emoji: '🥂', count: 16 }, { emoji: '🔥', count: 10 }] },
-        { senderIdx: 2, text: `Congrats @${m1}! Your landing page headline immediately nailed the pain point — zero buzzword soup.`, minutesAgo: 1280, reactions: [{ emoji: '👏', count: 8 }] },
-        { senderIdx: 3, text: `Sharing our weekend hackathon prototype: turns messy Figma comment threads into prioritized linear tickets with screenshots attached.`, minutesAgo: 1180, reactions: [{ emoji: '✨', count: 12 }] },
-        { senderIdx: 4, text: `Tested your demo link — the diff preview before creating tickets is super thoughtful. Would pay $19/mo for my team!`, minutesAgo: 1090, reactions: [{ emoji: '💳', count: 9 }] },
-        { senderIdx: 5, text: `Rebuilt our pricing calculator from scratch after last week's teardown here: enterprise demo bookings doubled since Tuesday!`, minutesAgo: 960, reactions: [{ emoji: '📈', count: 11 }] },
-        { senderIdx: 0, text: `Showcasing our open-source changelog widget — drops into any React app in 12 lines and automatically emails opted-in power users.`, minutesAgo: 820, reactions: [{ emoji: '📦', count: 10 }] },
-        { senderIdx: 1, text: `Just crossed 1,000 weekly active builders on our ${primaryTopic} CLI tool with 100% organic word-of-mouth!`, minutesAgo: 640, reactions: [{ emoji: '🏆', count: 15 }] },
-        { senderIdx: 2, text: `Drop your staging URLs below if you want 5 minutes of honest first-time-user UX critique today!`, minutesAgo: 190, reactions: [{ emoji: '👀', count: 8 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `${commName} ${chTag}: Hackathon squad matching, clean SAFE/term-sheet checklists, GTM playbooks, and launch directories.`, minutesAgo: 1440, reactions: [{ emoji: '🧰', count: 13 }] },
-        { senderIdx: 1, text: `Forming a 3-person squad for next weekend's ${primaryTopic} buildathon — I handle backend & infra, looking for a sharp product designer!`, minutesAgo: 1350, reactions: [{ emoji: '🤝', count: 10 }] },
-        { senderIdx: 2, text: `I'm a product designer who codes Tailwind/React prototypes — DMing you my portfolio right now @${m1}!`, minutesAgo: 1260, reactions: [{ emoji: '⚡', count: 8 }] },
-        { senderIdx: 3, text: `Pinned our no-nonsense 1-page customer interview script (Mom Test style) so you uncover real budget pain instead of polite compliments.`, minutesAgo: 1150, reactions: [{ emoji: '📄', count: 12 }] },
-        { senderIdx: 4, text: `Shared our cold-outreach teardown spreadsheet: 18 real emails that actually booked VP Engineering demos + why they worked.`, minutesAgo: 1020, reactions: [{ emoji: '✉️', count: 11 }] },
-        { senderIdx: 5, text: `Checklist for SOC 2 Type I readiness for 4-person seed startups without wasting 3 months of engineering velocity.`, minutesAgo: 870, reactions: [{ emoji: '🛡️', count: 9 }] },
-        { senderIdx: 0, text: `Updated our list of founder-friendly cloud credit programs and open-source analytics stacks in the channel pins!`, minutesAgo: 650, reactions: [{ emoji: '🎁', count: 12 }] },
-        { senderIdx: 1, text: `Looking for a technical co-founder passionate about ${secondaryTopic}? Drop your stack, timezone, and what you want to build!`, minutesAgo: 180, reactions: [{ emoji: '🚀', count: 9 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Meet fellow builders, indie founders, and hackathon teammates in your city.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 12 }] },
-      { senderIdx: 1, text: `SF Founders & Hackers: Sunday afternoon demo sprint & espresso in Hayes Valley — 3-minute live demos only, no slide decks!`, minutesAgo: 1360, reactions: [{ emoji: '🌉', count: 13 }] },
-      { senderIdx: 2, text: `NYC Builders Club: co-working and product teardown evening in Flatiron this Thursday at 6 PM. Who's joining?`, minutesAgo: 1230, reactions: [{ emoji: '🗽', count: 10 }] },
-      { senderIdx: 3, text: `London Startup Crew: informal founder breakfast near Old Street this Wednesday morning before standups.`, minutesAgo: 1090, reactions: [{ emoji: '🇬🇧', count: 9 }] },
-      { senderIdx: 4, text: `Austin Indie Hackers: tacos & MRR milestone check-in on East 6th this Friday at 5:30 PM!`, minutesAgo: 930, reactions: [{ emoji: '🤠', count: 8 }] },
-      { senderIdx: 5, text: `Bangalore & Singapore founders: hosting a synced weekend shipathon with live Slack/Cronium check-ins!`, minutesAgo: 740, reactions: [{ emoji: '🚀', count: 10 }] },
-    ];
-  }
-
-  // 4. ROBOTICS & AUTONOMOUS HARDWARE
-  if (domain === 'robotics') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Covering ROS2 control loops, SLAM perception, actuator design, embedded RTOS, and sim-to-real transfer.`, minutesAgo: 1440, reactions: [{ emoji: '🤖', count: 15 }, { emoji: '⚙️', count: 9 }] },
-        { senderIdx: 1, text: `Finally got our quadruped's MPC locomotion policy running at 500 Hz on Jetson Orin NX with zero packet drops over CAN-FD!`, minutesAgo: 1370, reactions: [{ emoji: '🔥', count: 13 }, { emoji: '⚡', count: 9 }] },
-        { senderIdx: 2, text: `500 Hz over CAN-FD is super clean @${m1}! Did you patch the Linux kernel with PREEMPT_RT to keep loop jitter tight?`, minutesAgo: 1290 },
-        { senderIdx: 1, text: `Yes! PREEMPT_RT + pinning the motor-bus thread to an isolated CPU core dropped worst-case jitter from 4.8ms down to 0.35ms.`, minutesAgo: 1210, reactions: [{ emoji: '🎯', count: 10 }] },
-        { senderIdx: 3, text: `Anyone comparing solid-state Mid-360 LiDAR vs stereo depth cameras for dusty warehouse SLAM?`, minutesAgo: 1120 },
-        { senderIdx: 4, text: `Mid-360 LiDAR + IMU tightly-coupled FAST-LIO2 held sub-2cm drift across a 400m loop even in dim lighting where stereo struggled.`, minutesAgo: 1030, reactions: [{ emoji: '📡', count: 11 }] },
-        { senderIdx: 5, text: `PSA for custom 3D-printed planetary gearboxes: switching from PETG to PA12-CF doubled tooth wear life under 8 Nm peak torque.`, minutesAgo: 930, reactions: [{ emoji: '🛠️', count: 9 }] },
-        { senderIdx: 0, text: `How are teams domain-randomizing floor friction and payload inertia in Isaac Sim before deploying on real hardware?`, minutesAgo: 840 },
-        { senderIdx: 2, text: `Randomizing contact friction between 0.35–1.1 plus injecting 12ms random actuator lag bridged 90% of our sim-to-real gap.`, minutesAgo: 740, reactions: [{ emoji: '💡', count: 10 }] },
-        { senderIdx: 3, text: `Just toasted an ESC MOSFET during regenerative braking on a downhill ramp — adding a 4700µF bulk cap + brake resistor tonight!`, minutesAgo: 630, reactions: [{ emoji: '⚡', count: 8 }] },
-        { senderIdx: 4, text: `Been there! A bidirectional TVS diode across the battery rail saves controllers every single time.`, minutesAgo: 530, reactions: [{ emoji: '🛡️', count: 9 }] },
-        { senderIdx: 5, text: `Anyone using Zenoh as the ROS2 Jazzy middleware instead of CycloneDDS over spotty factory Wi-Fi?`, minutesAgo: 410 },
-        { senderIdx: 1, text: `Switched last month — Zenoh cut discovery storms by 80% and cleanly bridges across cellular uplinks.`, minutesAgo: 290, reactions: [{ emoji: '🌐', count: 10 }] },
-        { senderIdx: 0, text: `What robot chassis, manipulator, or autonomy stack is on your workbench in ${commName} this week?`, minutesAgo: 70, reactions: [{ emoji: '🤖', count: 8 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Share your bench tests, CAD assemblies, SLAM maps, and autonomy clips.`, minutesAgo: 1440, reactions: [{ emoji: '🤖', count: 14 }] },
-        { senderIdx: 1, text: `First untethered outdoor walk for my 6-DOF desktop rover! Climbed a 24-degree gravel incline using rocker-bogie suspension.`, minutesAgo: 1360, reactions: [{ emoji: '🏆', count: 15 }, { emoji: '🔥', count: 9 }] },
-        { senderIdx: 2, text: `Showcasing our low-cost tactile fingertip sensor built with Hall-effect arrays + silicone elastomer: resolves 0.05 N grip forces!`, minutesAgo: 1240, reactions: [{ emoji: '✨', count: 12 }] },
-        { senderIdx: 3, text: `Demoing my dual-arm teleop rig built with leader-follower Dynamixels: trained an ACT policy that folds towels in 35 demos.`, minutesAgo: 1120, reactions: [{ emoji: '🤯', count: 14 }] },
-        { senderIdx: 4, text: `Just machined the aluminum hip brackets on a desktop 3-axis CNC — assembly weight dropped by 310g per leg!`, minutesAgo: 980, reactions: [{ emoji: '🛠️', count: 9 }] },
-        { senderIdx: 5, text: `Autonomous indoor drone navigating through 4 narrow doorways at 3.2 m/s using only monocular VIO + optical flow.`, minutesAgo: 820, reactions: [{ emoji: '🚁', count: 13 }] },
-        { senderIdx: 0, text: `Open-sourced our real-time Foxglove telemetry layout for inspecting joint torque saturation alongside camera feeds.`, minutesAgo: 610, reactions: [{ emoji: '📊', count: 10 }] },
-        { senderIdx: 1, text: `Keep posting the messy test-bench bloopers too — half our best breakthroughs in ${commName} come from debugging hardware crashes!`, minutesAgo: 140, reactions: [{ emoji: '🙌', count: 11 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `${commName} ${chTag}: URDF templates, ROS2 Jazzy launch configs, BOM spreadsheets, and control-theory references.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 12 }] },
-        { senderIdx: 1, text: `Pinned our complete motor-sizing calculator: estimates continuous torque, thermal rise, and gear ratio from payload + acceleration.`, minutesAgo: 1340, reactions: [{ emoji: '📐', count: 11 }] },
-        { senderIdx: 2, text: `Open-source MuJoCo + Isaac Lab starter pack for training bipedal & quadruped RL locomotion policies from scratch.`, minutesAgo: 1210, reactions: [{ emoji: '💻', count: 10 }] },
-        { senderIdx: 3, text: `Wiring harness sanity checklist: crimped JST-GH pinouts, twisted-pair CAN termination, and EMI shielding near brushless leads.`, minutesAgo: 1060, reactions: [{ emoji: '⚡', count: 9 }] },
-        { senderIdx: 4, text: `Curated list of reliable brushless quasi-direct-drive (QDD) actuator suppliers with real measured backlash numbers.`, minutesAgo: 890, reactions: [{ emoji: '⚙️', count: 10 }] },
-        { senderIdx: 5, text: `Clean Kalibr camera-IMU extrinsic calibration guide + printable AprilGrid targets in the channel pins.`, minutesAgo: 670, reactions: [{ emoji: '🎯', count: 8 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Meet robotics builders, makerspace crews, and autonomy engineers near you.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 11 }] },
-      { senderIdx: 1, text: `Bay Area Robotics Hack Night: open test arena in Dogpatch this Saturday afternoon — bring rovers, arms, or drones!`, minutesAgo: 1350, reactions: [{ emoji: '🌉', count: 12 }] },
-      { senderIdx: 2, text: `Boston / Somerville makers: meeting at Artisan's Asylum to swap brushless actuator designs this Thursday evening.`, minutesAgo: 1200, reactions: [{ emoji: '🏛️', count: 9 }] },
-      { senderIdx: 3, text: `Zurich Robotics Circle: ETH autonomous systems demo walk & coffee this Friday at 4 PM!`, minutesAgo: 1040, reactions: [{ emoji: '🇨🇭', count: 10 }] },
-      { senderIdx: 4, text: `Tokyo Mechatronics group: Akihabara component run + soldering session next Sunday morning.`, minutesAgo: 860, reactions: [{ emoji: '🗼', count: 8 }] },
-      { senderIdx: 5, text: `Munich Robotics & Drones meetup: outdoor FPV & autonomous waypoint test field session Saturday morning!`, minutesAgo: 620, reactions: [{ emoji: '🇩🇪', count: 9 }] },
-    ];
-  }
-
-  // 5. SPACE, AEROSPACE & ASTRONOMY
-  if (domain === 'space') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Orbital mechanics, propulsion, CubeSat avionics, radio astronomy, and deep-sky observing.`, minutesAgo: 1440, reactions: [{ emoji: '🛰️', count: 15 }, { emoji: '🚀', count: 10 }] },
-        { senderIdx: 1, text: `Just decoded clean telemetry frames from a 3U weather CubeSat on a 14-degree horizon pass using my homemade QFH antenna + RTL-SDR!`, minutesAgo: 1370, reactions: [{ emoji: '📡', count: 13 }, { emoji: '🔥', count: 8 }] },
-        { senderIdx: 2, text: `Awesome catch @${m1}! Did you need an LNA right at the feedpoint, or did coax loss stay low enough without one?`, minutesAgo: 1290 },
-        { senderIdx: 1, text: `Put a Sawbird+ LNA directly at the antenna base with a bias-tee — SNR jumped by +9 dB immediately.`, minutesAgo: 1210, reactions: [{ emoji: '💡', count: 8 }] },
-        { senderIdx: 3, text: `Modeling a low-thrust spiral transfer from GTO to lunar capture in GMAT — the eclipse shadow duty cycle adds 11 days to the burn.`, minutesAgo: 1120, reactions: [{ emoji: '🌌', count: 10 }] },
-        { senderIdx: 4, text: `Anyone tracking tonight's clear-sky Bortle 2 window? Jupiter's Great Red Spot transits right around 10:40 PM local.`, minutesAgo: 1010, reactions: [{ emoji: '🔭', count: 11 }] },
-        { senderIdx: 5, text: `Comparing methalox vs RP-1 regenerative cooling channel designs for small-scale student liquid bipropellant engines.`, minutesAgo: 900, reactions: [{ emoji: '🔥', count: 9 }] },
-        { senderIdx: 0, text: `Methalox coking resistance makes reusable throttle-back testing way cleaner, though cryogenic boil-off complicates pad GSE.`, minutesAgo: 790, reactions: [{ emoji: '📐', count: 8 }] },
-        { senderIdx: 2, text: `Just calibrated our star-tracker centroid algorithm against Hipparcos catalog stars — attitude error is under 18 arcseconds!`, minutesAgo: 650, reactions: [{ emoji: '⭐', count: 11 }] },
-        { senderIdx: 3, text: `Reminder: geomagnetic Kp index just spiked to 6.3 — northern latitude observers should keep an eye out for aurora tonight!`, minutesAgo: 420, reactions: [{ emoji: '🌠', count: 14 }] },
-        { senderIdx: 4, text: `What missions, ground stations, or observing targets is everyone tracking in ${commName} this week?`, minutesAgo: 95, reactions: [{ emoji: '🚀', count: 8 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Drop your deep-sky astrophotography stacks, rocket hot-fire clips, and orbital sims.`, minutesAgo: 1440, reactions: [{ emoji: '🔭', count: 15 }] },
-        { senderIdx: 1, text: `14 hours of SHO narrowband integration on the Veil Nebula with an 80mm APO refractor — delicate oxygen filaments finally popped!`, minutesAgo: 1360, reactions: [{ emoji: '🌌', count: 18 }, { emoji: '✨', count: 12 }] },
-        { senderIdx: 2, text: `Star shapes in the corners are pinpoint @${m1}! What backfocus spacing did you dial in on the field flattener?`, minutesAgo: 1280 },
-        { senderIdx: 1, text: `55.4mm with a 0.4mm brass shim — that tiny shim eliminated the last bit of edge astigmatism.`, minutesAgo: 1190, reactions: [{ emoji: '🎯', count: 9 }] },
-        { senderIdx: 3, text: `Completed a 6-second cold-flow & ignition test on our 3D-printed Inconel swirl injector — rock-steady chamber pressure at 24 bar!`, minutesAgo: 1060, reactions: [{ emoji: '🔥', count: 14 }] },
-        { senderIdx: 4, text: `Showcasing my browser WebGL orbital rendezvous visualizer: lets you experiment with Clohessy-Wiltshire docking burns in real time.`, minutesAgo: 910, reactions: [{ emoji: '🛰️', count: 12 }] },
-        { senderIdx: 5, text: `Captured the ISS solar transit in 1/4000s frames using a Baader solar film filter — silhouette of the solar arrays is razor sharp!`, minutesAgo: 720, reactions: [{ emoji: '☀️', count: 15 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `${commName} ${chTag}: Open-source orbital mechanics solvers, SDR satellite schedules, launch webcasts, and astrophotography workflows.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 12 }] },
-        { senderIdx: 1, text: `Pinned our live TLE pass predictor & SatNOGS ground-station setup guide for receiving NOAA and amateur CubeSat passes.`, minutesAgo: 1340, reactions: [{ emoji: '📡', count: 11 }] },
-        { senderIdx: 2, text: `PixInsight & Siril open-source stacking pipeline checklist: darks, flats, background extraction, and starless stretching.`, minutesAgo: 1190, reactions: [{ emoji: '🌌', count: 10 }] },
-        { senderIdx: 3, text: `NASA GMAT + Python Poliastro mission design notebook templates uploaded to our shared repo!`, minutesAgo: 1020, reactions: [{ emoji: '🛰️', count: 9 }] },
-        { senderIdx: 4, text: `Upcoming orbital launch calendar & webcast telemetry overlays pinned right at the top of ${chTag}.`, minutesAgo: 780, reactions: [{ emoji: '🚀', count: 12 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Organize dark-sky star parties, launch viewings, and aerospace meetups.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 11 }] },
-      { senderIdx: 1, text: `Southern California / Mojave crew: heading out to Joshua Tree dark-sky site for New Moon observing this Saturday night!`, minutesAgo: 1340, reactions: [{ emoji: '🔭', count: 12 }] },
-      { senderIdx: 2, text: `Space Coast / Florida folks: gathering at Playalinda Beach for Thursday's twilight orbital launch window!`, minutesAgo: 1190, reactions: [{ emoji: '🚀', count: 14 }] },
-      { senderIdx: 3, text: `Toulouse & Munich aerospace circle: coffee & CubeSat avionics roundtable this Friday evening.`, minutesAgo: 990, reactions: [{ emoji: '🛰️', count: 9 }] },
-      { senderIdx: 4, text: `Colorado Front Range stargazers: bringing a 12" Dobsonian to Pawnee Grasslands next weekend — 2 carpool seats open.`, minutesAgo: 760, reactions: [{ emoji: '🌌', count: 10 }] },
-    ];
-  }
-
-  // 6. DIGITAL ART, CREATIVE CODING & VISUAL CREATORS
-  if (domain === 'art') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Covering ${primaryTopic}, procedural shaders, 3D craft, visual storytelling, and creative tooling.`, minutesAgo: 1440, reactions: [{ emoji: '🎨', count: 15 }, { emoji: '✨', count: 11 }] },
-        { senderIdx: 1, text: `Experimenting with domain-warped curl noise in GLSL — adding subtle chromatic aberration at high velocity gives a liquid-glass look!`, minutesAgo: 1370, reactions: [{ emoji: '🌀', count: 13 }] },
-        { senderIdx: 2, text: `Love that liquid-glass feel @${m1}! Are you sampling the curl gradient analytically or using finite differences?`, minutesAgo: 1300 },
-        { senderIdx: 1, text: `Analytic simplex derivatives — cuts texture fetches in half and stays locked at 120 FPS on mobile GPUs.`, minutesAgo: 1220, reactions: [{ emoji: '⚡', count: 9 }] },
-        { senderIdx: 3, text: `Quick lighting debate for ${commName}: do you prefer building mood with a single strong key + bounced ambient, or three-point studio rigs?`, minutesAgo: 1130 },
-        { senderIdx: 4, text: `Single motivated window key + warm practical accents almost always feels more cinematic and grounded.`, minutesAgo: 1040, reactions: [{ emoji: '🎬', count: 10 }] },
-        { senderIdx: 5, text: `Just tried pen-plotter hatching algorithms on heavyweight cotton rag paper — seeing generative code physically drawn with fountain ink hits different!`, minutesAgo: 940, reactions: [{ emoji: '🖋️', count: 12 }] },
-        { senderIdx: 0, text: `Anyone migrating interactive WebGL installations over to WebGPU compute shaders this year?`, minutesAgo: 830 },
-        { senderIdx: 2, text: `Moved our 2M-particle fluid simulation to WebGPU storage buffers — frame times dropped from 14ms down to 2.1ms!`, minutesAgo: 720, reactions: [{ emoji: '🔥', count: 11 }] },
-        { senderIdx: 3, text: `What color palette, brush engine, or shader experiment are you obsessing over in ${commName} today?`, minutesAgo: 140, reactions: [{ emoji: '🎨', count: 9 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Share your 3D procedural sculpts, digital illustrations, concept art, and shader experiments.`, minutesAgo: 1440, reactions: [{ emoji: '🎨', count: 15 }, { emoji: '✨', count: 11 }] },
-        { senderIdx: 1, text: `Finished my procedural crystal cavern environment in Blender 4.2 using geometry nodes! 4K render took 18 minutes on an RTX 4090.`, minutesAgo: 1380, reactions: [{ emoji: '💎', count: 14 }, { emoji: '🔥', count: 9 }] },
-        { senderIdx: 2, text: `The subsurface scattering on the quartz facets looks completely photorealistic! Did you use custom microfacet roughness maps?`, minutesAgo: 1310 },
-        { senderIdx: 1, text: `Yes! Multi-layered anisotropic roughness with slight chromatic dispersion in the glass BSDF shader.`, minutesAgo: 1250, reactions: [{ emoji: '💡', count: 8 }] },
-        { senderIdx: 3, text: `Sharing my cyberpunk street market concept piece: painted in Procreate with over 40 distinct neon sign lighting layers.`, minutesAgo: 1180, reactions: [{ emoji: '🌃', count: 12 }, { emoji: '🚀', count: 7 }] },
-        { senderIdx: 4, text: `The atmospheric volumetric rain fog reflections on wet asphalt are jaw-dropping. Beautiful composition!`, minutesAgo: 1100, reactions: [{ emoji: '👏', count: 8 }] },
-        { senderIdx: 5, text: `Testing real-time volumetric raymarching in WebGPU: rendering a morphing 4D quaternion fractal at 60 FPS in browser!`, minutesAgo: 1020, reactions: [{ emoji: '🌀', count: 10 }] },
-        { senderIdx: 0, text: `Runs buttery smooth on Safari M3. The SDF lighting falloff is super clean.`, minutesAgo: 940, reactions: [{ emoji: '⚡', count: 6 }] },
-        { senderIdx: 2, text: `Completed character design sheets for our dark fantasy comic: orthographic views and armor detail closeups.`, minutesAgo: 860, reactions: [{ emoji: '⚔️', count: 9 }] },
-        { senderIdx: 4, text: `Color grading study: 35mm Kodak Portra 400 film grain emulation applied to mirrorless RAW frames.`, minutesAgo: 700, reactions: [{ emoji: '📷', count: 8 }] },
-        { senderIdx: 1, text: `Rigged a wind-driven cloth sim in Houdini for our indie trailer — 120k poly mesh with zero self-intersection.`, minutesAgo: 540, reactions: [{ emoji: '🌪️', count: 7 }] },
-        { senderIdx: 0, text: `Vellum solver in Houdini is magic. Did you cache bgeo sequences directly to NVMe?`, minutesAgo: 460 },
-        { senderIdx: 1, text: `Cached to NVMe with point velocity vectors for native motion blur in Octane!`, minutesAgo: 380, reactions: [{ emoji: '🎬', count: 6 }] },
-        { senderIdx: 2, text: `New animated vector icon pack in Illustrator & Lottie: sub-10KB with silky spring hover states.`, minutesAgo: 260, reactions: [{ emoji: '📐', count: 8 }] },
-        { senderIdx: 4, text: `Sculpted a bioluminescent deep-sea creature in ZBrush: 38M polys with micro-pore alpha brushes.`, minutesAgo: 110, reactions: [{ emoji: '👾', count: 11 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Form squads with game developers, find 3D modelers, UI designers, and shader artists.`, minutesAgo: 1440, reactions: [{ emoji: '🤝', count: 14 }, { emoji: '🎮', count: 9 }] },
-        { senderIdx: 1, text: `Looking for a 2D pixel artist or concept illustrator to collaborate on a sci-fi roguelite built in Bevy Rust!`, minutesAgo: 1370, reactions: [{ emoji: '👾', count: 8 }] },
-        { senderIdx: 2, text: `I specialize in 32x32 sprite sheets, attack animations, and tilesets! Sending my portfolio in DMs.`, minutesAgo: 1290, reactions: [{ emoji: '🎨', count: 9 }] },
-        { senderIdx: 1, text: `Your sprite timing is incredible! Let's sync on the character movement state machine tonight.`, minutesAgo: 1210, reactions: [{ emoji: '🚀', count: 6 }] },
-        { senderIdx: 3, text: `UI/UX designer seeking a Three.js / WebGL engineer to build an interactive 3D exhibition site.`, minutesAgo: 1120, reactions: [{ emoji: '💻', count: 7 }] },
-        { senderIdx: 4, text: `I've built several React-Three-Fiber shader sites — would love to bring your Figma prototypes to life!`, minutesAgo: 1040, reactions: [{ emoji: '✨', count: 8 }] },
-        { senderIdx: 5, text: `Sound designer offering custom procedural foley and UI feedback chimes for any creative build in development.`, minutesAgo: 950, reactions: [{ emoji: '🎧', count: 10 }] },
-        { senderIdx: 0, text: `Pinned our open collaboration template and CC0 HDRI / PBR texture library in the header!`, minutesAgo: 860, reactions: [{ emoji: '📌', count: 6 }] },
-        { senderIdx: 2, text: `Forming a squad for next month's 72-Hour Game Jam — need 1 environment artist and 1 lighting designer.`, minutesAgo: 740, reactions: [{ emoji: '🏆', count: 9 }] },
-        { senderIdx: 1, text: `Our indie demo just got greenlit for Steam Next Fest thanks to the art collab we formed right here!`, minutesAgo: 410, reactions: [{ emoji: '🎉', count: 16 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Connect with local illustrators, 3D artists, and creative coders in your city.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 12 }] },
-      { senderIdx: 1, text: `Tokyo Creative Cohort: sketch walk & digital art meetup through Ueno Park this Saturday at 10 AM!`, minutesAgo: 1370, reactions: [{ emoji: '🗼', count: 12 }, { emoji: '🎨', count: 9 }] },
-      { senderIdx: 2, text: `I'll be there with my iPad Pro! Happy to share my custom charcoal and watercolor brush packs.`, minutesAgo: 1290, reactions: [{ emoji: '☕', count: 8 }] },
-      { senderIdx: 3, text: `London Visual Creators: meeting at the Tate Modern cafe for a gallery stroll and sketching session Sunday.`, minutesAgo: 1200, reactions: [{ emoji: '🇬🇧', count: 9 }] },
-      { senderIdx: 4, text: `San Francisco Design District: co-working sprint at Sightglass Coffee Thursday at 2 PM.`, minutesAgo: 1110, reactions: [{ emoji: '🌉', count: 7 }] },
-      { senderIdx: 5, text: `NYC artists: DUMBO waterfront golden hour photo walk & plein air digital painting Friday evening.`, minutesAgo: 1020, reactions: [{ emoji: '🗽', count: 10 }] },
-      { senderIdx: 0, text: `Paris Visual Arts group: Palais de Tokyo digital media installation meetup next Wednesday night!`, minutesAgo: 900, reactions: [{ emoji: '🇫🇷', count: 8 }] },
-      { senderIdx: 1, text: `Berlin creatives: Blender geometry nodes walkthrough at Betahaus Kreuzberg this Tuesday.`, minutesAgo: 760, reactions: [{ emoji: '🇩🇪', count: 7 }] },
-    ];
-  }
-
-  // 7. THEORETICAL & APPLIED PHYSICS
-  if (domain === 'physics') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Quantum hardware, condensed matter, field theory, optics, and computational physics.`, minutesAgo: 1440, reactions: [{ emoji: '⚛️', count: 15 }, { emoji: '🔬', count: 9 }] },
-        { senderIdx: 1, text: `Anyone following the latest neutral-atom Rydberg tweezer array scaling results? 1,000+ defect-free traps rearranged in under 40ms!`, minutesAgo: 1360, reactions: [{ emoji: '🤯', count: 13 }] },
-        { senderIdx: 2, text: `Coherent shuttling with acousto-optic deflectors gives neutral atoms a huge connectivity edge for qLDPC error-correcting codes.`, minutesAgo: 1280, reactions: [{ emoji: '💡', count: 9 }] },
-        { senderIdx: 3, text: `Switched our cryostat thermometry readout to a low-noise lock-in amplifier — thermal floor noise dropped by a full order of magnitude.`, minutesAgo: 1180, reactions: [{ emoji: '❄️', count: 10 }] },
-        { senderIdx: 4, text: `Fun conceptual check: what's your favorite intuitive analogy for explaining Berry phase to undergrads without losing rigor?`, minutesAgo: 1060 },
-        { senderIdx: 5, text: `Parallel-transporting a vector around a curved triangle on a globe! Everyone grasps holonomy in 30 seconds with an orange and a toothpick.`, minutesAgo: 960, reactions: [{ emoji: '🍊', count: 12 }] },
-        { senderIdx: 0, text: `Testing Floquet engineering in driven optical lattices — synthetic gauge fields let us probe Hofstadter butterfly bands cleanly.`, minutesAgo: 810, reactions: [{ emoji: '✨', count: 8 }] },
-        { senderIdx: 2, text: `What derivations, lab instruments, or simulations is everyone wrestling with in ${commName} this week?`, minutesAgo: 150, reactions: [{ emoji: '⚛️', count: 9 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Weekly preprint reviews, mathematical derivations, and quantum hardware benchmarks.`, minutesAgo: 1440, reactions: [{ emoji: '⚛️', count: 16 }, { emoji: '📄', count: 10 }] },
-        { senderIdx: 1, text: `Reviewing arXiv:2410.18921 on topological Majorana bound states in planar Josephson junctions: 4x coherence protection observed!`, minutesAgo: 1380, reactions: [{ emoji: '🔬', count: 12 }, { emoji: '💡', count: 8 }] },
-        { senderIdx: 2, text: `The magnetic field alignment in their epitaxial Al-InAs heterostructures suppressed quasiparticle poisoning dramatically.`, minutesAgo: 1310 },
-        { senderIdx: 3, text: `Did they measure fractional Josephson effect with 4π-periodic current-phase relations under microwave irradiation?`, minutesAgo: 1240 },
-        { senderIdx: 1, text: `Yes, missing Shapiro steps at odd integers confirmed topological 4π periodicity at 15 millikelvin!`, minutesAgo: 1170, reactions: [{ emoji: '📈', count: 9 }] },
-        { senderIdx: 4, text: `Paper alert: Non-equilibrium thermodynamics of active matter under chiral boundary conditions just dropped in PRL.`, minutesAgo: 1090, reactions: [{ emoji: '📚', count: 7 }] },
-        { senderIdx: 0, text: `Anyone analyzing transmon two-qubit pulse calibration benchmarks on Heron-class processors?`, minutesAgo: 930 },
-        { senderIdx: 2, text: `Two-qubit gate errors dipped below 0.18% with dynamic DRAG pulse shaping suppressing leakage into |2⟩.`, minutesAgo: 840, reactions: [{ emoji: '🎯', count: 8 }] },
-        { senderIdx: 4, text: `In AdS/CFT holographic entanglement entropy, how do you regularize extremal Ryu-Takayanagi surface divergences?`, minutesAgo: 690 },
-        { senderIdx: 5, text: `Introduce a Fefferman-Graham coordinate UV cutoff at the conformal boundary; the leading pole matches the CFT area law.`, minutesAgo: 600, reactions: [{ emoji: '🧠', count: 10 }] },
-        { senderIdx: 3, text: `Tested Zero-Noise Extrapolation (ZNE) with Richardson polynomials on our 20-qubit circuit: fidelity climbed from 68% back to 91.2%!`, minutesAgo: 210, reactions: [{ emoji: '⚡', count: 8 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Showcase numerical Hamiltonian solvers, DMRG tensor networks, and physics sims.`, minutesAgo: 1440, reactions: [{ emoji: '💻', count: 14 }, { emoji: '⚛️', count: 10 }] },
-        { senderIdx: 1, text: `Simulated a 100-site 1D Heisenberg spin chain using Matrix Product States in Julia — ground state converged to 10^-12 precision!`, minutesAgo: 1370, reactions: [{ emoji: '🏆', count: 12 }, { emoji: '🔥', count: 8 }] },
-        { senderIdx: 2, text: `What max bond dimension χ did you need near critical coupling to avoid entanglement truncation error?`, minutesAgo: 1300 },
-        { senderIdx: 1, text: `Bond dimension χ = 512 with SVD truncation keeping discarded weight under 10^-14.`, minutesAgo: 1220, reactions: [{ emoji: '📐', count: 7 }] },
-        { senderIdx: 3, text: `Showcasing our Variational Quantum Eigensolver for H2O ground-state energy on Qiskit Aer within chemical accuracy (1.6 mHa)!`, minutesAgo: 1130, reactions: [{ emoji: '💧', count: 9 }] },
-        { senderIdx: 5, text: `Benchmarking GPU statevector simulation: cuQuantum ran 32-qubit evolution in 420ms with FP16 tensor cores.`, minutesAgo: 950, reactions: [{ emoji: '⚡', count: 10 }] },
-        { senderIdx: 2, text: `Built an interactive WebGL Bloch Sphere trajectory visualizer illustrating Rabi oscillations & Ramsey T2* dephasing.`, minutesAgo: 770, reactions: [{ emoji: '🌐', count: 8 }] },
-        { senderIdx: 4, text: `Open-sourced our Julia split-step Fourier solver for optical solitons in nonlinear Kerr media!`, minutesAgo: 560, reactions: [{ emoji: '📦', count: 6 }] },
-        { senderIdx: 3, text: `Next week: benchmarking QAOA depth-4 circuits on weighted Max-Cut graphs!`, minutesAgo: 80, reactions: [{ emoji: '🚀', count: 7 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Connect with physicists, cryo-lab researchers, and quantum engineers locally.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 12 }] },
-      { senderIdx: 1, text: `Zurich / ETH Physics Chapter: cryogenic lab tour & dinner at Zurich West this Thursday at 6:30 PM!`, minutesAgo: 1370, reactions: [{ emoji: '🇨🇭', count: 11 }] },
-      { senderIdx: 2, text: `I'll be there! Happy to walk folks through our dilution fridge microwave shielding setup.`, minutesAgo: 1290, reactions: [{ emoji: '☕', count: 7 }] },
-      { senderIdx: 3, text: `Tokyo & RIKEN researchers: quantum optics journal club at Wako campus Friday afternoon.`, minutesAgo: 1200, reactions: [{ emoji: '🗼', count: 9 }] },
-      { senderIdx: 4, text: `Geneva / CERN cohort: informal dinner near Meyrin Saturday night for collider & detector chats.`, minutesAgo: 1110, reactions: [{ emoji: '⚛️', count: 10 }] },
-      { senderIdx: 5, text: `Boston / Cambridge group: MIT CTP colloquium hangout Friday at 4 PM in Building 6C.`, minutesAgo: 980, reactions: [{ emoji: '🏛️', count: 8 }] },
-      { senderIdx: 1, text: `Berkeley & SF: quantum hardware coffee at LBNL cafe next Wednesday at 3 PM.`, minutesAgo: 780, reactions: [{ emoji: '🌉', count: 9 }] },
-    ];
-  }
-
-  // 8. MUSIC PRODUCTION & SOUND DESIGN
-  if (domain === 'music') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Synthesis, mixing, acoustics, sound design, and live hardware rigs.`, minutesAgo: 1440, reactions: [{ emoji: '🎧', count: 14 }, { emoji: '🎹', count: 10 }] },
-        { senderIdx: 1, text: `Recorded rain hitting a corrugated tin awning with a stereo contact mic and pitched it down two octaves — instant sci-fi drone bed!`, minutesAgo: 1360, reactions: [{ emoji: '🌧️', count: 13 }] },
-        { senderIdx: 2, text: `Foley resynthesis beats presets every time @${m1}! Did you feed it into a granular sampler or convolution reverb?`, minutesAgo: 1280 },
-        { senderIdx: 1, text: `Both — sliced 80ms grains in Granulator III, then convolved a snare hit through the rain tail for textured percussion.`, minutesAgo: 1200, reactions: [{ emoji: '✨', count: 9 }] },
-        { senderIdx: 3, text: `Room acoustics win: hanging four 4-inch rockwool bass traps in my corners flattened a +9 dB 112 Hz resonance overnight!`, minutesAgo: 1090, reactions: [{ emoji: '🔊', count: 11 }] },
-        { senderIdx: 4, text: `What's your go-to trick for making programmed hi-hats feel like a real human drummer instead of a rigid 16th-note grid?`, minutesAgo: 960 },
-        { senderIdx: 5, text: `Micro-nudging off-beats 7ms late + subtle random LFO on decay time and band-pass resonance gives instant pocket.`, minutesAgo: 850, reactions: [{ emoji: '🥁', count: 10 }] },
-        { senderIdx: 0, text: `What tempo, patch, or mix problem is everyone dialing in inside ${commName} tonight?`, minutesAgo: 160, reactions: [{ emoji: '🎵', count: 8 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Upload WIP clips, mix stems, and master bounces for technical critique.`, minutesAgo: 1440, reactions: [{ emoji: '🎧', count: 14 }, { emoji: '🎵', count: 10 }] },
-        { senderIdx: 1, text: `Uploading a preview of my melodic techno track: focusing on sub-bass separation under a rolling 126 BPM kick.`, minutesAgo: 1370, reactions: [{ emoji: '🔊', count: 11 }] },
-        { senderIdx: 2, text: `Low-end transient punch is crisp! What sidechain curve did you set on the 808 sub?`, minutesAgo: 1300 },
-        { senderIdx: 1, text: `Fast 4ms lookahead with Trackspacer carving only the 45–80 Hz pocket when the kick fires!`, minutesAgo: 1220, reactions: [{ emoji: '💡', count: 8 }] },
-        { senderIdx: 3, text: `One-take ambient modular piece: Moog Mother-32 patched through Chase Bliss stereo reverb.`, minutesAgo: 1130, reactions: [{ emoji: '✨', count: 12 }, { emoji: '🎹', count: 9 }] },
-        { senderIdx: 5, text: `Mastering check: sitting at -8.5 LUFS with 0.8 dB true-peak headroom. Is the 12kHz air shelf too bright?`, minutesAgo: 950 },
-        { senderIdx: 0, text: `Highs sparkle cleanly with zero harsh sibilance — that dynamic EQ dip at 4.5kHz kept it silky!`, minutesAgo: 850, reactions: [{ emoji: '🎯', count: 8 }] },
-        { senderIdx: 2, text: `Experimental 174 BPM breakbeat chop processed through tape flutter and granular pitch delay.`, minutesAgo: 740, reactions: [{ emoji: '🔥', count: 10 }] },
-        { senderIdx: 4, text: `Vocal chain test: SM7B into 1073 preamp emulation + optical 2A leveling and gentle tape saturation.`, minutesAgo: 560, reactions: [{ emoji: '🎙️', count: 8 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Synth patch architecture, DAW workflows, free VST gems, and analog routing.`, minutesAgo: 1440, reactions: [{ emoji: '🎹', count: 12 }, { emoji: '🎛️', count: 9 }] },
-        { senderIdx: 1, text: `Ableton Live 12 tip: map the continuous envelope follower straight to wavetable morph for breathing drum-driven pads!`, minutesAgo: 1370, reactions: [{ emoji: '💡', count: 8 }] },
-        { senderIdx: 3, text: `Built a Euclidean polyrhythm sequencer in Bitwig's Grid that outputs MIDI clock and CV gates simultaneously.`, minutesAgo: 1210, reactions: [{ emoji: '⚡', count: 9 }] },
-        { senderIdx: 4, text: `Moog Grandmother ladder filter vs Prophet-6 discrete Curtis filters on mono basslines — posted raw A/B WAVs above.`, minutesAgo: 1090, reactions: [{ emoji: '🎚️', count: 7 }] },
-        { senderIdx: 0, text: `Pinned our list of zero-cost studio-grade VSTs: Vital synth, Surge XT, Tokyo Dawn Nova EQ, and ChowDSP Tape!`, minutesAgo: 910, reactions: [{ emoji: '🎁', count: 15 }] },
-        { senderIdx: 4, text: `Mid/side rule of thumb: keep everything under 120 Hz mono so club subwoofers never cancel out your low end.`, minutesAgo: 480, reactions: [{ emoji: '📐', count: 8 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Connect with producers, sound designers, and synth nerds in your city.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-      { senderIdx: 1, text: `Berlin Audio Circle: live modular synth jam at Kreuzberg cafe this Saturday at 5 PM!`, minutesAgo: 1370, reactions: [{ emoji: '🇩🇪', count: 11 }] },
-      { senderIdx: 2, text: `London Sound Designers: casual Shoreditch studio hang this Friday evening.`, minutesAgo: 1260, reactions: [{ emoji: '🇬🇧', count: 9 }] },
-      { senderIdx: 3, text: `LA Beatmakers: SP-404 listening cipher in Silver Lake next Tuesday at 7 PM!`, minutesAgo: 1140, reactions: [{ emoji: '🌴', count: 10 }] },
-      { senderIdx: 4, text: `Tokyo Modular group: Akihabara Eurorack DIY faceplate & cable hunt Sunday afternoon.`, minutesAgo: 960, reactions: [{ emoji: '🗼', count: 8 }] },
-      { senderIdx: 5, text: `NYC Bushwick listening room session this Sunday — bring 24-bit mixes to test on midfield monitors!`, minutesAgo: 780, reactions: [{ emoji: '🗽', count: 9 }] },
-    ];
-  }
-
-  // 9. TRAVEL, HIKING & OUTDOOR EXPEDITIONS
-  if (domain === 'travel') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Alpine traverses, ultralight kits, remote trail conditions, and backcountry planning.`, minutesAgo: 1440, reactions: [{ emoji: '🏔️', count: 15 }, { emoji: '🥾', count: 10 }] },
-        { senderIdx: 1, text: `Just got back from a 4-day high-route loop in the Wind River Range — snow bridges above 3,400m are finally solid enough for morning crossings.`, minutesAgo: 1360, reactions: [{ emoji: '❄️', count: 12 }] },
-        { senderIdx: 2, text: `Did you bring microspikes or full crampons for the cols @${m1}? Heading there next Thursday!`, minutesAgo: 1280 },
-        { senderIdx: 1, text: `Aluminum strap-on crampons + an ultralight whippet axe were worth every gram on the shaded north couloir.`, minutesAgo: 1200, reactions: [{ emoji: '⛏️', count: 9 }] },
-        { senderIdx: 3, text: `Trail food upgrade of the year: cold-soaked sesame peanut noodles with dehydrated edamame — 650 kcal and zero stove fuel!`, minutesAgo: 1060, reactions: [{ emoji: '🍜', count: 11 }] },
-        { senderIdx: 4, text: `Anyone testing merino-nylon blend sun hoodies on exposed granite ridges? My old synthetic one started smelling on day two.`, minutesAgo: 880 },
-        { senderIdx: 5, text: `150gsm merino-nylon holds up way better under pack straps and stays fresh across 5-day traverses.`, minutesAgo: 740, reactions: [{ emoji: '🎒', count: 8 }] },
-        { senderIdx: 0, text: `Which ridge, canyon, or coastal trail is at the top of your ${commName} bucket list this season?`, minutesAgo: 160, reactions: [{ emoji: '🗺️', count: 10 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Share alpine summits, wilderness sunrises, and backcountry ridge captures.`, minutesAgo: 1440, reactions: [{ emoji: '🏔️', count: 16 }, { emoji: '📸', count: 12 }] },
-        { senderIdx: 1, text: `Sunrise alpenglow over the Matterhorn at 3,800m! -6°C at dawn, but the crimson light on the north face made it unforgettable.`, minutesAgo: 1370, reactions: [{ emoji: '🌄', count: 18 }] },
-        { senderIdx: 2, text: `Razor-sharp crevasse detail! What lens and aperture did you shoot that with?`, minutesAgo: 1300 },
-        { senderIdx: 1, text: `Sony A7CR + 24-70mm f/2.8 at f/8, 1/250s, ISO 100 with a circular polarizer to cut glacial glare.`, minutesAgo: 1220, reactions: [{ emoji: '📷', count: 9 }] },
-        { senderIdx: 3, text: `Camped beside an emerald glacial tarn in the North Cascades with the Milky Way arching straight over Eldorado Peak.`, minutesAgo: 1130, reactions: [{ emoji: '🌌', count: 15 }] },
-        { senderIdx: 5, text: `Autumn ridge walk on Seceda in the Dolomites: limestone spires piercing a sea of valley clouds right before first lift!`, minutesAgo: 920, reactions: [{ emoji: '☁️', count: 10 }] },
-        { senderIdx: 4, text: `Golden hour illuminating Patagonia's Torres del Paine in 70 km/h gusts — braced my tripod with two rocks in a stuff sack!`, minutesAgo: 520, reactions: [{ emoji: '💨', count: 9 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Verified GPX tracks, permit calendars, water reports, and base-weight spreadsheets.`, minutesAgo: 1440, reactions: [{ emoji: '🗺️', count: 14 }, { emoji: '🎒', count: 10 }] },
-        { senderIdx: 1, text: `Tour du Mont Blanc breakdown: 170 km, 10,000m elevation gain, rifugio booking windows, and counter-clockwise resupply stops.`, minutesAgo: 1370, reactions: [{ emoji: '🏔️', count: 12 }] },
-        { senderIdx: 3, text: `Sub-4.2kg Sierra Nevada 5-day gear list: Dyneema tarp + 900-fill quilt saves 1.5kg over traditional double-wall tents.`, minutesAgo: 1110, reactions: [{ emoji: '⚖️', count: 9 }] },
-        { senderIdx: 5, text: `Safety reminder: squeeze water filters crack invisibly if frozen overnight — always sleep with your filter inside your quilt!`, minutesAgo: 840, reactions: [{ emoji: '🛡️', count: 14 }] },
-        { senderIdx: 3, text: `Offline nav checklist: cache CalTopo 1:24k USGS topos and verify Garmin inReach SOS check-in contacts before leaving trailhead.`, minutesAgo: 570, reactions: [{ emoji: '🛰️', count: 8 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Find local hiking partners, dawn carpools, and regional trail scouts.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 12 }] },
-      { senderIdx: 1, text: `Seattle / PNW hikers: Mount Rainier Skyline Trail day loop this Saturday — Paradise lot at 6:30 AM!`, minutesAgo: 1370, reactions: [{ emoji: '🌲', count: 11 }] },
-      { senderIdx: 3, text: `Boulder / Front Range: Green Mountain sunrise scramble Thursday at 6 AM sharp.`, minutesAgo: 1200, reactions: [{ emoji: '🌄', count: 9 }] },
-      { senderIdx: 4, text: `Munich & Bavarian Alps: Zugspitze via Reintal planning coffee in Garmisch Friday evening.`, minutesAgo: 1040, reactions: [{ emoji: '🇩🇪', count: 8 }] },
-      { senderIdx: 5, text: `Bay Area crew: Marin Headlands 14 km coastal ridge loop Sunday morning + tacos in Sausalito.`, minutesAgo: 860, reactions: [{ emoji: '🌉', count: 10 }] },
-    ];
-  }
-
-  // 10. GREENTECH, CLIMATE & CLEAN ENERGY
-  if (domain === 'greentech') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Microgrids, battery chemistry, solar telemetry, heat pumps, and measurable climate engineering.`, minutesAgo: 1440, reactions: [{ emoji: '🌱', count: 14 }, { emoji: '⚡', count: 10 }] },
-        { senderIdx: 1, text: `Our campus LFP battery microgrid rode through a 3-hour utility feeder outage yesterday with a 9ms seamless islanding transfer!`, minutesAgo: 1360, reactions: [{ emoji: '🔋', count: 13 }, { emoji: '🔥', count: 8 }] },
-        { senderIdx: 2, text: `9ms seamless islanding is slick @${m1}! Are you running virtual synchronous machine (VSM) droop curves on the grid-forming inverters?`, minutesAgo: 1280 },
-        { senderIdx: 1, text: `Yes — VSM synthetic inertia kept frequency within 59.92–60.06 Hz even when two rooftop HVAC chillers kicked on.`, minutesAgo: 1190, reactions: [{ emoji: '💡', count: 9 }] },
-        { senderIdx: 3, text: `Has anyone measured real winter COP numbers on cold-climate air-to-water heat pumps below -12°C?`, minutesAgo: 1060 },
-        { senderIdx: 4, text: `Monitored our retrofitted R290 propane unit all January: held COP 2.45 at -14°C and cut annual heating emissions by 68%!`, minutesAgo: 940, reactions: [{ emoji: '❄️', count: 11 }] },
-        { senderIdx: 5, text: `Excited to see sodium-ion stationary storage cells crossing 4,000 cycles — huge win for sub-zero rural microgrids where LFP struggles.`, minutesAgo: 790, reactions: [{ emoji: '🌍', count: 10 }] },
-        { senderIdx: 0, text: `What clean-energy deployments or sustainability projects are folks pushing forward in ${commName} this month?`, minutesAgo: 140, reactions: [{ emoji: '☀️', count: 9 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Share your solar dashboards, battery builds, climate datasets, and field installs.`, minutesAgo: 1440, reactions: [{ emoji: '☀️', count: 13 }] },
-        { senderIdx: 1, text: `Showcasing our balcony bifacial solar + Home Assistant load-shifter: automatically triggers EV trickle charging only on surplus watts!`, minutesAgo: 1340, reactions: [{ emoji: '⚡', count: 14 }] },
-        { senderIdx: 2, text: `Published our open satellite-imagery model that maps urban heat-island canopy gaps at 10m resolution across 12 cities.`, minutesAgo: 1160, reactions: [{ emoji: '🌳', count: 12 }] },
-        { senderIdx: 3, text: `Completed a 60-day pilot of smart thermal-mass pre-cooling in 8 apartment buildings — shaved 27% off peak evening grid draw!`, minutesAgo: 940, reactions: [{ emoji: '📉', count: 11 }] },
-        { senderIdx: 4, text: `Built a $45 ESP32 indoor CO2 + PM2.5 + VOC air-quality monitor with e-ink display and solar trickle panel.`, minutesAgo: 680, reactions: [{ emoji: '🛠️', count: 10 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `${commName} ${chTag}: Open energy-grid APIs, lifecycle carbon calculators, inverter Modbus docs, and climate grant trackers.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 12 }] },
-        { senderIdx: 1, text: `Pinned our Python notebook pulling real-time marginal grid carbon intensity (gCO2/kWh) to schedule batch compute jobs cleanly.`, minutesAgo: 1310, reactions: [{ emoji: '🌍', count: 11 }] },
-        { senderIdx: 2, text: `Reference sheet: comparing LFP, NMC, and Sodium-Ion cycle life, thermal runaway thresholds, and $/kWh pack trajectories.`, minutesAgo: 1110, reactions: [{ emoji: '🔋', count: 10 }] },
-        { senderIdx: 3, text: `Open-source SunSpec Modbus register map for pulling sub-second telemetry from residential and commercial inverters.`, minutesAgo: 860, reactions: [{ emoji: '⚙️', count: 8 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Meet climate engineers, urban planners, and clean-energy builders near you.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-      { senderIdx: 1, text: `Oakland / Bay Area Climate Tech: tour of our community microgrid battery shed this Saturday at 11 AM!`, minutesAgo: 1310, reactions: [{ emoji: '🌉', count: 11 }] },
-      { senderIdx: 2, text: `Amsterdam & Rotterdam clean-energy crew: canal-side coffee & heat-pump retrofit swap Thursday evening.`, minutesAgo: 1120, reactions: [{ emoji: '🇳🇱', count: 9 }] },
-      { senderIdx: 3, text: `Boston Greentown Labs neighbors: informal Friday demo beers & climate hardware roundtable.`, minutesAgo: 880, reactions: [{ emoji: '🏛️', count: 8 }] },
-    ];
-  }
-
-  // 11. GAMING & ESPORTS
-  if (domain === 'gaming') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Patch breakdowns, competitive squads, game-engine tech, and late-night co-op runs.`, minutesAgo: 1440, reactions: [{ emoji: '🎮', count: 15 }, { emoji: '🔥', count: 9 }] },
-        { senderIdx: 1, text: `Anyone test the new patch's tick-rate netcode update yet? Peekers' advantage around tight corners finally feels fair!`, minutesAgo: 1360, reactions: [{ emoji: '⚡', count: 12 }] },
-        { senderIdx: 2, text: `Frame-time pacing is way smoother too — 1% lows jumped from 142 FPS to 198 FPS after turning off hardware-accelerated overlays.`, minutesAgo: 1270, reactions: [{ emoji: '🖥️', count: 9 }] },
-        { senderIdx: 3, text: `Hot take for ${commName}: compact 12-hour handcrafted indie campaigns beat bloated 90-hour open worlds every single time.`, minutesAgo: 1140, reactions: [{ emoji: '💯', count: 16 }] },
-        { senderIdx: 4, text: `Zero argument there! Tight level design + zero filler fetch quests is why we keep replaying classics.`, minutesAgo: 1030, reactions: [{ emoji: '🕹️', count: 11 }] },
-        { senderIdx: 5, text: `Building a custom Hall-effect rapid-trigger keypad on weekends — actuation set to 0.2mm makes counter-strafing instantaneous.`, minutesAgo: 870, reactions: [{ emoji: '⌨️', count: 10 }] },
-        { senderIdx: 0, text: `Who's queuing for ranked or co-op boss runs tonight in ${commName}? Drop your roles and region!`, minutesAgo: 180, reactions: [{ emoji: '🏆', count: 12 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Drop clutch replay clips, speedrun PBs, custom mods, and desk rigs.`, minutesAgo: 1440, reactions: [{ emoji: '🏆', count: 14 }] },
-        { senderIdx: 1, text: `Just clipped a 1v4 overtime clutch with 0.4 seconds left on the defuse clock — hands were shaking!`, minutesAgo: 1340, reactions: [{ emoji: '🔥', count: 16 }] },
-        { senderIdx: 2, text: `New Any% speedrun PB: shaved 11.4 seconds off by nailing the pixel-perfect ledge skip in Chapter 3!`, minutesAgo: 1170, reactions: [{ emoji: '⏱️', count: 13 }] },
-        { senderIdx: 3, text: `Finished my custom Godot 4 roguelite boss fight prototype — 60 FPS bullet-hell patterns with reactive synth audio!`, minutesAgo: 940, reactions: [{ emoji: '👾', count: 12 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `${commName} ${chTag}: LFG squad finder, mouse-DPI/eDPI converters, latency tweaks, and tournament brackets.`, minutesAgo: 1440, reactions: [{ emoji: '🎮', count: 12 }] },
-        { senderIdx: 1, text: `LFG: Need 1 support & 1 flex player (NA-West / 9 PM PT) for tonight's weekend tournament bracket — chill comms only!`, minutesAgo: 1320, reactions: [{ emoji: '🤝', count: 9 }] },
-        { senderIdx: 2, text: `Pinned our PC frame-pacing optimization guide: Reflex + VRR cap math (refresh rate minus 3 FPS) for lowest input lag.`, minutesAgo: 1120, reactions: [{ emoji: '⚡', count: 11 }] },
-        { senderIdx: 3, text: `Updated this month's community scrim schedule and VOD review sign-up sheet in the channel pins.`, minutesAgo: 820, reactions: [{ emoji: '🗓️', count: 8 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Organize local LAN nights, arcade hangouts, and esports watch parties.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-      { senderIdx: 1, text: `Seattle & Bellevue gamers: weekend fighting-game & Smash local meetup this Saturday at 4 PM!`, minutesAgo: 1300, reactions: [{ emoji: '🕹️', count: 11 }] },
-      { senderIdx: 2, text: `Seoul & Tokyo night owls: Finals watch party + PC bang squad queue next Sunday night!`, minutesAgo: 1090, reactions: [{ emoji: '🏆', count: 12 }] },
-    ];
-  }
-
-  // 12. CHESS & STRATEGY
-  if (domain === 'chess') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Opening prep, endgame technique, annotated post-mortems, and classical calculation.`, minutesAgo: 1440, reactions: [{ emoji: '♟️', count: 14 }, { emoji: '👑', count: 9 }] },
-        { senderIdx: 1, text: `Finally crossed 2050 rapid after committing to 15 minutes of pure rook-endgame drills every morning instead of bullet spam!`, minutesAgo: 1360, reactions: [{ emoji: '🏆', count: 15 }] },
-        { senderIdx: 2, text: `Congrats @${m1}! Lucena & Philidor positions alone probably saved you 80 rating points in time scrambles.`, minutesAgo: 1270, reactions: [{ emoji: '💡', count: 9 }] },
-        { senderIdx: 3, text: `Anyone else loving the Rossolimo (1.e4 c5 2.Nf3 Nc6 3.Bb5) to sidestep 25 moves of razor-sharp Open Sicilian theory?`, minutesAgo: 1120, reactions: [{ emoji: '🧠', count: 11 }] },
-        { senderIdx: 4, text: `Rossolimo gives such clean positional squeezes — even if Black avoids doubled c-pawns, your piece harmony is effortless.`, minutesAgo: 980, reactions: [{ emoji: '♟️', count: 8 }] },
-        { senderIdx: 5, text: `Daily puzzle check: found a quiet king walk (Kf2-e3-d4) that zugzwangs Black's knight on move 41 — pure endgame art!`, minutesAgo: 740, reactions: [{ emoji: '✨', count: 10 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Share your cleanest miniatures, exchange sacrifices, and OTB tournament games.`, minutesAgo: 1440, reactions: [{ emoji: '👑', count: 12 }] },
-        { senderIdx: 1, text: `Played a thematic Rxc3 exchange sacrifice on move 17 in my Sunday classical league — opponent's light squares collapsed in 9 moves!`, minutesAgo: 1320, reactions: [{ emoji: '🔥', count: 14 }] },
-        { senderIdx: 2, text: `Zero-blunder 94.6% accuracy win in a 52-move Caro-Kann endgame — annotated PGN pinned above for critique!`, minutesAgo: 1110, reactions: [{ emoji: '📈', count: 11 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `${commName} ${chTag}: Annotated PGN studies, endgame manuals, Spaced-Repetition repertoire decks, and tournament pairings.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 11 }] },
-        { senderIdx: 1, text: `Pinned my curated 40-position practical rook endgame Lichess study — every pattern comes up constantly in real games.`, minutesAgo: 1290, reactions: [{ emoji: '♟️', count: 12 }] },
-        { senderIdx: 2, text: `Book rec: 'Silman's Complete Endgame Course' + 'Dvoretsky's Endgame Manual' once you pass 1900 OTB.`, minutesAgo: 1040, reactions: [{ emoji: '📖', count: 9 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Find over-the-board chess clubs, park blitz tables, and weekend Swiss tournaments.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-      { senderIdx: 1, text: `NYC Washington Square & Bryant Park blitz meetup this Saturday at 1 PM — bringing 3 vinyl tournament boards + DGT clocks!`, minutesAgo: 1320, reactions: [{ emoji: '🗽', count: 12 }] },
-      { senderIdx: 2, text: `London Chess & Espresso: casual 10+5 rapid games in Soho every Wednesday evening.`, minutesAgo: 1110, reactions: [{ emoji: '🇬🇧', count: 9 }] },
-    ];
-  }
-
-  // 13. CULINARY & FERMENTATION
-  if (domain === 'culinary') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Sourdough hydration, lacto-fermentation, knife work, spice blending, and food science.`, minutesAgo: 1440, reactions: [{ emoji: '🍳', count: 14 }, { emoji: '🍞', count: 10 }] },
-        { senderIdx: 1, text: `Dropped my sourdough bulk fermentation temp by 2°C and extended cold retard to 18 hours — blistered crust + open honeycomb crumb!`, minutesAgo: 1350, reactions: [{ emoji: '🔥', count: 13 }] },
-        { senderIdx: 2, text: `That cold retard flavor depth is unbeatable @${m1}! What percentage whole-grain rye or spelt did you blend in?`, minutesAgo: 1260 },
-        { senderIdx: 1, text: `15% freshly milled red fife + 5% dark rye with 78% hydration — nutty aroma fills the entire apartment.`, minutesAgo: 1170, reactions: [{ emoji: '🌾', count: 10 }] },
-        { senderIdx: 3, text: `Just jarred a 3% brine lacto-fermented peach & habanero hot sauce — bubbling steadily on day 4!`, minutesAgo: 1010, reactions: [{ emoji: '🌶️', count: 11 }] },
-        { senderIdx: 4, text: `PSA for cast-iron fans: ultra-thin grapeseed oil layers polymerized at 240°C give a glass-smooth slidey-egg surface in two cycles.`, minutesAgo: 840, reactions: [{ emoji: '🍳', count: 9 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Drop crumb shots, plated experiments, ramen bowls, and fermentation jars.`, minutesAgo: 1440, reactions: [{ emoji: '🍜', count: 14 }] },
-        { senderIdx: 1, text: `18-hour tonkotsu-style roasted mushroom & kombu tare ramen with hand-cut alkaline noodles — emulsified like velvet!`, minutesAgo: 1320, reactions: [{ emoji: '🔥', count: 15 }] },
-        { senderIdx: 2, text: `First batch of homemade black garlic finished 21 days in my insulated rice-cooker setup — tastes like sweet balsamic fudge!`, minutesAgo: 1100, reactions: [{ emoji: '🧄', count: 12 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `${commName} ${chTag}: Baker's percentage spreadsheets, fermentation salinity charts, whetstone sharpening guides, and spice sources.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 11 }] },
-        { senderIdx: 1, text: `Pinned our exact baker's percentage & dough-temp calculator (factors in flour temp, room temp, and friction factor).`, minutesAgo: 1280, reactions: [{ emoji: '⚖️', count: 10 }] },
-        { senderIdx: 2, text: `1000/6000 whetstone bevel angle guide + leather strop tips for keeping Japanese carbon-steel gyutos razor sharp.`, minutesAgo: 1040, reactions: [{ emoji: '🔪', count: 9 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Coordinate starter swaps, spice market walks, and weekend tasting potlucks.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-      { senderIdx: 1, text: `SF Ferry Building farmers market walk + sourdough starter culture swap this Saturday at 9:30 AM!`, minutesAgo: 1310, reactions: [{ emoji: '🍞', count: 11 }] },
-      { senderIdx: 2, text: `London Borough Market spice hunt & tasting lunch next Sunday — bring jars to split bulk Sichuan peppercorns!`, minutesAgo: 1080, reactions: [{ emoji: '🌶️', count: 9 }] },
-    ];
-  }
-
-  // 14. BIOTECH & COMPUTATIONAL BIOLOGY
-  if (domain === 'biotech') {
-    if (section === 'general') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Protein design, wet-lab automation, genomics pipelines, and open computational biology.`, minutesAgo: 1440, reactions: [{ emoji: '🧬', count: 14 }, { emoji: '🔬', count: 9 }] },
-        { senderIdx: 1, text: `Just filtered 4,000 de-novo miniprotein binder candidates with RFdiffusion + ProteinMPNN — top 48 cleared 0.90 pLDDT and sub-1Å RMSD!`, minutesAgo: 1360, reactions: [{ emoji: '🔥', count: 13 }] },
-        { senderIdx: 2, text: `Super crisp hit rate @${m1}! Are you expressing those 48 in yeast display first or straight to E. coli cell-free lysates?`, minutesAgo: 1270 },
-        { senderIdx: 1, text: `Cell-free expression in 384-well plates so we can run binding kinetics assays inside 48 hours!`, minutesAgo: 1180, reactions: [{ emoji: '🧪', count: 10 }] },
-        { senderIdx: 3, text: `Switched our single-cell RNA-seq preprocessing pipeline to Polars + AnnData backed mode — memory footprint dropped by 65%.`, minutesAgo: 1020, reactions: [{ emoji: '⚡', count: 9 }] },
-        { senderIdx: 4, text: `Anyone writing custom Python protocols for Opentrons Flex robots to minimize viscous glycerol pipetting errors?`, minutesAgo: 840 },
-        { senderIdx: 5, text: `Aspirating at 20 µL/s with a 2-second post-aspirate pause + reverse pipetting brought CV under 1.8%!`, minutesAgo: 710, reactions: [{ emoji: '🎯', count: 8 }] },
-      ];
-    }
-    if (section === 'showcase') {
-      return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Showcase molecular viewers, assay pipelines, open labware, and folding benchmarks.`, minutesAgo: 1440, reactions: [{ emoji: '🧬', count: 13 }] },
-        { senderIdx: 1, text: `Built a browser-native Mol* trajectory inspector that overlays per-residue hydrogen-bond occupancy directly onto predicted folds!`, minutesAgo: 1330, reactions: [{ emoji: '✨', count: 12 }] },
-        { senderIdx: 2, text: `Open-sourced our 3D-printable magnetic bead rack for 96-well DNA extraction — $14 BOM vs $450 commercial racks!`, minutesAgo: 1110, reactions: [{ emoji: '🛠️', count: 14 }] },
-      ];
-    }
-    if (section === 'resources') {
-      return [
-        { senderIdx: 0, text: `${commName} ${chTag}: Nextflow bioinformatics templates, protein-design notebooks, PDB datasets, and wet-lab SOPs.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 11 }] },
-        { senderIdx: 1, text: `Pinned our zero-config ColabFold + ESM-3 batch screening template with automated PAE interface scoring.`, minutesAgo: 1290, reactions: [{ emoji: '🧬', count: 11 }] },
-        { senderIdx: 2, text: `Clean Snakemake / Nextflow checklist for deterministic alignment & variant calling across cloud spot nodes.`, minutesAgo: 1040, reactions: [{ emoji: '💻', count: 9 }] },
-      ];
-    }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Meet computational biologists, lab engineers, and bio-founders locally.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-      { senderIdx: 1, text: `Boston / Kendall Square Bio-Builders: coffee & protein-design paper club Thursday at 5:30 PM!`, minutesAgo: 1320, reactions: [{ emoji: '🏛️', count: 11 }] },
-      { senderIdx: 2, text: `South San Francisco Biotech crew: informal Friday lab-automation demo & lunch near Oyster Point.`, minutesAgo: 1090, reactions: [{ emoji: '🌉', count: 9 }] },
-    ];
-  }
-
-  // 15. SECURITY & CRYPTOGRAPHY
+  // =========================================================================
+  // 3. SECURITY & ONLINE PRIVACY
+  // =========================================================================
   if (domain === 'security') {
     if (section === 'general') {
       return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Applied cryptography, zero-knowledge proofs, kernel hardening, fuzzing, and threat modeling.`, minutesAgo: 1440, reactions: [{ emoji: '🛡️', count: 15 }, { emoji: '🔐', count: 10 }] },
-        { senderIdx: 1, text: `Just finished porting our Halo2 circuit witness generator to SIMD-accelerated Rust — client-side proving time dropped from 2.9s to 640ms!`, minutesAgo: 1360, reactions: [{ emoji: '⚡', count: 14 }] },
-        { senderIdx: 2, text: `640ms in-browser is wild @${m1}! Are you compiling to WASM with multi-threading via SharedArrayBuffer?`, minutesAgo: 1280 },
-        { senderIdx: 1, text: `Yes, rayon-wasm across 8 Web Workers + precomputed lookup tables for the Poseidon hash rounds.`, minutesAgo: 1190, reactions: [{ emoji: '💡', count: 9 }] },
-        { senderIdx: 3, text: `Caught a subtle integer-underflow edge case in a legacy ASN.1 certificate parser after 18 hours of coverage-guided fuzzing with libFuzzer!`, minutesAgo: 1060, reactions: [{ emoji: '🔍', count: 12 }] },
-        { senderIdx: 4, text: `Anyone deploying eBPF LSM hooks in production to block unexpected child-process spawns inside distroless containers?`, minutesAgo: 910 },
-        { senderIdx: 5, text: `Running Tetragon eBPF enforcement across 400 nodes — under 0.6% CPU overhead and instant alert fidelity.`, minutesAgo: 780, reactions: [{ emoji: '✅', count: 10 }] },
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A friendly place to chat about online privacy, safer apps, and simple habits that keep everyone protected.`, minutesAgo: 1440, reactions: [{ emoji: '🛡️', count: 15 }, { emoji: '🔐', count: 10 }] },
+        { senderIdx: 1, text: `Just finished making our private login check four times faster in the browser — it now verifies access in under a second without sharing personal info!`, minutesAgo: 1360, reactions: [{ emoji: '⚡', count: 14 }] },
+        { senderIdx: 2, text: `Under a second is awesome @${m1}! Did you have to ask people to install anything extra, or does it just work right away?`, minutesAgo: 1290, reactions: [{ emoji: '🙌', count: 7 }] },
+        { senderIdx: 1, text: `Works right out of the box on phones and laptops! The biggest goal was keeping it invisible and effortless for everyday users.`, minutesAgo: 1220, reactions: [{ emoji: '✨', count: 12 }] },
+        { senderIdx: 3, text: `Honestly, that is the secret to good security: when the safe choice is also the easiest choice, everyone actually uses it.`, minutesAgo: 1120, reactions: [{ emoji: '🎯', count: 15 }] },
+        { senderIdx: 4, text: `Helped my parents set up a password manager and two-step sign-in this weekend — took twenty minutes and gave them so much peace of mind.`, minutesAgo: 1000, reactions: [{ emoji: '❤️', count: 14 }] },
+        { senderIdx: 5, text: `@${m4} love that! Having one simple place for passwords stops people from reusing the same one everywhere.`, minutesAgo: 910, reactions: [{ emoji: '🔐', count: 9 }] },
+        { senderIdx: 0, text: `Quick question for ${commName}: what is the number-one simple privacy habit you recommend to friends who are not into tech?`, minutesAgo: 800, reactions: [{ emoji: '💬', count: 10 }] },
+        { senderIdx: 2, text: `Turning on automatic updates and checking app permissions once every few months — super quick and stops most headaches.`, minutesAgo: 710, reactions: [{ emoji: '👍', count: 11 }] },
+        { senderIdx: 3, text: `Also pausing for five seconds before clicking urgent-looking links in texts or emails! Scammers rely on making people rush.`, minutesAgo: 610, reactions: [{ emoji: '🛡️', count: 13 }] },
+        { senderIdx: 4, text: `Such a good reminder @${m3}. We made a short one-page safety card for our neighborhood group and people loved it.`, minutesAgo: 500, reactions: [{ emoji: '🙌', count: 8 }] },
+        { senderIdx: 5, text: `If anyone here is building an app and wants a friendly privacy check before launch, feel free to share it in this thread!`, minutesAgo: 380, reactions: [{ emoji: '🤝', count: 11 }] },
       ];
     }
     if (section === 'showcase') {
       return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Share formal verification proofs, fuzz harnesses, CTF writeups, and crypto tooling.`, minutesAgo: 1440, reactions: [{ emoji: '🔐', count: 13 }] },
-        { senderIdx: 1, text: `Verified our double-ratchet state machine in TLA+ across 14,000 simulated Byzantine message reorderings — zero invariant violations!`, minutesAgo: 1330, reactions: [{ emoji: '🏆', count: 15 }] },
-        { senderIdx: 2, text: `Open-sourced a tiny constant-time Rust Ed25519 batch verifier with full side-channel timing test suite.`, minutesAgo: 1120, reactions: [{ emoji: '🛡️', count: 12 }] },
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share privacy-friendly tools, clean safety features, and small wins that make the web safer for everyone.`, minutesAgo: 1200, reactions: [{ emoji: '🛡️', count: 11 }] },
+        { senderIdx: 1, text: `Just launched a simple link-checker tool that warns you if a website looks like a copycat page before you type anything in.`, minutesAgo: 1040, reactions: [{ emoji: '🔥', count: 16 }] },
+        { senderIdx: 2, text: `@${m1} tested it on a few tricky lookalike links and it caught every single one! The plain-English warning banner is super clear.`, minutesAgo: 900, reactions: [{ emoji: '👏', count: 10 }] },
+        { senderIdx: 3, text: `Sharing a small browser helper that strips tracking extras from links before you share them with friends.`, minutesAgo: 740, reactions: [{ emoji: '✨', count: 13 }] },
+        { senderIdx: 4, text: `Love clean, thoughtful tools like these — privacy should feel calm and empowering, never stressful.`, minutesAgo: 560, reactions: [{ emoji: '❤️', count: 11 }] },
       ];
     }
     if (section === 'resources') {
       return [
-        { senderIdx: 0, text: `${commName} ${chTag}: Threat-modeling playbooks, fuzzing corpora, cryptographic audit checklists, and formal-methods notes.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 12 }] },
-        { senderIdx: 1, text: `Pinned our Rust + cargo-fuzz differential testing template for verifying parsers against reference implementations.`, minutesAgo: 1290, reactions: [{ emoji: '🛠️', count: 11 }] },
-        { senderIdx: 2, text: `Clean reference guide to post-quantum hybrid ML-KEM-768 + X25519 TLS handshakes and packet size budgets.`, minutesAgo: 1050, reactions: [{ emoji: '🔐', count: 10 }] },
+        { senderIdx: 0, text: `Welcome to ${chTag}! Plain-language safety checklists, trusted tools, and easy guides you can share with family and friends.`, minutesAgo: 1100, reactions: [{ emoji: '📘', count: 13 }] },
+        { senderIdx: 2, text: `Pinned our 5-Minute Digital Safety Checklist — covers strong passwords, backup codes, and spotting fake messages.`, minutesAgo: 940, reactions: [{ emoji: '🛡️', count: 15 }] },
+        { senderIdx: 3, text: `Added a simple guide on setting up private family photo sharing without handing data to ad networks.`, minutesAgo: 760, reactions: [{ emoji: '📸', count: 11 }] },
+        { senderIdx: 4, text: `Thank you both! Sharing these with my college study group tonight.`, minutesAgo: 580, reactions: [{ emoji: '🙌', count: 8 }] },
       ];
     }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Meet security researchers, cryptographers, and CTF squads in your city.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-      { senderIdx: 1, text: `Zurich & Berlin Crypto Circle: informal ZK proving meetup & dinner next Thursday evening!`, minutesAgo: 1310, reactions: [{ emoji: '🇨🇭', count: 11 }] },
-      { senderIdx: 2, text: `San Francisco InfoSec & Hardware Hacking night: badge soldering & threat modeling Tuesday at 6:30 PM.`, minutesAgo: 1080, reactions: [{ emoji: '🌉', count: 9 }] },
-    ];
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'online privacy & coffee');
   }
 
-  // 16. HIGH-THROUGHPUT OSS SYSTEMS & INFRASTRUCTURE
+  // =========================================================================
+  // 4. OPEN-SOURCE & SYSTEMS BUILDERS
+  // =========================================================================
   if (domain === 'systems') {
     if (section === 'general') {
       return [
-        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Low-latency Rust/C++ systems, lock-free data structures, io_uring, distributed consensus, and profiling.`, minutesAgo: 1440, reactions: [{ emoji: '⚙️', count: 15 }, { emoji: '⚡', count: 10 }] },
-        { senderIdx: 1, text: `Eliminated a nasty false-sharing bottleneck by padding our atomic ring-buffer head/tail pointers to 64-byte cache lines — throughput jumped 3.1x!`, minutesAgo: 1360, reactions: [{ emoji: '🔥', count: 14 }] },
-        { senderIdx: 2, text: `Classic perf win @${m1}! Did perf c2c pinpoint the bouncing cache line right away?`, minutesAgo: 1280 },
-        { senderIdx: 1, text: `Yep — perf c2c lit up HITM stalls on that exact struct within 10 seconds of sampling.`, minutesAgo: 1200, reactions: [{ emoji: '🎯', count: 10 }] },
-        { senderIdx: 3, text: `Migrated our write-ahead log flush path to Linux io_uring with registered buffers: P99.9 write latency dropped from 4.6ms to 310µs!`, minutesAgo: 1080, reactions: [{ emoji: '🏎️', count: 12 }] },
-        { senderIdx: 4, text: `Anyone running deterministic simulation testing (FoundationDB style) for Raft leader-election edge cases?`, minutesAgo: 940 },
-        { senderIdx: 5, text: `Built a single-threaded seeded mock network in Rust — caught 3 split-brain bugs in 20 minutes that never showed up in staging!`, minutesAgo: 820, reactions: [{ emoji: '🧪', count: 13 }] },
-        { senderIdx: 0, text: `What flamegraphs, allocators, or consensus bugs are folks hunting down in ${commName} this week?`, minutesAgo: 160, reactions: [{ emoji: '💻', count: 9 }] },
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A friendly corner for open-source makers, web builders, and anyone who loves making apps feel fast and reliable.`, minutesAgo: 1440, reactions: [{ emoji: '🛠️', count: 15 }, { emoji: '🚀', count: 10 }] },
+        { senderIdx: 1, text: `Cleaned up our app's loading screen this morning and cut wait times in half — everything feels noticeably snappier now!`, minutesAgo: 1360, reactions: [{ emoji: '⚡', count: 14 }] },
+        { senderIdx: 2, text: `Nice work @${m1}! Was it one big change or a bunch of little cleanups adding up?`, minutesAgo: 1280, reactions: [{ emoji: '👀', count: 6 }] },
+        { senderIdx: 1, text: `Mostly removing two heavy extras we weren't really using anymore! Funny how deleting code often makes things faster.`, minutesAgo: 1200, reactions: [{ emoji: '😂', count: 13 }] },
+        { senderIdx: 3, text: `Just made my very first open-source contribution today — fixed a confusing typo in a starter guide and it got accepted in ten minutes!`, minutesAgo: 1080, reactions: [{ emoji: '🎉', count: 19 }] },
+        { senderIdx: 4, text: `Huge congrats @${m3}! Clear guides help way more people than folks realize. Welcome to the open-source club!`, minutesAgo: 980, reactions: [{ emoji: '🙌', count: 11 }] },
+        { senderIdx: 5, text: `Anyone else have a favorite small habit that keeps side projects fun instead of turning into a chore?`, minutesAgo: 860, reactions: [{ emoji: '💡', count: 9 }] },
+        { senderIdx: 2, text: `Stopping while I still know the exact next step for tomorrow! Makes jumping back in so much easier.`, minutesAgo: 760, reactions: [{ emoji: '🎯', count: 14 }] },
+        { senderIdx: 0, text: `That is honestly one of the best tips ever @${m2}. Leaving a tiny two-line note for future-me saves an hour every time.`, minutesAgo: 640, reactions: [{ emoji: '✨', count: 10 }] },
+        { senderIdx: 4, text: `If anyone wants a friendly second pair of eyes on a weekend project or README, drop it here anytime!`, minutesAgo: 500, reactions: [{ emoji: '🤝', count: 12 }] },
       ];
     }
     if (section === 'showcase') {
       return [
-        { senderIdx: 0, text: `Welcome to ${chTag} in ${commName}! Share your OSS benchmarks, flamegraph wins, storage engines, and clean PRs.`, minutesAgo: 1440, reactions: [{ emoji: '🚀', count: 13 }] },
-        { senderIdx: 1, text: `Released v0.8 of our embedded LSM-tree storage engine in Rust: sustains 1.2M point lookups/sec with zero-copy mmap reads!`, minutesAgo: 1330, reactions: [{ emoji: '🏆', count: 15 }] },
-        { senderIdx: 2, text: `Built a tiny eBPF TCP retransmit visualizer that flags noisy neighbor NIC queues in real time.`, minutesAgo: 1120, reactions: [{ emoji: '📊', count: 12 }] },
+        { senderIdx: 0, text: `Welcome to ${chTag}! Show off your open-source projects, neat utilities, and weekend launches.`, minutesAgo: 1200, reactions: [{ emoji: '🚀', count: 12 }] },
+        { senderIdx: 1, text: `Just released a lightweight calendar planner that works offline and syncs automatically once you are back on Wi-Fi!`, minutesAgo: 1040, reactions: [{ emoji: '🔥', count: 15 }] },
+        { senderIdx: 3, text: `@${m1} tried it on the train this morning — zero lag and super clean interface!`, minutesAgo: 880, reactions: [{ emoji: '👏', count: 10 }] },
+        { senderIdx: 4, text: `Sharing my little color-contrast checker so makers can quickly verify their buttons are easy to read for everyone.`, minutesAgo: 700, reactions: [{ emoji: '🎨', count: 13 }] },
+        { senderIdx: 5, text: `Bookmarked immediately @${m4} — accessibility tools that take two seconds to use are the absolute best.`, minutesAgo: 520, reactions: [{ emoji: '❤️', count: 11 }] },
       ];
     }
     if (section === 'resources') {
       return [
-        { senderIdx: 0, text: `${commName} ${chTag}: Systems papers, Linux perf/eBPF cheat sheets, lock-free references, and benchmark harnesses.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 12 }] },
-        { senderIdx: 1, text: `Pinned Brendan Gregg's flamegraph workflow + our minimal Criterion Rust micro-benchmarking checklist.`, minutesAgo: 1290, reactions: [{ emoji: '🔥', count: 11 }] },
-        { senderIdx: 2, text: `Annotated reading list on Raft, Paxos Made Moderately Complex, and TigerBeetle deterministic simulation.`, minutesAgo: 1050, reactions: [{ emoji: '📄', count: 10 }] },
+        { senderIdx: 0, text: `Welcome to ${chTag}! Starter kits, friendly first-issue lists, and clear guides for building great software.`, minutesAgo: 1100, reactions: [{ emoji: '📚', count: 13 }] },
+        { senderIdx: 2, text: `Curated a fresh list of welcoming open-source projects looking for first-time helpers this month — pinned at the top!`, minutesAgo: 920, reactions: [{ emoji: '🌟', count: 14 }] },
+        { senderIdx: 4, text: `Added a short checklist for keeping apps fast on older phones — easy wins anyone can try in 15 minutes.`, minutesAgo: 740, reactions: [{ emoji: '⚡', count: 11 }] },
+        { senderIdx: 5, text: `Appreciate this so much — already spotted two quick wins for my personal site!`, minutesAgo: 560, reactions: [{ emoji: '🙌', count: 8 }] },
       ];
     }
-    return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Connect with OSS maintainers, kernel hackers, and database engineers locally.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-      { senderIdx: 1, text: `SF Systems & Rust Meetup: lightning talks on io_uring and custom allocators in SOMA Thursday at 6:30 PM!`, minutesAgo: 1310, reactions: [{ emoji: '🌉', count: 11 }] },
-      { senderIdx: 2, text: `Berlin Systems Coffee: Saturday morning flamegraph & database internals chat in Mitte.`, minutesAgo: 1080, reactions: [{ emoji: '🇩🇪', count: 9 }] },
-    ];
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'open-source builds & coffee');
   }
 
-  // 17. DYNAMIC TOPIC-ALIGNED DIALOGUE (tailored cleanly to custom user-prompted servers)
-  const vocab = DOMAIN_VOCAB[domain];
-  const cityA = REGIONAL_CITIES[serverHash % REGIONAL_CITIES.length];
-  const cityB = REGIONAL_CITIES[(serverHash + 5) % REGIONAL_CITIES.length];
-  const cityC = REGIONAL_CITIES[(serverHash + 9) % REGIONAL_CITIES.length];
+  // =========================================================================
+  // 5. STARTUPS & BUILDERS
+  // =========================================================================
+  if (domain === 'startup') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A warm space for founders, makers, and dreamers sharing honest lessons and cheering each other on.`, minutesAgo: 1440, reactions: [{ emoji: '🚀', count: 17 }, { emoji: '💡', count: 12 }] },
+        { senderIdx: 1, text: `Just chatted with five early users this week and realized our simplest feature was the one they loved most — cutting three extra menus tonight!`, minutesAgo: 1360, reactions: [{ emoji: '🔥', count: 15 }] },
+        { senderIdx: 2, text: `Love that @${m1}! Listening to real people always saves months of guessing.`, minutesAgo: 1280, reactions: [{ emoji: '👏', count: 9 }] },
+        { senderIdx: 3, text: `Hit our first 100 sign-ups this morning! Still feels surreal seeing strangers actually use something we sketched at a coffee shop.`, minutesAgo: 1160, reactions: [{ emoji: '🎉', count: 22 }, { emoji: '🥂', count: 11 }] },
+        { senderIdx: 4, text: `Huge congratulations @${m3}!! Take a moment to celebrate that milestone today — first 100 is huge.`, minutesAgo: 1060, reactions: [{ emoji: '❤️', count: 12 }] },
+        { senderIdx: 5, text: `Quick question for everyone here: how do you explain what you are building in one simple sentence without sounding too salesy?`, minutesAgo: 940, reactions: [{ emoji: '🤔', count: 8 }] },
+        { senderIdx: 1, text: `I usually start with "You know how annoying it is when..." and describe the everyday problem first. People light up right away!`, minutesAgo: 840, reactions: [{ emoji: '💡', count: 16 }] },
+        { senderIdx: 2, text: `Stealing that tip @${m1}! Way more human than a stiff pitch.`, minutesAgo: 740, reactions: [{ emoji: '😄', count: 9 }] },
+        { senderIdx: 0, text: `Friday Win Thread is open early — drop one small thing you shipped, learned, or crossed off your list this week!`, minutesAgo: 620, reactions: [{ emoji: '✨', count: 14 }] },
+        { senderIdx: 4, text: `Finally recorded a friendly 60-second walkthrough video for our homepage after putting it off for three weeks!`, minutesAgo: 500, reactions: [{ emoji: '🎬', count: 13 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share your landing pages, early prototypes, or launch demos for warm, constructive feedback.`, minutesAgo: 1200, reactions: [{ emoji: '💡', count: 12 }] },
+        { senderIdx: 2, text: `Just put our new community book-swap app live! Would love honest first impressions on the welcome screen.`, minutesAgo: 1020, reactions: [{ emoji: '📚', count: 16 }] },
+        { senderIdx: 3, text: `@${m2} looks so cozy and inviting! One tiny idea: making the "Browse Nearby" button pop a bit more right at the top.`, minutesAgo: 880, reactions: [{ emoji: '🙌', count: 11 }] },
+        { senderIdx: 4, text: `Sharing our weekend prototype for splitting group trip expenses without awkward spreadsheets — let me know what you think!`, minutesAgo: 700, reactions: [{ emoji: '✈️', count: 15 }] },
+        { senderIdx: 5, text: `@${m4} my friend group needed this last summer! Super easy to understand in five seconds.`, minutesAgo: 540, reactions: [{ emoji: '🔥', count: 10 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Practical templates, friendly pitch guides, and helpful checklists for builders.`, minutesAgo: 1100, reactions: [{ emoji: '📋', count: 12 }] },
+        { senderIdx: 1, text: `Shared our 10-question user-chat guide in the pins — keeps interviews feeling like a relaxed coffee chat instead of a quiz.`, minutesAgo: 920, reactions: [{ emoji: '☕', count: 14 }] },
+        { senderIdx: 3, text: `Added a simple launch-day checklist so nothing slips through the cracks when you share your project with the world.`, minutesAgo: 740, reactions: [{ emoji: '🚀', count: 12 }] },
+        { senderIdx: 5, text: `Thank you both! Saving both of these for our launch next Thursday.`, minutesAgo: 560, reactions: [{ emoji: '🙌', count: 9 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'founder chats & demo nights');
+  }
 
+  // =========================================================================
+  // 6. ART & DESIGN
+  // =========================================================================
+  if (domain === 'art') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A cozy space for artists, designers, and creative minds to swap ideas and inspiration.`, minutesAgo: 1440, reactions: [{ emoji: '🎨', count: 18 }, { emoji: '✨', count: 12 }] },
+        { senderIdx: 1, text: `Tried painting with only three colors today to break out of creative block — ended up loving how warm and calm the piece feels!`, minutesAgo: 1360, reactions: [{ emoji: '🖌️', count: 15 }] },
+        { senderIdx: 2, text: `Ooh @${m1} limited palettes are the best cure for overthinking! Which three colors did you pick?`, minutesAgo: 1280, reactions: [{ emoji: '🌈', count: 8 }] },
+        { senderIdx: 1, text: `Soft cream, muted coral, and deep navy — felt like a late-afternoon sunset by the water.`, minutesAgo: 1200, reactions: [{ emoji: '🌅', count: 14 }] },
+        { senderIdx: 3, text: `Anyone else do 15-minute morning sketches with coffee before opening emails? Totally changes my mood for the day.`, minutesAgo: 1060, reactions: [{ emoji: '☕', count: 16 }] },
+        { senderIdx: 4, text: `Yes! Even a silly doodle of my mug counts — keeps the pressure low and the habit fun.`, minutesAgo: 960, reactions: [{ emoji: '😄', count: 11 }] },
+        { senderIdx: 5, text: `Looking for inspiration for a cozy autumn poster — what are your favorite small details that instantly make art feel welcoming?`, minutesAgo: 820, reactions: [{ emoji: '🍂', count: 10 }] },
+        { senderIdx: 2, text: `Warm window light and tiny everyday textures like paper grain or gentle shadows always do the trick for me!`, minutesAgo: 720, reactions: [{ emoji: '✨', count: 13 }] },
+        { senderIdx: 0, text: `This week's mini sketch prompt: "Your favorite quiet corner." No rules, any medium — share whenever you feel like it!`, minutesAgo: 580, reactions: [{ emoji: '🎨', count: 17 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Drop your sketches, illustrations, designs, or works-in-progress — every style is welcome here.`, minutesAgo: 1200, reactions: [{ emoji: '🖼️', count: 14 }] },
+        { senderIdx: 1, text: `Just wrapped up a small watercolor postcard of a rainy bookstore window — first time trying loose reflections!`, minutesAgo: 1020, reactions: [{ emoji: '❤️', count: 19 }, { emoji: '🌧️', count: 10 }] },
+        { senderIdx: 3, text: `@${m1} the warm glow from inside the shop window feels so cozy! I can almost hear the rain.`, minutesAgo: 880, reactions: [{ emoji: '✨', count: 12 }] },
+        { senderIdx: 4, text: `Sharing a playful icon set I redesigned for a local bakery — kept the lines soft and hand-drawn.`, minutesAgo: 700, reactions: [{ emoji: '🥐', count: 15 }] },
+        { senderIdx: 5, text: `Love the personality in those @${m4}! Way more memorable than generic flat icons.`, minutesAgo: 520, reactions: [{ emoji: '👏', count: 10 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Free brush packs, color palettes, and friendly tutorials from fellow creatives.`, minutesAgo: 1100, reactions: [{ emoji: '🎨', count: 13 }] },
+        { senderIdx: 2, text: `Uploaded a bundle of 12 cozy color palettes inspired by morning markets and coastal towns — free for everyone to grab!`, minutesAgo: 920, reactions: [{ emoji: '🌈', count: 16 }] },
+        { senderIdx: 4, text: `Pinned a super clear 10-minute guide on choosing fonts that pair naturally for posters and portfolios.`, minutesAgo: 720, reactions: [{ emoji: '✍️', count: 11 }] },
+        { senderIdx: 5, text: `Thank you both! Already saved two palettes for my weekend illustration.`, minutesAgo: 540, reactions: [{ emoji: '❤️', count: 9 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'sketching & gallery walks');
+  }
+
+  // =========================================================================
+  // 7. PHYSICS & EVERYDAY SCIENCE
+  // =========================================================================
+  if (domain === 'physics') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A curious, welcoming space to explore how the universe works — no textbooks required.`, minutesAgo: 1440, reactions: [{ emoji: '⚛️', count: 15 }, { emoji: '✨', count: 11 }] },
+        { senderIdx: 1, text: `Still blows my mind that light from the stars we see tonight left before our grandparents were even born.`, minutesAgo: 1350, reactions: [{ emoji: '🌌', count: 18 }] },
+        { senderIdx: 2, text: `Right @${m1}?! Looking up at the night sky is literally looking back in time.`, minutesAgo: 1270, reactions: [{ emoji: '🤩', count: 12 }] },
+        { senderIdx: 3, text: `Just watched a cool kitchen-table demo showing how sound waves make patterns in salt on a speaker — simple experiments are the best!`, minutesAgo: 1120, reactions: [{ emoji: '🔊', count: 14 }] },
+        { senderIdx: 4, text: `Has anyone read a really good science book lately that feels like a story rather than a lecture?`, minutesAgo: 980, reactions: [{ emoji: '📚', count: 11 }] },
+        { senderIdx: 5, text: `@${m4} I loved "Seven Brief Lessons on Physics" — super short, poetic, and easy to finish over a weekend!`, minutesAgo: 880, reactions: [{ emoji: '❤️', count: 15 }] },
+        { senderIdx: 0, text: `Fun question of the day: if you could witness one big scientific discovery happen live in history, which would you pick?`, minutesAgo: 720, reactions: [{ emoji: '💡', count: 13 }] },
+        { senderIdx: 2, text: `Seeing Galileo look through his telescope at Jupiter's moons for the very first time!`, minutesAgo: 620, reactions: [{ emoji: '🔭', count: 16 }] },
+        { senderIdx: 3, text: `Mine would be hearing the very first radio signal cross the ocean — imagine the excitement in that room!`, minutesAgo: 500, reactions: [{ emoji: '✨', count: 11 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share interactive science demos, cool visual explainers, or fun at-home experiments.`, minutesAgo: 1200, reactions: [{ emoji: '🔬', count: 12 }] },
+        { senderIdx: 1, text: `Made a little interactive pendulum toy you can drag with your finger to see how rhythm and gravity dance together!`, minutesAgo: 1020, reactions: [{ emoji: '✨', count: 17 }] },
+        { senderIdx: 3, text: `@${m1} I just spent ten minutes hypnotized by this — makes gravity feel intuitive right away.`, minutesAgo: 860, reactions: [{ emoji: '😄', count: 11 }] },
+        { senderIdx: 4, text: `Shared a short photo series of light refracting through a glass prism on my windowsill this morning — instant indoor rainbows!`, minutesAgo: 660, reactions: [{ emoji: '🌈', count: 15 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Clear visual explainers, favorite podcasts, and beginner-friendly science reads.`, minutesAgo: 1100, reactions: [{ emoji: '📚', count: 12 }] },
+        { senderIdx: 2, text: `Pinned a playlist of 5-minute animated videos that explain light, gravity, and time with everyday metaphors.`, minutesAgo: 920, reactions: [{ emoji: '🎬', count: 15 }] },
+        { senderIdx: 4, text: `Added our community book club list for next month — feel free to vote on which read we pick!`, minutesAgo: 720, reactions: [{ emoji: '🗳️', count: 10 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'science talks & planetarium visits');
+  }
+
+  // =========================================================================
+  // 8. SPACE & STARGAZING
+  // =========================================================================
+  if (domain === 'space') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! For stargazers, launch watchers, and anyone who loves looking up at the night sky.`, minutesAgo: 1440, reactions: [{ emoji: '🌌', count: 17 }, { emoji: '🚀', count: 12 }] },
+        { senderIdx: 1, text: `Clear skies tonight! Just spotted Jupiter and four tiny pinprick moons with a simple pair of binoculars from my backyard.`, minutesAgo: 1350, reactions: [{ emoji: '🔭', count: 18 }] },
+        { senderIdx: 2, text: `Wait, you can see Jupiter's moons with regular binoculars @${m1}?! Running outside right now to check!`, minutesAgo: 1280, reactions: [{ emoji: '🤩', count: 11 }] },
+        { senderIdx: 1, text: `Yes! Brace your elbows on a railing or chair so your hands stay steady — they look like tiny stars lined up in a row.`, minutesAgo: 1200, reactions: [{ emoji: '✨', count: 14 }] },
+        { senderIdx: 3, text: `Anyone staying up to watch the rocket launch livestream tomorrow morning? Planning to grab coffee and tune in together!`, minutesAgo: 1060, reactions: [{ emoji: '🚀', count: 16 }] },
+        { senderIdx: 4, text: `Count me in @${m3}! Watching launches with a group chat always feels ten times more exciting.`, minutesAgo: 960, reactions: [{ emoji: '☕', count: 10 }] },
+        { senderIdx: 5, text: `Caught a bright shooting star on my evening walk last night — reminded me there is a meteor shower peaking this weekend!`, minutesAgo: 820, reactions: [{ emoji: '🌠', count: 15 }] },
+        { senderIdx: 0, text: `Pinned the best viewing times for this weekend's meteor shower — bring a warm blanket and give your eyes 15 minutes to adjust!`, minutesAgo: 680, reactions: [{ emoji: '🌌', count: 14 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share your moon shots, starry skies, and backyard stargazing snapshots.`, minutesAgo: 1200, reactions: [{ emoji: '📸', count: 14 }] },
+        { senderIdx: 1, text: `Took my first crisp photo of the crescent moon using just my phone held up to a beginner telescope — so happy with how the craters turned out!`, minutesAgo: 1020, reactions: [{ emoji: '🌙', count: 20 }] },
+        { senderIdx: 2, text: `@${m1} that looks like a postcard! Amazing what you can capture without fancy gear.`, minutesAgo: 860, reactions: [{ emoji: '👏', count: 11 }] },
+        { senderIdx: 4, text: `Sharing a sunrise shot of the space station gliding across the purple morning sky — looked like a tiny bright star moving steadily east.`, minutesAgo: 680, reactions: [{ emoji: '🛰️', count: 16 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Sky maps, dark-sky park guides, and beginner telescope tips.`, minutesAgo: 1100, reactions: [{ emoji: '🗺️', count: 12 }] },
+        { senderIdx: 2, text: `Added a free stargazing app guide in the pins — just point your phone at the sky and it names every planet and constellation.`, minutesAgo: 920, reactions: [{ emoji: '✨', count: 15 }] },
+        { senderIdx: 3, text: `Shared our beginner buying guide: why a good pair of binoculars is often a better first step than a pricey telescope!`, minutesAgo: 720, reactions: [{ emoji: '🔭', count: 13 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'stargazing nights & observatory trips');
+  }
+
+  // =========================================================================
+  // 9. ROBOTICS & MAKERS
+  // =========================================================================
+  if (domain === 'robotics') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A friendly workshop for makers, tinkerers, and anyone curious about building things that move.`, minutesAgo: 1440, reactions: [{ emoji: '🤖', count: 16 }, { emoji: '⚙️', count: 10 }] },
+        { senderIdx: 1, text: `My little desk rover finally learned to steer around chair legs without bumping into them! Only took three afternoons of tweaking.`, minutesAgo: 1350, reactions: [{ emoji: '🎉', count: 18 }] },
+        { senderIdx: 2, text: `Woohoo @${m1}! Did your pets follow it around the living room yet? 😂`, minutesAgo: 1270, reactions: [{ emoji: '🐾', count: 12 }] },
+        { senderIdx: 1, text: `My cat stared at it for five full minutes like it was a tiny visitor from another planet!`, minutesAgo: 1190, reactions: [{ emoji: '😂', count: 17 }] },
+        { senderIdx: 3, text: `Just got my first starter electronics kit today — made a little light blink on cue and honestly felt like a wizard.`, minutesAgo: 1040, reactions: [{ emoji: '✨', count: 19 }] },
+        { senderIdx: 4, text: `Every single maker remembers that first blinking light @${m3}! That feeling never gets old.`, minutesAgo: 940, reactions: [{ emoji: '❤️', count: 13 }] },
+        { senderIdx: 5, text: `Working on an automatic herb-watering box for my kitchen windowsill so my basil survives when I travel.`, minutesAgo: 780, reactions: [{ emoji: '🌿', count: 15 }] },
+        { senderIdx: 0, text: `Love practical home projects like that @${m5}! Keep us posted with photos as you put it together.`, minutesAgo: 640, reactions: [{ emoji: '🙌', count: 10 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Show off your desk builds, 3D prints, and clever little gadgets.`, minutesAgo: 1200, reactions: [{ emoji: '🛠️', count: 13 }] },
+        { senderIdx: 2, text: `Finished my 3D-printed phone stand that tilts smoothly toward you on video calls — simple, quiet, and super handy!`, minutesAgo: 1000, reactions: [{ emoji: '🔥', count: 16 }] },
+        { senderIdx: 4, text: `@${m2} that is genius! Would you share the printable file so I can make one for my desk too?`, minutesAgo: 840, reactions: [{ emoji: '🙌', count: 10 }] },
+        { senderIdx: 5, text: `Just uploaded a quick clip of my miniature solar-powered fan spinning right on my sunny balcony!`, minutesAgo: 640, reactions: [{ emoji: '☀️', count: 14 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Beginner kits, simple wiring guides, and budget-friendly tool tips.`, minutesAgo: 1100, reactions: [{ emoji: '🧰', count: 12 }] },
+        { senderIdx: 1, text: `Pinned a beginner-friendly guide to starter kits under $40 — everything you need to build five fun weekend projects.`, minutesAgo: 900, reactions: [{ emoji: '💡', count: 15 }] },
+        { senderIdx: 3, text: `Added a quick visual chart for basic sensors and motors so you can pick the right part without guessing.`, minutesAgo: 700, reactions: [{ emoji: '⚙️', count: 11 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'maker nights & show-and-tell');
+  }
+
+  // =========================================================================
+  // 10. MUSIC & SOUND
+  // =========================================================================
+  if (domain === 'music') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Come share songs, swap cozy melodies, and chat about making and loving music.`, minutesAgo: 1440, reactions: [{ emoji: '🎵', count: 18 }, { emoji: '🎧', count: 12 }] },
+        { senderIdx: 1, text: `Recorded a warm acoustic guitar loop by the open window today — you can faintly hear rain in the background and it honestly made the track better!`, minutesAgo: 1350, reactions: [{ emoji: '🌧️', count: 16 }, { emoji: '❤️', count: 11 }] },
+        { senderIdx: 2, text: `@${m1} real-world texture like rain or footsteps adds so much heart to a song! Would love to hear it.`, minutesAgo: 1270, reactions: [{ emoji: '✨', count: 10 }] },
+        { senderIdx: 3, text: `What song has been on repeat for you all week? Always looking for fresh tracks for my morning walk.`, minutesAgo: 1120, reactions: [{ emoji: '🚶', count: 9 }] },
+        { senderIdx: 4, text: `Been loving soft jazz piano and lo-fi beats lately — instant calm whenever work gets busy.`, minutesAgo: 1020, reactions: [{ emoji: '🎹', count: 13 }] },
+        { senderIdx: 5, text: `Just picked up the ukulele last month and finally played a full song without stopping! Small wins feel amazing.`, minutesAgo: 880, reactions: [{ emoji: '🎉', count: 19 }] },
+        { senderIdx: 0, text: `Way to go @${m5}! Our Sunday Listening Circle is back this weekend — drop a 30-second clip or your favorite playlist.`, minutesAgo: 740, reactions: [{ emoji: '🙌', count: 14 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share your demos, covers, playlists, or 15-second melody ideas.`, minutesAgo: 1200, reactions: [{ emoji: '🎤', count: 13 }] },
+        { senderIdx: 1, text: `Dropped a mellow sunset beat I put together after dinner — kept it super simple with soft keys and a gentle groove.`, minutesAgo: 1020, reactions: [{ emoji: '🔥', count: 17 }] },
+        { senderIdx: 3, text: `@${m1} just listened with headphones and instantly relaxed — those warm chords are gorgeous!`, minutesAgo: 860, reactions: [{ emoji: '🎧', count: 11 }] },
+        { senderIdx: 4, text: `Shared a quick acoustic cover I recorded in one take on my phone — a tiny mistake near the end, but keeping it real!`, minutesAgo: 660, reactions: [{ emoji: '❤️', count: 16 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Free sound packs, beginner instrument tips, and easy home-recording guides.`, minutesAgo: 1100, reactions: [{ emoji: '🎹', count: 12 }] },
+        { senderIdx: 2, text: `Pinned a simple guide on getting clean vocal recordings in a normal bedroom — a cozy blanket fort works wonders!`, minutesAgo: 920, reactions: [{ emoji: '😄', count: 15 }] },
+        { senderIdx: 4, text: `Shared a folder of free, royalty-free drum loops and warm piano samples for anyone jamming this weekend.`, minutesAgo: 720, reactions: [{ emoji: '🎵', count: 14 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'live music & jam nights');
+  }
+
+  // =========================================================================
+  // 11. TRAVEL & OUTDOORS
+  // =========================================================================
+  if (domain === 'travel') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Swap favorite trails, weekend getaway tips, and stories from the road.`, minutesAgo: 1440, reactions: [{ emoji: '🏔️', count: 17 }, { emoji: '🧭', count: 11 }] },
+        { senderIdx: 1, text: `Caught the most golden sunrise on a 6 AM ridge walk today — completely worth waking up early and bringing a thermos of hot tea!`, minutesAgo: 1350, reactions: [{ emoji: '🌅', count: 19 }] },
+        { senderIdx: 2, text: `Nothing beats hot tea with a view @${m1}! Was the trail pretty quiet at that hour?`, minutesAgo: 1270, reactions: [{ emoji: '☕', count: 9 }] },
+        { senderIdx: 1, text: `Only saw two other hikers and a deer near the meadow — felt like having the whole mountain to ourselves.`, minutesAgo: 1190, reactions: [{ emoji: '🦌', count: 15 }] },
+        { senderIdx: 3, text: `Planning my first solo weekend train trip next month! What is your number-one tip for packing light?`, minutesAgo: 1040, reactions: [{ emoji: '🚂', count: 12 }] },
+        { senderIdx: 4, text: `@${m3} lay everything out on your bed, then put a third of it back in the closet — and always bring comfy walking shoes!`, minutesAgo: 940, reactions: [{ emoji: '😂', count: 16 }] },
+        { senderIdx: 5, text: `Also leave a tiny bit of empty room in your bag for local snacks or a souvenir mug on the way home.`, minutesAgo: 800, reactions: [{ emoji: '🥐', count: 13 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Post your favorite trail snapshots, street corners, and sunset views.`, minutesAgo: 1200, reactions: [{ emoji: '📸', count: 14 }] },
+        { senderIdx: 1, text: `Just shared a few photos from our coastal walk — misty cliffs, wildflowers, and the best little seaside bakery at the finish!`, minutesAgo: 1020, reactions: [{ emoji: '🌊', count: 18 }] },
+        { senderIdx: 3, text: `@${m1} adding that trail to my autumn bucket list right now — looks straight out of a movie!`, minutesAgo: 840, reactions: [{ emoji: '✨', count: 11 }] },
+        { senderIdx: 4, text: `Here is a quick twilight shot from the night market — warm lanterns and amazing street noodles everywhere.`, minutesAgo: 660, reactions: [{ emoji: '🍜', count: 16 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Easy packing lists, scenic train routes, and beginner-friendly trail guides.`, minutesAgo: 1100, reactions: [{ emoji: '🗺️', count: 13 }] },
+        { senderIdx: 2, text: `Pinned our 1-Bag Weekend Packing Checklist — works for city breaks and nature trips alike.`, minutesAgo: 920, reactions: [{ emoji: '🎒', count: 15 }] },
+        { senderIdx: 4, text: `Shared a map of our favorite scenic day hikes reachable by public transit — no car needed!`, minutesAgo: 720, reactions: [{ emoji: '🌲', count: 14 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'morning hikes & bakery walks');
+  }
+
+  // =========================================================================
+  // 12. GREENTECH & SUSTAINABILITY
+  // =========================================================================
+  if (domain === 'greentech') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Practical green ideas, community projects, and hopeful ways to care for our planet together.`, minutesAgo: 1440, reactions: [{ emoji: '🌍', count: 18 }, { emoji: '🌱', count: 13 }] },
+        { senderIdx: 1, text: `Our apartment building finally started a shared rooftop herb garden — already harvested fresh mint and tomatoes this week!`, minutesAgo: 1350, reactions: [{ emoji: '🍅', count: 19 }] },
+        { senderIdx: 2, text: `That is awesome @${m1}! Community gardens bring neighbors together so fast.`, minutesAgo: 1270, reactions: [{ emoji: '🤝', count: 11 }] },
+        { senderIdx: 3, text: `Switched to biking for short errands under two miles this month — saved money on gas and honestly feels way more refreshing.`, minutesAgo: 1120, reactions: [{ emoji: '🚲', count: 16 }] },
+        { senderIdx: 4, text: `Has anyone tried a simple home energy monitor? Ours showed two old chargers quietly pulling power all night!`, minutesAgo: 980, reactions: [{ emoji: '⚡', count: 13 }] },
+        { senderIdx: 5, text: `Love practical, small changes that add up without feeling preachy — makes green living fun for everyone.`, minutesAgo: 840, reactions: [{ emoji: '💚', count: 15 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Celebrate neighborhood cleanups, DIY repair wins, and eco-friendly projects.`, minutesAgo: 1200, reactions: [{ emoji: '🌱', count: 14 }] },
+        { senderIdx: 1, text: `Fixed a 10-year-old toaster at our local repair cafe instead of tossing it — works like brand new again!`, minutesAgo: 1000, reactions: [{ emoji: '🔧', count: 17 }] },
+        { senderIdx: 3, text: `Sharing photos from Saturday's park tree-planting — 40 neighbors showed up and planted 60 young saplings before noon!`, minutesAgo: 800, reactions: [{ emoji: '🌳', count: 21 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Simple eco-guides, local repair directories, and practical energy-saving tips.`, minutesAgo: 1100, reactions: [{ emoji: '📗', count: 12 }] },
+        { senderIdx: 2, text: `Pinned a 5-minute guide to cutting home electricity bills with easy habits anyone can start today.`, minutesAgo: 900, reactions: [{ emoji: '☀️', count: 15 }] },
+        { senderIdx: 4, text: `Added a starter sheet for growing kitchen herbs in small apartments with limited sunlight.`, minutesAgo: 700, reactions: [{ emoji: '🌿', count: 13 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'park cleanups & green meetups');
+  }
+
+  // =========================================================================
+  // 13. GAMING & CO-OP NIGHTS
+  // =========================================================================
+  if (domain === 'gaming') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A chill hangout for cozy indies, co-op game nights, and friendly squad runs.`, minutesAgo: 1440, reactions: [{ emoji: '🎮', count: 18 }, { emoji: '🔥', count: 12 }] },
+        { senderIdx: 1, text: `Anyone up for a relaxed co-op night this Friday? No stress about rank, just good vibes and laughs!`, minutesAgo: 1350, reactions: [{ emoji: '🙌', count: 16 }] },
+        { senderIdx: 2, text: `Count me in @${m1}! I will bring snacks and terrible directional sense 😂`, minutesAgo: 1270, reactions: [{ emoji: '😂', count: 15 }] },
+        { senderIdx: 3, text: `Just discovered a cozy little puzzle-adventure indie last night — stayed up an hour past bedtime because the music was so good.`, minutesAgo: 1120, reactions: [{ emoji: '✨', count: 14 }] },
+        { senderIdx: 4, text: `Drop the name @${m3}! Always looking for a relaxing game to unwind with after a long day.`, minutesAgo: 1000, reactions: [{ emoji: '☕', count: 10 }] },
+        { senderIdx: 5, text: `Anyone else love games you can pause anytime without losing your spot? Total lifesaver on busy weeks.`, minutesAgo: 860, reactions: [{ emoji: '❤️', count: 14 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share funny clips, cozy village builds, and favorite gaming moments.`, minutesAgo: 1200, reactions: [{ emoji: '🏆', count: 13 }] },
+        { senderIdx: 1, text: `Finally finished decorating my cozy harbor town in-game — even built a tiny lighthouse and café on the pier!`, minutesAgo: 1000, reactions: [{ emoji: '🏡', count: 18 }] },
+        { senderIdx: 3, text: `Sharing our squad's chaotic last-second victory from last night — still cannot believe we pulled that off!`, minutesAgo: 800, reactions: [{ emoji: '🎉', count: 16 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Game-night schedules, co-op recommendations, and beginner tips.`, minutesAgo: 1100, reactions: [{ emoji: '📅', count: 12 }] },
+        { senderIdx: 2, text: `Pinned our list of the best cross-platform co-op games so friends on phones, laptops, and consoles can all play together.`, minutesAgo: 900, reactions: [{ emoji: '🎮', count: 15 }] },
+        { senderIdx: 4, text: `Added this weekend's friendly game-night poll — vote for what we should play Saturday evening!`, minutesAgo: 700, reactions: [{ emoji: '🗳️', count: 12 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'board games & arcade nights');
+  }
+
+  // =========================================================================
+  // 14. CHESS & STRATEGY
+  // =========================================================================
+  if (domain === 'chess') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Friendly games, daily puzzles, and relaxed chess talk for beginners and longtime players alike.`, minutesAgo: 1440, reactions: [{ emoji: '♟️', count: 17 }, { emoji: '☕', count: 11 }] },
+        { senderIdx: 1, text: `Finally broke my habit of moving too fast in the middle of a game — taking five extra seconds to check for traps already won me three matches!`, minutesAgo: 1350, reactions: [{ emoji: '🔥', count: 16 }] },
+        { senderIdx: 2, text: `That five-second pause is magic @${m1}! Half my losses used to be from clicking before looking at the whole board.`, minutesAgo: 1270, reactions: [{ emoji: '😄', count: 11 }] },
+        { senderIdx: 3, text: `Anyone up for a casual 10-minute friendly match tonight? Happy to chat through the game together afterward!`, minutesAgo: 1120, reactions: [{ emoji: '🤝', count: 13 }] },
+        { senderIdx: 4, text: `I am in @${m3}! Reviewing games together is way more fun than studying alone.`, minutesAgo: 1000, reactions: [{ emoji: '✨', count: 10 }] },
+        { senderIdx: 5, text: `Today's daily puzzle took me three tries, then I spotted the knight jump and literally said "oh!" out loud at the coffee shop 😂`, minutesAgo: 860, reactions: [{ emoji: '😂', count: 15 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share favorite checkmates, clever comebacks, or fun board setups.`, minutesAgo: 1200, reactions: [{ emoji: '🏆', count: 13 }] },
+        { senderIdx: 1, text: `Pulled off my very first comeback win with just a rook and two pawns left — never give up early!`, minutesAgo: 1000, reactions: [{ emoji: '👏', count: 17 }] },
+        { senderIdx: 3, text: `Sharing a photo of the wooden travel chess set I brought to the park today — ended up playing two friendly strangers!`, minutesAgo: 800, reactions: [{ emoji: '🌳', count: 16 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Simple opening tips, daily puzzle links, and beginner-friendly study guides.`, minutesAgo: 1100, reactions: [{ emoji: '📘', count: 12 }] },
+        { senderIdx: 2, text: `Pinned our 3 Golden Rules for Beginners — control the center, bring your pieces out early, and keep your king safe!`, minutesAgo: 900, reactions: [{ emoji: '♟️', count: 16 }] },
+        { senderIdx: 4, text: `Added a free puzzle tracker so you can do five quick puzzles with morning coffee.`, minutesAgo: 700, reactions: [{ emoji: '☕', count: 12 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'park chess & cafe matches');
+  }
+
+  // =========================================================================
+  // 15. CULINARY & HOME COOKING
+  // =========================================================================
+  if (domain === 'culinary') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Swap cozy recipes, weeknight shortcuts, and baking wins with fellow food lovers.`, minutesAgo: 1440, reactions: [{ emoji: '🍳', count: 18 }, { emoji: '😋', count: 13 }] },
+        { senderIdx: 1, text: `Made a 20-minute garlic butter pasta with roasted cherry tomatoes tonight — the whole kitchen smelled incredible!`, minutesAgo: 1350, reactions: [{ emoji: '🍝', count: 19 }] },
+        { senderIdx: 2, text: `Ooh @${m1} adding a pinch of lemon zest at the very end makes tomato pasta taste like a restaurant dish!`, minutesAgo: 1270, reactions: [{ emoji: '🍋', count: 14 }] },
+        { senderIdx: 3, text: `First time baking cinnamon rolls from scratch today — slightly lopsided, 100% delicious.`, minutesAgo: 1120, reactions: [{ emoji: '🥐', count: 20 }] },
+        { senderIdx: 4, text: `Lopsided homemade pastries always taste the best @${m3}! Save one for the group chat 😄`, minutesAgo: 1000, reactions: [{ emoji: '❤️', count: 12 }] },
+        { senderIdx: 5, text: `What is your go-to comfort meal when you are tired and only want to wash one pan?`, minutesAgo: 860, reactions: [{ emoji: '🥘', count: 15 }] },
+        { senderIdx: 2, text: `Sheet-pan honey-glazed veggies with crispy chickpeas and warm pita — zero fuss and so filling!`, minutesAgo: 740, reactions: [{ emoji: '🔥', count: 14 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Show off tonight's dinner, weekend bakes, or latte art experiments.`, minutesAgo: 1200, reactions: [{ emoji: '📸', count: 14 }] },
+        { senderIdx: 1, text: `Just pulled a golden sourdough loaf out of the oven — that crackly crust sound never gets old!`, minutesAgo: 1000, reactions: [{ emoji: '🥖', count: 21 }] },
+        { senderIdx: 3, text: `Sharing my rainbow summer salad with grilled peaches and toasted pecans — tasted like sunshine!`, minutesAgo: 800, reactions: [{ emoji: '🥗', count: 15 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Easy pantry guides, favorite 15-minute recipes, and spice-pairing charts.`, minutesAgo: 1100, reactions: [{ emoji: '📖', count: 13 }] },
+        { senderIdx: 2, text: `Pinned our 10-Ingredient Pantry Starter List — lets you whip up a dozen cozy dinners anytime.`, minutesAgo: 900, reactions: [{ emoji: '🥫', count: 15 }] },
+        { senderIdx: 4, text: `Added a handy herb-and-spice cheat sheet for seasoning roasted veggies without following a strict recipe.`, minutesAgo: 700, reactions: [{ emoji: '🌿', count: 13 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'food markets & bakery walks');
+  }
+
+  // =========================================================================
+  // 16. BIOTECH & HEALTH SCIENCE
+  // =========================================================================
+  if (domain === 'biotech') {
+    if (section === 'general') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! A friendly place to chat about health breakthroughs, everyday wellness science, and exciting life-science stories.`, minutesAgo: 1440, reactions: [{ emoji: '🧬', count: 16 }, { emoji: '🌿', count: 11 }] },
+        { senderIdx: 1, text: `Just read an encouraging update about faster, gentler blood tests that can spot issues years earlier using just a tiny drop!`, minutesAgo: 1350, reactions: [{ emoji: '✨', count: 17 }] },
+        { senderIdx: 2, text: `Seeing health research turn into practical tools that help everyday families is why I love this field @${m1}.`, minutesAgo: 1270, reactions: [{ emoji: '❤️', count: 13 }] },
+        { senderIdx: 3, text: `Our team finished a clean visual guide explaining how sleep quality shapes memory and focus — super fun to put together!`, minutesAgo: 1120, reactions: [{ emoji: '😴', count: 15 }] },
+        { senderIdx: 4, text: `Would love to read that @${m3}! Clear, trustworthy health explainers are so refreshing compared to noisy social media tips.`, minutesAgo: 1000, reactions: [{ emoji: '🙌', count: 12 }] },
+        { senderIdx: 5, text: `Anyone else love seeing how nature inspires new medicine and biodegradable materials?`, minutesAgo: 860, reactions: [{ emoji: '🌱', count: 14 }] },
+      ];
+    }
+    if (section === 'showcase') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Share plain-English study summaries, wellness projects, and cool biology visuals.`, minutesAgo: 1200, reactions: [{ emoji: '🔬', count: 13 }] },
+        { senderIdx: 1, text: `Posted a colorful 3-slide breakdown of how our immune cells remember past colds — made it easy enough for high schoolers to enjoy!`, minutesAgo: 1000, reactions: [{ emoji: '✨', count: 17 }] },
+        { senderIdx: 3, text: `@${m1} just sent that to my younger cousin and she loved it! Science feels so approachable when it is told like a story.`, minutesAgo: 820, reactions: [{ emoji: '👏', count: 12 }] },
+      ];
+    }
+    if (section === 'resources') {
+      return [
+        { senderIdx: 0, text: `Welcome to ${chTag}! Trusted health reads, visual biology guides, and beginner-friendly podcasts.`, minutesAgo: 1100, reactions: [{ emoji: '📚', count: 12 }] },
+        { senderIdx: 2, text: `Pinned a short guide on how to read health headlines calmly and tell real studies apart from clickbait.`, minutesAgo: 900, reactions: [{ emoji: '💡', count: 16 }] },
+        { senderIdx: 4, text: `Added our favorite science podcasts for morning walks — friendly hosts and fascinating topics every week.`, minutesAgo: 700, reactions: [{ emoji: '🎧', count: 11 }] },
+      ];
+    }
+    return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, 'science coffee chats & museum visits');
+  }
+
+  // =========================================================================
+  // 17. DYNAMIC / GENERAL COMMUNITIES
+  // =========================================================================
   if (section === 'general') {
     return [
-      { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! This is our main space for hands-on conversations around ${primaryTopic}, ${secondaryTopic}, and ${tertiaryTopic}.`, minutesAgo: 1440, reactions: [{ emoji: '👋', count: 12 }, { emoji: '🌟', count: 8 }] },
-      { senderIdx: 1, text: `Excited to join ${commName}! Been experimenting with ${primaryTopic} workflows all month and eager to compare notes with practitioners here.`, minutesAgo: 1380, reactions: [{ emoji: '✨', count: 7 }] },
-      { senderIdx: 2, text: `Welcome @${m1}! Which angle of ${primaryTopic} are you digging into right now — fundamentals or live ${secondaryTopic} builds?`, minutesAgo: 1310, reactions: [{ emoji: '🤝', count: 5 }] },
-      { senderIdx: 1, text: `Mostly hands-on ${secondaryTopic} experiments — trying to make our ${primaryTopic} feedback loop faster and more repeatable.`, minutesAgo: 1240, reactions: [{ emoji: '💡', count: 7 }] },
-      { senderIdx: 3, text: `Has anyone compared the latest open toolchains for ${primaryTopic} this season? Curious what actually held up in real use.`, minutesAgo: 1160 },
-      { senderIdx: 4, text: `Simplifying our stack around clean ${secondaryTopic} primitives cut our setup friction in half without losing flexibility.`, minutesAgo: 1070, reactions: [{ emoji: '🎯', count: 8 }] },
-      { senderIdx: 5, text: `Quick question for ${commName}: what's the #1 mistake newcomers make when combining ${primaryTopic} with ${tertiaryTopic}?`, minutesAgo: 970 },
-      { senderIdx: 0, text: `Over-engineering the first draft before testing a tiny end-to-end slice! A 30-minute baseline teaches more than a week of planning.`, minutesAgo: 880, reactions: [{ emoji: '💯', count: 10 }] },
-      { senderIdx: 2, text: `Seconding that — keeping a small validation harness around ${primaryTopic} caught three subtle issues before our demo.`, minutesAgo: 780, reactions: [{ emoji: '⚡', count: 7 }] },
-      { senderIdx: 3, text: `Reminder that our ${commName} weekly lightning roundtable is Friday! Two short 10-minute breakdowns on ${secondaryTopic} and ${tertiaryTopic}.`, minutesAgo: 620, reactions: [{ emoji: '🗓️', count: 8 }] },
-      { senderIdx: 4, text: `Count me in! Happy to walk through the before/after metrics from our latest ${primaryTopic} sprint.`, minutesAgo: 510, reactions: [{ emoji: '📊', count: 6 }] },
-      { senderIdx: 5, text: `Always impressed by the signal-to-noise ratio in ${commName}. What ${primaryTopic} question is on everyone's desk today?`, minutesAgo: 140, reactions: [{ emoji: '🚀', count: 7 }] },
+      { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! So glad you are here — say hello and tell us what drew you to ${primaryTopic}.`, minutesAgo: 1440, reactions: [{ emoji: '👋', count: 16 }, { emoji: '✨', count: 11 }] },
+      { senderIdx: 1, text: `Hey everyone! Just spent a really relaxing afternoon exploring ${primaryTopic} and already picked up a few fun new ideas.`, minutesAgo: 1350, reactions: [{ emoji: '🔥', count: 12 }] },
+      { senderIdx: 2, text: `Awesome @${m1}! What was the most fun part of what you tried today?`, minutesAgo: 1270, reactions: [{ emoji: '😊', count: 7 }] },
+      { senderIdx: 1, text: `Keeping it simple instead of overplanning! Starting small made it way easier to enjoy ${secondaryTopic}.`, minutesAgo: 1190, reactions: [{ emoji: '💡', count: 11 }] },
+      { senderIdx: 3, text: `So true — this group has been the nicest boost of motivation all week.`, minutesAgo: 1060, reactions: [{ emoji: '❤️', count: 13 }] },
+      { senderIdx: 4, text: `Anyone working on a fun ${tertiaryTopic} this weekend? Would love to cheer you on or swap quick tips!`, minutesAgo: 920, reactions: [{ emoji: '🤝', count: 10 }] },
+      { senderIdx: 5, text: `Count me in @${m4}! Planning to share a little update here on Sunday evening.`, minutesAgo: 800, reactions: [{ emoji: '🙌', count: 9 }] },
     ];
   }
-
   if (section === 'showcase') {
     return [
-      { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Drop your ${primaryTopic} prototypes, field tests, and ${secondaryTopic} demos.`, minutesAgo: 1440, reactions: [{ emoji: '🚀', count: 12 }] },
-      { senderIdx: 1, text: `Sharing my latest ${primaryTopic} prototype: simplified our ${secondaryTopic} workflow and cut manual effort by 3x!`, minutesAgo: 1360, reactions: [{ emoji: '🔥', count: 11 }] },
-      { senderIdx: 2, text: `Clean execution @${m1}! The clear breakdown of how you handled ${tertiaryTopic} edge cases is super helpful.`, minutesAgo: 1270, reactions: [{ emoji: '👏', count: 7 }] },
-      { senderIdx: 3, text: `Just open-sourced our lightweight starter template for ${commName} builders — docs and sample configs are pinned above!`, minutesAgo: 1120, reactions: [{ emoji: '📦', count: 9 }] },
-      { senderIdx: 4, text: `Tested your repo locally — initialized cleanly in under a minute and the ${primaryTopic} output matched expectations.`, minutesAgo: 960, reactions: [{ emoji: '⭐', count: 8 }] },
-      { senderIdx: 5, text: `Wrapped a 14-day community pilot focused on ${secondaryTopic} — 94% completion rate on first-run trials!`, minutesAgo: 720, reactions: [{ emoji: '📈', count: 10 }] },
+      { senderIdx: 0, text: `Welcome to ${chTag}! Share whatever ${primaryTopic} project, snapshot, or small win you are proud of lately.`, minutesAgo: 1200, reactions: [{ emoji: '✨', count: 13 }] },
+      { senderIdx: 1, text: `Sharing a quick update on my ${primaryTopic} project — still a work in progress, but finally starting to come together!`, minutesAgo: 1000, reactions: [{ emoji: '🔥', count: 15 }] },
+      { senderIdx: 3, text: `@${m1} love seeing the progress! Keep going — it already looks super thoughtful.`, minutesAgo: 840, reactions: [{ emoji: '👏', count: 11 }] },
     ];
   }
-
   if (section === 'resources') {
     return [
-      { senderIdx: 0, text: `${commName} ${chTag} Vault: Starter kits, field guides, benchmarks, and peer-vetted references for ${primaryTopic}.`, minutesAgo: 1440, reactions: [{ emoji: '📚', count: 11 }] },
-      { senderIdx: 1, text: `Pinned our quick-start checklist for ${primaryTopic} covering ${secondaryTopic} best practices and common gotchas.`, minutesAgo: 1340, reactions: [{ emoji: '📌', count: 9 }] },
-      { senderIdx: 2, text: `Sharing a well-written primer on ${tertiaryTopic} — chapters 2 and 4 clarified several nuances we debated last week.`, minutesAgo: 1180, reactions: [{ emoji: '📄', count: 8 }] },
-      { senderIdx: 3, text: `Compiled a directory of free open-source tools and starter datasets tailored for ${commName} practitioners.`, minutesAgo: 980, reactions: [{ emoji: '🛠️', count: 9 }] },
-      { senderIdx: 4, text: `Drop any standout ${primaryTopic} guides or notebooks below so we can keep this ${chTag} shelf fresh!`, minutesAgo: 420, reactions: [{ emoji: '💬', count: 6 }] },
+      { senderIdx: 0, text: `Welcome to ${chTag}! Helpful starter notes, favorite links, and community recommendations for ${commName}.`, minutesAgo: 1100, reactions: [{ emoji: '📚', count: 12 }] },
+      { senderIdx: 2, text: `Pinned a short beginner-friendly overview of ${primaryTopic} so anyone new can feel comfortable jumping right in!`, minutesAgo: 900, reactions: [{ emoji: '💡', count: 14 }] },
+      { senderIdx: 4, text: `Added a few of my favorite guides for ${secondaryTopic} — super easy reads for a coffee break.`, minutesAgo: 700, reactions: [{ emoji: '☕', count: 10 }] },
     ];
   }
+  return buildLocalDialogue(commName, chTag, c1, c2, c3, c4, m1, m2, m3, `${primaryTopic} & coffee`);
+}
 
+function buildLocalDialogue(
+  commName: string,
+  chTag: string,
+  c1: { city: string; spot: string; flag: string },
+  c2: { city: string; spot: string; flag: string },
+  c3: { city: string; spot: string; flag: string },
+  c4: { city: string; spot: string; flag: string },
+  m1: string,
+  m2: string,
+  m3: string,
+  themePhrase: string
+): RawDialogueEntry[] {
   return [
-    { senderIdx: 0, text: `Welcome to ${chTag} for ${commName}! Meet fellow ${primaryTopic} enthusiasts in your city for coffee and ${vocab.meetupSpot}s.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 10 }] },
-    { senderIdx: 1, text: `${cityA.flag} ${cityA.city} chapter: casual coffee & ${primaryTopic} show-and-tell near ${cityA.spot} this Saturday morning!`, minutesAgo: 1340, reactions: [{ emoji: '☕', count: 9 }] },
-    { senderIdx: 2, text: `I'll be there @${m2}! Bringing my notebook and latest ${secondaryTopic} demo to share.`, minutesAgo: 1230, reactions: [{ emoji: '🙌', count: 7 }] },
-    { senderIdx: 3, text: `${cityB.flag} ${cityB.city} crew: informal evening meetup near ${cityB.spot} next Thursday — great spot to swap ${primaryTopic} ideas!`, minutesAgo: 1080, reactions: [{ emoji: '🤝', count: 8 }] },
-    { senderIdx: 4, text: `${cityC.flag} ${cityC.city} chapter: weekend co-working sprint focusing on ${tertiaryTopic} — DM to RSVP!`, minutesAgo: 860, reactions: [{ emoji: '🚀', count: 7 }] },
+    { senderIdx: 0, text: `Welcome to ${commName} (${chTag})! Find nearby members for casual coffee chats, local walks, and friendly city hangouts.`, minutesAgo: 1440, reactions: [{ emoji: '📍', count: 15 }, { emoji: '☕', count: 12 }] },
+    { senderIdx: 1, text: `${c1.flag} Anyone around ${c1.city} want to grab coffee near ${c1.spot} this Saturday morning to chat about ${themePhrase}?`, minutesAgo: 1320, reactions: [{ emoji: '🙌', count: 13 }] },
+    { senderIdx: 2, text: `I am in @${m1}! That sunny cafe on the corner has plenty of big tables for a group.`, minutesAgo: 1240, reactions: [{ emoji: '☀️', count: 9 }] },
+    { senderIdx: 3, text: `${c2.flag} Checking in from ${c2.city}! We had six people show up around ${c2.spot} last week — such a warm, friendly crowd.`, minutesAgo: 1100, reactions: [{ emoji: '❤️', count: 14 }] },
+    { senderIdx: 4, text: `Loved meeting everyone in ${c2.city} @${m3}! Already looking forward to our next casual hangout.`, minutesAgo: 980, reactions: [{ emoji: '✨', count: 10 }] },
+    { senderIdx: 5, text: `${c3.flag} Visiting ${c3.city} next week for a few days — anyone near ${c3.spot} free for a quick coffee or lunch?`, minutesAgo: 840, reactions: [{ emoji: '👋', count: 11 }] },
+    { senderIdx: 2, text: `Welcome to town @${m2}! I know a great bakery near ${c3.spot} — let's definitely meet up!`, minutesAgo: 720, reactions: [{ emoji: '🥐', count: 12 }] },
+    { senderIdx: 0, text: `${c4.flag} Also planning a relaxed evening meetup in ${c4.city} near ${c4.spot} next Thursday — newcomers totally welcome!`, minutesAgo: 580, reactions: [{ emoji: '🎉', count: 13 }] },
   ];
 }
 
-/**
- * Ensures dialogue reaches targetCount (22–28) using domain- and server-specific
- * augmentations tightly aligned with the server's exact topic and channel.
- */
 function ensureTargetDialogue(
-  current: RawDialogueEntry[],
+  baseEntries: RawDialogueEntry[],
   targetCount: number,
   section: SectionKey,
   commName: string,
@@ -1336,7 +1170,7 @@ function ensureTargetDialogue(
   memberCount: number,
   seed: number
 ): RawDialogueEntry[] {
-  const result = [...current];
+  const result = [...baseEntries];
   const needed = targetCount - result.length;
   if (needed <= 0) return result;
 
@@ -1345,54 +1179,78 @@ function ensureTargetDialogue(
 
   const domainAugmentations: Record<SectionKey, string[]> = {
     general: [
-      `Quick question for ${commName} folks working on ${primaryTopic}: how do you catch ${vocab.challenge} before it hits real usage?`,
-      `Just ran a side-by-side check with ${vocab.toolA} vs ${vocab.toolB} on our ${secondaryTopic} workflow — surprised how cleanly ${vocab.toolA} held up.`,
-      `One small win from today's ${primaryTopic} session: tightening our ${vocab.artifact} checks bumped consistency up near ${vocab.metric}.`,
-      `Anyone in ${chTag} looking to trade 15 minutes of peer review on a ${tertiaryTopic} setup this week? Happy to swap notes via DM!`,
-      `Love how practical the ${commName} threads stay — seeing real ${vocab.focusNoun} trade-offs beats abstract blog posts every time.`,
-      `Bookmarking that tip on ${secondaryTopic} from earlier — immediately cleared a snag we'd been chasing since Tuesday.`,
-      `Quick pulse check for ${commName}: what's the one ${vocab.toolB} trick you wish you had learned six months sooner?`,
-      `Wrapping up tonight's ${primaryTopic} notes — drop any fresh ${vocab.focusNoun} questions before tomorrow's deep dive!`,
-      `For newcomers joining ${commName} in ${chTag}: skim the pinned ${vocab.artifact} walkthrough, then jump right into the thread!`,
-      `Testing a leaner ${tertiaryTopic} approach tomorrow morning — will post honest numbers back here once the run completes.`,
-      `Curious if anyone here has paired ${primaryTopic} with lightweight automated sanity tests for ${secondaryTopic}?`,
-      `Great energy across ${commName} today — always leave ${chTag} with at least two concrete ideas to try out.`,
+      `Quick question for ${commName} folks into ${primaryTopic}: how do you handle ${vocab.challenge} when you are just getting started?`,
+      `Tried pairing ${vocab.toolA} with ${vocab.toolB} for my ${secondaryTopic} routine this week — surprised how easy and fun it felt!`,
+      `Little win from today: spending 20 quiet minutes on my ${vocab.artifact} gave me ${vocab.metric}.`,
+      `Anyone in ${chTag} up for swapping friendly 10-minute feedback on a ${tertiaryTopic} idea this week? Always happy to chat!`,
+      `Love how down-to-earth the ${commName} threads are — real stories from real people beat long textbooks every time.`,
+      `Saving that helpful tip on ${secondaryTopic} from earlier — immediately cleared up something I was stuck on since Tuesday!`,
+      `Fun question for ${commName}: what is one small trick with ${vocab.toolB} you wish someone had told you on day one?`,
+      `Wrapping up for tonight — drop any questions about ${primaryTopic} below and we can jump right in tomorrow!`,
+      `For anyone new to ${commName} in ${chTag}: take a quick peek at the welcome guide and say hi whenever you are ready!`,
+      `Trying a simpler ${tertiaryTopic} approach this weekend — I will share an honest update back here once I test it out.`,
+      `What first got everyone here excited about ${primaryTopic}? Always love hearing people's stories!`,
+      `Such good energy in ${commName} today — I always walk away from ${chTag} feeling inspired to try something new.`,
+      `Reminder that no question is too small in ${chTag} — we are all learning ${vocab.focusNoun} together!`,
+      `Just grabbed a cup of tea and catching up on today's ${primaryTopic} chat — so many thoughtful ideas here.`,
+      `Anyone else find that sharing tiny weekly goals in ${commName} makes it way easier to stick with ${secondaryTopic}?`,
+      `Happy midweek everyone! What is one small thing you are looking forward to trying around ${primaryTopic} this weekend?`,
+      `Huge thank you to everyone who welcomed me into ${chTag} — nicest corner of the internet right here!`,
+      `Just spotted a super neat real-life example of ${vocab.focusNoun} on my morning walk and immediately thought of this group.`,
     ],
     showcase: [
-      `Pushed a quick interactive sandbox for our ${primaryTopic} build in ${commName} — pinned the walkthrough right at the top of ${chTag}!`,
-      `Ran our ${vocab.artifact} continuously overnight to test ${vocab.challenge}: zero drift and steady ${vocab.metric} from start to finish!`,
-      `Big thanks to everyone in ${commName} who critiqued v1 last week — your ${secondaryTopic} suggestions made this iteration twice as sharp.`,
-      `Comparing our baseline vs the new ${vocab.toolA} build: cleaner output across every ${tertiaryTopic} test case we threw at it.`,
-      `Open-sourced the full configuration and reproduction steps for this ${primaryTopic} experiment so anyone in ${chTag} can fork it.`,
-      `Uploaded a quick before/after comparison graph showing how ${vocab.toolB} smoothed out our ${vocab.focusNoun} curve.`,
-      `Next milestone for this ${commName} build: shrinking the footprint so the entire ${vocab.artifact} runs comfortably offline.`,
-      `Seriously inspiring wave of ${primaryTopic} and ${secondaryTopic} builds in ${chTag} this week — raising the craft bar!`,
-      `Just tagged v1.${2 + (seed % 7)} of our community ${tertiaryTopic} demo with cleaner onboarding and live presets.`,
-      `Drop a screenshot or quick clip of whatever ${primaryTopic} experiment is on your desk — WIP builds are always welcome here!`,
+      `Just shared a simple interactive preview of my ${primaryTopic} project in ${commName} — would love your friendly thoughts!`,
+      `Tested my ${vocab.artifact} all weekend and it held up smoothly with ${vocab.metric} from start to finish!`,
+      `Big thank you to everyone in ${commName} who cheered me on last week — your ${secondaryTopic} ideas made this version way better.`,
+      `Comparing my first rough draft to today's update using ${vocab.toolA}: so much cleaner and easier to enjoy!`,
+      `Shared all the simple steps for my ${primaryTopic} project so anyone in ${chTag} can try it at home too.`,
+      `Posted a quick before-and-after snapshot showing how ${vocab.toolB} brightened up the whole ${vocab.focusNoun} result.`,
+      `Next little goal for this ${commName} project: making it even simpler so a first-timer can enjoy it in seconds.`,
+      `So inspired by all the ${primaryTopic} and ${secondaryTopic} creations popping up in ${chTag} this week!`,
+      `Just wrapped up version ${2 + (seed % 4)} of my ${tertiaryTopic} with cleaner details and a friendlier look.`,
+      `Drop a quick photo or note of whatever ${primaryTopic} project is on your table — messy drafts are always welcome here!`,
+      `Finished my weekend ${vocab.artifact} right before dinner — not perfect, but super proud of getting it done!`,
+      `Seeing everyone share honest progress instead of only polished finals makes ${chTag} feel so encouraging.`,
+      `Little sneak peek of what I have been tinkering with for ${commName} — excited to share the full thing soon!`,
+      `Tried a bold new twist on ${secondaryTopic} today and honestly surprised myself with how well it turned out.`,
+      `Shoutout to everyone leaving such warm, thoughtful comments on people's builds in ${chTag} this week!`,
+      `Just added a cozy finishing touch to my ${tertiaryTopic} — feels great checking this off my creative list.`,
     ],
     resources: [
-      `Added a fresh ${primaryTopic} comparison matrix to the ${commName} vault: contrasts ${vocab.toolA}, ${vocab.toolB}, and setup complexity.`,
-      `Pinned a concise 5-minute setup guide in ${chTag} for getting a reproducible ${vocab.artifact} environment running cleanly.`,
-      `Uploaded a printable reference sheet covering core ${secondaryTopic} formulas, diagnostic checks, and ${vocab.challenge} fixes.`,
-      `Curated a shortlist of vetted open-source repos and field notes tailored specifically for ${commName} practitioners.`,
-      `Indexed last month's ${primaryTopic} workshop slides and example configs under searchable tags in the channel pins.`,
-      `Have a favorite ${tertiaryTopic} tutorial, dataset, or tool that helped you master ${vocab.focusNoun}? Drop it in ${chTag}!`,
-      `Updated the ${commName} troubleshooting FAQ with verified fixes for the top 6 ${vocab.toolA} environment quirks.`,
-      `Shared a minimal starter template for ${secondaryTopic} so newcomers can skip boilerplate and jump straight into experimenting.`,
-      `Added annotated notes from our latest ${primaryTopic} deep dive — timestamped links to the best walkthrough segments included.`,
-      `Keeping this ${commName} resource shelf crisp and current is a team effort — huge thanks to everyone contributing verified links!`,
+      `Added a simple side-by-side overview to our ${commName} pins comparing ${vocab.toolA} and ${vocab.toolB} in plain English.`,
+      `Pinned a quick 5-minute starter guide in ${chTag} so beginners can set up their first ${vocab.artifact} stress-free.`,
+      `Uploaded a handy one-page cheat sheet covering ${secondaryTopic} basics and easy fixes for ${vocab.challenge}.`,
+      `Put together a friendly shortlist of free tools and inspiring reads picked by ${commName} regulars.`,
+      `Organized last month's ${primaryTopic} Q&A highlights into neat, easy-to-skim notes in the channel pins.`,
+      `Have a favorite ${tertiaryTopic} video, book, or guide that made ${vocab.focusNoun} click for you? Drop it in ${chTag}!`,
+      `Updated our ${commName} FAQ with clear, jargon-free answers to the most common starter questions.`,
+      `Shared a ready-to-use starter template for ${secondaryTopic} so newcomers can jump straight into the fun part.`,
+      `Added timestamped highlights from our latest ${primaryTopic} community chat so you can skip straight to the best tips.`,
+      `Huge thank you to everyone keeping this ${commName} resource shelf so welcoming, fresh, and easy to browse!`,
+      `Just bookmarked three gems from ${chTag} for my Sunday morning reading list — appreciate you all!`,
+      `If any link in our pins ever stops working, give a shout and we will refresh it right away.`,
+      `Added a "Start Here" mini-guide for folks brand new to ${primaryTopic} — takes less than three minutes to read.`,
+      `Love how every guide shared in ${chTag} explains the "why" in plain everyday language.`,
+      `Curated a quick weekend playlist of short talks and stories around ${vocab.focusNoun} — great for a walk or commute!`,
+      `Feel free to ask if you are looking for a specific ${secondaryTopic} tip — someone here almost always has a great bookmark.`,
     ],
     local: [
-      `Quick reminder for upcoming ${commName} city chapters: bring a quick ${primaryTopic} demo or ${vocab.artifact} sketch if you'd like feedback!`,
-      `Photos and takeaways from last week's ${REGIONAL_CITIES[(seed + 2) % REGIONAL_CITIES.length].city} ${vocab.meetupSpot} are up in the pins!`,
+      `Quick reminder for upcoming ${commName} city meetups: no need to bring anything fancy, just drop by and say hi!`,
+      `Photos and favorite moments from last week's ${REGIONAL_CITIES[(seed + 2) % REGIONAL_CITIES.length].city} ${vocab.meetupSpot} are up in the pins!`,
       `Planning next month's ${REGIONAL_CITIES[(seed + 4) % REGIONAL_CITIES.length].city} coffee & ${secondaryTopic} hangout — drop neighborhood votes below.`,
-      `Feel free to DM any ${commName} member in your metro area to co-work at a local cafe and swap ${primaryTopic} notes.`,
-      `Awesome seeing real friendships and ${tertiaryTopic} collaborations spark out of these local ${commName} meetups!`,
-      `New in ${REGIONAL_CITIES[(seed + 6) % REGIONAL_CITIES.length].city} or just visiting? Say hi in ${chTag} — our chapter regulars love hosting visitors.`,
-      `Two 10-minute lightning-talk slots are still open for next month's regional ${vocab.meetupSpot} — ping a chapter lead to claim one!`,
-      `${REGIONAL_CITIES[(seed + 8) % REGIONAL_CITIES.length].flag} ${REGIONAL_CITIES[(seed + 8) % REGIONAL_CITIES.length].city} crew: grabbing espresso near ${REGIONAL_CITIES[(seed + 8) % REGIONAL_CITIES.length].spot} this Sunday to talk ${primaryTopic}!`,
-      `${REGIONAL_CITIES[(seed + 11) % REGIONAL_CITIES.length].flag} ${REGIONAL_CITIES[(seed + 11) % REGIONAL_CITIES.length].city} folks in ${commName}: organizing a small ${vocab.toolA} study table next Wednesday night.`,
-      `Looking forward to meeting more ${commName} builders face-to-face this month — safe travels to everyone heading out!`,
+      `Feel free to message any ${commName} member in your area to grab coffee and chat about ${primaryTopic} in person.`,
+      `So heartwarming seeing real friendships and fun ${tertiaryTopic} projects grow out of our local ${commName} hangouts!`,
+      `New in ${REGIONAL_CITIES[(seed + 6) % REGIONAL_CITIES.length].city} or just passing through? Say hello in ${chTag} — our locals love playing host.`,
+      `We still have space for a couple of casual 5-minute stories at next month's ${vocab.meetupSpot} — let us know if you want to share!`,
+      `${REGIONAL_CITIES[(seed + 8) % REGIONAL_CITIES.length].flag} ${REGIONAL_CITIES[(seed + 8) % REGIONAL_CITIES.length].city} crew: grabbing morning coffee near ${REGIONAL_CITIES[(seed + 8) % REGIONAL_CITIES.length].spot} this Sunday to talk ${primaryTopic}!`,
+      `${REGIONAL_CITIES[(seed + 11) % REGIONAL_CITIES.length].flag} ${REGIONAL_CITIES[(seed + 11) % REGIONAL_CITIES.length].city} folks in ${commName}: hosting a cozy ${vocab.toolA} table next Wednesday evening.`,
+      `Looking forward to meeting even more ${commName} friends face-to-face this month — safe travels everyone!`,
+      `First-timer tip for local meetups: everyone is super welcoming and lots of people come solo, so do not be shy!`,
+      `Just spotted a sunny park patio near ${REGIONAL_CITIES[(seed + 5) % REGIONAL_CITIES.length].spot} that would be perfect for our next afternoon hangout.`,
+      `Drop your city or region below if you want to help spark a small coffee meetup near you!`,
+      `Thank you to everyone who brought pastries to Saturday's ${vocab.meetupSpot} — best way to start the weekend!`,
+      `Weather looks gorgeous for this weekend's ${commName} walk-and-talk — bring sunglasses and comfy shoes!`,
+      `Always amazes me how quickly online ${primaryTopic} chats turn into effortless real-life conversations.`,
     ],
   };
 
@@ -1400,7 +1258,7 @@ function ensureTargetDialogue(
   const safeMod = Math.max(6, memberCount);
   for (let i = 0; i < needed; i++) {
     const textItem = pool[(seed + i) % pool.length];
-    const minsAgo = Math.max(8, 125 - i * 9);
+    const minsAgo = Math.max(8, 520 - i * 24);
     result.push({
       senderIdx: (6 + result.length + i) % safeMod,
       text: textItem,
@@ -1438,7 +1296,7 @@ function formatEntriesToMessages(
     const isDirectFollowup =
       entry.text.includes('@') ||
       (prevEntry !== null && entry.senderIdx === prevEntry.senderIdx) ||
-      /^(yes|agreed|exactly|likewise|i'll be there|count me in|you're on|only 48kb|cached to|bond dimension|deferred signup|temperature-scaled|55\.4mm|analytic simplex|both —|15% freshly|cell-free)/i.test(
+      /^(yes|agreed|exactly|likewise|i'll be there|count me in|you're on|haha|surprisingly|works right|mostly removing|only saw|my cat|soft cream|100%)/i.test(
         entry.text.trim()
       );
 

@@ -26,6 +26,7 @@ import {
 import { FeedPostCard } from './FeedPostCard';
 import { MediaViewerModal } from './MediaViewerModal';
 import { PostCommentsModal } from './PostCommentsModal';
+import { VerificationBadge } from './VerificationBadge';
 import {
   addCommentOrReplyInPost,
   toggleCommentReactionInPost,
@@ -903,9 +904,11 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
   );
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const tagScrollMapRef = useRef<Record<string, number>>({});
 
   useEffect(() => {
     if (initialHashtag) {
+      tagScrollMapRef.current = {};
       setTagHistory([cleanHashtag(initialHashtag)]);
       setSortBy('top');
       setShowInlineComposer(false);
@@ -921,7 +924,12 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
     if (!currentTag) return;
     setIsFollowingTag(hashtagFollowService.isFollowing(currentTag));
     setShowInlineComposer(false);
-    scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    const savedScroll = tagScrollMapRef.current[normalizeHashtagKey(currentTag)] ?? 0;
+    requestAnimationFrame(() => {
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = savedScroll;
+      }
+    });
   }, [currentTag]);
 
   useEffect(() => {
@@ -937,7 +945,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 2400);
+    setTimeout(() => setToastMessage(null), 1000);
   };
 
   const meta = useMemo(() => {
@@ -976,6 +984,10 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+    if (scrollContainerRef.current) {
+      tagScrollMapRef.current[normalizeHashtagKey(currentTag)] = scrollContainerRef.current.scrollTop;
+    }
+    tagScrollMapRef.current[normalizeHashtagKey(cleaned)] = 0;
     setTagHistory((prev) => [...prev, cleaned]);
   };
 
@@ -1048,7 +1060,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       );
       setCopiedLink(true);
       showToast(`Copied link to ${pageTitle}`);
-      setTimeout(() => setCopiedLink(false), 2000);
+      setTimeout(() => setCopiedLink(false), 1000);
     } catch {
       showToast(`Link ready for ${pageTitle}`);
     }
@@ -1122,6 +1134,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
         {/* Scrollable Feed Body */}
         <div
           ref={scrollContainerRef}
+          data-preserve-scroll="hashtag"
           className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3.5"
         >
           {/* Overview Card — Branded Organization Layout vs. Broad Topic Layout */}
@@ -1141,12 +1154,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                         {meta.brand.verified && (() => {
                           const badge = getProfileBadgeStyle(meta.brand.name);
                           return (
-                            <span
-                              className={`w-[18px] h-[18px] rounded-full text-white inline-flex items-center justify-center shrink-0 shadow-2xs ${badge.bgClass}`}
-                              title={badge.title}
-                            >
-                              <Check className="w-2.5 h-2.5 stroke-[3.2]" />
-                            </span>
+                            <VerificationBadge tier={badge.tier} size={20} title={badge.title} />
                           );
                         })()}
                       </div>
@@ -1321,12 +1329,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                         {page.verified && (() => {
                           const badge = getProfileBadgeStyle(page.name);
                           return (
-                            <span
-                              title={badge.title}
-                              className={`w-3.5 h-3.5 rounded-full text-white inline-flex items-center justify-center shrink-0 ${badge.bgClass}`}
-                            >
-                              <Check className="w-2 h-2 stroke-[3.2]" />
-                            </span>
+                            <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
                           );
                         })()}
                       </div>
@@ -1494,7 +1497,6 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
           onStartDirectMessage={(member) => {
             const headline = member.role || selectedProfile.title;
             setSelectedProfile(null);
-            onClose();
             onStartDirectChatWithUser?.({
               id: member.id,
               name: member.name,

@@ -1363,11 +1363,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
       {/* Header (shown for DMs or standalone ChatView; ServerView renders unified header + channel pills) */}
       {!hideHeader && (
-        <div className="sticky top-0 z-20 px-3 pt-3 pb-2.5 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="sticky top-0 z-20 px-4 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={onBack}
-              className="p-1.5 -ml-1 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+              className="p-1.5 -ml-1.5 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer shrink-0"
               title="Back to conversation list"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -1391,13 +1391,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
               <img
                 src={safeChatAvatar}
                 alt={chatTitle}
-                className={`w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-slate-700 ${
+                className={`w-[43px] h-[43px] rounded-full object-cover border border-slate-200 dark:border-slate-700 ${
                   !isServerChannel ? 'group-hover:ring-2 group-hover:ring-indigo-500 transition-all' : ''
                 }`}
               />
               {!isServerChannel && (
                 <span
-                  className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-slate-900 transition-colors ${
+                  className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white dark:border-slate-900 transition-colors ${
                     isPeerTyping
                       ? 'bg-indigo-500 animate-pulse ring-2 ring-indigo-500/30'
                       : contactUser?.status === 'online'
@@ -1413,12 +1413,12 @@ export const ChatView: React.FC<ChatViewProps> = ({
             {/* Name & status (Individual name is non-clickable; dark status font below) */}
             <div className="min-w-0 text-left">
               <div className="flex items-center gap-1.5">
-                <h2 className="text-[15px] font-bold text-slate-900 dark:text-white truncate font-display leading-tight select-text">
+                <h2 className="text-[15.5px] font-bold text-slate-900 dark:text-white truncate font-display leading-tight select-text">
                   {isServerChannel ? `#${chatTitle}` : chatTitle}
                 </h2>
               </div>
 
-              <p className="text-[11.5px] font-medium text-slate-700 dark:text-slate-300 truncate leading-tight mt-0.5">
+              <p className="text-[12px] font-medium text-slate-700 dark:text-slate-300 truncate leading-tight mt-0.5">
                 {typingPeer ? (
                   <span
                     role="status"
@@ -1480,7 +1480,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 active:scale-95"
                   title="Make encrypted voice call"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-[19px] h-[19px]" />
                 </button>
                 <button
                   onClick={() =>
@@ -1497,7 +1497,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 active:scale-95"
                   title="Make encrypted video call"
                 >
-                  <Video className="w-4 h-4" />
+                  <Video className="w-[19px] h-[19px]" />
                 </button>
 
                 {/* Three-dot menu inside Message to enable users to leave the message */}
@@ -1512,7 +1512,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     title="Message options"
                     aria-label="Message options"
                   >
-                    <MoreVertical className="w-4 h-4" />
+                    <MoreVertical className="w-[19px] h-[19px]" />
                   </button>
 
                   {showDmMenu && (

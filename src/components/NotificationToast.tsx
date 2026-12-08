@@ -31,19 +31,10 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({ onSelectCh
       if (dismissTimer) {
         clearTimeout(dismissTimer);
       }
-      const lowerNotice = `${data.title || ''} ${data.body || ''}`.toLowerCase();
-      const isUnlockNotification =
-        lowerNotice.includes('unlock') ||
-        lowerNotice.includes('earned') ||
-        lowerNotice.includes('claimed') ||
-        lowerNotice.includes('slot') ||
-        lowerNotice.includes('minutes') ||
-        lowerNotice.includes('custom plan') ||
-        lowerNotice.includes('subscription');
-      // Dismiss unlock notifications quickly (1.8s) and other notices promptly (2.8s)
+      // Dismiss notification bars quickly (1s duration)
       dismissTimer = setTimeout(() => {
         setToast((current) => (current?.id === newToast.id ? null : current));
-      }, isUnlockNotification ? 1800 : 2800);
+      }, 1000);
     });
 
     return () => {

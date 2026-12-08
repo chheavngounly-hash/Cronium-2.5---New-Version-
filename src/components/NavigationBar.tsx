@@ -21,7 +21,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   };
 
   return (
-    <nav className="sticky bottom-0 z-30 w-full bg-white/98 dark:bg-slate-900/98 border-t border-slate-200/80 dark:border-slate-800 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shrink-0">
+    <nav className="relative z-30 w-full bg-white/98 dark:bg-slate-900/98 border-t border-slate-200/80 dark:border-slate-800 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shrink-0">
       <div className="max-w-md mx-auto grid grid-cols-4 gap-1">
         {/* Home Tab */}
         <button

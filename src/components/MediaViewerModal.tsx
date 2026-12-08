@@ -19,12 +19,64 @@ const ZoomableStage: React.FC<ZoomableStageProps> = ({
   offset,
   onChangeZoom,
 }) => {
-  const pinchStartDistRef = useRef<number | null>(null);
-  const pinchStartScaleRef = useRef<number>(1);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const pinchStartRef = useRef<{
+    dist: number;
+    scale: number;
+    offset: { x: number; y: number };
+    midX: number;
+    midY: number;
+  } | null>(null);
   const dragStartRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
-  const lastTapRef = useRef<number>(0);
+  const lastTapRef = useRef<{ time: number; x: number; y: number }>({ time: 0, x: 0, y: 0 });
+  const [isInteracting, setIsInteracting] = useState(false);
 
   const clampScale = (s: number) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, s));
+
+  const clampOffset = (x: number, y: number, targetScale: number) => {
+    if (targetScale <= 1.01) return { x: 0, y: 0 };
+    const rect = stageRef.current?.getBoundingClientRect();
+    const halfW = rect ? rect.width / 2 : 220;
+    const halfH = rect ? rect.height / 2 : 300;
+    const maxPanX = Math.max(120, halfW * (targetScale - 1) + 40);
+    const maxPanY = Math.max(120, halfH * (targetScale - 1) + 40);
+    return {
+      x: Math.max(-maxPanX, Math.min(maxPanX, x)),
+      y: Math.max(-maxPanY, Math.min(maxPanY, y)),
+    };
+  };
+
+  const computeFocalZoom = (
+    clientX: number,
+    clientY: number,
+    nextScale: number,
+    baseScale: number,
+    baseOffset: { x: number; y: number },
+    panDelta: { x: number; y: number } = { x: 0, y: 0 }
+  ) => {
+    const clampedScale = clampScale(nextScale);
+    if (clampedScale <= 1.01) {
+      return { scale: 1, offset: { x: 0, y: 0 } };
+    }
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0 || rect.height === 0) {
+      return {
+        scale: clampedScale,
+        offset: clampOffset(baseOffset.x + panDelta.x, baseOffset.y + panDelta.y, clampedScale),
+      };
+    }
+
+    // Coordinates relative to the stage center so zooming keeps the exact touched/clicked point anchored
+    const focalX = clientX - (rect.left + rect.width / 2);
+    const focalY = clientY - (rect.top + rect.height / 2);
+    const ratio = clampedScale / Math.max(0.01, baseScale);
+    const rawX = focalX - (focalX - baseOffset.x) * ratio + panDelta.x;
+    const rawY = focalY - (focalY - baseOffset.y) * ratio + panDelta.y;
+    return {
+      scale: clampedScale,
+      offset: clampOffset(rawX, rawY, clampedScale),
+    };
+  };
 
   const getTouchDistance = (touches: React.TouchList) => {
     const dx = touches[0].clientX - touches[1].clientX;
@@ -32,65 +84,100 @@ const ZoomableStage: React.FC<ZoomableStageProps> = ({
     return Math.hypot(dx, dy);
   };
 
+  const getTouchMidpoint = (touches: React.TouchList) => ({
+    x: (touches[0].clientX + touches[1].clientX) / 2,
+    y: (touches[0].clientY + touches[1].clientY) / 2,
+  });
+
   const handleTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length === 2) {
       e.stopPropagation();
-      pinchStartDistRef.current = getTouchDistance(e.touches);
-      pinchStartScaleRef.current = scale;
+      const mid = getTouchMidpoint(e.touches);
+      pinchStartRef.current = {
+        dist: Math.max(1, getTouchDistance(e.touches)),
+        scale,
+        offset: { ...offset },
+        midX: mid.x,
+        midY: mid.y,
+      };
       dragStartRef.current = null;
+      setIsInteracting(true);
       return;
     }
 
     if (e.touches.length === 1) {
+      const touch = e.touches[0];
       const now = Date.now();
-      if (now - lastTapRef.current < 280) {
-        // Double-tap toggles between 1x and 2.25x zoom
-        lastTapRef.current = 0;
+      const tapDist = Math.hypot(touch.clientX - lastTapRef.current.x, touch.clientY - lastTapRef.current.y);
+      if (now - lastTapRef.current.time < 300 && tapDist < 42) {
+        // Double-tap zooms directly into the tapped point (or resets to 1x)
+        lastTapRef.current = { time: 0, x: 0, y: 0 };
+        setIsInteracting(false);
         if (scale > 1.05) {
           onChangeZoom(1, { x: 0, y: 0 });
         } else {
-          onChangeZoom(2.25, { x: 0, y: 0 });
+          const result = computeFocalZoom(touch.clientX, touch.clientY, 2.5, scale, offset);
+          onChangeZoom(result.scale, result.offset);
         }
         return;
       }
-      lastTapRef.current = now;
+      lastTapRef.current = { time: now, x: touch.clientX, y: touch.clientY };
 
       if (scale > 1) {
         dragStartRef.current = {
-          x: e.touches[0].clientX,
-          y: e.touches[0].clientY,
+          x: touch.clientX,
+          y: touch.clientY,
           ox: offset.x,
           oy: offset.y,
         };
+        setIsInteracting(true);
       }
     }
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    if (e.touches.length === 2 && pinchStartDistRef.current) {
+    if (e.touches.length === 2 && pinchStartRef.current) {
       e.stopPropagation();
+      const start = pinchStartRef.current;
       const dist = getTouchDistance(e.touches);
-      const nextScale = clampScale(pinchStartScaleRef.current * (dist / pinchStartDistRef.current));
-      onChangeZoom(nextScale, nextScale <= 1.02 ? { x: 0, y: 0 } : offset);
+      const mid = getTouchMidpoint(e.touches);
+      const targetScale = clampScale(start.scale * (dist / start.dist));
+      const result = computeFocalZoom(
+        start.midX,
+        start.midY,
+        targetScale,
+        start.scale,
+        start.offset,
+        { x: mid.x - start.midX, y: mid.y - start.midY }
+      );
+      onChangeZoom(result.scale, result.offset);
       return;
     }
 
     if (e.touches.length === 1 && dragStartRef.current && scale > 1) {
       const dx = e.touches[0].clientX - dragStartRef.current.x;
       const dy = e.touches[0].clientY - dragStartRef.current.y;
-      const maxPan = (scale - 1) * 180;
-      const nx = Math.max(-maxPan, Math.min(maxPan, dragStartRef.current.ox + dx));
-      const ny = Math.max(-maxPan, Math.min(maxPan, dragStartRef.current.oy + dy));
-      onChangeZoom(scale, { x: nx, y: ny });
+      const clamped = clampOffset(dragStartRef.current.ox + dx, dragStartRef.current.oy + dy, scale);
+      onChangeZoom(scale, clamped);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (e.touches.length < 2) {
-      pinchStartDistRef.current = null;
+      pinchStartRef.current = null;
+    }
+    if (e.touches.length === 1 && scale > 1.02) {
+      dragStartRef.current = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
+        ox: offset.x,
+        oy: offset.y,
+      };
+      return;
     }
     if (e.touches.length === 0) {
       dragStartRef.current = null;
+      setIsInteracting(false);
       if (scale < 1.03) {
         onChangeZoom(1, { x: 0, y: 0 });
       }
@@ -99,9 +186,10 @@ const ZoomableStage: React.FC<ZoomableStageProps> = ({
 
   const handleWheel = (e: React.WheelEvent) => {
     e.stopPropagation();
-    const delta = e.deltaY < 0 ? 0.25 : -0.25;
+    const delta = e.deltaY < 0 ? 0.3 : -0.3;
     const nextScale = clampScale(Number((scale + delta).toFixed(2)));
-    onChangeZoom(nextScale, nextScale <= 1 ? { x: 0, y: 0 } : offset);
+    const result = computeFocalZoom(e.clientX, e.clientY, nextScale, scale, offset);
+    onChangeZoom(result.scale, result.offset);
   };
 
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -113,33 +201,36 @@ const ZoomableStage: React.FC<ZoomableStageProps> = ({
       ox: offset.x,
       oy: offset.y,
     };
+    setIsInteracting(true);
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!dragStartRef.current || scale <= 1) return;
     const dx = e.clientX - dragStartRef.current.x;
     const dy = e.clientY - dragStartRef.current.y;
-    const maxPan = (scale - 1) * 220;
-    const nx = Math.max(-maxPan, Math.min(maxPan, dragStartRef.current.ox + dx));
-    const ny = Math.max(-maxPan, Math.min(maxPan, dragStartRef.current.oy + dy));
-    onChangeZoom(scale, { x: nx, y: ny });
+    const clamped = clampOffset(dragStartRef.current.ox + dx, dragStartRef.current.oy + dy, scale);
+    onChangeZoom(scale, clamped);
   };
 
   const handleMouseUp = () => {
     dragStartRef.current = null;
+    setIsInteracting(false);
   };
 
   const handleDoubleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
+    setIsInteracting(false);
     if (scale > 1.05) {
       onChangeZoom(1, { x: 0, y: 0 });
     } else {
-      onChangeZoom(2.25, { x: 0, y: 0 });
+      const result = computeFocalZoom(e.clientX, e.clientY, 2.5, scale, offset);
+      onChangeZoom(result.scale, result.offset);
     }
   };
 
   return (
     <div
+      ref={stageRef}
       data-allow-zoom="true"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
@@ -155,9 +246,12 @@ const ZoomableStage: React.FC<ZoomableStageProps> = ({
       }`}
     >
       <div
-        className="w-full flex items-center justify-center transition-transform duration-100 ease-out will-change-transform"
+        className={`w-full flex items-center justify-center will-change-transform ${
+          isInteracting ? 'transition-none' : 'transition-transform duration-150 ease-out'
+        }`}
         style={{
           transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+          transformOrigin: 'center center',
         }}
       >
         {children}

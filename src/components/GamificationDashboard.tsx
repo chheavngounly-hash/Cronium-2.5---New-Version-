@@ -352,7 +352,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
     setInfoNotice(message);
     window.setTimeout(() => {
       setInfoNotice((curr) => (curr === message ? null : curr));
-    }, 2000);
+    }, 1000);
   };
 
   const activeCompletedIds = mode === 'feed' ? completedFeedTaskIds : completedTaskIds;

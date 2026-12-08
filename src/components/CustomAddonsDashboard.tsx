@@ -32,8 +32,9 @@ import {
   RetailCardSnowDecor,
   RetailGapHolidayAccent,
 } from './ChristmasCornerDecor';
+import { VerificationBadge } from './VerificationBadge';
 
-export type AdsBadgeTier = 'none' | 'green' | 'gold';
+export type AdsBadgeTier = 'none' | 'blue' | 'gold';
 export type ImpressionsTier = 'none' | 'medium' | 'superb';
 export type AlgorithmTier = 'none' | 'moderate' | 'excellent';
 export type AiJobTier = 'none' | 'starter' | 'pro';
@@ -42,7 +43,7 @@ export interface CustomAddonsSelection {
   curatedServersQty: number; // $0.49/mo each (1+1 early subscriber bonus)
   extraFeedPacksQty: number; // $0.99/mo each (+10 mins/day)
   extraConnectionsPacksQty: number; // $0.99/mo each (+10 connections/day)
-  adsBadgeTier: AdsBadgeTier; // green: $1.49/mo, gold: $2.99/mo
+  adsBadgeTier: AdsBadgeTier; // blue: $1.49/mo, gold: $2.99/mo
   impressionsTier: ImpressionsTier; // medium: $0.99/mo, superb: $1.99/mo
   algorithmTier: AlgorithmTier; // moderate: $0.99/mo, excellent: $1.49/mo
   aiJobTier: AiJobTier; // starter: $2.99/wk (5/day), pro: $5.99/wk (15/day + better model)
@@ -70,7 +71,7 @@ const ALL_DEFAULT_ADDONS_SELECTION: CustomAddonsSelection = {
   curatedServersQty: 1,
   extraFeedPacksQty: 1,
   extraConnectionsPacksQty: 1,
-  adsBadgeTier: 'green',
+  adsBadgeTier: 'blue',
   impressionsTier: 'medium',
   algorithmTier: 'moderate',
   aiJobTier: 'starter',
@@ -112,7 +113,7 @@ export function calculateAddonsTotals(sel: CustomAddonsSelection) {
     monthly += sel.extraConnectionsPacksQty * 0.99;
     selectedCount += 1;
   }
-  if (sel.adsBadgeTier === 'green') {
+  if (sel.adsBadgeTier === 'blue') {
     monthly += 1.49;
     selectedCount += 1;
   } else if (sel.adsBadgeTier === 'gold') {
@@ -238,7 +239,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
     });
     window.setTimeout(() => {
       setRecentlyBoughtKey((curr) => (curr === key ? null : curr));
-    }, 2400);
+    }, 1000);
   };
 
   const SelectToggleButton: React.FC<{
@@ -731,7 +732,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     Ads Control &amp; Verification Badge
                   </h4>
                   <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    Reduce Ads + Green ($1.49) or Remove Ads + Gold ($2.99)
+                    Reduce Ads + Blue ($1.49) or Remove Ads + Gold ($2.99)
                   </p>
                 </div>
               </div>
@@ -740,7 +741,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 onToggle={() =>
                   onChangeDraft((prev) => ({
                     ...prev,
-                    adsBadgeTier: prev.adsBadgeTier !== 'none' ? 'none' : 'green',
+                    adsBadgeTier: prev.adsBadgeTier !== 'none' ? 'none' : 'blue',
                   }))
                 }
                 label="Ads Control & Verification Badge"
@@ -753,21 +754,21 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 onClick={() =>
                   onChangeDraft((prev) => ({
                     ...prev,
-                    adsBadgeTier: prev.adsBadgeTier === 'green' ? 'none' : 'green',
+                    adsBadgeTier: prev.adsBadgeTier === 'blue' ? 'none' : 'blue',
                   }))
                 }
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                  draft.adsBadgeTier === 'green'
-                    ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 ring-1 ring-emerald-500/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+                  draft.adsBadgeTier === 'blue'
+                    ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-500 ring-1 ring-blue-500/30'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-blue-400'
                 }`}
               >
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  Green Badge
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 dark:text-blue-300">
+                  <VerificationBadge tier="blue" size={16} title="Blue badge verification" />
+                  Blue Badge
                 </span>
                 <p className="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-tight">
-                  Reduce Ads + Green verification
+                  Reduce Ads + Blue verification
                 </p>
                 <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-1.5">
                   $1.49 <span className="text-[10px] font-semibold text-slate-400">/ mo</span>
@@ -788,8 +789,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-amber-400'
                 }`}
               >
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                  <VerificationBadge tier="gold" size={16} title="Gold badge verification" />
                   Gold Badge
                 </span>
                 <p className="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-tight">
@@ -804,25 +805,25 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             <div className="flex items-center justify-between gap-2 pt-0.5">
               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.adsBadgeTier !== 'none' ? (
-                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                    Active: {active.adsBadgeTier === 'gold' ? 'Remove Ads + Gold' : 'Reduce Ads + Green'}
+                  <span className="text-blue-600 dark:text-blue-400 font-semibold">
+                    Active: {active.adsBadgeTier === 'gold' ? 'Remove Ads + Gold' : 'Reduce Ads + Blue'}
                   </span>
                 ) : (
-                  'Default: Green ($1.49/mo)'
+                  'Default: Blue ($1.49/mo)'
                 )}
               </span>
               <RetailGapHolidayAccent kind="presentsPlus" />
               <button
                 type="button"
                 onClick={() => {
-                  const tier = draft.adsBadgeTier === 'none' ? 'green' : draft.adsBadgeTier;
+                  const tier = draft.adsBadgeTier === 'none' ? 'blue' : draft.adsBadgeTier;
                   onChangeDraft((prev) => ({ ...prev, adsBadgeTier: tier }));
                   triggerSingleBuy(
                     'adsBadge',
                     { adsBadgeTier: tier },
                     tier === 'gold'
                       ? 'Remove Ads + Gold Verification'
-                      : 'Reduce Ads + Green Verification',
+                      : 'Reduce Ads + Blue Verification',
                     tier === 'gold' ? '$2.99/mo' : '$1.49/mo'
                   );
                 }}

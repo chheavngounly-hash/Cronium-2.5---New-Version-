@@ -1308,7 +1308,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
 
         {/* Topics Main Content */}
-        <div className="px-2 pb-6 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
+        <div className="px-2 pb-10 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
           <div className="px-2 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
               <p className="font-display text-[12px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
@@ -1619,7 +1619,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
 
         {/* Offline & Fun Main Content */}
-        <div className="px-2 pb-6 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
+        <div className="px-2 pb-10 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
           <div className="px-2 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
               <p className="font-display text-[12px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
@@ -1927,7 +1927,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </div>
 
       {/* Main Content Area */}
-      <div className="px-2 pb-6 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full">
+      <div className="px-2 pb-10 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full">
         {/* Hero Greeting */}
         <div className="px-2 flex items-center justify-between gap-3 text-left">
           <div className="min-w-0">
@@ -2047,10 +2047,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowHistoryModal(true)}
-                  className="px-2.5 py-1 rounded-full text-[12px] font-semibold text-indigo-600 dark:text-indigo-400 bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center gap-1 transition-colors cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+                  className="px-3.5 py-1.5 min-w-[112px] rounded-full text-[13px] font-medium text-[#334155] dark:text-slate-200 bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
                   title="View previous prompts and past matched nests"
                 >
-                  <History className="w-3 h-3 shrink-0" />
+                  <History className="w-3.5 h-3.5 shrink-0 text-[#334155] dark:text-slate-300" />
                   <span>History</span>
                 </button>
               </div>
@@ -2518,7 +2518,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[12.5px] font-bold px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 tabular-nums whitespace-nowrap">
+                    <span className="px-3.5 py-1.5 min-w-[112px] rounded-full text-[13px] font-medium bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 inline-flex items-center justify-center tabular-nums whitespace-nowrap">
                       {joinedCount}/{maxAllowedSlots} Nests
                     </span>
                   </div>

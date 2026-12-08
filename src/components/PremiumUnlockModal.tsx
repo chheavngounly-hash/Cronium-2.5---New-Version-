@@ -18,6 +18,7 @@ import { PLAN_CONFIGS } from '../data/mockData';
 import { notificationService } from '../services/notifications';
 import cozyChristmasBg from '../assets/images/cozy_christmas_backdrop_1796673048283.jpg';
 import { ChristmasCornerDecor } from './ChristmasCornerDecor';
+import { VerificationBadge } from './VerificationBadge';
 import {
   CustomAddonsDashboard,
   CustomAddonsStickyCheckoutBar,
@@ -229,19 +230,19 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 </span>
                 {unlockedPlan === 'free' && (
                   <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
-                    <CheckCircle2 className="w-3 h-3 text-slate-500 dark:text-slate-400 fill-slate-200 dark:fill-slate-800" />
+                    <VerificationBadge tier="standard" size={14} title="Silver badge verification" />
                     Silver badge verification
                   </span>
                 )}
                 {unlockedPlan === 'plus' && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-500 dark:text-emerald-400 fill-emerald-100 dark:fill-emerald-950/60" />
-                    Green badge verification
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-700">
+                    <VerificationBadge tier="blue" size={14} title="Blue badge verification" />
+                    Blue badge verification
                   </span>
                 )}
                 {unlockedPlan === 'pro' && (
                   <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
-                    <CheckCircle2 className="w-3 h-3 text-amber-500 fill-amber-100 dark:fill-amber-950/60" />
+                    <VerificationBadge tier="gold" size={14} title="Gold badge verification" />
                     Gold badge verification
                   </span>
                 )}
@@ -507,12 +508,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     <div>
                       <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-display flex items-center gap-1.5">
                         <span>{PLAN_CONFIGS.free.name}</span>
-                        <span
-                          title="Silver badge verification"
-                          className="w-[18px] h-[18px] rounded-full bg-[#7C869B] dark:bg-slate-500 text-white inline-flex items-center justify-center shrink-0"
-                        >
-                          <Check className="w-2.5 h-2.5 stroke-[3]" />
-                        </span>
+                        <VerificationBadge tier="standard" size={20} title="Silver badge verification" />
                       </h3>
                       <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block mt-0.5">
                         {PLAN_CONFIGS.free.tagline}
@@ -585,12 +581,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="text-base font-extrabold text-[#1E1A4D] dark:text-white font-display flex items-center gap-1.5">
                         <span>{PLAN_CONFIGS.plus.name}</span>
-                        <span
-                          title="Green badge verification"
-                          className="w-[18px] h-[18px] rounded-full bg-emerald-500 text-white inline-flex items-center justify-center shrink-0"
-                        >
-                          <Check className="w-2.5 h-2.5 stroke-[3]" />
-                        </span>
+                        <VerificationBadge tier="blue" size={20} title="Blue badge verification" />
                       </h3>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#4F39F6] text-white uppercase tracking-wider shadow-2xs">
                         Popular
@@ -619,8 +610,8 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                       <Check className="w-3.5 h-3.5 text-[#4F39F6] dark:text-[#7C86FF] mt-0.5 shrink-0 stroke-[2.5]" />
                       <span className="flex items-center gap-1.5 flex-wrap">
                         <span>{statement}</span>
-                        {statement.toLowerCase().includes('green badge') && (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 fill-emerald-100 dark:fill-emerald-950/60 shrink-0" />
+                        {statement.toLowerCase().includes('blue badge') && (
+                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400 fill-blue-50 dark:fill-blue-950/60 shrink-0" />
                         )}
                       </span>
                     </li>
@@ -666,12 +657,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="text-base font-extrabold text-[#3C0366] dark:text-white font-display flex items-center gap-1.5">
                         <span>{PLAN_CONFIGS.pro.name}</span>
-                        <span
-                          title="Gold badge verification"
-                          className="w-[18px] h-[18px] rounded-full bg-amber-500 text-white inline-flex items-center justify-center shrink-0"
-                        >
-                          <Check className="w-2.5 h-2.5 stroke-[3]" />
-                        </span>
+                        <VerificationBadge tier="gold" size={20} title="Gold badge verification" />
                       </h3>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gradient-to-r from-[#9810FA] to-[#4F39F6] text-white uppercase tracking-wider shadow-2xs">
                         Best Value

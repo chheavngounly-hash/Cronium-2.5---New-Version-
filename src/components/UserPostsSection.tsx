@@ -62,7 +62,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 2600);
+    setTimeout(() => setToastMessage(null), 1000);
   };
 
   const sortedPosts = useMemo(() => {

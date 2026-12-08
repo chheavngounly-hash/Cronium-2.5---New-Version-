@@ -25,21 +25,21 @@ interface Palette {
 }
 
 const PALETTES: Record<ProfileBadgeTier, Palette> = {
-  // Cronium Plus — vibrant glossy 3D crystal emerald green
-  green: {
-    sideDeep: '#047857',
-    sideMid: '#10B981',
-    sideLight: '#34D399',
+  // Cronium Plus — vibrant glossy 3D crystal sky-blue
+  blue: {
+    sideDeep: '#1D4ED8',
+    sideMid: '#3B82F6',
+    sideLight: '#60A5FA',
     faceTop: '#FFFFFF',
-    faceMid: '#D1FAE5',
-    faceBottom: '#6EE7B7',
-    rimStroke: '#10B981',
-    rimInner: '#A7F3D0',
-    checkDepth: '#065F46',
-    checkFaceTop: '#ECFDF5',
-    checkFaceBottom: '#6EE7B7',
-    checkStroke: '#059669',
-    glow: 'rgba(16, 185, 129, 0.34)',
+    faceMid: '#DBEAFE',
+    faceBottom: '#93C5FD',
+    rimStroke: '#2563EB',
+    rimInner: '#BFDBFE',
+    checkDepth: '#1E40AF',
+    checkFaceTop: '#EFF6FF',
+    checkFaceBottom: '#93C5FD',
+    checkStroke: '#2563EB',
+    glow: 'rgba(59, 130, 246, 0.36)',
   },
   // Cronium Pro — rich glossy 3D crystal amber-gold
   gold: {

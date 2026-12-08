@@ -29,9 +29,9 @@ export const INITIAL_SOCIAL_POSTS: Post[] = [
     communityName: 'Space & Robotics Builders',
     communityColor: 'indigo',
     timestamp: 'Just now',
-    content: `Just wrapped vacuum-chamber testing on our electrostatic lunar dust shield for the rover wheel hubs.
+    content: `Just wrapped testing on our self-cleaning dust shield for moon rover wheels!
 
-Lunar regolith is razor-sharp and sticks to everything. By pulsing a 400V low-current traveling wave across flexible polyimide traces, 96% of simulated basalt dust lifted right off the bearings in under three seconds—clip attached from run #14.`,
+Moon dust is super fine and sticks to almost every surface. By sending a gentle wave of static electricity across a thin flexible strip, 96% of the dust hopped right off the wheels in under three seconds—clip attached from today's test.`,
     tags: ['Robotics', 'SpaceTech', 'Hardware', 'Engineering'],
     mediaType: 'video',
     mediaUrl: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1200&auto=format&fit=crop&q=80',
@@ -53,7 +53,7 @@ Lunar regolith is razor-sharp and sticks to everything. By pulsing a 400V low-cu
         authorName: 'Tariq Al-Mansoor',
         authorAvatar: portraitTariqAlmansoor,
         authorHeadline: 'VP Earth Sensing Systems @ DeepTerra',
-        text: 'How much peak power does the traveling wave draw per wheel hub during a 3-second purge?',
+        text: 'Does that quick dust-clearing pulse use much battery power per wheel?',
         timestamp: '6m ago',
         likes: 19,
         replies: [
@@ -64,7 +64,7 @@ Lunar regolith is razor-sharp and sticks to everything. By pulsing a 400V low-cu
             authorName: 'Liam Chen',
             authorAvatar: portraitLiamChen,
             authorHeadline: 'Aerospace Robotics Engineer @ OrbitLab',
-            text: 'Less than 1.8 watts per hub—negligible compared to the drive motors, so we can run a quick pulse every 200 meters.',
+            text: 'Barely any—about as much as a tiny nightlight, so we can run a quick pulse every couple hundred meters.',
             timestamp: '3m ago',
             likes: 14,
             replyToAuthorName: 'Tariq Al-Mansoor',
@@ -93,9 +93,9 @@ Lunar regolith is razor-sharp and sticks to everything. By pulsing a 400V low-cu
     communityName: 'Architecture & Industrial Craft',
     communityColor: 'amber',
     timestamp: '18m ago',
-    content: `Paired a 5-axis CNC router with 400-year-old Kyoto cypress joinery (Kanawa-tsugi) to assemble this pavilion arch without a single nail, screw, or steel plate.
+    content: `Combined modern precision wood-cutting with a 400-year-old Kyoto woodworking technique to build this pavilion arch without a single nail, screw, or metal bracket.
 
-Every interlocking cedar beam tightens under load and can be disassembled flat in two hours if the space is ever relocated.`,
+Every cedar beam locks tighter under weight and can be packed completely flat in two hours if the space ever moves.`,
     tags: ['Architecture', 'Design', 'Woodworking', 'Sustainability'],
     mediaType: 'image',
     mediaUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200&auto=format&fit=crop&q=80',
@@ -115,7 +115,7 @@ Every interlocking cedar beam tightens under load and can be disassembled flat i
         authorName: 'Anna San',
         authorAvatar: portraitAnnaSan,
         authorHeadline: 'Design Systems & Material Craft Director',
-        text: 'The tolerance on those scarf joints is unreal. Did you have to account for seasonal humidity expansion in the toolpath?',
+        text: 'How cleanly those wooden pieces snap together is unreal. Did you have to leave room for the wood swelling in humid weather?',
         timestamp: '11m ago',
         likes: 23,
       },
@@ -131,9 +131,9 @@ Every interlocking cedar beam tightens under load and can be disassembled flat i
     communityName: 'Ocean Tech & Biomaterials',
     communityColor: 'emerald',
     timestamp: '42m ago',
-    content: `Six months of wet-lab trials finally paid off: our offshore giant-kelp packaging film just passed cold-chain moisture testing while still dissolving completely in seawater within 14 days.
+    content: `Six months of testing finally paid off: our seaweed-based food wrap keeps chilled groceries fresh and dry, yet dissolves safely in ocean water within two weeks.
 
-Here’s a short reel from this morning’s harvest boat and the continuous sheet extruder turning raw alginate into crystal-clear wrap.`,
+Here’s a short clip from this morning’s harvest boat and our workshop turning fresh kelp into clear, plastic-free wrap.`,
     tags: ['ClimateTech', 'Biotech', 'OceanTech', 'Sustainability'],
     mediaType: 'video',
     mediaUrl: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&auto=format&fit=crop&q=80',
@@ -209,9 +209,9 @@ Forty minutes later the limestone spires caught that electric apricot first ligh
     communityName: 'Edge AI & Compact Models',
     communityColor: 'indigo',
     timestamp: '2h ago',
-    content: `We shrunk a bilingual speech-to-speech translator down to a 4-bit quantized 600M model running completely offline on a 12-gram lapel clip.
+    content: `We fit a live two-way voice translator onto a tiny, featherlight clip that works completely offline—no Wi-Fi or cell signal needed.
 
-End-to-end latency just hit 86ms with zero cloud round-trip—meaning natural conversation in noisy train stations or rural clinics without cell reception. Quick hallway test clip below.`,
+It translates almost instantly as you speak, making everyday chats in busy train stations or rural clinics feel effortless. Quick hallway test clip below!`,
     tags: ['EdgeAI', 'MachineLearning', 'AI', 'Hardware'],
     mediaType: 'video',
     mediaUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80',
@@ -232,7 +232,7 @@ End-to-end latency just hit 86ms with zero cloud round-trip—meaning natural co
         authorName: 'Dr. Marcus Vance',
         authorAvatar: portraitMarcusVance,
         authorHeadline: 'Principal Graphics & Systems Researcher',
-        text: '86ms end-to-end on battery is wild. Are you using dual beamforming mics to strip out background chatter before encoding?',
+        text: 'Instant offline translation on a clip that small is wild. How well does it filter out crowd noise when people are talking nearby?',
         timestamp: '1h ago',
         likes: 34,
       },
@@ -248,9 +248,9 @@ End-to-end latency just hit 86ms with zero cloud round-trip—meaning natural co
     communityName: 'Coffee Craft & Culinary Science',
     communityColor: 'amber',
     timestamp: '3h ago',
-    content: `Spent Saturday morning mapping pressure-profiling curves on a light-roasted washed Ethiopian heirloom lot.
+    content: `Spent Saturday morning dialing in a gentler brew recipe for a light-roasted Ethiopian coffee bean.
 
-Dropping pressure from 9 bars down to a gentle 5.5-bar blooming ramp completely eliminated astringency and unlocked bright bergamot and white peach notes at 21.8% extraction yield.`,
+Slowing down the water pressure at the start took away all the bitterness and brought out bright citrus and sweet white-peach notes in every cup.`,
     tags: ['Coffee', 'Culinary', 'FoodScience', 'Craft'],
     mediaType: 'image',
     mediaUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&auto=format&fit=crop&q=80',
@@ -286,9 +286,9 @@ Dropping pressure from 9 bars down to a gentle 5.5-bar blooming ramp completely 
     communityName: 'Audio Production & Synth Labs',
     communityColor: 'purple',
     timestamp: '4h ago',
-    content: `Wired three vintage analog oscillators into a 12-speaker ambisonic dome tonight to sculpt moving harmonic textures for an independent sci-fi documentary.
+    content: `Hooked up three vintage keyboards to a 12-speaker wrap-around room tonight to create floating, cinematic soundscapes for an indie sci-fi film.
 
-Put on headphones for this 49-second binaural bounce—you can actually feel the sub-bass orbit behind your shoulders as the filter opens.`,
+Put on headphones for this 49-second preview—you can actually feel the warm bass swirl behind your shoulders as the melody opens up.`,
     tags: ['Music', 'SoundDesign', 'AudioEngineering', 'Creative'],
     mediaType: 'video',
     mediaUrl: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1200&auto=format&fit=crop&q=80',
@@ -325,9 +325,9 @@ Put on headphones for this 49-second binaural bounce—you can actually feel the
     communityName: 'Neural Engineering & Brain Interfaces',
     communityColor: 'indigo',
     timestamp: '5h ago',
-    content: `Milestone afternoon in the clinic: our non-invasive forearm EMG wristband decoded finger-force intent cleanly enough for a participant to pick up a ripe cherry tomato without bruising the skin.
+    content: `Big milestone afternoon in the clinic: our comfortable forearm wristband read gentle finger movements well enough for a participant to pick up a ripe cherry tomato without squishing it.
 
-Zero surgery required—just 16 dry-electrode channels paired with a real-time tactile feedback ring. Watch the grip test in the clip below.`,
+No surgery needed—just soft skin-contact sensors paired with a subtle vibration ring so you can feel your grip. Watch the test below!`,
     tags: ['Neurotech', 'BCI', 'Robotics', 'HealthTech'],
     mediaType: 'video',
     mediaUrl: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=1200&auto=format&fit=crop&q=80',
@@ -349,7 +349,7 @@ Zero surgery required—just 16 dry-electrode channels paired with a real-time t
         authorName: 'Liam Chen',
         authorAvatar: portraitLiamChen,
         authorHeadline: 'Aerospace Robotics Engineer @ OrbitLab',
-        text: 'Proportional force control from surface EMG without calibration drift is seriously impressive work, Camille!',
+        text: 'Getting that kind of gentle, delicate grip from a simple wristband is seriously inspiring work, Camille!',
         timestamp: '4h ago',
         likes: 29,
       },
@@ -365,9 +365,9 @@ Zero surgery required—just 16 dry-electrode channels paired with a real-time t
     communityName: 'CleanTech & Sustainable Farming',
     communityColor: 'emerald',
     timestamp: '6h ago',
-    content: `Our warehouse-scale indoor saffron pilot just pulled its third annual bloom cycle—running entirely on off-peak wind power and using 94% less water than open-field cultivation.
+    content: `Our indoor saffron farm just celebrated its third harvest this year—powered by clean wind energy and using 94% less water than outdoor fields.
 
-By tuning far-red LED wavelengths during dormancy, each corm produced twice as many crimson stigmas with zero pesticides.`,
+By gently adjusting the indoor grow lights between seasons, each flower bulb produced twice as many fragrant crimson threads with zero pesticides.`,
     tags: ['AgTech', 'CleanTech', 'Sustainability', 'RenewableEnergy'],
     mediaType: 'image',
     mediaUrl: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1200&auto=format&fit=crop&q=80',
@@ -440,9 +440,9 @@ Nothing digital quite replicates the soft halation bloom around wet neon reflect
     communityName: 'Frontier Startups & Aviation',
     communityColor: 'indigo',
     timestamp: '8h ago',
-    content: `Our autonomous tilt-rotor cargo drone just completed a 42 km mountain medical delivery across 35-knot ridge crosswinds, cutting clinic supply time from a 3-hour gravel drive down to 24 minutes.
+    content: `Our self-flying delivery drone just completed a 42 km mountain medical run through strong winds, cutting clinic delivery time from a 3-hour gravel drive down to 24 minutes.
 
-Onboard solid-state battery packs kept thermal sag under 4% in freezing elevation. Full takeoff-to-drop video below.`,
+Its cold-weather batteries barely lost any charge even in freezing mountain air. Full takeoff-to-drop clip below!`,
     tags: ['Startups', 'Drones', 'Aviation', 'Logistics'],
     mediaType: 'video',
     mediaUrl: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=1200&auto=format&fit=crop&q=80',
@@ -517,9 +517,9 @@ Unloading a warm cone-10 reduction kiln still feels like opening a time capsule 
     communityName: 'Astronomy & Space Weather',
     communityColor: 'indigo',
     timestamp: '10h ago',
-    content: `Our backyard fluxgate magnetometer pinged my phone at 1:40 AM with a sharp southward IMF dip—twenty minutes later a G4 geomagnetic storm erupted right overhead in emerald and violet curtains.
+    content: `Our homemade porch northern-lights alert buzzed my phone at 1:40 AM when solar activity spiked—twenty minutes later bright green and violet ribbons lit up the entire sky!
 
-Captured this single 4-second frame outside Fairbanks while our open-source sensor logged the magnetic field swing live.`,
+Snapped this 4-second photo outside Fairbanks while our little backyard sensor tracked the light show live.`,
     tags: ['Astronomy', 'SpaceWeather', 'Astrophotography', 'Science'],
     mediaType: 'image',
     mediaUrl: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&auto=format&fit=crop&q=80',
@@ -539,7 +539,7 @@ Captured this single 4-second frame outside Fairbanks while our open-source sens
         authorName: 'Dr. Camille Laurent',
         authorAvatar: portraitCamilleLaurent,
         authorHeadline: 'Neurotechnology Lead @ BrainFlow Core',
-        text: 'Having a personal solar-storm alarm on your porch is peak scientist living. Unreal shot, Tariq!',
+        text: 'Having a personal northern-lights alarm on your porch is the coolest thing ever. Unreal shot, Tariq!',
         timestamp: '9h ago',
         likes: 35,
       },
@@ -555,9 +555,9 @@ Captured this single 4-second frame outside Fairbanks while our open-source sens
     communityName: 'Rust, WebGPU & Creative Coding',
     communityColor: 'indigo',
     timestamp: '11h ago',
-    content: `Compiled a 2-million-particle real-time fluid solver written in Rust directly to WebGPU compute shaders—holding a locked 120 FPS right inside a standard browser tab on a fanless laptop.
+    content: `Got a silky-smooth interactive water simulation with two million glowing droplets running right inside a regular web browser on a thin, everyday laptop!
 
-Switching to spatial hash sorting in shared workgroup memory tripled frame pacing overnight. Live interactive capture below.`,
+Organizing nearby droplets into neat little neighborhoods tripled the smoothness overnight. Try watching the live clip below.`,
     tags: ['Rust', 'WebGPU', 'CreativeCoding', 'SystemsEngineering'],
     mediaType: 'video',
     mediaUrl: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80',
@@ -578,7 +578,7 @@ Switching to spatial hash sorting in shared workgroup memory tripled frame pacin
         authorName: 'George Allan',
         authorAvatar: portraitGeorgeAllan,
         authorHeadline: 'Staff Product Engineer & Weekend Climber',
-        text: 'Two million particles in a browser tab at 120 FPS?! Are you open-sourcing the workgroup radix sort pass?',
+        text: 'Two million moving droplets right in a browser tab?! Are you sharing the interactive link so we can play with it too?',
         timestamp: '10h ago',
         likes: 28,
       },
@@ -594,9 +594,9 @@ Switching to spatial hash sorting in shared workgroup memory tripled frame pacin
     communityName: 'Biohacking, Fermentation & Science',
     communityColor: 'amber',
     timestamp: '12h ago',
-    content: `Ran 16S rRNA amplicon sequencing on our 11-year-old stone-milled rye sourdough starter just to see what changed after moving from sea level to 1,600m altitude.
+    content: `Tested our 11-year-old rye sourdough starter to see how the wild yeast changed after we moved from the coast up into the mountains!
 
-Wildflower honey drops nudged Lactobacillus sanfranciscensis dominance up 18%, giving this morning’s country boule its crispest blistered crust yet.`,
+Adding a tiny drop of local wildflower honey woke the starter right up, giving this morning’s loaf its crispiest golden crust yet.`,
     tags: ['Baking', 'Biology', 'Fermentation', 'FoodScience'],
     mediaType: 'image',
     mediaUrl: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&auto=format&fit=crop&q=80',
@@ -670,9 +670,9 @@ Turns out the key wasn’t pulling harder—it was dropping my left heel two cen
     communityName: 'Off-Grid Living & Clean Energy',
     communityColor: 'emerald',
     timestamp: '15h ago',
-    content: `Four friends and I assembled this off-grid flat-pack cedar micro-cabin in 36 hours flat—complete with bifacial solar roof tiles, a 10 kWh LFP wall battery, and closed-loop rainwater filtration.
+    content: `Four friends and I put together this cozy off-grid cedar micro-cabin in 36 hours flat—complete with a solar-tile roof, a home battery wall, and clean rainwater collection.
 
-Designed as an open blueprint for rapid disaster-relief housing or quiet backcountry studios.`,
+We shared the free plans online so communities can build quick relief shelters or peaceful backyard studios.`,
     tags: ['CleanTech', 'SolarEnergy', 'Architecture', 'OffGrid'],
     mediaType: 'image',
     mediaUrl: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1200&auto=format&fit=crop&q=80',
@@ -708,9 +708,9 @@ Designed as an open blueprint for rapid disaster-relief housing or quiet backcou
     communityName: 'Open Hardware & Accessibility',
     communityColor: 'indigo',
     timestamp: '17h ago',
-    content: `Just published the full CAD files, PCB Gerbers, and firmware for a $180 refreshable Braille display we co-designed with university accessibility students.
+    content: `Just shared the free, step-by-step build plans for a $180 digital Braille reader we co-designed with university accessibility students.
 
-Commercial units often cost over $2,500—our rotary cam actuator cuts part count by 70% so local makerspaces can print and assemble one in an afternoon.`,
+Store-bought readers often cost over $2,500—our simpler spinning-pin design uses 70% fewer parts so any local workshop or library can 3D-print and assemble one in an afternoon.`,
     tags: ['OpenSource', 'Accessibility', 'Hardware', '3DPrinting'],
     mediaType: 'image',
     mediaUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&auto=format&fit=crop&q=80',
@@ -785,9 +785,9 @@ By anchoring solar-buoy underwater speakers over recovering reef plots, juvenile
     communityName: 'Mechanical Craft & Horology',
     communityColor: 'amber',
     timestamp: '22h ago',
-    content: `Spent the weekend bringing a seized 1968 column-wheel chronograph back to life—ultrasonic cleaning 178 microscopic parts, re-pivoting the balance staff, and oiling every ruby jewel under 20x magnification.
+    content: `Spent the weekend bringing a stuck 1968 mechanical watch back to life—gently cleaning all 178 tiny parts, polishing the gears, and oiling each jewel under a magnifying lens.
 
-Watch the moment the balance wheel springs back to a steady 18,000 beats per hour after sitting silent for thirty years.`,
+Watch the moment the tiny gears spring back to a steady heartbeat after sitting silent in a drawer for thirty years.`,
     tags: ['Horology', 'Craft', 'MechanicalEngineering', 'Restoration'],
     mediaType: 'video',
     mediaUrl: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&auto=format&fit=crop&q=80',

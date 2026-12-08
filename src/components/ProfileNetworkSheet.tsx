@@ -32,6 +32,7 @@ import { getUniqueConnectionsForProfile } from '../data/uniqueServerRoster';
 import { PremiumUnlockModal } from './PremiumUnlockModal';
 import { getProfileBadgeStyle } from '../utils/profileBadge';
 import { TapButton } from '../utils/mobileTap';
+import { VerificationBadge } from './VerificationBadge';
 import { getServerAvatarImageScaleClass } from './ServerAvatar';
 
 interface ProfileNetworkSheetProps {
@@ -660,12 +661,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                             {(() => {
                               const badge = getProfileBadgeStyle(community.name);
                               return (
-                                <span
-                                  title={badge.title}
-                                  className={`w-3.5 h-3.5 rounded-full text-white inline-flex items-center justify-center shrink-0 ${badge.bgClass}`}
-                                >
-                                  <Check className="w-2.5 h-2.5 stroke-[3]" />
-                                </span>
+                                <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
                               );
                             })()}
                             {isHiddenFromOthers && (
@@ -848,12 +844,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           {(() => {
                             const badge = getProfileBadgeStyle(person.name);
                             return (
-                              <span
-                                title={badge.title}
-                                className={`w-3.5 h-3.5 rounded-full text-white inline-flex items-center justify-center shrink-0 ${badge.bgClass}`}
-                              >
-                                <Check className="w-2.5 h-2.5 stroke-[3]" />
-                              </span>
+                              <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
                             );
                           })()}
                           <span className="text-[11.5px] font-medium text-slate-400 shrink-0">

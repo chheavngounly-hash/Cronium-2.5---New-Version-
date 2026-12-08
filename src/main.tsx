@@ -143,6 +143,47 @@ if (typeof window !== 'undefined') {
 
   document.addEventListener('touchend', handleTouchRelease, { passive: true });
   document.addEventListener('touchcancel', handleTouchRelease, { passive: true });
+
+  // Keep the app root synced to the real visible viewport across iOS Safari, Android Chrome,
+  // portrait/landscape rotation, tablet split-view, desktop resize, and virtual keyboard toggles.
+  let viewportSyncRaf: number | null = null;
+  const syncAppViewport = () => {
+    if (viewportSyncRaf !== null) {
+      window.cancelAnimationFrame(viewportSyncRaf);
+    }
+    viewportSyncRaf = window.requestAnimationFrame(() => {
+      viewportSyncRaf = null;
+      const vv = window.visualViewport;
+      const isZoomedIn = Boolean(vv && vv.scale > 1.02);
+      const nextHeight =
+        vv && !isZoomedIn ? Math.round(vv.height) : Math.round(window.innerHeight);
+
+      if (nextHeight > 120) {
+        document.documentElement.style.setProperty('--app-height', `${nextHeight}px`);
+      }
+
+      // Prevent iOS Safari from leaving the locked shell shifted under the status bar after scrolling/keyboard close
+      if (!isZoomedIn && (window.scrollY !== 0 || window.scrollX !== 0)) {
+        window.scrollTo(0, 0);
+      }
+    });
+  };
+
+  syncAppViewport();
+  window.addEventListener('resize', syncAppViewport, { passive: true });
+  window.addEventListener('orientationchange', () => {
+    syncAppViewport();
+    window.setTimeout(syncAppViewport, 180);
+  });
+  window.visualViewport?.addEventListener('resize', syncAppViewport, { passive: true });
+  window.visualViewport?.addEventListener('scroll', syncAppViewport, { passive: true });
+  document.addEventListener(
+    'focusout',
+    () => {
+      window.setTimeout(syncAppViewport, 120);
+    },
+    { passive: true }
+  );
 }
 
 const rootElement = document.getElementById('root');

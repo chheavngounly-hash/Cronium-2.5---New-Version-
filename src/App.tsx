@@ -402,6 +402,14 @@ export function App() {
       if (target) {
         target.el.scrollTop = target.targetTop;
       }
+      const preservedNodes = pane.querySelectorAll<HTMLElement>('[data-preserve-scroll]');
+      preservedNodes.forEach((node) => {
+        const key = `${activeTab}:${node.dataset.preserveScroll || ''}`;
+        const savedTop = subviewScrollPositionsRef.current[key];
+        if (savedTop !== undefined) {
+          node.scrollTop = savedTop;
+        }
+      });
     };
 
     restore();
@@ -421,6 +429,11 @@ export function App() {
   const captureCurrentScrollPosition = (tab: NavTab) => {
     const pane = tabPaneRefs.current[tab];
     if (!pane) return;
+    const preservedNodes = pane.querySelectorAll<HTMLElement>('[data-preserve-scroll]');
+    preservedNodes.forEach((node) => {
+      const key = `${tab}:${node.dataset.preserveScroll || ''}`;
+      subviewScrollPositionsRef.current[key] = node.scrollTop;
+    });
     if (tab === 'servers' && (activeChatId || activeCommunityId)) {
       const subviewKey = activeChatId ? `chat:${activeChatId}` : `server:${activeCommunityId}`;
       const subScroller = pane.querySelector<HTMLElement>('[data-subview-scroller]');
@@ -907,10 +920,11 @@ export function App() {
     );
     const trimmedGreeting = initialGreeting?.trim();
 
-    // Deterministically decide whether this person already messaged Jennies first when opening Message (~50%)
+    // Deterministically decide whether this person already messaged Jennies first when opening Message (~50%),
+    // varying naturally between 1 and 2 starter messages when conversational context exists.
     const buildIncomingFirstMessageIfEligible = (): Message[] => {
       if (exactInitial.length > 0) {
-        return exactInitial;
+        return exactInitial.slice(0, 2);
       }
       let h = 2166136261;
       for (let i = 0; i < normalizedName.length; i++) {
@@ -925,19 +939,28 @@ export function App() {
         .trim();
       const firstName = normalizedUser.name.split(' ')[0] || normalizedUser.name;
       const templates = [
-        `Hey Jennies! Loved your recent insights on Cronium — would be great to compare notes when you have a moment.`,
+        `Hey Jennies! Loved your recent post on Cronium — would be great to catch up when you have a moment.`,
         roleHint
-          ? `Hi Jennies! I saw we share overlapping interests around ${roleHint.slice(0, 56)}${roleHint.length > 56 ? '…' : ''}. Happy to connect here!`
-          : `Hi Jennies! Really glad we crossed paths on Cronium — let me know what you're building right now.`,
-        `Hey Jennies, ${firstName} here! I meant to reach out after seeing your profile — are you open to a quick chat this week?`,
-        `Hi Jennies! Saw your profile in our mutual network and wanted to say hello first. What projects are top of mind for you lately?`,
+          ? `Hi Jennies! I noticed we share similar interests around ${roleHint.slice(0, 56)}${roleHint.length > 56 ? '…' : ''}. Really glad to connect here!`
+          : `Hi Jennies! Really glad we crossed paths on Cronium — what have you been working on lately?`,
+        `Hey Jennies, ${firstName} here! I saw your profile and wanted to say hi first.`,
+        `Hi Jennies! Saw we share a few communities and thought I'd reach out and say hello.`,
+      ];
+      const followUpTemplates = [
+        `Are you free for a quick chat sometime this week?`,
+        `Would love to swap ideas whenever you have a few spare minutes!`,
+        `Let me know if you're around — no rush at all.`,
+        `Curious what projects you're most excited about right now!`,
       ];
       const openingText = templates[((h >>> 3) % templates.length + templates.length) % templates.length];
-      const minutesAgo = 8 + ((h >>> 7) % 34);
+      const followUpText =
+        followUpTemplates[((h >>> 6) % followUpTemplates.length + followUpTemplates.length) % followUpTemplates.length];
+      const messageCount = ((h >>> 5) % 2) === 0 ? 1 : 2;
+      const minutesAgo = 10 + ((h >>> 7) % 34);
       const sentAt = new Date(Date.now() - minutesAgo * 60_000);
       const sentTimestamp = sentAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
-      return [
+      const starterMessages: Message[] = [
         {
           id: `msg_incoming_first_${targetChat!.id}`,
           chatId: targetChat!.id,
@@ -951,6 +974,24 @@ export function App() {
           reactions: [],
         },
       ];
+
+      if (messageCount === 2) {
+        const followUpAt = new Date(sentAt.getTime() + (2 + ((h >>> 9) % 3)) * 60_000);
+        starterMessages.push({
+          id: `msg_incoming_second_${targetChat!.id}`,
+          chatId: targetChat!.id,
+          senderId: targetChat!.user.id,
+          senderName: targetChat!.user.name,
+          senderAvatar: targetChat!.user.avatar,
+          text: followUpText,
+          timestamp: followUpAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
+          createdAt: followUpAt.getTime(),
+          status: 'read',
+          reactions: [],
+        });
+      }
+
+      return starterMessages;
     };
 
     if (trimmedGreeting) {
@@ -1097,14 +1138,14 @@ export function App() {
       const friend = directChats[0];
       notificationService.notify({
         title: friend.user.name,
-        body: "Hey Jennies! The edge inferencing benchmarks are ready to review.",
+        body: "Hey Jennies! The new voice translator demo is ready whenever you want to try it.",
         avatar: friend.user.avatar,
         chatId: friend.id,
       });
     } else {
       notificationService.notify({
         title: 'Beyond Earth Explorers',
-        body: 'New orbital telemetry downlink locked and ready for review.',
+        body: 'Fresh night-sky photos and stargazing notes are up in the community!',
         avatar: earthSpaceAvatar,
       });
     }
@@ -1120,8 +1161,8 @@ export function App() {
       {/* Interactive Push Notification Toast */}
       <NotificationToast key={`toast-${sessionResetKey}`} onSelectChat={handleOpenChat} />
 
-      {/* Top Application Utility Bar (hidden on smartphones) */}
-      <header className="hidden sm:flex bg-white/98 dark:bg-slate-900/98 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2 items-center justify-between gap-2 sticky top-0 z-30 shadow-xs shrink-0">
+      {/* Top Application Utility Bar (shown only on spacious desktop/tablet viewports) */}
+      <header className="cronium-desktop-header bg-white/98 dark:bg-slate-900/98 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2 items-center justify-between gap-2 sticky top-0 z-30 shadow-xs shrink-0">
         {/* Brand Lockup */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="flex items-center gap-2 shrink-0">
@@ -1266,9 +1307,9 @@ export function App() {
             onUnlockPlan={handleUnlockPlan}
           />
         ) : (
-          /* Live Interactive App View — iPhone 18 Pro Max 6.9" Display Shell */
-          <div className="flex-1 w-full max-w-full overflow-x-hidden flex justify-center sm:items-center p-0 sm:py-2.5 sm:px-4 h-full min-h-0">
-            <div className="w-full sm:w-[440px] sm:max-w-[440px] h-full sm:h-[min(calc(100dvh-3.75rem),924px)] sm:max-h-[924px] bg-[#F5F8FF] dark:bg-slate-950 sm:rounded-[52px] sm:shadow-[0_28px_72px_rgba(15,23,42,0.32)] sm:border-[6px] sm:border-[#1A1E26] dark:sm:border-[#2A303C] overflow-hidden flex flex-col relative ring-1 ring-slate-400/25 min-h-0">
+          /* Live Interactive App View — fluid full-bleed on phones/compact screens, centered frame on desktop/tablet */
+          <div className="cronium-device-stage flex-1 w-full max-w-full overflow-x-hidden flex justify-center h-full min-h-0">
+            <div className="cronium-device-shell bg-[#F5F8FF] dark:bg-slate-950 overflow-hidden flex flex-col relative ring-1 ring-slate-400/25 min-h-0">
               {/* View Container */}
               <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
                 {/* Active Feature Screen - all 4 primary tabs stay mounted to preserve exact state & scroll position */}
@@ -1501,8 +1542,8 @@ export function App() {
                 />
               </div>
 
-              {/* Bottom Home indicator for mobile simulator */}
-              <div className="hidden sm:flex h-4 bg-white dark:bg-slate-950 items-center justify-center shrink-0 z-20">
+              {/* Bottom Home indicator for desktop/tablet simulator */}
+              <div className="cronium-device-home-bar h-4 bg-white dark:bg-slate-950 items-center justify-center shrink-0 z-20">
                 <div className="w-28 h-1 bg-slate-900 dark:bg-slate-300 rounded-full" />
               </div>
             </div>
