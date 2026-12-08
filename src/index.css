@@ -68,7 +68,6 @@
     overflow-x: clip;
     overscroll-behavior: none;
     overscroll-behavior-x: none;
-    touch-action: pan-y;
     font-family: var(--font-sans);
   }
 
@@ -82,13 +81,20 @@
     overflow-x: clip;
     overscroll-behavior: none;
     overscroll-behavior-x: none;
-    touch-action: pan-y;
   }
 
   body {
     -webkit-tap-highlight-color: transparent;
-    touch-action: pan-y;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Lock screen zoom only on smartphones (laptops, desktops & tablets keep normal zoom) */
+  @media (pointer: coarse) and (max-width: 767px) {
+    html,
+    body,
+    #root {
+      touch-action: pan-y;
+    }
   }
 
   [data-allow-zoom="true"] {

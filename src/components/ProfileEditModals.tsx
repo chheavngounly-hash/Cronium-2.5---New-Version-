@@ -503,8 +503,8 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
 
           {/* Primary Credentials */}
           <div className="space-y-3">
-            <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-              Verified Credentials
+            <span className="text-[12.5px] font-bold text-slate-500 dark:text-slate-400 tracking-tight block">
+              Verified credentials
             </span>
 
             <div>
@@ -554,11 +554,8 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
           {draftLinks.length > 0 && (
             <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Active Social &amp; Other Links ({draftLinks.length})
-                </span>
-                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-                  Live in Verified Links
+                <span className="text-[12.5px] font-bold text-slate-500 dark:text-slate-400 tracking-tight">
+                  Active social &amp; other links ({draftLinks.length})
                 </span>
               </div>
 
@@ -625,8 +622,8 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
           {availablePlatforms.length > 0 ? (
             <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Add Social Media or Other Links
+                <span className="text-[12.5px] font-bold text-slate-500 dark:text-slate-400 tracking-tight">
+                  Add social media or other links
                 </span>
                 {pendingDrafts.length > 0 && (
                   <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">

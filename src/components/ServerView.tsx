@@ -1583,7 +1583,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
       } text-slate-900 dark:text-slate-100 overflow-hidden`}
     >
       {/* Top Header Bar */}
-      <div className="px-3.5 pt-11 pb-2.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 z-20 shrink-0">
+      <div className="px-3.5 pt-3 pb-2.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 z-20 shrink-0">
         {/* Left: Back Arrow + Circular Server Avatar + Title & Green Online Status */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <button

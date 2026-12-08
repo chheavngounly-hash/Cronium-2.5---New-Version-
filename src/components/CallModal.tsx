@@ -15,7 +15,6 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { CURRENT_USER, resolveGenderMatchedAvatar } from '../data/mockData';
-import { IPhoneStatusBar } from './IPhoneStatusBar';
 
 interface CallModalProps {
   call?: {
@@ -172,16 +171,10 @@ export const CallModal: React.FC<CallModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex justify-center sm:items-center p-0 sm:py-2.5 sm:px-4 bg-slate-950/75 backdrop-blur-sm animate-fadeIn">
       <div className="w-full sm:w-[440px] sm:max-w-[440px] h-full sm:h-[min(calc(100dvh-3.75rem),924px)] sm:max-h-[924px] bg-[#0B0E17] sm:rounded-[52px] sm:shadow-[0_28px_72px_rgba(15,23,42,0.45)] sm:border-[6px] sm:border-[#1A1E26] overflow-hidden flex flex-col relative text-white font-sans select-none">
-        {/* Top Dark Obsidian Header + iPhone Status Bar */}
+        {/* Top Dark Obsidian Header */}
         <div className="bg-[#0B0E17] shrink-0 z-20">
-          <IPhoneStatusBar
-            overlay={false}
-            textClassName="text-white"
-            bgClassName="bg-[#0B0E17]"
-          />
-
           <div
-            className={`px-5 pt-2 pb-3.5 flex items-center justify-between gap-3 ${
+            className={`px-5 pt-4 pb-3.5 flex items-center justify-between gap-3 ${
               !isVideoActive ? 'border-b border-white/[0.07]' : ''
             }`}
           >

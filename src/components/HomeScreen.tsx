@@ -1229,7 +1229,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         className="flex flex-col flex-1 h-full min-h-0 bg-[#F7F9FC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
       >
         {/* Static Top Header */}
-        <div className="px-4 pt-11 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
+        <div className="px-4 pt-3.5 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
           <div className="flex items-center gap-2">
             <button
               onClick={() => {
@@ -1540,7 +1540,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         className="flex flex-col flex-1 h-full min-h-0 bg-[#F7F9FC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
       >
         {/* Static Top Header */}
-        <div className="px-4 pt-11 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
+        <div className="px-4 pt-3.5 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
           <div className="flex items-center gap-2">
             <button
               onClick={() => {
@@ -1850,7 +1850,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       className="flex flex-col flex-1 h-full min-h-0 bg-[#F7F9FC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
     >
       {/* Static Top Header */}
-      <div className="px-4 pt-11 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
+      <div className="px-4 pt-3.5 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
         {/* Brand */}
         <div className="flex items-center gap-2">
           <CroniumLogo variant="app-icon" className="w-7 h-7 rounded-xl shadow-2xs" />

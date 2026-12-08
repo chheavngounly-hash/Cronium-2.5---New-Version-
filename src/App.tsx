@@ -59,7 +59,6 @@ import { NavigationBar } from './components/NavigationBar';
 import { BiometricModal } from './components/BiometricModal';
 import { DeviceSyncModal } from './components/DeviceSyncModal';
 import { NotificationToast } from './components/NotificationToast';
-import { IPhoneStatusBar } from './components/IPhoneStatusBar';
 import { CroniumLogo } from './components/CroniumLogo';
 import { getAllCandidateServers, ensureUniqueServers } from './utils/serverMatcher';
 import { useProfileSync } from './contexts/ProfileSyncContext';
@@ -1194,21 +1193,6 @@ export function App() {
           /* Live Interactive App View — iPhone 18 Pro Max 6.9" Display Shell */
           <div className="flex-1 w-full max-w-full overflow-x-hidden flex justify-center sm:items-center p-0 sm:py-2.5 sm:px-4 h-full min-h-0">
             <div className="w-full sm:w-[440px] sm:max-w-[440px] h-full sm:h-[min(calc(100dvh-3.75rem),924px)] sm:max-h-[924px] bg-[#F5F8FF] dark:bg-slate-950 sm:rounded-[52px] sm:shadow-[0_28px_72px_rgba(15,23,42,0.32)] sm:border-[6px] sm:border-[#1A1E26] dark:sm:border-[#2A303C] overflow-hidden flex flex-col relative ring-1 ring-slate-400/25 min-h-0">
-              {/* iPhone 18 Pro Max Status Bar & Compact Dynamic Island (Transparent overlay on all screens) */}
-              <IPhoneStatusBar
-                overlay={true}
-                textClassName={
-                  activeTab === 'profile'
-                    ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
-                    : 'text-slate-900 dark:text-white'
-                }
-                bgClassName={
-                  activeTab === 'profile'
-                    ? 'bg-gradient-to-b from-slate-900/30 via-slate-900/10 to-transparent'
-                    : 'bg-transparent'
-                }
-              />
-
               {/* View Container */}
               <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
                 {/* Active Feature Screen - all 4 primary tabs stay mounted to preserve exact state & scroll position */}

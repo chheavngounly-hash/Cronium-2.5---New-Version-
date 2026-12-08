@@ -16,7 +16,6 @@ import { auth, googleProvider } from '../firebase';
 import {
   SyncedProfileState,
   getDefaultProfileState,
-  loadLocalProfileState,
   saveLocalProfileState,
   clearLocalProfileState,
   subscribeLocalProfileTabs,
@@ -26,7 +25,6 @@ import {
   upsertCurrentDeviceInCloud,
   subscribeToUserDevicesCloud,
   detectCurrentDeviceInfo,
-  DEFAULT_STATE_RESET_CUTOFF_MS,
 } from '../services/profileSyncService';
 import { CURRENT_USER } from '../data/mockData';
 import type { SyncDevice } from '../types';
@@ -76,7 +74,8 @@ function getLocalOnlyDeviceList(): SyncDevice[] {
 
 export const ProfileSyncProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [profile, setProfile] = useState<SyncedProfileState>(() => {
-    const initial = loadLocalProfileState() ?? getDefaultProfileState();
+    clearLocalProfileState();
+    const initial = getDefaultProfileState();
     CURRENT_USER.avatar = initial.avatarUrl;
     return initial;
   });
@@ -208,40 +207,30 @@ export const ProfileSyncProvider: React.FC<{ children: React.ReactNode }> = ({ c
           }
         }
 
-        // If remote cloud profile holds edits saved before the baseline default-state reset,
-        // automatically reset the cloud document back to clean defaults across all devices.
-        if (
-          remoteProfile.localUpdatedAt > 0 &&
-          remoteProfile.localUpdatedAt < DEFAULT_STATE_RESET_CUTOFF_MS &&
-          resetAppliedForUidRef.current !== uid
-        ) {
-          resetAppliedForUidRef.current = uid;
-          hasUnsyncedLocalChangesRef.current = false;
-          const defaults: SyncedProfileState = {
-            ...getDefaultProfileState(),
-            localUpdatedAt: Date.now(),
-          };
-          profileRef.current = defaults;
-          setProfile(defaults);
-          clearLocalProfileState();
-          try {
-            await saveUserProfileToCloud(uid, defaults);
+        // On page refresh, always start from clean defaults and only push changes edited in the current session.
+        if (!hasUnsyncedLocalChangesRef.current) {
+          if (resetAppliedForUidRef.current !== uid) {
+            resetAppliedForUidRef.current = uid;
+            const defaults: SyncedProfileState = {
+              ...getDefaultProfileState(),
+              localUpdatedAt: Date.now(),
+            };
+            profileRef.current = defaults;
+            setProfile(defaults);
+            clearLocalProfileState();
             if (!cancelled) {
               setSyncStatus('synced');
               setLastSyncedAt(Date.now());
               setSyncError(null);
             }
-          } catch {
-            // Local state is already reset to defaults
           }
           await ensureDeviceTracking();
           return;
         }
 
-        // Hydrate this device with authoritative cloud profile
+        // Hydrate when user has actively synced in this session
         profileRef.current = remoteProfile;
         setProfile(remoteProfile);
-        saveLocalProfileState(remoteProfile);
         setSyncStatus('synced');
         setLastSyncedAt(remoteProfile.localUpdatedAt || Date.now());
         setSyncError(null);

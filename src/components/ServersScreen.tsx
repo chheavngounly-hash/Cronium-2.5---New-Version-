@@ -175,7 +175,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
         className="flex flex-col flex-1 h-full min-h-0 bg-[#F8FAFC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
       >
       {/* Main Content Area */}
-      <div className="px-2 pb-16 pt-11 space-y-4 max-w-lg mx-auto w-full">
+      <div className="px-2 pb-16 pt-3.5 space-y-4 max-w-lg mx-auto w-full">
         {/* Events & Community Hubs Section */}
         <div className="space-y-3 text-left">
           <div className="flex items-center justify-between gap-2.5">

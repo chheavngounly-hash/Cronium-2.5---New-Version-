@@ -1157,7 +1157,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-950/25 pointer-events-none" />
 
         {/* Floating Top-Right Share Profile & Three Vertical Dots Menu */}
-        <div className="absolute right-4 top-11 z-20 flex items-center gap-2">
+        <div className="absolute right-4 top-4 z-20 flex items-center gap-2">
           <button
             type="button"
             onClick={(e) => {
@@ -1393,15 +1393,53 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
           </div>
 
-          {/* Interactive Metric Toast Feedback */}
-          {metricToast && (
-            <div className="mt-2.5 text-center animate-fadeIn">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-md">
-                <Sparkles className="w-3 h-3 text-amber-400 dark:text-amber-500" />
-                <span>{metricToast}</span>
-              </span>
-            </div>
-          )}
+          {/* Interactive Profile Update Notification matching NotificationToast */}
+          {metricToast &&
+            createPortal(
+              <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[115] w-full max-w-sm px-3 pointer-events-none animate-in slide-in-from-top-6 duration-300">
+                <div
+                  onClick={() => setMetricToast(null)}
+                  className="pointer-events-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-indigo-100 dark:border-indigo-900/40 p-3 rounded-2xl shadow-xl shadow-indigo-950/10 flex items-center gap-3 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-700 transition-all group"
+                >
+                  <div className="relative shrink-0">
+                    <img
+                      src={avatarUrl}
+                      alt={userName}
+                      referrerPolicy="no-referrer"
+                      className="w-10 h-10 rounded-full object-cover object-top border border-slate-200 dark:border-slate-700"
+                    />
+                    <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900" />
+                  </div>
+
+                  <div className="flex-1 min-w-0 text-left">
+                    <div className="flex items-center justify-between gap-1 mb-0.5">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                        {userName}
+                      </span>
+                      <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-0.5 shrink-0 bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.5 rounded-full">
+                        <Check className="w-2.5 h-2.5 stroke-[2.5]" /> Updated
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 truncate">
+                      {metricToast}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setMetricToast(null);
+                    }}
+                    className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg shrink-0 cursor-pointer"
+                    aria-label="Dismiss notification"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>,
+              document.body
+            )}
         </div>
       </div>
 

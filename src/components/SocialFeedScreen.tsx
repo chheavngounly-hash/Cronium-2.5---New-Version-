@@ -952,7 +952,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
       {canViewFeed && (
         <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0 font-sans">
           {/* Row 1: Brand Title + Circular Search Control */}
-          <div className="max-w-lg mx-auto px-4 pt-11 pb-2 flex items-center justify-between gap-3">
+          <div className="max-w-lg mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-sm shadow-indigo-500/25 shrink-0">
                 <Sparkles className="w-5 h-5" />

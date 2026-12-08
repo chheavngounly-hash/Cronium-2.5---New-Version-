@@ -3,10 +3,6 @@ import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { ProfileSyncProvider } from './contexts/ProfileSyncContext';
-import {
-  DEFAULT_STATE_RESET_EPOCH,
-  STATE_RESET_EPOCH_STORAGE_KEY,
-} from './services/profileSyncService';
 import './index.css';
 
 declare global {
@@ -34,44 +30,25 @@ function attemptStaleChunkRecovery() {
 }
 
 if (typeof window !== 'undefined') {
+  // Always reset all user edits back to default state whenever the page is refreshed
   try {
-    const appliedResetEpoch = window.localStorage.getItem(STATE_RESET_EPOCH_STORAGE_KEY);
-    const shouldResetAllPersistedEdits = appliedResetEpoch !== DEFAULT_STATE_RESET_EPOCH;
-
-    // Preserve cross-device synced profile and persistent device identity across reloads
-    // AFTER the baseline default-state reset epoch has been applied.
-    const PRESERVED_STORAGE_KEYS = shouldResetAllPersistedEdits
-      ? new Set(['cronium_device_id_v1'])
-      : new Set([
-          'cronium_synced_profile_v2',
-          'cronium_device_id_v1',
-          STATE_RESET_EPOCH_STORAGE_KEY,
-        ]);
-
-    const keysToRemove: string[] = [];
+    const localKeysToRemove: string[] = [];
     for (let i = 0; i < window.localStorage.length; i++) {
       const key = window.localStorage.key(i);
-      if (key && key.startsWith('cronium_') && !PRESERVED_STORAGE_KEYS.has(key)) {
-        keysToRemove.push(key);
+      if (key && key.startsWith('cronium_') && key !== 'cronium_device_id_v1') {
+        localKeysToRemove.push(key);
       }
     }
-    keysToRemove.forEach((key) => window.localStorage.removeItem(key));
+    localKeysToRemove.forEach((key) => window.localStorage.removeItem(key));
 
-    if (shouldResetAllPersistedEdits) {
-      window.localStorage.setItem(STATE_RESET_EPOCH_STORAGE_KEY, DEFAULT_STATE_RESET_EPOCH);
-      try {
-        const sessionKeysToRemove: string[] = [];
-        for (let i = 0; i < window.sessionStorage.length; i++) {
-          const sKey = window.sessionStorage.key(i);
-          if (sKey && sKey.startsWith('cronium_')) {
-            sessionKeysToRemove.push(sKey);
-          }
-        }
-        sessionKeysToRemove.forEach((sKey) => window.sessionStorage.removeItem(sKey));
-      } catch {
-        // ignore restricted sessionStorage
+    const sessionKeysToRemove: string[] = [];
+    for (let i = 0; i < window.sessionStorage.length; i++) {
+      const sKey = window.sessionStorage.key(i);
+      if (sKey && sKey.startsWith('cronium_') && sKey !== PRELOAD_RELOAD_KEY) {
+        sessionKeysToRemove.push(sKey);
       }
     }
+    sessionKeysToRemove.forEach((sKey) => window.sessionStorage.removeItem(sKey));
   } catch {
     // ignore restricted storage environments
   }
@@ -92,25 +69,34 @@ if (typeof window !== 'undefined') {
     }
   });
 
-  // Lock screen in place: block browser pinch/double-tap/wheel zoom everywhere
-  // EXCEPT inside explicit zoomable media viewers (post photos/videos, profile images, cover backgrounds).
+  // Lock screen zoom ONLY on smartphones (laptops, desktops & tablets retain normal zoom).
+  // On smartphones, zoom remains enabled inside explicit zoomable media viewers (photos, videos in posts, profile images, backgrounds).
+  const isSmartphoneDevice = (): boolean => {
+    const ua = navigator.userAgent || '';
+    const isPhoneUa = /iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry/i.test(ua);
+    const isCoarseSmall =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse) and (max-width: 767px)').matches;
+    return isPhoneUa || isCoarseSmall;
+  };
+
   const isInsideZoomableMedia = (target: EventTarget | null): boolean => {
     return target instanceof Element && Boolean(target.closest('[data-allow-zoom="true"]'));
   };
 
-  const preventGestureZoom = (event: Event) => {
-    if (!isInsideZoomableMedia(event.target)) {
+  const preventSmartphoneGestureZoom = (event: Event) => {
+    if (isSmartphoneDevice() && !isInsideZoomableMedia(event.target)) {
       event.preventDefault();
     }
   };
-  document.addEventListener('gesturestart', preventGestureZoom, { passive: false });
-  document.addEventListener('gesturechange', preventGestureZoom, { passive: false });
-  document.addEventListener('gestureend', preventGestureZoom, { passive: false });
+  document.addEventListener('gesturestart', preventSmartphoneGestureZoom, { passive: false });
+  document.addEventListener('gesturechange', preventSmartphoneGestureZoom, { passive: false });
+  document.addEventListener('gestureend', preventSmartphoneGestureZoom, { passive: false });
 
   document.addEventListener(
     'touchmove',
     (event: TouchEvent) => {
-      if (event.touches.length > 1 && !isInsideZoomableMedia(event.target)) {
+      if (isSmartphoneDevice() && event.touches.length > 1 && !isInsideZoomableMedia(event.target)) {
         event.preventDefault();
       }
     },
@@ -121,7 +107,7 @@ if (typeof window !== 'undefined') {
   document.addEventListener(
     'touchend',
     (event: TouchEvent) => {
-      if (isInsideZoomableMedia(event.target)) return;
+      if (!isSmartphoneDevice() || isInsideZoomableMedia(event.target)) return;
       const now = Date.now();
       if (now - lastTouchEndTs <= 300) {
         const target = event.target;
@@ -133,16 +119,6 @@ if (typeof window !== 'undefined') {
         }
       }
       lastTouchEndTs = now;
-    },
-    { passive: false }
-  );
-
-  window.addEventListener(
-    'wheel',
-    (event: WheelEvent) => {
-      if ((event.ctrlKey || event.metaKey) && !isInsideZoomableMedia(event.target)) {
-        event.preventDefault();
-      }
     },
     { passive: false }
   );

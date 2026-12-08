@@ -1468,7 +1468,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
       {/* Header (shown for DMs or standalone ChatView; ServerView renders unified header + channel pills) */}
       {!hideHeader && (
-        <div className="sticky top-0 z-20 px-3 pt-11 pb-2.5 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <div className="sticky top-0 z-20 px-3 pt-3 pb-2.5 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={onBack}
