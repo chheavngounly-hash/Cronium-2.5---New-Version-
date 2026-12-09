@@ -320,6 +320,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
     kind: 'community' | 'connection';
   } | null>(null);
   const [showSubscriptionsModal, setShowSubscriptionsModal] = useState(false);
+  const [unlockSource, setUnlockSource] = useState<'community' | 'connection' | null>(null);
+  const [localUnlockedPlan, setLocalUnlockedPlan] = useState<UserPlan | null>(null);
   const [privacyOfferTab, setPrivacyOfferTab] = useState<'communities' | 'connections' | null>(null);
   const [pendingPrivacyToggle, setPendingPrivacyToggle] = useState<'communities' | 'connections' | null>(null);
   const [privacyPickerTab, setPrivacyPickerTab] = useState<'communities' | 'connections' | null>(null);
@@ -350,10 +352,15 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
   };
 
   useEffect(() => {
+    setLocalUnlockedPlan(null);
+  }, [userPlan]);
+
+  useEffect(() => {
     if (isOpen) {
       setActiveTab(initialTab);
       setOfferPreview(null);
       setShowSubscriptionsModal(false);
+      setUnlockSource(null);
       setPrivacyOfferTab(null);
       setPendingPrivacyToggle(null);
       setPrivacyPickerTab(null);
@@ -426,13 +433,22 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
 
   if (!isOpen) return null;
 
-  const isFreePlan = userPlan === 'free';
+  const effectivePlan = localUnlockedPlan ?? userPlan;
+  const isFreePlan = effectivePlan === 'free';
   const isJenniesProfile =
     isOwnProfile ||
     profileId === 'user_jennies' ||
     profileName.trim().toLowerCase() === 'jennies vance';
   const communitiesBlurStart = Math.max(1, Math.ceil((communitiesList.length * 2) / 3));
   const connectionsBlurStart = Math.max(1, Math.ceil((connectionsList.length * 2) / 3));
+
+  const openUnlockSubscriptions = (kind: 'community' | 'connection') => {
+    setOfferPreview(null);
+    setPendingPrivacyToggle(null);
+    setPrivacyOfferTab(null);
+    setUnlockSource(kind);
+    setShowSubscriptionsModal(true);
+  };
 
   const toggleFollow = (id: string) => {
     setFollowedIds((prev) => {
@@ -458,7 +474,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         role="dialog"
         aria-modal="true"
         className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-3 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150`}
-        onClick={onClose}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
       >
         <div
           className="w-full max-w-[436px] bg-[#F8FAFC] dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[min(85dvh,736px)] flex flex-col overflow-hidden text-left"
@@ -543,7 +562,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                 </div>
               ) : (
                 communitiesList.map((community, idx) => {
-                  const isBlurred = !isJenniesProfile && idx >= communitiesBlurStart;
+                  const isBlurred = !isJenniesProfile && isFreePlan && idx >= communitiesBlurStart;
                   const isRequested = requestedCommunityIds.has(community.id);
                   const isHiddenFromOthers =
                     isOwnProfile &&
@@ -573,14 +592,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                   return (
                     <div
                       key={community.id}
-                      onClick={() => {
+                      onClick={(e) => {
                         if (isBlurred) {
-                          setOfferPreview({
-                            name: community.name,
-                            status: community.status,
-                            avatar: community.avatar,
-                            kind: 'community',
-                          });
+                          e.stopPropagation();
+                          openUnlockSubscriptions('community');
                           return;
                         }
                         if (canOpenOwnNest) {
@@ -604,12 +619,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           onClick={(e) => {
                             if (isBlurred) {
                               e.stopPropagation();
-                              setOfferPreview({
-                                name: community.name,
-                                status: community.status,
-                                avatar: community.avatar,
-                                kind: 'community',
-                              });
+                              openUnlockSubscriptions('community');
                               return;
                             }
                             if (canOpenOwnNest) {
@@ -698,12 +708,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setOfferPreview({
-                              name: community.name,
-                              status: community.status,
-                              avatar: community.avatar,
-                              kind: 'community',
-                            });
+                            openUnlockSubscriptions('community');
                           }}
                           className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
                         >
@@ -736,7 +741,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
               )
             ) : (
               connectionsList.map((person, idx) => {
-                const isBlurred = !isJenniesProfile && idx >= connectionsBlurStart;
+                const isBlurred = !isJenniesProfile && isFreePlan && idx >= connectionsBlurStart;
                 const isFollowing = followedIds.has(person.id);
                 const isHiddenFromOthers =
                   isOwnProfile &&
@@ -747,14 +752,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                 return (
                   <div
                     key={person.id}
-                    onClick={() => {
+                    onClick={(e) => {
                       if (isBlurred) {
-                        setOfferPreview({
-                          name: person.name,
-                          status: person.status,
-                          avatar: person.avatar,
-                          kind: 'connection',
-                        });
+                        e.stopPropagation();
+                        openUnlockSubscriptions('connection');
                       } else if (onOpenProfile) {
                         onOpenProfile({
                           id: person.id,
@@ -782,12 +783,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         onClick={(e) => {
                           e.stopPropagation();
                           if (isBlurred) {
-                            setOfferPreview({
-                              name: person.name,
-                              status: person.status,
-                              avatar: person.avatar,
-                              kind: 'connection',
-                            });
+                            openUnlockSubscriptions('connection');
                           } else if (onOpenProfile) {
                             onOpenProfile({
                               id: person.id,
@@ -882,12 +878,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setOfferPreview({
-                            name: person.name,
-                            status: person.status,
-                            avatar: person.avatar,
-                            kind: 'connection',
-                          });
+                          openUnlockSubscriptions('connection');
                         }}
                         className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
                       >
@@ -1115,8 +1106,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
-          onClick={() => setOfferPreview(null)}
+          className="fixed inset-0 z-[180] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
+          onClick={(e) => {
+            e.stopPropagation();
+            setOfferPreview(null);
+          }}
         >
           <div
             className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden text-left"
@@ -1247,8 +1241,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[75] flex items-center justify-center p-3 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-150"
-          onClick={() => setPrivacyPickerTab(null)}
+          className="fixed inset-0 z-[185] flex items-center justify-center p-3 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-150"
+          onClick={(e) => {
+            e.stopPropagation();
+            setPrivacyPickerTab(null);
+          }}
         >
           <div
             className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[86dvh] flex flex-col overflow-hidden text-left"
@@ -1584,8 +1581,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={privacyOfferTab === 'connections' ? 'Hide my connections subscription' : 'Hide my communities subscription'}
-          className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
-          onClick={() => setPrivacyOfferTab(null)}
+          className="fixed inset-0 z-[180] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
+          onClick={(e) => {
+            e.stopPropagation();
+            setPrivacyOfferTab(null);
+          }}
         >
           <div
             className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden text-left animate-in zoom-in-95 duration-200"
@@ -1693,6 +1693,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         isOpen={showSubscriptionsModal}
         onClose={() => {
           setShowSubscriptionsModal(false);
+          setUnlockSource(null);
           setPrivacyOfferTab(null);
           setOfferPreview(null);
           setPendingPrivacyToggle(null);
@@ -1700,6 +1701,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         onUnlock={(plan) => {
           const targetPicker = pendingPrivacyToggle;
           if (plan) {
+            setLocalUnlockedPlan(plan);
             onUnlockPlan?.(plan);
             if (plan !== 'free' && targetPicker) {
               setPickerNotice(null);
@@ -1707,18 +1709,31 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
             }
           }
           setShowSubscriptionsModal(false);
+          setUnlockSource(null);
           setPrivacyOfferTab(null);
           setOfferPreview(null);
           setPendingPrivacyToggle(null);
         }}
-        currentPlan={userPlan}
-        zIndexClassName="z-[80]"
+        currentPlan={effectivePlan}
+        zIndexClassName="z-[200]"
         bannerNotice={
           pendingPrivacyToggle === 'connections'
             ? {
                 title: 'Subscribe to Hide My Connections',
                 subtitle:
                   'Choose a subscription plan to hide selected connections from others.',
+              }
+            : unlockSource === 'community'
+            ? {
+                title: "Unlock Others' Communities",
+                subtitle:
+                  'Choose a subscription plan to reveal every community across all profiles.',
+              }
+            : unlockSource === 'connection'
+            ? {
+                title: "Unlock Others' Connections",
+                subtitle:
+                  'Choose a subscription plan to reveal every connection across all profiles.',
               }
             : null
         }

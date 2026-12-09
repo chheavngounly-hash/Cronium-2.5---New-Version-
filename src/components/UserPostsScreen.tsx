@@ -8,6 +8,7 @@ import {
   Check,
 } from 'lucide-react';
 import { Post } from '../types/social';
+import { UserPlan } from '../types';
 import { FeedPostCard } from './FeedPostCard';
 import { MediaViewerModal } from './MediaViewerModal';
 import { PostCommentsModal } from './PostCommentsModal';
@@ -45,6 +46,8 @@ interface UserPostsScreenProps {
   targetPostId?: string | null;
   onDeletePost?: (postId: string) => void;
   onRepostPost?: (post: Post, thoughts: string) => void;
+  userPlan?: UserPlan;
+  onUnlockPlan?: (plan: UserPlan) => void;
 }
 
 export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
@@ -55,6 +58,8 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
   targetPostId,
   onDeletePost,
   onRepostPost,
+  userPlan = 'free',
+  onUnlockPlan,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchPromptMode, setIsSearchPromptMode] = useState(false);
@@ -416,6 +421,8 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
             const nowFollowing = followService.toggleFollow(authorId, authorName);
             showToast(nowFollowing ? `Following ${authorName}` : `Unfollowed ${authorName}`);
           }}
+          userPlan={userPlan}
+          onUnlockPlan={onUnlockPlan}
           zIndexClass="z-[80]"
         />
       )}

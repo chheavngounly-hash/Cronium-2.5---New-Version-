@@ -2311,7 +2311,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       shape="circle"
                       className="!w-12 !h-12 shrink-0 shadow-2xs"
                     />
-                    <span className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white group-hover:bg-slate-50 dark:bg-white dark:group-hover:bg-slate-100 text-[#633BF5] border border-slate-200/90 shadow-sm flex items-center justify-center transition-colors">
+                    <span className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white group-hover:bg-slate-50 dark:bg-white dark:group-hover:bg-slate-100 text-slate-900 border border-slate-200/90 shadow-sm flex items-center justify-center transition-colors">
                       <Pencil className="w-3 h-3 stroke-[2.5]" />
                     </span>
                   </button>

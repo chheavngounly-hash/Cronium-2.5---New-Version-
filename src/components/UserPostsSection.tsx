@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { ArrowRight, Trash2, Check } from 'lucide-react';
 import { Post } from '../types/social';
+import { UserPlan } from '../types';
 import { FeedPostCard } from './FeedPostCard';
 import { MediaViewerModal } from './MediaViewerModal';
 import { PostCommentsModal } from './PostCommentsModal';
@@ -28,6 +29,8 @@ interface UserPostsSectionProps {
   onDeletePost?: (postId: string) => void;
   onRepostPost?: (post: Post, thoughts: string) => void;
   className?: string;
+  userPlan?: UserPlan;
+  onUnlockPlan?: (plan: UserPlan) => void;
 }
 
 export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
@@ -38,6 +41,8 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
   onDeletePost,
   onRepostPost,
   className = '',
+  userPlan = 'free',
+  onUnlockPlan,
 }) => {
   const [selectedMediaPost, setSelectedMediaPost] = useState<Post | null>(null);
   const [selectedCommentsPost, setSelectedCommentsPost] = useState<Post | null>(null);
@@ -340,6 +345,8 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
             const nextVal = followService.toggleFollow(selectedProfile.id, selectedProfile.name);
             setIsFollowingProfile(nextVal);
           }}
+          userPlan={userPlan}
+          onUnlockPlan={onUnlockPlan}
           zIndexClass="z-[85]"
         />
       )}

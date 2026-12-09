@@ -240,7 +240,26 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
     userPlan,
   });
 
+  const networkSheetZIndexClass =
+    zIndexClass === 'z-[150]'
+      ? 'z-[160]'
+      : zIndexClass === 'z-[90]' || zIndexClass === 'z-[85]'
+      ? 'z-[100]'
+      : zIndexClass === 'z-50'
+      ? 'z-[60]'
+      : 'z-[85]';
+
+  const nestedProfileZIndexClass =
+    zIndexClass === 'z-[150]'
+      ? 'z-[165]'
+      : zIndexClass === 'z-[90]' || zIndexClass === 'z-[85]'
+      ? 'z-[105]'
+      : zIndexClass === 'z-50'
+      ? 'z-[70]'
+      : 'z-[90]';
+
   return (
+    <>
     <div
       role="dialog"
       aria-modal="true"
@@ -815,20 +834,20 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       onClick={() => setSelectedAchievement(item)}
                       className="w-full py-3.5 flex items-start gap-3 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 -mx-[11px] px-[11px] box-content cursor-pointer group"
                     >
-                      <TalentShowcaseIcon icon={item.icon} size="sm" className="w-10 h-10 rounded-xl mt-0.5" />
+                      <TalentShowcaseIcon icon={item.icon} size="sm" className="w-10 h-10 rounded-xl mt-0.5 shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-[15px] font-bold text-slate-900 dark:text-white leading-[1.3] group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
+                        <div className="flex items-center justify-between gap-2">
+                          <h4 className="text-[14px] font-bold text-slate-900 dark:text-white leading-[1.35] truncate group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
                             {item.title}
                           </h4>
-                          <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 shrink-0 tabular-nums pt-0.5">
+                          <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-[1.35]">
                             {String(item.year || '').replace(/\s*–\s*/g, '–')}
                           </span>
                         </div>
-                        <p className="text-[13px] font-medium text-[#5B35F8] dark:text-[#9D78FF] leading-[1.35] mt-0.5">
+                        <p className="text-[12.5px] font-medium text-[#5B35F8] dark:text-[#9D78FF] leading-[1.35] mt-0.5 truncate">
                           {item.organization}
                         </p>
-                        <p className="text-[13.5px] text-slate-500 dark:text-slate-400 leading-[1.45] mt-1 line-clamp-2">
+                        <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.45] mt-1 line-clamp-2 min-h-[36px]">
                           {item.description ||
                             `Recognized by ${item.organization} (${item.year}) for ${item.title}.`}
                         </p>
@@ -842,7 +861,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAllAchievements((prev) => !prev)}
-                    className="w-full py-3 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#F2EFFF]/70 dark:hover:bg-violet-950/30 text-[13px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="w-full py-3 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#F2EFFF]/70 dark:hover:bg-violet-950/30 text-[12.5px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {showAllAchievements ? (
                       <>
@@ -869,11 +888,14 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   setTargetPostId(postId || null);
                   setShowAllPostsScreen(true);
                 }}
+                userPlan={userPlan}
+                onUnlockPlan={onUnlockPlan}
               />
             )}
           </div>
         </div>
       </div>
+    </div>
 
       {/* Public Mesh QR Pass Modal */}
       <ProfileQrModal
@@ -987,6 +1009,8 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             setTargetPostId(null);
           }}
           targetPostId={targetPostId}
+          userPlan={userPlan}
+          onUnlockPlan={onUnlockPlan}
         />
       )}
 
@@ -1003,7 +1027,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
           userPlan={userPlan}
           onUnlockPlan={onUnlockPlan}
           isOwnProfile={isCurrentUserProfile}
-          zIndexClass={zIndexClass === 'z-50' ? 'z-[60]' : 'z-[80]'}
+          zIndexClass={networkSheetZIndexClass}
           onOpenProfile={(person) => {
             const detail = getMemberProfile(person.id, person.name, person.avatar, person.headline, {
               company: person.company,
@@ -1078,10 +1102,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             showMessageButton={false}
             userPlan={userPlan}
             onUnlockPlan={onUnlockPlan}
-            zIndexClass={zIndexClass === 'z-50' ? 'z-[70]' : 'z-[90]'}
+            zIndexClass={nestedProfileZIndexClass}
           />
         );
       })()}
-    </div>
+    </>
   );
 };

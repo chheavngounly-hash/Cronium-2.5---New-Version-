@@ -176,7 +176,10 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
   };
 
   return (
-    <div className={`fixed inset-0 ${zIndexClassName} bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200`}>
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className={`fixed inset-0 ${zIndexClassName} bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200`}
+    >
       <div className="w-full max-w-md bg-[#FFFDF8] dark:bg-slate-900 rounded-3xl shadow-2xl border border-amber-200/75 dark:border-amber-500/25 relative overflow-hidden max-h-[90vh] flex flex-col transition-all duration-300">
         {/* Restored Cozy Merry Christmas Background behind the subscription plans */}
         <img
