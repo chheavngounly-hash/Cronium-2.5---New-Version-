@@ -35,6 +35,8 @@ import { ChatView } from './ChatView';
 import { VerificationBadge } from './VerificationBadge';
 import { ServerAvatar } from './ServerAvatar';
 import { MemberProfileModal } from './MemberProfileModal';
+import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
+import { resolvePromptPersonProfile } from '../utils/peoplePromptMatcher';
 import { getServerMembers, getChannelInitialMessages } from '../utils/serverDomainData';
 import { MEMBER_PROFILES, MemberProfileDetail } from '../data/mockMemberProfiles';
 import {
@@ -886,6 +888,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const nestAvatarFlashTimerRef = useRef<number | null>(null);
   const [copiedServerLink, setCopiedServerLink] = useState(false);
   const [serverInviteQuery, setServerInviteQuery] = useState('');
+  const [isInvitePromptMode, setIsInvitePromptMode] = useState(false);
   const [pendingInviteMembers, setPendingInviteMembers] = useState<ServerMember[]>([]);
   const [recentlyInvitedNames, setRecentlyInvitedNames] = useState<string[]>([]);
   const [cloneServerName, setCloneServerName] = useState<string>(`${community.name} Copy`);
@@ -895,6 +898,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const [selectedCloneChannelIds, setSelectedCloneChannelIds] = useState<string[]>([]);
   const [selectedCloneMemberIds, setSelectedCloneMemberIds] = useState<string[]>([]);
   const [cloneMemberSearch, setCloneMemberSearch] = useState<string>('');
+  const [isCloneMemberPromptMode, setIsCloneMemberPromptMode] = useState(false);
   const [continuousAutoInvite, setContinuousAutoInvite] = useState<boolean>(
     community.continuousAutoInvite ?? true
   );
@@ -1030,6 +1034,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   }, [community.id, selectedChannel?.id]);
 
   const [memberSearchQuery, setMemberSearchQuery] = useState('');
+  const [isMemberPromptMode, setIsMemberPromptMode] = useState(false);
   const [memberFilter, setMemberFilter] = useState<MemberFilter>('all');
   const [expandedMemberSkillIds, setExpandedMemberSkillIds] = useState<Record<string, boolean>>({});
   const [selectedMemberForProfile, setSelectedMemberForProfile] = useState<ServerMember | null>(null);
@@ -1908,26 +1913,48 @@ export const ServerView: React.FC<ServerViewProps> = ({
             className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 py-4 space-y-3.5"
           >
             {/* Pill Search Bar */}
-            <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={memberSearchQuery}
-                onChange={(e) => setMemberSearchQuery(e.target.value)}
-                placeholder="Search by name, role, company, or skill..."
-                className="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
+            {isMemberPromptMode ? (
+              <PeoplePromptPanel
+                scopedMembers={serverMembers}
+                scopeLabel="In this Nest"
+                onExitPromptMode={() => setIsMemberPromptMode(false)}
+                onSelectPerson={(person) =>
+                  setSelectedMemberForProfile(
+                    person.sourceMember || profileToServerMember(resolvePromptPersonProfile(person))
+                  )
+                }
               />
-              {memberSearchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setMemberSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
+            ) : (
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={memberSearchQuery}
+                  onChange={(e) => setMemberSearchQuery(e.target.value)}
+                  placeholder="Search by name, role, company, or skill..."
+                  className={`w-full pl-10 ${
+                    memberSearchQuery ? 'pr-[72px]' : 'pr-11'
+                  } py-2.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs`}
+                />
+                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                  {memberSearchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setMemberSearchQuery('')}
+                      className="p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                      aria-label="Clear search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <PeoplePromptToggleButton
+                    compact={true}
+                    onClick={() => setIsMemberPromptMode(true)}
+                    className="rounded-full"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Horizontal Filter Pills Strip */}
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
@@ -2264,7 +2291,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left"
+            className="w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left font-sans"
           >
             {/* Header */}
             <div className="px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
@@ -2289,7 +2316,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     </span>
                   </button>
                   <div className="min-w-0">
-                    <h2 className="text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                    <h2 className="text-[19px] font-bold tracking-tight text-[#14112C] dark:text-white leading-tight truncate">
                       {editServerName.trim() || community.name}
                     </h2>
                     <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -2324,11 +2351,11 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 p-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-150">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[13.5px] font-bold text-slate-900 dark:text-white truncate">
+                      <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 truncate">
                         Change Nest Image
                       </span>
                       {nestAvatarUpdatedFlash && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold shrink-0">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[12px] font-semibold shrink-0">
                           <Check className="w-3 h-3 stroke-[2.5]" />
                           Updated
                         </span>
@@ -2337,7 +2364,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     <button
                       type="button"
                       onClick={() => nestAvatarFileInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[12px] font-semibold shadow-2xs active:scale-95 transition-all cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[13px] font-semibold shadow-2xs active:scale-95 transition-all cursor-pointer shrink-0"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       <span>Upload Photo</span>
@@ -2445,7 +2472,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       <ImageIcon className="w-4 h-4 shrink-0" />
                       <span>Media</span>
                       <span
-                        className={`text-[11.5px] font-semibold tabular-nums ${
+                        className={`text-[12px] font-semibold tabular-nums ${
                           nestInfoSectionTab === 'media'
                             ? 'text-[#633BF5]/80 dark:text-violet-300/80'
                             : 'text-slate-400 dark:text-slate-500'
@@ -2475,7 +2502,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       <Link2 className="w-4 h-4 shrink-0" />
                       <span>Links</span>
                       <span
-                        className={`text-[11.5px] font-semibold tabular-nums ${
+                        className={`text-[12px] font-semibold tabular-nums ${
                           nestInfoSectionTab === 'links'
                             ? 'text-[#633BF5]/80 dark:text-violet-300/80'
                             : 'text-slate-400 dark:text-slate-500'
@@ -2585,15 +2612,15 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                 className="flex-1 min-w-0 text-left group"
                               >
                                 <div className="flex items-center gap-1.5">
-                                  <p className="text-[13.5px] font-semibold text-slate-900 dark:text-white group-hover:text-[#633BF5] dark:group-hover:text-violet-300 truncate transition-colors">
+                                  <p className="text-[14.5px] font-semibold text-slate-900 dark:text-white group-hover:text-[#633BF5] dark:group-hover:text-violet-300 truncate transition-colors">
                                     {linkItem.title}
                                   </p>
-                                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#633BF5] dark:group-hover:text-violet-300 shrink-0 transition-colors" />
+                                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#633BF5] dark:group-hover:text-violet-300 shrink-0 transition-colors" />
                                 </div>
-                                <p className="text-[12px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                                <p className="text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
                                   {linkItem.description}
                                 </p>
-                                <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-400 dark:text-slate-500 truncate">
+                                <div className="flex items-center gap-1.5 mt-1 text-[12px] text-slate-400 dark:text-slate-500 truncate">
                                   <span className="font-medium text-[#633BF5] dark:text-violet-400 truncate">
                                     {linkItem.domain}
                                   </span>
@@ -2680,7 +2707,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyServerLink}
-                    className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
                       copiedServerLink
                         ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400'
                         : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
@@ -2708,28 +2735,98 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     <UserPlus className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
                     <span>Invite People</span>
                   </div>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-[13.5px] text-slate-500 dark:text-slate-400 mt-0.5">
                     Add anyone to this nest, even outside shared interests.
                   </p>
                 </div>
 
                 {/* Full-width input matching Add Event input dimensions & font size */}
-                <div className="relative w-full">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={serverInviteQuery}
-                    onChange={(e) => setServerInviteQuery(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        handleStageCustomInput();
+                {isInvitePromptMode ? (
+                  <PeoplePromptPanel
+                    compact={true}
+                    onExitPromptMode={() => setIsInvitePromptMode(false)}
+                    onSelectPerson={(person) =>
+                      setSelectedMemberForProfile(
+                        person.sourceMember ||
+                          profileToServerMember(resolvePromptPersonProfile(person))
+                      )
+                    }
+                    renderPersonAction={(person) => {
+                      const nameKey = person.name.trim().toLowerCase();
+                      const alreadyMember = existingMemberKeys.has(nameKey);
+                      const isStaged = pendingInviteMembers.some(
+                        (m) => m.name.trim().toLowerCase() === nameKey
+                      );
+                      if (alreadyMember) {
+                        return (
+                          <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">
+                            In Nest
+                          </span>
+                        );
                       }
+                      return (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleToggleStageProfile(resolvePromptPersonProfile(person))
+                          }
+                          className={`px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                            isStaged
+                              ? 'bg-[#633BF5] text-white'
+                              : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] text-[#633BF5]'
+                          }`}
+                        >
+                          {isStaged ? (
+                            <>
+                              <Check className="w-3 h-3" />
+                              <span>Added</span>
+                            </>
+                          ) : (
+                            <>
+                              <UserPlus className="w-3 h-3" />
+                              <span>Add</span>
+                            </>
+                          )}
+                        </button>
+                      );
                     }}
-                    placeholder="Name, @handle, or email..."
-                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 pl-10 pr-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
-                </div>
+                ) : (
+                  <div className="relative w-full">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={serverInviteQuery}
+                      onChange={(e) => setServerInviteQuery(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleStageCustomInput();
+                        }
+                      }}
+                      placeholder="Name, @handle, or email..."
+                      className={`w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 pl-10 ${
+                        serverInviteQuery ? 'pr-[72px]' : 'pr-11'
+                      } py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors`}
+                    />
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                      {serverInviteQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setServerInviteQuery('')}
+                          className="p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                          aria-label="Clear search"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                      <PeoplePromptToggleButton
+                        compact={true}
+                        onClick={() => setIsInvitePromptMode(true)}
+                      />
+                    </div>
+                  </div>
+                )}
 
                 {/* Custom typed person quick-add row */}
                 {serverInviteQuery.trim().length > 0 &&
@@ -2745,7 +2842,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           <UserPlus className="w-5 h-5" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                          <p className="text-[14.5px] font-semibold text-slate-900 dark:text-white truncate leading-tight">
                             {serverInviteQuery.trim()}
                           </p>
                           <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -2756,7 +2853,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       <button
                         type="button"
                         onClick={handleStageCustomInput}
-                        className="min-w-[92px] px-3.5 py-2 rounded-full bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300 text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                        className="min-w-[92px] px-3.5 py-2 rounded-full bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300 text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
                       >
                         <UserPlus className="w-3.5 h-3.5" />
                         <span>Add</span>
@@ -2833,7 +2930,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                              <p className="text-[14.5px] font-semibold text-slate-900 dark:text-white truncate leading-tight">
                                 {person.name}
                               </p>
                               <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -2844,7 +2941,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleToggleStageProfile(person)}
-                            className={`min-w-[92px] px-3.5 py-2 rounded-full text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                            className={`min-w-[92px] px-3.5 py-2 rounded-full text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
                               isAdded
                                 ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
                                 : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
@@ -2915,7 +3012,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
               activeServerSettingsSection === 'clone'
                 ? 'max-h-[90vh]'
                 : 'max-h-[86vh]'
-            } flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left`}
+            } flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left font-sans`}
           >
             {/* Header */}
             <div className="px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
@@ -2926,7 +3023,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       <Settings className="w-4.5 h-4.5" />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                      <h2 className="text-[19px] font-bold tracking-tight text-[#14112C] dark:text-white leading-tight truncate">
                         Nest Settings
                       </h2>
                       <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -2946,7 +3043,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       <ArrowLeft className="w-4.5 h-4.5" />
                     </button>
                     <div className="min-w-0">
-                      <h2 className="text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
+                      <h2 className="text-[19px] font-bold tracking-tight text-[#14112C] dark:text-white leading-tight truncate">
                         Create Sub-Nest
                       </h2>
                       <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -3171,16 +3268,72 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     </div>
 
                     {/* Member Filter Input */}
-                    <div className="relative">
-                      <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="text"
-                        value={cloneMemberSearch}
-                        onChange={(e) => setCloneMemberSearch(e.target.value)}
-                        placeholder="Filter members by name, role, or company..."
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    {isCloneMemberPromptMode ? (
+                      <PeoplePromptPanel
+                        compact={true}
+                        scopedMembers={serverMembers}
+                        scopeLabel="In this Nest"
+                        onExitPromptMode={() => setIsCloneMemberPromptMode(false)}
+                        onSelectPerson={(person) =>
+                          setSelectedMemberForProfile(
+                            person.sourceMember ||
+                              profileToServerMember(resolvePromptPersonProfile(person))
+                          )
+                        }
+                        renderPersonAction={(person) => {
+                          const isSelected = selectedCloneMemberIds.includes(person.id);
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => toggleCloneMember(person.id)}
+                              className={`px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#633BF5] text-white'
+                                  : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] text-[#633BF5]'
+                              }`}
+                            >
+                              {isSelected ? (
+                                <>
+                                  <Check className="w-3 h-3" />
+                                  <span>Selected</span>
+                                </>
+                              ) : (
+                                <span>Select</span>
+                              )}
+                            </button>
+                          );
+                        }}
                       />
-                    </div>
+                    ) : (
+                      <div className="relative">
+                        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          type="text"
+                          value={cloneMemberSearch}
+                          onChange={(e) => setCloneMemberSearch(e.target.value)}
+                          placeholder="Filter members by name, role, or company..."
+                          className={`w-full pl-10 ${
+                            cloneMemberSearch ? 'pr-[72px]' : 'pr-11'
+                          } py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors`}
+                        />
+                        <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                          {cloneMemberSearch && (
+                            <button
+                              type="button"
+                              onClick={() => setCloneMemberSearch('')}
+                              className="p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                              aria-label="Clear search"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                          <PeoplePromptToggleButton
+                            compact={true}
+                            onClick={() => setIsCloneMemberPromptMode(true)}
+                          />
+                        </div>
+                      </div>
+                    )}
 
                     <div className="space-y-2 max-h-[260px] overflow-y-auto pr-0.5 no-scrollbar">
                       {filteredCloneMembers.length === 0 ? (

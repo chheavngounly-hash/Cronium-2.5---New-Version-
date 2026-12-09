@@ -267,13 +267,13 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 </span>
               </div>
               <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
-                <span className="text-[10px] text-slate-400 block font-medium">Seeds / day</span>
+                <span className="text-[10px] text-slate-400 block font-medium">Seeds / 12 hours</span>
                 <span className="text-xs font-extrabold text-slate-900 dark:text-white">
                   {unlockedPlan === 'pro'
-                    ? 'Daily Seeds up to 40 minutes / day'
+                    ? 'Seeds up to 40 minutes / 12 hours'
                     : unlockedPlan === 'plus'
-                    ? 'Up to 30 minutes Seeds time / day'
-                    : 'Only 20 minutes Seeds time / day'}
+                    ? 'Up to 30 minutes Seeds time / 12 hours'
+                    : 'Only 20 minutes Seeds time / 12 hours'}
                 </span>
               </div>
             </div>

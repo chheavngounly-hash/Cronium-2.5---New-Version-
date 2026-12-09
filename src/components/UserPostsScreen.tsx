@@ -17,6 +17,8 @@ import { UserProfileModal } from './UserProfileModal';
 import { VerificationBadge } from './VerificationBadge';
 import { CURRENT_USER } from '../data/mockData';
 import { getMemberProfile, MemberProfileDetail } from '../data/mockMemberProfiles';
+import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
+import { resolvePromptPersonProfile } from '../utils/peoplePromptMatcher';
 import { followService } from '../utils/followService';
 import {
   addCommentOrReplyInPost,
@@ -55,6 +57,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
   onRepostPost,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchPromptMode, setIsSearchPromptMode] = useState(false);
   const [activeFilter, setActiveFilter] = useState<'all' | 'media' | 'discussed'>('all');
   const [selectedMediaPost, setSelectedMediaPost] = useState<Post | null>(null);
   const [selectedProfile, setSelectedProfile] = useState<MemberProfileDetail | null>(null);
@@ -159,25 +162,43 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
       <div className="flex-1 overflow-y-auto px-3.5 py-4 max-w-xl mx-auto w-full space-y-4">
         {/* Search & Filter Toolbar */}
         <div className="space-y-2">
-          <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search keywords in ${user.name.split(' ')[0]}'s posts...`}
-              className="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40 shadow-xs"
+          {isSearchPromptMode ? (
+            <PeoplePromptPanel
+              compact={true}
+              onExitPromptMode={() => setIsSearchPromptMode(false)}
+              onSelectPerson={(person) => setSelectedProfile(resolvePromptPersonProfile(person))}
             />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
+          ) : (
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={`Search keywords in ${user.name.split(' ')[0]}'s posts...`}
+                className={`w-full pl-9 ${
+                  searchQuery ? 'pr-[72px]' : 'pr-11'
+                } py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40 shadow-xs`}
+              />
+              <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <PeoplePromptToggleButton
+                  compact={true}
+                  onClick={() => setIsSearchPromptMode(true)}
+                  className="rounded-xl"
+                />
+              </div>
+            </div>
+          )}
 
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold">
             <button

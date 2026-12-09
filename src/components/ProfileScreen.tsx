@@ -3266,7 +3266,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 e.preventDefault();
                 void handleSaveInlineProfile();
               }}
-              className="w-full max-w-[436px] max-h-[min(92dvh,736px)] bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden text-left flex flex-col"
+              className="w-full max-w-[436px] max-h-[min(92dvh,736px)] bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden text-left flex flex-col font-sans"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Drag Handle */}
@@ -3281,22 +3281,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   aria-label="Back from Edit Profile"
                 >
-                  <ArrowLeft className="w-4 h-4 stroke-[2.2]" />
+                  <ArrowLeft className="w-5 h-5 stroke-[2]" />
                 </TapButton>
                 <div className="min-w-0">
-                  <h3 className="text-[18px] font-bold text-slate-950 dark:text-white tracking-tight leading-tight">
+                  <h3 className="text-[19px] font-bold text-[#14112C] dark:text-white tracking-tight leading-tight truncate">
                     Edit Profile
                   </h3>
-                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                     Updates apply immediately to your card
                   </p>
                 </div>
               </div>
 
               {/* Form Body */}
-              <div className="px-5 py-4 space-y-3.5 flex-1 min-h-0 overflow-y-auto overscroll-contain">
-                <div>
-                  <label className="block text-[12.5px] font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <div className="px-5 py-4 space-y-4 flex-1 min-h-0 overflow-y-auto overscroll-contain">
+                <div className="space-y-1.5">
+                  <label className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
                     Display Name
                   </label>
                   <input
@@ -3305,12 +3305,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditDisplayName(e.target.value)}
                     placeholder="Jennies Vance"
                     maxLength={100}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-[12.5px] font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <div className="space-y-1.5">
+                  <label className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
                     Role &amp; Focus
                   </label>
                   <input
@@ -3319,12 +3319,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditRoleTitle(e.target.value)}
                     placeholder="Head of AI Product & Systems Architecture"
                     maxLength={160}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-[12.5px] font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <div className="space-y-1.5">
+                  <label className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
                     Bio
                   </label>
                   <textarea
@@ -3333,13 +3333,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditBioText(e.target.value)}
                     placeholder="Write a short bio..."
                     maxLength={600}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:border-[#6C2CF6] transition-colors resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 leading-relaxed focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors resize-none"
                   />
                 </div>
 
                 {/* Organization & Location */}
-                <div>
-                  <label className="block text-[12.5px] font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <div className="space-y-1.5">
+                  <label className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
                     Organization &amp; Location
                   </label>
                   <div className="space-y-2">
@@ -3351,7 +3351,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onChange={(e) => setEditInstitutionPrimary(e.target.value)}
                         placeholder="Cronium Infrastructure Core"
                         maxLength={95}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                       />
                     </div>
                     <div className="relative flex items-center">
@@ -3362,7 +3362,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onChange={(e) => setEditInstitutionSecondary(e.target.value)}
                         placeholder="Austin, TX"
                         maxLength={95}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[15px] text-slate-900 dark:text-white focus:outline-none focus:border-[#6C2CF6] transition-colors"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                       />
                     </div>
                   </div>
@@ -3373,14 +3373,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="px-5 pt-3 pb-[max(1.1rem,env(safe-area-inset-bottom))] border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-end gap-2.5 shrink-0">
                 <TapButton
                   onAction={() => setIsEditing(false)}
-                  className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[13.5px] font-semibold transition-colors cursor-pointer touch-manipulation"
+                  className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[14.5px] font-semibold transition-colors cursor-pointer touch-manipulation"
                 >
                   Cancel
                 </TapButton>
                 <TapButton
                   onAction={() => void handleSaveInlineProfile()}
                   disabled={isSavingProfile}
-                  className="px-6 py-2.5 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] disabled:opacity-60 active:scale-[0.98] text-white text-[13.5px] font-semibold shadow-sm transition-all cursor-pointer touch-manipulation"
+                  className="px-6 py-2.5 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] disabled:opacity-60 active:scale-[0.98] text-white text-[15px] font-bold shadow-sm transition-all cursor-pointer touch-manipulation"
                 >
                   {isSavingProfile ? 'Saving...' : 'Save'}
                 </TapButton>
@@ -3638,8 +3638,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               }}
                               className={`px-4 py-1.5 rounded-full text-[12px] font-semibold transition-colors cursor-pointer shrink-0 ${
                                 isConnected
-                                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                                  : 'bg-[#F2ECFF] hover:bg-[#E7DCFF] dark:bg-violet-950/60 dark:hover:bg-violet-900/60 text-[#6C2CF6] dark:text-violet-300'
+                                  ? 'bg-[#633BF5] hover:bg-[#552EE8] text-white'
+                                  : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
                               }`}
                             >
                               {isConnected ? 'Following' : 'Follow'}

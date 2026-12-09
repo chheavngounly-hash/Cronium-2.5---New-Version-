@@ -556,7 +556,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       notificationService.playSentChime();
       notificationService.notify(
         `+${res.earnedMinutes} Seeds Minutes Unlocked!`,
-        `You completed "${task.title}" and unlocked +${res.earnedMinutes} extra minutes of daily Seeds time!`
+        `You completed "${task.title}" and unlocked +${res.earnedMinutes} extra minutes of Seeds time!`
       );
     }
   };
@@ -914,7 +914,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <p className="text-[11.5px] text-violet-100/90 leading-relaxed">
                   Keep this spotlight open for {adSecondsRemaining} more{' '}
                   {adSecondsRemaining === 1 ? 'second' : 'seconds'} to unlock{' '}
-                  <span className="font-bold text-white">+10 minutes</span> of extra Seeds browsing today.
+                  <span className="font-bold text-white">+10 minutes</span> of extra Seeds browsing this 12-hour cycle.
                 </p>
 
                 <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">

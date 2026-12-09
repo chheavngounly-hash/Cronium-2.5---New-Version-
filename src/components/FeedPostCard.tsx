@@ -160,20 +160,20 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                 <button
                   type="button"
                   onClick={handleToggleFollow}
-                  className={`flex items-center gap-1 text-[11.5px] font-semibold px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1 text-[14px] font-semibold px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
                     isFollowing
-                      ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
                       : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60'
                   }`}
                 >
                   {isFollowing ? (
                     <>
-                      <UserCheck className="w-3 h-3 text-emerald-500" />
+                      <UserCheck className="w-4 h-4 text-[#334155] dark:text-slate-200" />
                       <span>Following</span>
                     </>
                   ) : (
                     <>
-                      <UserPlus className="w-3 h-3" />
+                      <UserPlus className="w-4 h-4" />
                       <span>+ Follow</span>
                     </>
                   )}

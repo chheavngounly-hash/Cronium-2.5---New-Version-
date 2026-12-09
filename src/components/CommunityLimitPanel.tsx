@@ -162,11 +162,11 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
       detail: 'Join up to 10 curated nests concurrently under Cronium Pro.',
     },
     {
-      label: 'Daily Seeds time',
-      value: 'Up to 40 minutes / day',
-      status: 'Daily Cap',
+      label: 'Seeds time',
+      value: 'Up to 40 minutes / 12 hours',
+      status: '12-Hour Cap',
       statusColor: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800',
-      detail: 'Browse curated Seeds content for up to 40 minutes per 24-hour cycle with zero ads.',
+      detail: 'Browse curated Seeds content for up to 40 minutes per 12-hour cycle with zero ads.',
     },
     {
       label: 'Connections & AI tools',

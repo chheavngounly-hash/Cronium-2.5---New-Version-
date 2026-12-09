@@ -167,7 +167,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
               className="w-11 h-11 rounded-full object-cover ring-1 ring-slate-200/80 dark:ring-slate-700 shrink-0"
             />
             <div className="min-w-0">
-              <h3 className="text-[18px] font-extrabold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
+              <h3 className="text-[14.5px] font-bold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
                 Share to Network
               </h3>
               <div className="relative mt-1 inline-block">
@@ -237,9 +237,10 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
             value={thoughts}
             onChange={(e) => setThoughts(e.target.value.slice(0, 280))}
             placeholder="Add commentary to this post... (optional)"
+            data-share-commentary="true"
             rows={3}
             maxLength={280}
-            className="w-full min-h-[82px] text-[14.5px] leading-relaxed bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none resize-none"
+            className="w-full min-h-[82px] text-[12.5px] placeholder:text-[12.5px] leading-relaxed bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none resize-none"
           />
 
           {/* Quick Suggestion Chips & Character Count */}

@@ -529,8 +529,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           </div>
 
           {/* Scrollable LinkedIn-style List */}
-          <div className="flex-1 overflow-y-auto px-2.5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col">
-            <div className="space-y-2.5 shrink-0">
+          <div className="flex-1 overflow-y-auto no-scrollbar px-2.5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col">
+            <div className="space-y-2.5 shrink-0 w-full">
             {activeTab === 'communities' ? (
               communitiesList.length === 0 ? (
                 <div className="py-12 px-4 text-center space-y-1.5">
@@ -950,7 +950,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
 
             {/* Own Profile Privacy Control & "$0 this month" Subscription Bar — scrolls naturally at the bottom of the list */}
             {isOwnProfile && (
-              <div className="mt-auto pt-4 space-y-2.5 shrink-0">
+              <div className="mt-auto pt-4 space-y-2.5 shrink-0 w-full">
                 {(() => {
                   const isCommTab = activeTab === 'communities';
                   const validHiddenCommIds = privacySettings.hiddenCommunityIds.filter((id) =>
@@ -1044,9 +1044,9 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                             handleOpenSelectivePicker();
                           }
                         }}
-                        className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 flex items-center justify-between gap-3 cursor-pointer transition-colors"
+                        className="w-full min-h-[72px] px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 flex items-center justify-between gap-3 cursor-pointer transition-colors"
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
                           <div
                             className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                               isPrivacyActive
@@ -1069,7 +1069,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                                 </span>
                               ) : null}
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
                               {isFreePlan
                                 ? isCommTab
                                   ? 'Hide selected nests from others with a subscription'
@@ -1086,11 +1086,6 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
-                          {!isFreePlan && (
-                            <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60">
-                              Select
-                            </span>
-                          )}
                           {/* Toggle Switch */}
                           <button
                             type="button"

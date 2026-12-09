@@ -29,6 +29,7 @@ import { notificationService } from '../services/notifications';
 import { EventDetailsModal } from './EventDetailsModal';
 import { CreateEventModal } from './CreateEventModal';
 import { MemberProfileModal } from './MemberProfileModal';
+import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
 
 interface CommunityEventsModalProps {
   isOpen: boolean;
@@ -81,6 +82,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
 
   const [activeTab, setActiveTab] = useState<'all' | 'joined'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchPromptMode, setIsSearchPromptMode] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [locationFilter, setLocationFilter] = useState<'all' | 'online' | 'in-person' | 'hybrid'>('all');
   const [communityScope, setCommunityScope] = useState<'all' | 'my-servers'>('all');
@@ -409,10 +411,10 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('all')}
-              className={`flex-1 py-2.5 px-5 rounded-full text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-center ${
+              className={`flex-1 py-2.5 px-5 rounded-full text-sm font-semibold border transition-all cursor-pointer whitespace-nowrap text-center ${
                 activeTab === 'all'
-                  ? 'bg-[#633BF5] text-white shadow-[0_6px_18px_-6px_rgba(91,53,248,0.55)]'
-                  : 'bg-[#F5F2FF] dark:bg-slate-800/80 text-[#524E6B] dark:text-slate-300 hover:bg-[#EAE7FA] dark:hover:bg-slate-800'
+                  ? 'bg-[#633BF5] border-transparent text-white shadow-[0_6px_18px_-6px_rgba(91,53,248,0.55)]'
+                  : 'bg-[#F5F5FA] dark:bg-slate-800/80 border-[#EAE8F4] dark:border-slate-700/80 text-[#524E6B] dark:text-slate-300 hover:bg-[#ECECF5] dark:hover:bg-slate-800'
               }`}
             >
               All Events
@@ -421,10 +423,10 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('joined')}
-              className={`flex-1 py-2.5 px-5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
+              className={`flex-1 py-2.5 px-5 rounded-full text-sm font-semibold border transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
                 activeTab === 'joined'
-                  ? 'bg-[#633BF5] text-white shadow-[0_6px_18px_-6px_rgba(91,53,248,0.55)]'
-                  : 'bg-[#F5F2FF] dark:bg-slate-800/80 text-[#524E6B] dark:text-slate-300 hover:bg-[#EAE7FA] dark:hover:bg-slate-800'
+                  ? 'bg-[#633BF5] border-transparent text-white shadow-[0_6px_18px_-6px_rgba(91,53,248,0.55)]'
+                  : 'bg-[#F5F5FA] dark:bg-slate-800/80 border-[#EAE8F4] dark:border-slate-700/80 text-[#524E6B] dark:text-slate-300 hover:bg-[#ECECF5] dark:hover:bg-slate-800'
               }`}
             >
               <span>Joined</span>
@@ -432,7 +434,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                 className={`min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-semibold tabular-nums inline-flex items-center justify-center ${
                   activeTab === 'joined'
                     ? 'bg-white/20 text-white'
-                    : 'bg-[#E4E1F5] dark:bg-slate-700 text-[#524E6B] dark:text-slate-200'
+                    : 'bg-[#EAE8F4] dark:bg-slate-700 text-[#524E6B] dark:text-slate-200'
                 }`}
               >
                 {joinedEvents.length}
@@ -443,46 +445,75 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
 
         {/* Search Input + Circular Filter Button Row */}
         <div className="pb-4 shrink-0 space-y-2.5">
-          <div className="flex items-center gap-2.5">
-            <div className="relative flex-1">
-              <Search className="w-[17px] h-[17px] text-[#8D89A3] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search events..."
-                className="w-full pl-11 pr-9 py-2.5 text-sm bg-[#F5F5FA] dark:bg-slate-800/80 rounded-full border border-[#EAE8F4] dark:border-slate-700/80 text-[#14112C] dark:text-white placeholder-[#8D89A3] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-all"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8D89A3] hover:text-[#14112C] dark:hover:text-white p-1 rounded-full cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
+          {isSearchPromptMode ? (
+            <PeoplePromptPanel
+              compact={true}
+              onExitPromptMode={() => setIsSearchPromptMode(false)}
+              onStartDirectMessage={
+                onOpenDirectChat
+                  ? (member) =>
+                      onOpenDirectChat({
+                        id: member.id,
+                        name: member.name,
+                        avatar: member.avatar,
+                        status: 'online',
+                      })
+                  : undefined
+              }
+              userPlan={userPlan}
+              onUnlockPlan={onUnlockPlan}
+            />
+          ) : (
+            <div className="flex items-center gap-2.5">
+              <div className="relative flex-1">
+                <Search className="w-[17px] h-[17px] text-[#8D89A3] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search events..."
+                  className={`w-full pl-11 ${
+                    searchQuery ? 'pr-[72px]' : 'pr-11'
+                  } py-2.5 text-sm bg-[#F5F5FA] dark:bg-slate-800/80 rounded-full border border-[#EAE8F4] dark:border-slate-700/80 text-[#14112C] dark:text-white placeholder-[#8D89A3] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-all`}
+                />
+                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="text-[#8D89A3] hover:text-[#14112C] dark:hover:text-white p-1 rounded-full cursor-pointer"
+                      aria-label="Clear search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <PeoplePromptToggleButton
+                    compact={true}
+                    onClick={() => setIsSearchPromptMode(true)}
+                    className="rounded-full"
+                  />
+                </div>
+              </div>
 
-            <button
-              type="button"
-              onClick={() => setShowFilters((prev) => !prev)}
-              className={`w-11 h-11 rounded-full shrink-0 flex items-center justify-center border transition-all cursor-pointer relative ${
-                showFilters || hasActiveFilters
-                  ? 'bg-[#ECE5FF] dark:bg-indigo-950/90 border-[#DDD0FF] dark:border-indigo-700 text-[#633BF5] dark:text-indigo-300'
-                  : 'bg-[#F5F2FF] dark:bg-slate-800 border-[#EAE8F4] dark:border-slate-700 text-[#1E1A36] dark:text-slate-200 hover:bg-[#EAE7FA] dark:hover:bg-slate-700'
-              }`}
-              title="Filter events"
-              aria-label="Filter events"
-              aria-expanded={showFilters}
-            >
-              <SlidersHorizontal className="w-[18px] h-[18px]" />
-              {hasActiveFilters && (
-                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#633BF5] ring-2 ring-white dark:ring-slate-900" />
-              )}
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setShowFilters((prev) => !prev)}
+                className={`w-11 h-11 rounded-full shrink-0 flex items-center justify-center border transition-all cursor-pointer relative ${
+                  showFilters || hasActiveFilters
+                    ? 'bg-[#ECE5FF] dark:bg-indigo-950/90 border-[#DDD0FF] dark:border-indigo-700 text-[#633BF5] dark:text-indigo-300'
+                    : 'bg-[#F5F2FF] dark:bg-slate-800 border-[#EAE8F4] dark:border-slate-700 text-[#1E1A36] dark:text-slate-200 hover:bg-[#EAE7FA] dark:hover:bg-slate-700'
+                }`}
+                title="Filter events"
+                aria-label="Filter events"
+                aria-expanded={showFilters}
+              >
+                <SlidersHorizontal className="w-[18px] h-[18px]" />
+                {hasActiveFilters && (
+                  <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#633BF5] ring-2 ring-white dark:ring-slate-900" />
+                )}
+              </button>
+            </div>
+          )}
 
           {/* Expandable Filter Controls */}
           {showFilters && (

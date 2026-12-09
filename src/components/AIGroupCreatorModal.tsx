@@ -74,37 +74,37 @@ type PresetCategoryTab = 'interests' | 'hobbies' | 'goals';
 
 const INITIAL_BARS_COUNT = 9;
 const EXPAND_STEP = 10;
-const AUTO_INVITE_POINTS_COST = 200;
+const AUTO_INVITE_POINTS_COST = 250;
 
 // Session-only prototype state (resets cleanly on every page refresh)
 let sessionHasUsedAutoInviteTrial = false;
-let sessionCroniumPoints = 120;
+let sessionCroniumPoints = 80;
 let sessionCompletedPointActivityIds: string[] = [];
 
 const FUN_POINTS_ACTIVITIES = [
   {
-    id: 'daily_checkin',
-    title: 'Daily Check-In',
-    description: 'Tap once to say hello on Cronium today',
-    points: 40,
+    id: 'streak_3day',
+    title: '3-Day Community Streak',
+    description: 'Check in and contribute across 3 days in a row',
+    points: 45,
   },
   {
-    id: 'react_seed',
-    title: 'React to a Seed Post',
-    description: 'Leave a quick reaction on a community story',
-    points: 40,
+    id: 'spark_discussion',
+    title: 'Spark a Nest Discussion',
+    description: 'Post a helpful tip or question that gets 3+ replies',
+    points: 55,
   },
   {
-    id: 'vibe_poll',
-    title: 'Join Today’s Mini Poll',
-    description: 'Vote in a fun 1-tap community question',
-    points: 50,
+    id: 'seed_story_polls',
+    title: 'Share a Seed & 2 Polls',
+    description: 'Publish a Seed post and vote in 2 community polls',
+    points: 60,
   },
   {
-    id: 'wave_peer',
-    title: 'Send a Friendly Wave',
-    description: 'Say hi to a new peer in any Nest',
-    points: 50,
+    id: 'meetup_intro',
+    title: 'Join an Event & Say Hi',
+    description: 'RSVP to a Nest meetup and introduce yourself to 2 peers',
+    points: 70,
   },
 ];
 
@@ -1130,7 +1130,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                             </span>
                           </div>
                           <p className="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug">
-                            Save points by interacting with Cronium via easy, fun activities.
+                            Save points by completing fun Cronium community challenges.
                           </p>
                         </div>
                         <button
@@ -1138,7 +1138,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                           onClick={() => handleRedeemPointsForAutoInvite('compose')}
                           className="w-full py-2 px-2.5 rounded-xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 text-[#334155] dark:text-slate-100 text-[12px] font-bold transition-colors cursor-pointer"
                         >
-                          {croniumPoints >= AUTO_INVITE_POINTS_COST ? 'Use 200 pts' : 'Earn Points'}
+                          {croniumPoints >= AUTO_INVITE_POINTS_COST
+                            ? `Use ${AUTO_INVITE_POINTS_COST} pts`
+                            : 'Earn Points'}
                         </button>
                       </div>
                     </div>
@@ -1147,7 +1149,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       <div className="p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/90 space-y-2">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[12px] font-bold text-slate-800 dark:text-slate-100">
-                            Easy &amp; Fun Ways to Save Points
+                            Community Challenges to Save Points
                           </span>
                           <span className="text-[11px] font-bold text-[#633BF5] dark:text-violet-300 tabular-nums">
                             {croniumPoints} / {AUTO_INVITE_POINTS_COST} pts
@@ -1626,7 +1628,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                             </span>
                           </div>
                           <p className="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug">
-                            Save points by interacting with Cronium via easy, fun activities.
+                            Save points by completing fun Cronium community challenges.
                           </p>
                         </div>
                         <button
@@ -1634,7 +1636,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                           onClick={() => handleRedeemPointsForAutoInvite('review')}
                           className="w-full py-2 px-2.5 rounded-xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 text-[#334155] dark:text-slate-100 text-[12px] font-bold transition-colors cursor-pointer"
                         >
-                          {croniumPoints >= AUTO_INVITE_POINTS_COST ? 'Use 200 pts' : 'Earn Points'}
+                          {croniumPoints >= AUTO_INVITE_POINTS_COST
+                            ? `Use ${AUTO_INVITE_POINTS_COST} pts`
+                            : 'Earn Points'}
                         </button>
                       </div>
                     </div>
@@ -1643,7 +1647,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       <div className="p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/90 space-y-2">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[12px] font-bold text-slate-800 dark:text-slate-100">
-                            Easy &amp; Fun Ways to Save Points
+                            Community Challenges to Save Points
                           </span>
                           <span className="text-[11px] font-bold text-[#633BF5] dark:text-violet-300 tabular-nums">
                             {croniumPoints} / {AUTO_INVITE_POINTS_COST} pts

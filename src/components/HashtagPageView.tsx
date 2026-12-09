@@ -26,7 +26,6 @@ import {
 import { FeedPostCard } from './FeedPostCard';
 import { MediaViewerModal } from './MediaViewerModal';
 import { PostCommentsModal } from './PostCommentsModal';
-import { VerificationBadge } from './VerificationBadge';
 import {
   addCommentOrReplyInPost,
   toggleCommentReactionInPost,
@@ -37,7 +36,6 @@ import {
 import { SharePostModal } from './SharePostModal';
 import { gamificationService } from '../utils/gamificationService';
 import { UserProfileModal } from './UserProfileModal';
-import { getProfileBadgeStyle } from '../utils/profileBadge';
 import { MemberProfileDetail, getMemberProfile } from '../data/mockMemberProfiles';
 import { CURRENT_USER } from '../data/mockData';
 import { followService } from '../utils/followService';
@@ -1151,12 +1149,6 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                         <h2 className="text-[18px] font-extrabold text-slate-900 dark:text-white tracking-tight font-display leading-snug truncate">
                           {meta.brand.name}
                         </h2>
-                        {meta.brand.verified && (() => {
-                          const badge = getProfileBadgeStyle(meta.brand.name);
-                          return (
-                            <VerificationBadge tier={badge.tier} size={20} title={badge.title} />
-                          );
-                        })()}
                       </div>
 
                       <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">
@@ -1208,7 +1200,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                   onClick={handleToggleFollowTag}
                   className={`w-full py-2.5 px-4 rounded-full text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] ${
                     isFollowingTag
-                      ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+                      ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-transparent'
                       : 'bg-[#633BF5] hover:bg-[#552EE8] text-white shadow-sm shadow-indigo-600/25'
                   }`}
                 >
@@ -1326,12 +1318,6 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                         <span className="text-[13px] font-bold text-slate-900 dark:text-white truncate">
                           {page.name}
                         </span>
-                        {page.verified && (() => {
-                          const badge = getProfileBadgeStyle(page.name);
-                          return (
-                            <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
-                          );
-                        })()}
                       </div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                         {page.pillText}
