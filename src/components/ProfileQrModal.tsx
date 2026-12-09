@@ -223,7 +223,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
 
             <div className="mt-3 flex items-center justify-center gap-1.5 max-w-full px-2">
               <h3
-                className={`text-[21px] font-bold tracking-[-0.025em] leading-tight truncate ${
+                className={`text-[21px] min-[410px]:text-[24px] font-bold tracking-[-0.025em] leading-tight truncate ${
                   maxBrightness ? 'text-slate-950' : 'text-slate-950 dark:text-white'
                 }`}
               >

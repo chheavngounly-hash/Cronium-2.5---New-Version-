@@ -151,6 +151,7 @@ interface HomeScreenProps {
   userPlan?: UserPlan;
   onUnlockPlan?: (plan: UserPlan) => void;
   bottomNav?: React.ReactNode;
+  resetTrigger?: number;
 }
 
 // Minimalist, compact progress indicator: simpler, sleek, and takes up minimal vertical space
@@ -249,6 +250,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   userPlan = 'free',
   onUnlockPlan,
   bottomNav,
+  resetTrigger,
 }) => {
   // Multi-step onboarding prompts: 'goals' (Right Now) -> 'interests' (Topics) -> 'hobbies' (Offline & Fun) -> 'completed'
   const [promptStage, setPromptStage] = useState<'interests' | 'hobbies' | 'goals' | 'completed'>(
@@ -311,6 +313,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [promptGuidanceMessage, setPromptGuidanceMessageState] = useState<string | null>(null);
   const promptGuidanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastResetTriggerRef = useRef<number>(resetTrigger ?? 0);
+
+  useEffect(() => {
+    if (resetTrigger !== undefined && resetTrigger !== lastResetTriggerRef.current) {
+      lastResetTriggerRef.current = resetTrigger;
+      setLoopStage(null);
+      setActiveHistoryPrompt(null);
+      setShowHistoryModal(false);
+      setShowGamificationModal(false);
+      setShowPremiumModal(false);
+      setShowProLimitsModal(false);
+      setPendingCommunity(null);
+    }
+  }, [resetTrigger]);
 
   const setPromptGuidanceMessage = (message: string | null) => {
     if (promptGuidanceTimerRef.current) {

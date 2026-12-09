@@ -131,6 +131,22 @@
     font-size: 16px !important;
   }
 
+  [data-nest-modal-field="14"] {
+    font-size: 14px !important;
+  }
+
+  [data-nest-modal-field="15"] {
+    font-size: 15px !important;
+  }
+
+  textarea[data-review-nest-about="true"] {
+    font-size: 14px !important;
+  }
+
+  [data-create-nest-placeholder="14"]::placeholder {
+    font-size: 14px !important;
+  }
+
   textarea[data-share-commentary="true"]::placeholder {
     font-size: 13.5px !important;
   }

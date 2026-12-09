@@ -105,6 +105,18 @@ export function App() {
   const [showDeviceSyncModal, setShowDeviceSyncModal] = useState<boolean>(false);
   const [showNotificationsModal, setShowNotificationsModal] = useState<boolean>(false);
   const [feedClickCounter, setFeedClickCounter] = useState<number>(0);
+  const [tabResetCounters, setTabResetCounters] = useState<{
+    home: number;
+    servers: number;
+    feed: number;
+    profile: number;
+  }>({
+    home: 0,
+    servers: 0,
+    feed: 0,
+    profile: 0,
+  });
+  const feedInSubViewRef = useRef<boolean>(false);
 
   // Per-tab persistent scroll & DOM container refs so switching features preserves exact position
   const tabPaneRefs = useRef<Partial<Record<NavTab, HTMLDivElement | null>>>({});
@@ -549,13 +561,30 @@ export function App() {
     }
   };
 
+  const triggerTabReset = (tab: NavTab) => {
+    if (tab === 'home' || tab === 'servers' || tab === 'feed' || tab === 'profile') {
+      setTabResetCounters((prev) => ({
+        ...prev,
+        [tab]: prev[tab] + 1,
+      }));
+    }
+  };
+
   const handleSelectNavTab = (tab: NavTab) => {
+    // Always close global overlays when selecting a feature icon
+    setShowNotificationsModal(false);
+    setShowDeviceSyncModal(false);
+
     if (tab === activeTab) {
-      // Clicking the active feature icon brings the user smoothly back to the top of that feature interface
-      if (tab === 'servers' && (activeChatId || activeCommunityId)) {
-        tabScrollPositionsRef.current.servers = 0;
-        setActiveChatId(null);
-        setActiveCommunityId(null);
+      // Clicking the active feature icon returns the user to that feature's main interface and scrolls smoothly to top
+      if (tab === 'servers') {
+        const wasInSubInterface = Boolean(activeChatId || activeCommunityId);
+        if (wasInSubInterface) {
+          tabScrollPositionsRef.current.servers = 0;
+          setActiveChatId(null);
+          setActiveCommunityId(null);
+        }
+        triggerTabReset('servers');
         requestAnimationFrame(() => {
           scrollTabToTop('servers');
         });
@@ -563,6 +592,15 @@ export function App() {
       }
 
       if (tab === 'feed') {
+        const wasInFeedSubView = feedInSubViewRef.current;
+        triggerTabReset('feed');
+        if (wasInFeedSubView) {
+          requestAnimationFrame(() => {
+            scrollTabToTop('feed');
+          });
+          return;
+        }
+
         const pane = tabPaneRefs.current.feed;
         const scroller = pane?.querySelector<HTMLElement>('[data-tab-scroller="feed"]');
         const currentTop = scroller?.scrollTop ?? 0;
@@ -577,12 +615,18 @@ export function App() {
         return;
       }
 
+      triggerTabReset(tab);
       scrollTabToTop(tab);
       return;
     }
 
-    // Navigating to a different feature: cancel any running scroll anim, save outgoing scroll, preserve target tab's position
+    // Navigating to a feature from another interface: always return the user cleanly to that feature's main screen
     cancelActiveScrollAnim();
+    if (tab === 'servers' && (activeChatId || activeCommunityId)) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+    }
+    triggerTabReset(tab);
     navigateToTab(tab);
   };
 
@@ -1333,7 +1377,12 @@ export function App() {
                         communities={communities}
                         onToggleJoin={handleToggleJoin}
                         onOpenCommunity={handleOpenCommunity}
-                        onNavigateToServers={() => navigateToTab('servers')}
+                        onNavigateToServers={() => {
+                          setActiveChatId(null);
+                          setActiveCommunityId(null);
+                          triggerTabReset('servers');
+                          navigateToTab('servers');
+                        }}
                         onNavigateToFeed={() => navigateToTab('feed')}
                         onNavigateToProfile={() => navigateToTab('profile')}
                         onFindCommunities={handleFindCommunities}
@@ -1345,6 +1394,7 @@ export function App() {
                         savedGoals={userPrompts.goals}
                         userPlan={userPlan}
                         onUnlockPlan={handleUnlockPlan}
+                        resetTrigger={tabResetCounters.home}
                       />
                     </div>
 
@@ -1400,6 +1450,7 @@ export function App() {
                             userPlan={userPlan}
                             onUnlockPlan={handleUnlockPlan}
                             onNavigateToHome={() => navigateToTab('home')}
+                            resetTrigger={tabResetCounters.servers}
                           />
                         </div>
 
@@ -1483,13 +1534,22 @@ export function App() {
                           feedClickCounter={feedClickCounter}
                           onNavigateToProfile={() => navigateToTab('profile')}
                           onNavigateToHome={() => navigateToTab('home')}
-                          onNavigateToServers={() => navigateToTab('servers')}
+                          onNavigateToServers={() => {
+                            setActiveChatId(null);
+                            setActiveCommunityId(null);
+                            triggerTabReset('servers');
+                            navigateToTab('servers');
+                          }}
                           onStartDirectChatWithUser={handleStartDirectChatWithUser}
                           hasPrompted={hasPrompted}
                           hasJoinedServer={communities.some((c) => c.joined)}
                           userPlan={userPlan}
                           onUnlockPlan={handleUnlockPlan}
                           isActiveView={activeTab === 'feed'}
+                          resetTrigger={tabResetCounters.feed}
+                          onSubViewChange={(inSubView) => {
+                            feedInSubViewRef.current = inSubView;
+                          }}
                         />
                       </div>
                     )}
@@ -1524,9 +1584,15 @@ export function App() {
                           connectedUserIds={connectedUserIds}
                           onStartDirectChatWithUser={handleStartDirectChatWithUser}
                           onNavigateToFeed={() => navigateToTab('feed')}
-                          onNavigateToServers={() => navigateToTab('servers')}
+                          onNavigateToServers={() => {
+                            setActiveChatId(null);
+                            setActiveCommunityId(null);
+                            triggerTabReset('servers');
+                            navigateToTab('servers');
+                          }}
                           onOpenCommunity={handleOpenCommunity}
                           onBack={() => navigateToTab(previousTabRef.current)}
+                          resetTrigger={tabResetCounters.profile}
                         />
                       </div>
                     )}

@@ -956,7 +956,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     if (errorMessage) setErrorMessage(null);
                   }}
                   placeholder="e.g., Weekend robotics builders who love bouldering and want to ship an open-source hardware prototype..."
-                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
+                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                 />
               </div>
 
@@ -1031,7 +1033,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   }}
                   placeholder="Or type a city, region, or country (e.g., Chicago, Vancouver)..."
                   maxLength={100}
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
@@ -1055,7 +1059,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     if (errorMessage) setErrorMessage(null);
                   }}
                   maxLength={60}
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14.5px] text-slate-900 dark:text-white placeholder:text-[13px] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
@@ -1340,6 +1346,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       onChange={(e) => setEditableServerName(e.target.value)}
                       maxLength={70}
                       aria-label="Nest Name"
+                      data-nest-modal-field="15"
                       className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-[15px] font-bold text-slate-900 dark:text-white placeholder:text-[13px] focus:outline-none focus:border-[#633BF5]"
                     />
                     {(() => {
@@ -1372,7 +1379,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     rows={3}
                     value={editableDescription}
                     onChange={(e) => setEditableDescription(e.target.value)}
-                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-[13px] focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
+                    data-nest-modal-field="14"
+                    data-review-nest-about="true"
+                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-[14px] focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
                   />
                 </div>
               </div>
@@ -1728,6 +1737,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     value={editableInviteNote}
                     onChange={(e) => setEditableInviteNote(e.target.value)}
                     placeholder="Hey! Would love for you to join us here."
+                    data-nest-modal-field="14"
                     className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-[14px] text-slate-700 dark:text-slate-200 placeholder:text-[13px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
                   />
                 </div>

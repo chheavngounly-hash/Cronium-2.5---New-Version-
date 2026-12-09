@@ -102,50 +102,50 @@ const INITIAL_ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'ach_1',
     icon: '🏆',
-    title: 'ACM SIGCOMM Best Systems Paper Award',
-    organization: 'ACM SIGCOMM · Zero-Knowledge Mesh Protocol',
+    title: 'Best Fast & Private Sync Award',
+    organization: 'Global Tech Forum · Private Messaging',
     year: '2025',
-    badge: 'Best Paper',
-    description: 'Designed a verified zero-knowledge sync protocol under 40ms latency.',
+    badge: 'Top Award',
+    description: 'Built an instant sync tool that keeps group chats fast and completely private.',
   },
   {
     id: 'ach_2',
     icon: '🌟',
-    title: 'MIT Technology Review Innovators Under 35',
-    organization: 'MIT Technology Review · AI & Privacy Systems',
+    title: 'Top 35 Young Innovators Honoree',
+    organization: 'Tech Review · Helpful AI & Privacy',
     year: '2024',
-    badge: 'TR35 Honoree',
-    description: 'Honored among 35 pioneers in encrypted messaging and AI collaboration.',
+    badge: 'Top 35',
+    description: 'Named among 35 creators making everyday messaging safer and easier to use.',
   },
   {
     id: 'ach_3',
     icon: '🌿',
-    title: 'Automated Balcony Herb Waterer',
-    organization: 'Weekend Hardware Build',
+    title: 'Self-Watering Balcony Herb Box',
+    organization: 'Weekend Home Project',
     year: '2023',
-    badge: 'Side Build',
-    description: 'Built a Raspberry Pi soil-sensor watering rig to keep balcony herbs thriving.',
+    badge: 'Side Project',
+    description: 'Made a simple smart planter that waters balcony herbs automatically each day.',
   },
   {
     id: 'ach_4',
     icon: '☕',
     title: 'Neighborhood Café Outlet Map',
-    organization: 'Personal Side Experiment',
+    organization: 'Personal Side Project',
     year: '2022',
     badge: 'Weekend Project',
-    description: 'Mapped 28 local cafés by power outlets, Wi-Fi stability, and ambience.',
+    description: 'Mapped 28 local cafés by power outlets, Wi-Fi quality, and cozy seating.',
   },
 ];
 
 const CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS: Record<string, string> = {
-  'ACM SIGCOMM Best Systems Paper Award':
-    'Designed a verified zero-knowledge sync protocol under 40ms latency.',
-  'MIT Technology Review Innovators Under 35':
-    'Honored among 35 pioneers in encrypted messaging and AI collaboration.',
-  'Automated Balcony Herb Waterer':
-    'Built a Raspberry Pi soil-sensor watering rig to keep balcony herbs thriving.',
+  'Best Fast & Private Sync Award':
+    'Built an instant sync tool that keeps group chats fast and completely private.',
+  'Top 35 Young Innovators Honoree':
+    'Named among 35 creators making everyday messaging safer and easier to use.',
+  'Self-Watering Balcony Herb Box':
+    'Made a simple smart planter that waters balcony herbs automatically each day.',
   'Neighborhood Café Outlet Map':
-    'Mapped 28 local cafés by power outlets, Wi-Fi stability, and ambience.',
+    'Mapped 28 local cafés by power outlets, Wi-Fi quality, and cozy seating.',
 };
 
 export const CURATED_COVER_BACKGROUNDS = [
@@ -428,6 +428,7 @@ interface ProfileScreenProps {
   onOpenCommunity?: (community: Community) => void;
   onBack?: () => void;
   bottomNav?: React.ReactNode;
+  resetTrigger?: number;
 }
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
@@ -450,6 +451,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onOpenCommunity,
   onBack: _onBack,
   bottomNav,
+  resetTrigger,
 }) => {
   const {
     profile: syncedProfile,
@@ -589,6 +591,31 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [showEditAchievementsModal, setShowEditAchievementsModal] = useState(false);
   const [editingAchievementId, setEditingAchievementId] = useState<string | null>(null);
   const [shareCopied, setShareCopied] = useState(false);
+  const lastResetTriggerRef = useRef<number>(resetTrigger ?? 0);
+
+  useEffect(() => {
+    if (resetTrigger !== undefined && resetTrigger !== lastResetTriggerRef.current) {
+      lastResetTriggerRef.current = resetTrigger;
+      setShowSettingsMenu(false);
+      setActiveSettingsSection(null);
+      setNetworkSheetTab(null);
+      setSelectedConnectionProfile(null);
+      setShowAllPostsScreen(false);
+      setTargetPostId(null);
+      setIsEditing(false);
+      setShowCoverModal(false);
+      setShowAvatarModal(false);
+      setShowQrModal(false);
+      setShowPlanModal(false);
+      setShowImpressionsModal(false);
+      setShowBrandLevelModal(false);
+      setShowEditIdentityModal(false);
+      setShowEditAchievementsModal(false);
+      setEditingAchievementId(null);
+      setSelectedAchievement(null);
+      setZoomedProfileMedia(null);
+    }
+  }, [resetTrigger]);
 
   const handleShareProfile = () => {
     const profileUrl = 'https://cronium.network/@jennies';
@@ -1892,7 +1919,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 {achievementMetrics.patents}
               </span>
               <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">
-                Patents &amp; Papers
+                Projects &amp; Works
               </span>
             </div>
             <div className="px-1">
@@ -3286,7 +3313,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <ArrowLeft className="w-5 h-5 stroke-[2]" />
                 </TapButton>
                 <div className="min-w-0">
-                  <h3 className="text-[19px] font-bold text-[#14112C] dark:text-white tracking-tight leading-tight truncate">
+                  <h3 className="text-[19px] font-bold text-[#14112C] dark:text-white tracking-tight font-display leading-tight truncate">
                     Edit Profile
                   </h3>
                   <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
@@ -3307,7 +3334,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditDisplayName(e.target.value)}
                     placeholder="Jennies Vance"
                     maxLength={100}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    data-nest-modal-field="14"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
 
@@ -3321,7 +3349,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditRoleTitle(e.target.value)}
                     placeholder="Head of AI Product & Systems Architecture"
                     maxLength={160}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    data-nest-modal-field="14"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
 
@@ -3335,7 +3364,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditBioText(e.target.value)}
                     placeholder="Write a short bio..."
                     maxLength={600}
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 leading-relaxed focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors resize-none"
+                    data-nest-modal-field="14"
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 leading-relaxed focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors resize-none"
                   />
                 </div>
 
@@ -3353,7 +3383,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onChange={(e) => setEditInstitutionPrimary(e.target.value)}
                         placeholder="Cronium Infrastructure Core"
                         maxLength={95}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                        data-nest-modal-field="14"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                       />
                     </div>
                     <div className="relative flex items-center">
@@ -3364,7 +3395,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onChange={(e) => setEditInstitutionSecondary(e.target.value)}
                         placeholder="Austin, TX"
                         maxLength={95}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                        data-nest-modal-field="14"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                       />
                     </div>
                   </div>
@@ -3375,7 +3407,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="px-5 pt-3 pb-[max(1.1rem,env(safe-area-inset-bottom))] border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-end gap-2.5 shrink-0">
                 <TapButton
                   onAction={() => setIsEditing(false)}
-                  className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[14.5px] font-semibold transition-colors cursor-pointer touch-manipulation"
+                  className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[15px] font-bold transition-colors cursor-pointer touch-manipulation"
                 >
                   Cancel
                 </TapButton>
@@ -3878,7 +3910,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             setNetworkSheetTab(null);
             onOpenCommunity?.(community);
           }}
-          onMessageUser={onStartDirectChatWithUser}
+          onMessageUser={(user) => {
+            setNetworkSheetTab(null);
+            onStartDirectChatWithUser?.(user);
+          }}
           onOpenProfile={(person) => {
             const detail = getMemberProfile(person.id, person.name, person.avatar, person.headline, {
               company: person.company,

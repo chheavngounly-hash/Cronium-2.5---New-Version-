@@ -81,49 +81,51 @@ export function sortAchievementsByYearDesc<T extends { year?: string }>(items: T
     .map((entry) => entry.item);
 }
 
-const LEGACY_QUIRKY_ONLY_ACHIEVEMENT_TITLES = new Set([
+const LEGACY_DEFAULT_ACHIEVEMENT_TITLES = new Set([
   'Automated Balcony Herb Waterer',
   'Neighborhood Café Outlet Map',
   'Morse-Code Desk Weather Ticker',
   'Sourdough Starter Fermentation Logger',
+  'ACM SIGCOMM Best Systems Paper Award',
+  'MIT Technology Review Innovators Under 35',
 ]);
 
 export const INITIAL_ACHIEVEMENTS_DEFAULT: AchievementItem[] = [
   {
     id: 'ach_1',
     icon: '🏆',
-    title: 'ACM SIGCOMM Best Systems Paper Award',
-    organization: 'ACM SIGCOMM · Zero-Knowledge Mesh Protocol',
+    title: 'Best Fast & Private Sync Award',
+    organization: 'Global Tech Forum · Private Messaging',
     year: '2025',
-    badge: 'Best Paper',
-    description: 'Designed a verified zero-knowledge sync protocol under 40ms latency.',
+    badge: 'Top Award',
+    description: 'Built an instant sync tool that keeps group chats fast and completely private.',
   },
   {
     id: 'ach_2',
     icon: '🌟',
-    title: 'MIT Technology Review Innovators Under 35',
-    organization: 'MIT Technology Review · AI & Privacy Systems',
+    title: 'Top 35 Young Innovators Honoree',
+    organization: 'Tech Review · Helpful AI & Privacy',
     year: '2024',
-    badge: 'TR35 Honoree',
-    description: 'Honored among 35 pioneers in encrypted messaging and AI collaboration.',
+    badge: 'Top 35',
+    description: 'Named among 35 creators making everyday messaging safer and easier to use.',
   },
   {
     id: 'ach_3',
     icon: '🌿',
-    title: 'Automated Balcony Herb Waterer',
-    organization: 'Weekend Hardware Build',
+    title: 'Self-Watering Balcony Herb Box',
+    organization: 'Weekend Home Project',
     year: '2023',
-    badge: 'Side Build',
-    description: 'Built a Raspberry Pi soil-sensor watering rig to keep balcony herbs thriving.',
+    badge: 'Side Project',
+    description: 'Made a simple smart planter that waters balcony herbs automatically each day.',
   },
   {
     id: 'ach_4',
     icon: '☕',
     title: 'Neighborhood Café Outlet Map',
-    organization: 'Personal Side Experiment',
+    organization: 'Personal Side Project',
     year: '2022',
     badge: 'Weekend Project',
-    description: 'Mapped 28 local cafés by power outlets, Wi-Fi stability, and ambience.',
+    description: 'Mapped 28 local cafés by power outlets, Wi-Fi quality, and cozy seating.',
   },
 ];
 
@@ -384,10 +386,10 @@ function sanitizeAchievements(items: unknown): AchievementItem[] {
     if (valid.length >= 25) break;
   }
 
-  // Upgrade cached all-quirky Jennies defaults cleanly to the new recognizable + quirky mix
+  // Upgrade cached legacy Jennies defaults cleanly to the friendly, approachable showcase highlights
   if (
     valid.length > 0 &&
-    valid.every((entry) => LEGACY_QUIRKY_ONLY_ACHIEVEMENT_TITLES.has(entry.title))
+    valid.every((entry) => LEGACY_DEFAULT_ACHIEVEMENT_TITLES.has(entry.title))
   ) {
     return sortAchievementsByYearDesc(INITIAL_ACHIEVEMENTS_DEFAULT);
   }

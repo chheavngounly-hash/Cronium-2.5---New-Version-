@@ -967,7 +967,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[13.5px] font-bold text-slate-900 dark:text-white">
-                  {isAddingNew ? 'New Achievement' : 'Edit Achievement'}
+                  {isAddingNew ? 'New Highlight' : 'Edit Highlight'}
                 </span>
                 <button
                   type="button"
@@ -1008,26 +1008,26 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
 
               <div>
                 <label className="text-[12px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-                  Achievement Title
+                  Highlight Title
                 </label>
                 <input
                   type="text"
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
-                  placeholder="e.g. Automated Balcony Herb Waterer"
+                  placeholder="e.g. Self-Watering Balcony Herb Box"
                   className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
                 />
               </div>
 
               <div>
                 <label className="text-[12px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-                  Issuing Organization
+                  Group or Event
                 </label>
                 <input
                   type="text"
                   value={formOrg}
                   onChange={(e) => setFormOrg(e.target.value)}
-                  placeholder="e.g. IEEE / Stanford AI Lab"
+                  placeholder="e.g. Weekend Home Project"
                   className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
                 />
               </div>
@@ -1053,7 +1053,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                     type="text"
                     value={formBadge}
                     onChange={(e) => setFormBadge(e.target.value)}
-                    placeholder="Global Award"
+                    placeholder="Featured Project"
                     className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
                   />
                 </div>
@@ -1067,7 +1067,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   rows={3}
                   value={formDesc}
                   onChange={(e) => setFormDesc(e.target.value)}
-                  placeholder="Describe the impact and verification context..."
+                  placeholder="Share what you built or why this moment stood out..."
                   className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white resize-none"
                 />
               </div>
@@ -1078,7 +1078,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                 className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed shadow-xs touch-manipulation"
               >
                 <Check className="w-4 h-4" />
-                <span>{isAddingNew ? 'Add Achievement Now' : 'Apply Achievement Update'}</span>
+                <span>{isAddingNew ? 'Add Highlight' : 'Save Highlight'}</span>
               </TapButton>
             </div>
           ) : (
@@ -1102,7 +1102,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   </div>
                   <div>
                     <label className="text-[11.5px] font-semibold text-slate-400 block mb-1">
-                      Patents &amp; Papers
+                      Projects &amp; Works
                     </label>
                     <input
                       type="text"

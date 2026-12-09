@@ -109,6 +109,8 @@ interface SocialFeedScreenProps {
   userPlan?: UserPlan;
   onUnlockPlan?: (plan: UserPlan) => void;
   isActiveView?: boolean;
+  resetTrigger?: number;
+  onSubViewChange?: (inSubView: boolean) => void;
 }
 
 export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
@@ -121,6 +123,8 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   hasJoinedServer = false,
   userPlan = 'free',
   onUnlockPlan,
+  resetTrigger,
+  onSubViewChange,
 }) => {
   const canViewFeed = hasJoinedServer;
   const feedContainerRef = useRef<HTMLDivElement>(null);
@@ -284,6 +288,48 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     const targetLeft = isFirst ? 0 : Math.max(0, activeBtn.offsetLeft - 16);
     strip.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }, [activeFilter, showSavedOnly]);
+
+  const isInFeedSubView = Boolean(
+    showSavedOnly ||
+      showSearchBar ||
+      isSearchPromptMode ||
+      searchQuery.trim().length > 0 ||
+      activeHashtag ||
+      selectedProfile ||
+      commentsModalPost ||
+      selectedMediaPost ||
+      createModalMode ||
+      shareModalPost ||
+      showUpgradeModal ||
+      showMilestonesModal ||
+      postToDelete
+  );
+
+  useEffect(() => {
+    onSubViewChange?.(isInFeedSubView);
+  }, [isInFeedSubView, onSubViewChange]);
+
+  const lastResetTriggerRef = useRef<number>(resetTrigger ?? 0);
+  useEffect(() => {
+    if (resetTrigger !== undefined && resetTrigger !== lastResetTriggerRef.current) {
+      lastResetTriggerRef.current = resetTrigger;
+      setShowSavedOnly(false);
+      setShowSearchBar(false);
+      setIsSearchPromptMode(false);
+      setSearchQuery('');
+      setActiveHashtag(null);
+      setSelectedProfile(null);
+      setCommentsModalPost(null);
+      setSelectedMediaPost(null);
+      setCreateModalMode(null);
+      setCreatePostInitialTag(null);
+      setShareModalPost(null);
+      setShowUpgradeModal(false);
+      setShowMilestonesModal(false);
+      setPostToDelete(null);
+      setActiveMenuPostId(null);
+    }
+  }, [resetTrigger]);
 
   // During Feed scrolling, when users click on the Feeds icon:
   // 1. Show new posts from new people (zero duplicates, unique authors, topics, images/videos)

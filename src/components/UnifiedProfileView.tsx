@@ -267,7 +267,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[min(calc(100vw-1rem),436px)] h-[min(92dvh,868px)] max-h-[868px] bg-white dark:bg-slate-950 rounded-[28px] sm:rounded-[30px] shadow-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 flex flex-col text-left animate-in zoom-in-95 duration-200"
+        className="w-full max-w-[min(calc(100vw-1rem),428px)] h-[min(92dvh,868px)] max-h-[868px] bg-white dark:bg-slate-950 rounded-[28px] sm:rounded-[30px] shadow-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 flex flex-col text-left animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Scrollable Profile Container matching Jennies Vance ProfileScreen structure */}
@@ -301,7 +301,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 : undefined
             }
             title={isCurrentUserProfile ? 'Tap to view and zoom background' : undefined}
-            className={`relative w-full h-[168px] min-[410px]:h-[184px] bg-slate-900 overflow-hidden shrink-0 ${
+            className={`relative w-full h-[192px] bg-slate-900 overflow-hidden shrink-0 ${
               isCurrentUserProfile ? 'group cursor-zoom-in' : ''
             }`}
           >
@@ -347,10 +347,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
 
           {/* Overlapping Curved White Hero Surface */}
           <div className="relative z-10 -mt-5 rounded-t-[24px] bg-white dark:bg-slate-900 dark:border-b dark:border-slate-800/80 shrink-0">
-            <div className="px-4 sm:px-5 pt-0 pb-2 text-left">
+            <div className="max-w-lg mx-auto w-full px-4 sm:px-5 pt-0 pb-2 text-left">
               {/* Avatar + Right Action Pills (locked to a single horizontal row on every screen width) */}
               <div className="flex items-start justify-between gap-1.5 min-[410px]:gap-2.5">
-                <div className="relative -mt-[38px] min-[380px]:-mt-[41px] min-[410px]:-mt-[46px] z-20 shrink-0">
+                <div className="relative -mt-[40px] min-[410px]:-mt-[46px] z-20 shrink-0">
                   {isCurrentUserProfile ? (
                     <button
                       type="button"
@@ -370,7 +370,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                         src={profile.avatar}
                         alt={profile.name}
                         referrerPolicy="no-referrer"
-                        className="w-[76px] h-[76px] min-[380px]:w-[82px] min-[380px]:h-[82px] min-[410px]:w-[92px] min-[410px]:h-[92px] rounded-full object-cover object-top border-[3.5px] min-[410px]:border-[4px] border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
+                        className="w-[82px] h-[82px] min-[410px]:w-[92px] min-[410px]:h-[92px] rounded-full object-cover object-top border-[3.5px] min-[410px]:border-[4px] border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
                       />
                     </button>
                   ) : (
@@ -379,7 +379,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                         src={profile.avatar}
                         alt={profile.name}
                         referrerPolicy="no-referrer"
-                        className="w-[76px] h-[76px] min-[380px]:w-[82px] min-[380px]:h-[82px] min-[410px]:w-[92px] min-[410px]:h-[92px] rounded-full object-cover object-top border-[3.5px] min-[410px]:border-[4px] border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
+                        className="w-[82px] h-[82px] min-[410px]:w-[92px] min-[410px]:h-[92px] rounded-full object-cover object-top border-[3.5px] min-[410px]:border-[4px] border-white dark:border-slate-900 shadow-md bg-slate-100 dark:bg-slate-800"
                       />
                     </div>
                   )}
@@ -799,7 +799,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       {profile.metrics.patentsCount}
                     </span>
                     <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">
-                      Patents &amp; Papers
+                      Projects &amp; Works
                     </span>
                   </div>
                   <div className="px-1">

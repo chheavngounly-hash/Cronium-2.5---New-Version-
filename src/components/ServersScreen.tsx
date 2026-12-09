@@ -37,6 +37,7 @@ interface ServersScreenProps {
   onUnlockPlan?: (plan: UserPlan) => void;
   onNavigateToHome?: () => void;
   bottomNav?: React.ReactNode;
+  resetTrigger?: number;
 }
 
 export const ServersScreen: React.FC<ServersScreenProps> = ({
@@ -53,10 +54,21 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
   userPlan = 'free',
   onUnlockPlan,
   onNavigateToHome,
+  resetTrigger,
 }) => {
   const [showEventsModal, setShowEventsModal] = useState(false);
   const [showCreateGroupModal, setShowCreateGroupModal] = useState(false);
   const [selectedMemberForProfile, setSelectedMemberForProfile] = useState<ServerMember | null>(null);
+  const lastResetTriggerRef = useRef<number>(resetTrigger ?? 0);
+
+  useEffect(() => {
+    if (resetTrigger !== undefined && resetTrigger !== lastResetTriggerRef.current) {
+      lastResetTriggerRef.current = resetTrigger;
+      setShowEventsModal(false);
+      setShowCreateGroupModal(false);
+      setSelectedMemberForProfile(null);
+    }
+  }, [resetTrigger]);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const directMessagesRef = useRef<HTMLDivElement | null>(null);
   const [showJumpArrow, setShowJumpArrow] = useState(false);
