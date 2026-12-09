@@ -314,7 +314,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
               <ArrowLeft className="w-5 h-5 stroke-[2]" />
             </button>
             <div className="min-w-0">
-              <h2 className="text-[19px] font-bold text-[#14112C] dark:text-white tracking-tight font-display leading-tight truncate">
+              <h2 className="text-[17px] font-bold text-[#14112C] dark:text-white tracking-tight font-display leading-tight truncate">
                 Add Event
               </h2>
             </div>
@@ -383,7 +383,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                     key={preset.id}
                     type="button"
                     onClick={() => setCoverImage(preset.url)}
-                    className={`px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                    className={`px-3 py-1.5 rounded-full text-[12px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                       selected
                         ? 'bg-[#633BF5] text-white'
                         : 'bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 hover:bg-[#EAE7FA] dark:hover:bg-slate-700'
@@ -400,7 +400,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
           <div className="space-y-1.5">
             <label
               htmlFor="add-event-title"
-              className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
+              className="block text-[12.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
             >
               Event Title
             </label>
@@ -412,8 +412,8 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
               maxLength={90}
               required
               placeholder="e.g., Distributed Systems & Triton Kernel Workshop"
-              data-nest-modal-field="14"
-              className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+              data-nest-modal-field="13.5"
+              className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
             />
           </div>
 
@@ -421,7 +421,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
           <div className="space-y-1.5">
             <label
               htmlFor="add-event-community"
-              className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
+              className="block text-[12.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
             >
               Nest / Community
             </label>
@@ -430,8 +430,8 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 id="add-event-community"
                 value={selectedCommunityId}
                 onChange={(e) => setSelectedCommunityId(e.target.value)}
-                data-nest-modal-field="14"
-                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors cursor-pointer"
+                data-nest-modal-field="13.5"
+                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors cursor-pointer"
               >
                 {joinedCommunities.map((comm) => (
                   <option key={comm.id} value={comm.id}>
@@ -447,15 +447,15 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 value={customCommunityName}
                 onChange={(e) => setCustomCommunityName(e.target.value)}
                 placeholder="Enter community or nest name..."
-                data-nest-modal-field="14"
-                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                data-nest-modal-field="13.5"
+                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
               />
             )}
           </div>
 
           {/* Date, Time & Timezone */}
           <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+            <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
               <Calendar className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
               <span>Date &amp; Time</span>
             </div>
@@ -465,23 +465,23 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 value={dateValue}
                 onChange={(e) => setDateValue(e.target.value)}
                 aria-label="Event date"
-                data-nest-modal-field="14"
-                className="col-span-5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-2.5 py-2.5 text-[14px] text-slate-900 dark:text-white focus:outline-none focus:border-[#633BF5]"
+                data-nest-modal-field="13"
+                className="col-span-5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-2.5 py-2.5 text-[13px] text-slate-900 dark:text-white focus:outline-none focus:border-[#633BF5]"
               />
               <input
                 type="time"
                 value={timeValue}
                 onChange={(e) => setTimeValue(e.target.value)}
                 aria-label="Event start time"
-                data-nest-modal-field="14"
-                className="col-span-4 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-2.5 py-2.5 text-[14px] text-slate-900 dark:text-white focus:outline-none focus:border-[#633BF5]"
+                data-nest-modal-field="13"
+                className="col-span-4 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-2.5 py-2.5 text-[13px] text-slate-900 dark:text-white focus:outline-none focus:border-[#633BF5]"
               />
               <select
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
                 aria-label="Timezone"
-                data-nest-modal-field="14"
-                className="col-span-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-2 py-2.5 text-[14px] text-slate-900 dark:text-white focus:outline-none focus:border-[#633BF5] cursor-pointer"
+                data-nest-modal-field="13"
+                className="col-span-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-2 py-2.5 text-[13px] text-slate-900 dark:text-white focus:outline-none focus:border-[#633BF5] cursor-pointer"
               >
                 {TIMEZONES.map((tz) => (
                   <option key={tz} value={tz}>
@@ -494,7 +494,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
 
           {/* Format & Venue / Location Details */}
           <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+            <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
               <Radio className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
               <span>Format &amp; Location</span>
             </div>
@@ -511,7 +511,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                   key={opt.key}
                   type="button"
                   onClick={() => handleFormatChange(opt.key)}
-                  className={`py-2 px-2 rounded-lg text-[13.5px] font-semibold transition-all cursor-pointer ${
+                  className={`py-2 px-2 rounded-lg text-[12.5px] font-semibold transition-all cursor-pointer ${
                     format === opt.key
                       ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-violet-300 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -526,7 +526,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
               <div>
                 <label
                   htmlFor="add-event-venue"
-                  className="block text-[13px] font-semibold text-slate-600 dark:text-slate-300 mb-1 px-0.5"
+                  className="block text-[12px] font-semibold text-slate-600 dark:text-slate-300 mb-1 px-0.5"
                 >
                   Venue or Platform
                 </label>
@@ -539,8 +539,8 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                     onChange={(e) => setVenueOrPlatform(e.target.value)}
                     required
                     placeholder="e.g., Cronium Live Room & Google Meet"
-                    data-nest-modal-field="14"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                    data-nest-modal-field="13.5"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                   />
                 </div>
               </div>
@@ -549,7 +549,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 <div>
                   <label
                     htmlFor="add-event-city"
-                    className="block text-[13px] font-semibold text-slate-600 dark:text-slate-300 mb-1 px-0.5"
+                    className="block text-[12px] font-semibold text-slate-600 dark:text-slate-300 mb-1 px-0.5"
                   >
                     City / Location
                   </label>
@@ -559,8 +559,8 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="e.g., San Francisco, CA"
-                    data-nest-modal-field="14"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                    data-nest-modal-field="13.5"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                   />
                 </div>
               )}
@@ -569,7 +569,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 <div>
                   <label
                     htmlFor="add-event-url"
-                    className="block text-[13px] font-semibold text-slate-600 dark:text-slate-300 mb-1 px-0.5"
+                    className="block text-[12px] font-semibold text-slate-600 dark:text-slate-300 mb-1 px-0.5"
                   >
                     Live Room / Join Link
                   </label>
@@ -581,8 +581,8 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                       value={onlineJoinUrl}
                       onChange={(e) => setOnlineJoinUrl(e.target.value)}
                       placeholder="https://cronium.live/..."
-                      data-nest-modal-field="14"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                      data-nest-modal-field="13.5"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                     />
                   </div>
                 </div>
@@ -594,7 +594,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
           <div className="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
             <label
               htmlFor="add-event-overview"
-              className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
+              className="block text-[12.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
             >
               Overview
             </label>
@@ -605,14 +605,14 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
               onChange={(e) => setOverview(e.target.value)}
               required
               placeholder="Describe what attendees will learn, build, or discuss during this session..."
-              data-nest-modal-field="14"
-              className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
+              data-nest-modal-field="13.5"
+              className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
             />
           </div>
 
           {/* Topic Tags */}
           <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+            <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
               <Hash className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
               <span>Topic Tags</span>
             </div>
@@ -628,13 +628,13 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                   }
                 }}
                 placeholder="Add a tag (e.g., PyTorch, Robotics)..."
-                data-nest-modal-field="14"
-                className="flex-1 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                data-nest-modal-field="13"
+                className="flex-1 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
               />
               <button
                 type="button"
                 onClick={handleAddTag}
-                className="px-3.5 py-2 rounded-xl bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-indigo-950/70 dark:hover:bg-indigo-900 text-[#633BF5] dark:text-indigo-300 text-[13px] font-semibold cursor-pointer shrink-0"
+                className="px-3.5 py-2 rounded-xl bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-indigo-950/70 dark:hover:bg-indigo-900 text-[#633BF5] dark:text-indigo-300 text-[12px] font-semibold cursor-pointer shrink-0"
               >
                 Add
               </button>
@@ -644,7 +644,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[13px] font-medium"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[12px] font-medium"
                   >
                     <span>#{tag}</span>
                     <button
@@ -664,10 +664,10 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
           {/* Prerequisites */}
           <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
             <div className="flex items-center justify-between px-0.5">
-              <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
+              <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-800 dark:text-slate-200">
                 <ListChecks className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
                 <span>Prerequisites</span>
-                <span className="font-normal text-slate-400 text-[13px]">(Optional)</span>
+                <span className="font-normal text-slate-400 text-[11.5px]">(Optional)</span>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -682,13 +682,13 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                   }
                 }}
                 placeholder="e.g., Bring laptop with Python 3.11+ installed"
-                data-nest-modal-field="14"
-                className="flex-1 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                data-nest-modal-field="13"
+                className="flex-1 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
               />
               <button
                 type="button"
                 onClick={handleAddPrereq}
-                className="px-3.5 py-2 rounded-xl bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-indigo-950/70 dark:hover:bg-indigo-900 text-[#633BF5] dark:text-indigo-300 text-[13px] font-semibold cursor-pointer shrink-0"
+                className="px-3.5 py-2 rounded-xl bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-indigo-950/70 dark:hover:bg-indigo-900 text-[#633BF5] dark:text-indigo-300 text-[12px] font-semibold cursor-pointer shrink-0"
               >
                 Add
               </button>
@@ -698,7 +698,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 {prerequisites.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 text-[13px] text-slate-700 dark:text-slate-200"
+                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 text-[12px] text-slate-700 dark:text-slate-200"
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
@@ -723,14 +723,14 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
           {/* Schedule & Speakers */}
           <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
             <div className="flex items-center justify-between px-0.5">
-              <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
+              <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-800 dark:text-slate-200">
                 <Clock className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
                 <span>Schedule &amp; Speakers</span>
               </div>
               <button
                 type="button"
                 onClick={handleAddScheduleRow}
-                className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[12px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Session</span>
@@ -751,16 +751,16 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                       value={session.time}
                       onChange={(e) => handleUpdateScheduleRow(idx, 'time', e.target.value)}
                       placeholder="6:30 PM"
-                      data-nest-modal-field="14"
-                      className="w-[96px] shrink-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                      data-nest-modal-field="13"
+                      className="w-[96px] shrink-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                     />
                     <input
                       type="text"
                       value={session.title}
                       onChange={(e) => handleUpdateScheduleRow(idx, 'title', e.target.value)}
                       placeholder="Session title..."
-                      data-nest-modal-field="14"
-                      className="flex-1 min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                      data-nest-modal-field="13"
+                      className="flex-1 min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                     />
                     {schedule.length > 1 && (
                       <button
@@ -779,16 +779,16 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                       value={session.speaker || ''}
                       onChange={(e) => handleUpdateScheduleRow(idx, 'speaker', e.target.value)}
                       placeholder="Speaker name (optional)"
-                      data-nest-modal-field="14"
-                      className="w-full min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                      data-nest-modal-field="13"
+                      className="w-full min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                     />
                     <input
                       type="text"
                       value={session.description || ''}
                       onChange={(e) => handleUpdateScheduleRow(idx, 'description', e.target.value)}
                       placeholder="Brief notes (optional)"
-                      data-nest-modal-field="14"
-                      className="w-full min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                      data-nest-modal-field="13"
+                      className="w-full min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                     />
                   </div>
                 </div>
@@ -798,7 +798,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
 
           {/* Host Details */}
           <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+            <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
               <UserCheck className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
               <span>Host Details</span>
             </div>
@@ -808,16 +808,16 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 value={hostName}
                 onChange={(e) => setHostName(e.target.value)}
                 placeholder="Host name"
-                data-nest-modal-field="14"
-                className="w-full min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                data-nest-modal-field="13"
+                className="w-full min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
               />
               <input
                 type="text"
                 value={hostRole}
                 onChange={(e) => setHostRole(e.target.value)}
                 placeholder="Host role"
-                data-nest-modal-field="14"
-                className="w-full min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                data-nest-modal-field="13"
+                className="w-full min-w-0 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
               />
             </div>
             <textarea
@@ -825,8 +825,8 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
               value={hostBio}
               onChange={(e) => setHostBio(e.target.value)}
               placeholder="Short host bio..."
-              data-nest-modal-field="14"
-              className="block w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
+              data-nest-modal-field="13.5"
+              className="block w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
             />
           </div>
         </div>
@@ -836,7 +836,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
           <button
             type="submit"
             disabled={!canPublish}
-            className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] disabled:opacity-45 disabled:cursor-not-allowed text-white text-[15px] font-bold shadow-[0_8px_20px_rgba(91,60,245,0.28)] transition-all active:scale-[0.98] cursor-pointer"
+            className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] disabled:opacity-45 disabled:cursor-not-allowed text-white text-[14px] font-bold shadow-[0_8px_20px_rgba(91,60,245,0.28)] transition-all active:scale-[0.98] cursor-pointer"
           >
             Publish Event
           </button>
