@@ -694,13 +694,13 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             onClick={() => onToggleAttend(event.id)}
             className={`px-4 py-3 rounded-full text-[13.5px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap border ${
               event.isRsvpd
-                ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-[#14112C] dark:text-white hover:bg-slate-50 dark:hover:bg-slate-750'
+                ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-transparent text-[#334155] dark:text-slate-200'
                 : 'bg-[#F5F2FF] dark:bg-indigo-950/60 border-[#DDD0FF] dark:border-indigo-800 text-[#633BF5] dark:text-indigo-300 hover:bg-[#ECE5FF]'
             }`}
           >
             {event.isRsvpd ? (
               <>
-                <Check className="w-4 h-4 text-emerald-500 stroke-[2.5]" />
+                <Check className="w-4 h-4 text-[#334155] dark:text-slate-200 stroke-[2.5]" />
                 <span>Attending</span>
               </>
             ) : (

@@ -1,23 +1,31 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   Sparkles,
   Search,
   X,
   ArrowUp,
-  Loader2,
+  ArrowLeft,
   MapPin,
-  ChevronRight,
+  Star,
+  UserPlus,
+  Check,
+  MessageCircle,
+  ChevronUp,
 } from 'lucide-react';
 import { ServerMember, UserPlan } from '../types';
 import {
   PromptMatchedPerson,
   PromptSearchPerson,
   SAMPLE_PEOPLE_PROMPTS,
+  getAllCroniumPeople,
   resolvePromptPersonProfile,
   searchPeopleByPrompt,
 } from '../utils/peoplePromptMatcher';
 import { MemberProfileDetail } from '../data/mockMemberProfiles';
 import { UserProfileModal } from './UserProfileModal';
+import { VerificationBadge } from './VerificationBadge';
+import { getProfileBadgeStyle } from '../utils/profileBadge';
+import { followService } from '../utils/followService';
 
 interface PeoplePromptToggleButtonProps {
   isPromptMode?: boolean;
@@ -28,8 +36,8 @@ interface PeoplePromptToggleButtonProps {
 }
 
 /**
- * Alternative right-side icon button for every search bar.
- * Switches a standard search engine into People Prompt Mode (and back).
+ * Right-side toggle button for Seeds search bar.
+ * Switches between standard search and AI people prompt search.
  */
 export const PeoplePromptToggleButton: React.FC<PeoplePromptToggleButtonProps> = ({
   isPromptMode = false,
@@ -48,8 +56,8 @@ export const PeoplePromptToggleButton: React.FC<PeoplePromptToggleButtonProps> =
       title={
         title ||
         (isPromptMode
-          ? 'Switch back to standard search'
-          : 'Switch to people prompt — describe who you are looking for')
+          ? 'Standard search'
+          : 'Describe who you want to find')
       }
       aria-label={
         isPromptMode
@@ -60,8 +68,8 @@ export const PeoplePromptToggleButton: React.FC<PeoplePromptToggleButtonProps> =
         compact ? 'w-7 h-7' : 'w-8 h-8'
       } ${
         isPromptMode
-          ? 'bg-purple-600 text-white hover:bg-purple-700 shadow-xs'
-          : 'text-purple-600 hover:text-purple-700 hover:bg-purple-50 bg-purple-50/70 border border-purple-200/70'
+          ? 'bg-[#633BF5] text-white hover:bg-[#552EE8] shadow-xs'
+          : 'text-[#633BF5] hover:text-[#552EE8] hover:bg-[#EFE9FF] bg-[#F5F2FF] border border-[#DDD0FF]/80'
       } ${className}`}
     >
       {isPromptMode ? (
@@ -76,13 +84,10 @@ export const PeoplePromptToggleButton: React.FC<PeoplePromptToggleButtonProps> =
 interface PeoplePromptPanelProps {
   onExitPromptMode: () => void;
   scopedMembers?: ServerMember[];
-  scopeLabel?: string;
   placeholder?: string;
   limit?: number;
-  compact?: boolean;
   autoFocus?: boolean;
   onSelectPerson?: (person: PromptSearchPerson) => void;
-  renderPersonAction?: (person: PromptSearchPerson) => React.ReactNode;
   onStartDirectMessage?: (member: {
     id: string;
     name: string;
@@ -92,35 +97,30 @@ interface PeoplePromptPanelProps {
   userPlan?: UserPlan;
   onUnlockPlan?: (plan: UserPlan) => void;
   className?: string;
-  resultsMaxHeightClass?: string;
 }
 
 export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
   onExitPromptMode,
   scopedMembers,
-  scopeLabel,
-  placeholder = "Describe the person you're looking for (role, interests, city)...",
-  limit = 8,
-  compact = false,
+  placeholder = "Describe who you're looking for (role, hobby, city)...",
+  limit = 12,
   autoFocus = true,
   onSelectPerson,
-  renderPersonAction,
   onStartDirectMessage,
   userPlan = 'free',
   onUnlockPlan,
   className = '',
-  resultsMaxHeightClass = 'max-h-[300px]',
 }) => {
   const [promptText, setPromptText] = useState('');
-  const [submittedPrompt, setSubmittedPrompt] = useState('');
-  const [isMatching, setIsMatching] = useState(false);
-  const [results, setResults] = useState<PromptMatchedPerson[]>([]);
-  const [hasSearched, setHasSearched] = useState(false);
   const [previewProfile, setPreviewProfile] = useState<MemberProfileDetail | null>(null);
+  const [expandedSkillIds, setExpandedSkillIds] = useState<Record<string, boolean>>({});
+  const [followedIds, setFollowedIds] = useState<Set<string>>(() => followService.getFollowingIds());
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const matchTimerRef = useRef<number | null>(null);
-  const debounceTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return followService.subscribe((ids) => setFollowedIds(ids));
+  }, []);
 
   useEffect(() => {
     if (autoFocus && inputRef.current) {
@@ -131,83 +131,41 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
     }
   }, [autoFocus]);
 
-  useEffect(() => {
-    return () => {
-      if (matchTimerRef.current) window.clearTimeout(matchTimerRef.current);
-      if (debounceTimerRef.current) window.clearTimeout(debounceTimerRef.current);
-    };
-  }, []);
+  const trimmedPrompt = promptText.trim();
 
-  const runPromptMatch = (rawDescription: string) => {
-    const cleaned = rawDescription.trim();
-    if (matchTimerRef.current) window.clearTimeout(matchTimerRef.current);
-    if (debounceTimerRef.current) window.clearTimeout(debounceTimerRef.current);
-
-    if (!cleaned) {
-      setIsMatching(false);
-      setHasSearched(false);
-      setResults([]);
-      setSubmittedPrompt('');
-      return;
-    }
-
-    setSubmittedPrompt(cleaned);
-    setIsMatching(true);
-
-    // Brief realistic matching delay before showing ranked results
-    matchTimerRef.current = window.setTimeout(() => {
-      const matched = searchPeopleByPrompt(cleaned, {
+  // Instant matching with zero loading delay — shows full directory immediately when empty
+  const displayedRows = useMemo<
+    Array<{
+      person: PromptSearchPerson;
+      matchPercent?: number;
+      matchSummary?: string;
+    }>
+  >(() => {
+    if (trimmedPrompt.length > 0) {
+      const matched: PromptMatchedPerson[] = searchPeopleByPrompt(trimmedPrompt, {
         scopedMembers,
         limit,
       });
-      setResults(matched);
-      setIsMatching(false);
-      setHasSearched(true);
-    }, 560);
-  };
-
-  // Auto-run matching after user pauses typing a description
-  const handlePromptChange = (nextVal: string) => {
-    setPromptText(nextVal);
-    if (debounceTimerRef.current) window.clearTimeout(debounceTimerRef.current);
-
-    const trimmed = nextVal.trim();
-    if (!trimmed) {
-      if (matchTimerRef.current) window.clearTimeout(matchTimerRef.current);
-      setIsMatching(false);
-      setHasSearched(false);
-      setResults([]);
-      setSubmittedPrompt('');
-      return;
+      return matched.map((m) => ({
+        person: m.person,
+        matchPercent: m.matchPercent,
+        matchSummary: m.matchSummary,
+      }));
     }
 
-    if (trimmed.length >= 3) {
-      debounceTimerRef.current = window.setTimeout(() => {
-        runPromptMatch(trimmed);
-      }, 620);
-    }
-  };
+    const basePeople = getAllCroniumPeople().slice(0, limit);
+    return basePeople.map((person) => ({ person }));
+  }, [trimmedPrompt, scopedMembers, limit]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      if (promptText.trim()) {
-        runPromptMatch(promptText);
-      }
-    } else if (e.key === 'Escape') {
+    if (e.key === 'Escape') {
       e.preventDefault();
       onExitPromptMode();
     }
   };
 
   const handleClear = () => {
-    if (matchTimerRef.current) window.clearTimeout(matchTimerRef.current);
-    if (debounceTimerRef.current) window.clearTimeout(debounceTimerRef.current);
     setPromptText('');
-    setSubmittedPrompt('');
-    setIsMatching(false);
-    setHasSearched(false);
-    setResults([]);
     inputRef.current?.focus({ preventScroll: true });
   };
 
@@ -219,72 +177,94 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
     }
   };
 
-  const suggestions = SAMPLE_PEOPLE_PROMPTS.slice(0, compact ? 2 : 3);
+  const handleToggleFollow = (person: PromptSearchPerson) => {
+    followService.toggleFollow(person.id, person.name);
+    setFollowedIds(followService.getFollowingIds());
+  };
+
+  const handleMessageClick = (person: PromptSearchPerson) => {
+    if (onStartDirectMessage) {
+      onStartDirectMessage({
+        id: person.id,
+        name: person.name,
+        avatar: person.avatar,
+        role: person.role,
+      });
+    } else {
+      handlePersonClick(person);
+    }
+  };
+
+  const suggestions = SAMPLE_PEOPLE_PROMPTS.slice(0, 4);
 
   return (
-    <div className={`w-full ${className}`}>
-      {/* Prompt Input Container */}
-      <div className="bg-white border border-purple-300 rounded-xl shadow-xs focus-within:ring-2 focus-within:ring-purple-200 focus-within:border-purple-400 transition-all overflow-hidden">
-        <div className={`flex items-start gap-2 ${compact ? 'px-2.5 py-2' : 'px-3 py-2.5'}`}>
-          <Sparkles className="w-4 h-4 text-purple-600 shrink-0 mt-1" />
+    <div className={`w-full space-y-3.5 ${className}`}>
+      {/* Clean Home-style Prompt Bar (no dashboard card on top) */}
+      <div className="space-y-2.5">
+        <div className="relative w-full">
           <textarea
             ref={inputRef}
-            rows={compact ? 1 : 2}
+            rows={3}
             value={promptText}
-            onChange={(e) => handlePromptChange(e.target.value)}
+            onChange={(e) => setPromptText(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="flex-1 min-w-0 bg-transparent text-sm text-gray-900 placeholder-gray-400 focus:outline-none resize-none leading-snug"
+            className="w-full min-h-[104px] py-3.5 pl-4 pr-14 text-[14.5px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-sm focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
           />
-          <div className="flex items-center gap-1 shrink-0 pt-0.5">
+
+          {/* Top-right subtle back-to-search toggle inside prompt bar */}
+          <div className="absolute right-3 top-3 flex items-center gap-1">
             {promptText && (
               <button
                 type="button"
                 onClick={handleClear}
-                title="Clear prompt"
-                className="w-7 h-7 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
+                title="Clear"
+                aria-label="Clear prompt"
+                className="w-7 h-7 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             )}
             <button
               type="button"
-              onClick={() => runPromptMatch(promptText)}
-              disabled={!promptText.trim() || isMatching}
-              title="Find matching people"
-              className={`w-7 h-7 inline-flex items-center justify-center rounded-lg transition-all cursor-pointer ${
-                promptText.trim()
-                  ? 'bg-purple-600 hover:bg-purple-700 text-white shadow-xs'
-                  : 'bg-gray-100 text-gray-300 cursor-not-allowed'
-              }`}
-            >
-              {isMatching ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <ArrowUp className="w-3.5 h-3.5" />
-              )}
-            </button>
-            <PeoplePromptToggleButton
-              isPromptMode={true}
               onClick={onExitPromptMode}
-              compact={true}
-            />
+              title="Back to Seeds"
+              aria-label="Back to Seeds"
+              className="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+            </button>
           </div>
+
+          {/* Bottom-right Home-style circular accent button */}
+          <button
+            type="button"
+            onClick={() => inputRef.current?.focus({ preventScroll: true })}
+            title="Match people"
+            aria-label="Match people"
+            className={`absolute right-3 bottom-3 w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
+              trimmedPrompt
+                ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white shadow-[0_6px_16px_rgba(91,60,245,0.3)]'
+                : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300'
+            }`}
+          >
+            {trimmedPrompt ? (
+              <ArrowUp className="w-4 h-4 stroke-[2.4]" />
+            ) : (
+              <Sparkles className="w-4 h-4" />
+            )}
+          </button>
         </div>
 
-        {/* Starter suggestions when prompt is empty */}
-        {!promptText.trim() && !isMatching && !hasSearched && (
-          <div className="px-3 pb-2.5 pt-1 border-t border-purple-50 bg-purple-50/35 flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-medium text-purple-700/80 mr-0.5">Try:</span>
+        {/* Compact shrunk prompt phrases */}
+        {!trimmedPrompt && (
+          <div className="flex flex-wrap items-center gap-1.5 px-0.5">
             {suggestions.map((sample) => (
               <button
                 key={sample}
                 type="button"
-                onClick={() => {
-                  setPromptText(sample);
-                  runPromptMatch(sample);
-                }}
-                className="text-left text-[11px] text-gray-700 hover:text-purple-700 bg-white hover:bg-purple-50 border border-gray-200 hover:border-purple-200 rounded-lg px-2 py-1 transition-colors cursor-pointer line-clamp-1 max-w-full"
+                onClick={() => setPromptText(sample)}
+                className="px-2.5 py-1 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[11.5px] font-medium transition-colors cursor-pointer active:scale-95"
               >
                 {sample}
               </button>
@@ -293,61 +273,44 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
         )}
       </div>
 
-      {/* Matching Loading State */}
-      {isMatching && (
-        <div className="mt-2 bg-white border border-purple-100 rounded-xl px-3.5 py-4 shadow-xs flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center shrink-0">
-            <Loader2 className="w-4 h-4 text-purple-600 animate-spin" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-gray-900">
-              Finding the most relevant people...
-            </p>
-            <p className="text-[11px] text-gray-500 truncate mt-0.5">
-              Ranking matches for &ldquo;{submittedPrompt}&rdquo;
-            </p>
-          </div>
+      {/* Instant Single-Column Stacked Member Cards (matching Members layout) */}
+      {displayedRows.length === 0 ? (
+        <div className="py-10 px-4 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2">
+          <p className="text-[14.5px] font-bold text-slate-800 dark:text-slate-200">
+            No matching people
+          </p>
+          <p className="text-[12.5px] text-slate-500 dark:text-slate-400">
+            Try a role, hobby, or city.
+          </p>
+          <button
+            type="button"
+            onClick={handleClear}
+            className="mt-1 px-4 py-1.5 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-300 text-[12.5px] font-semibold hover:bg-[#ECE5FF] transition-colors cursor-pointer"
+          >
+            Clear prompt
+          </button>
         </div>
-      )}
+      ) : (
+        <div className="space-y-3 pb-2">
+          {displayedRows.map(({ person, matchPercent, matchSummary }) => {
+            const isFollowing = followedIds.has(person.id);
+            const allSkills =
+              person.skills.length > 0
+                ? person.skills
+                : [person.role, person.company].filter(Boolean);
+            const isSkillsExpanded = Boolean(expandedSkillIds[person.id]);
+            const displayedSkills = isSkillsExpanded ? allSkills : allSkills.slice(0, 3);
+            const remainingSkills = Math.max(0, allSkills.length - 3);
+            const badge = getProfileBadgeStyle(person.name);
+            const sharedCount = Math.max(2, Math.min(6, allSkills.length));
 
-      {/* Ranked People Results */}
-      {!isMatching && hasSearched && (
-        <div className="mt-2 bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
-          <div className="px-3 py-2 bg-gray-50/80 border-b border-gray-100 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Sparkles className="w-3.5 h-3.5 text-purple-600 shrink-0" />
-              <span className="text-xs font-semibold text-gray-800 truncate">
-                {results.length > 0
-                  ? `Most relevant people (${results.length})`
-                  : 'No close matches found'}
-              </span>
-              {scopeLabel && (
-                <span className="text-[11px] text-gray-500 truncate">· {scopeLabel}</span>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={handleClear}
-              className="text-[11px] font-medium text-gray-500 hover:text-gray-800 transition-colors shrink-0 cursor-pointer"
-            >
-              Clear
-            </button>
-          </div>
-
-          {results.length === 0 ? (
-            <div className="px-4 py-5 text-center">
-              <p className="text-xs font-medium text-gray-700">
-                No people closely matched that description.
-              </p>
-              <p className="text-[11px] text-gray-500 mt-1">
-                Try mentioning a role, interest, skill, or city — like &ldquo;AI researcher in Tokyo&rdquo; or &ldquo;startup designer who hikes&rdquo;.
-              </p>
-            </div>
-          ) : (
-            <div className={`divide-y divide-gray-100 overflow-y-auto ${resultsMaxHeightClass}`}>
-              {results.map(({ person, matchPercent, matchSummary }) => (
+            return (
+              <div
+                key={person.id}
+                className="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:border-indigo-200/90 dark:hover:border-indigo-800/70 transition-all text-left"
+              >
+                {/* Top Profile Row */}
                 <div
-                  key={person.id}
                   onClick={() => handlePersonClick(person)}
                   role="button"
                   tabIndex={0}
@@ -357,59 +320,165 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
                       handlePersonClick(person);
                     }
                   }}
-                  className="flex items-center gap-3 px-3 py-2.5 hover:bg-purple-50/40 transition-colors cursor-pointer group"
+                  className="flex items-start gap-3.5 cursor-pointer group"
                 >
+                  {/* Circular Avatar with Purple-Indigo Ring + Status Dot */}
                   <div className="relative shrink-0">
-                    <img
-                      src={person.avatar}
-                      alt={person.name}
-                      className="w-9 h-9 rounded-full object-cover border border-gray-200"
+                    <div className="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#633BF5] via-[#633BF5] to-[#9D78FF] shadow-xs">
+                      <img
+                        src={person.avatar}
+                        alt={person.name}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full rounded-full object-cover bg-white dark:bg-slate-900 group-hover:scale-[1.03] transition-transform"
+                      />
+                    </div>
+                    <span
+                      className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full ring-2 ring-white dark:ring-slate-900 ${
+                        person.status === 'online'
+                          ? 'bg-emerald-500'
+                          : person.status === 'away'
+                          ? 'bg-orange-500'
+                          : 'bg-slate-400'
+                      }`}
                     />
-                    {person.status === 'online' && (
-                      <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white" />
-                    )}
                   </div>
 
-                  <div className="flex-1 min-w-0">
+                  {/* Name, Badge, Role • Company, Location • Match/Interests */}
+                  <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-gray-900 truncate group-hover:text-purple-700 transition-colors">
-                        {person.name}
-                      </span>
-                      <span className="text-[11px] font-semibold text-purple-700 shrink-0">
-                        {matchPercent}% match
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-600 truncate">
-                      {person.role}
-                      {person.company ? ` · ${person.company}` : ''}
-                    </p>
-                    <div className="flex items-center gap-2 mt-0.5 text-[11px] text-gray-500">
-                      <span className="truncate text-purple-700/80 font-medium">
-                        {matchSummary}
-                      </span>
-                      {person.location && (
-                        <span className="inline-flex items-center gap-0.5 shrink-0 text-gray-400">
-                          <MapPin className="w-2.5 h-2.5" />
-                          {person.location.split(',')[0]}
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <h4 className="text-[15px] font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                          {person.name}
+                        </h4>
+                        {person.verified && (
+                          <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
+                        )}
+                      </div>
+                      {typeof matchPercent === 'number' && (
+                        <span className="text-[11.5px] font-semibold text-[#633BF5] dark:text-violet-300 shrink-0 tabular-nums">
+                          {matchPercent}% match
                         </span>
                       )}
                     </div>
-                  </div>
 
-                  {renderPersonAction ? (
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="shrink-0"
-                    >
-                      {renderPersonAction(person)}
+                    <p className="text-[12.5px] text-slate-600 dark:text-slate-300 truncate">
+                      <span>{person.role}</span>
+                      {person.company && (
+                        <>
+                          <span className="text-slate-300 dark:text-slate-600 mx-1">•</span>
+                          <span className="font-bold text-slate-900 dark:text-white">
+                            {person.company}
+                          </span>
+                        </>
+                      )}
+                    </p>
+
+                    <div className="flex items-center gap-1.5 text-[11.5px] flex-wrap pt-0.5">
+                      {person.location && (
+                        <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 truncate">
+                          <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                          <span className="truncate">{person.location}</span>
+                        </span>
+                      )}
+                      {person.location && (
+                        <span className="text-slate-300 dark:text-slate-600">•</span>
+                      )}
+                      <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 truncate">
+                        <Star className="w-3 h-3 fill-indigo-500 text-indigo-500 shrink-0" />
+                        <span className="truncate">
+                          {matchSummary || `${sharedCount} shared interests`}
+                        </span>
+                      </span>
                     </div>
-                  ) : (
-                    <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-purple-500 shrink-0 transition-colors" />
-                  )}
+                  </div>
                 </div>
-              ))}
-            </div>
-          )}
+
+                {/* Clean Bio / Headline Summary */}
+                {(person.bio || person.headline) && (
+                  <p className="mt-3 text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                    {person.bio || person.headline}
+                  </p>
+                )}
+
+                {/* Interests & Skills Tag Pills + Interactive Overflow Counter */}
+                {allSkills.length > 0 && (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    {displayedSkills.map((skill, sIdx) => (
+                      <span
+                        key={`${person.id}_skill_${sIdx}`}
+                        className="px-2.5 py-1 rounded-lg bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[11.5px] font-medium"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                    {remainingSkills > 0 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedSkillIds((prev) => ({
+                            ...prev,
+                            [person.id]: !prev[person.id],
+                          }))
+                        }
+                        aria-expanded={isSkillsExpanded}
+                        className={
+                          isSkillsExpanded
+                            ? 'inline-flex items-center gap-0.5 px-2 py-1 rounded-lg bg-transparent hover:bg-slate-100/70 dark:hover:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11.5px] font-semibold transition-colors cursor-pointer active:scale-95'
+                            : 'px-2 py-1 rounded-lg bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[11.5px] font-semibold transition-colors cursor-pointer active:scale-95'
+                        }
+                      >
+                        {isSkillsExpanded ? (
+                          <>
+                            <span>Show less</span>
+                            <ChevronUp className="w-3.5 h-3.5 stroke-[2.2]" />
+                          </>
+                        ) : (
+                          `+${remainingSkills}`
+                        )}
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {/* Hairline Divider */}
+                <div className="border-t border-slate-100 dark:border-slate-800 my-3.5" />
+
+                {/* Dual Pill Action Row: Follow/Following + Message */}
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleFollow(person)}
+                    className={`py-2.5 px-3 rounded-full text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
+                      isFollowing
+                        ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200'
+                        : 'bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+                    }`}
+                  >
+                    {isFollowing ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#334155] dark:text-slate-200" />
+                        <span>Following</span>
+                      </>
+                    ) : (
+                      <>
+                        <UserPlus className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                        <span>Follow</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleMessageClick(person)}
+                    className="py-2.5 px-3 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:brightness-105 text-white text-[12.5px] font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all active:scale-[0.98] cursor-pointer"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Message</span>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
 

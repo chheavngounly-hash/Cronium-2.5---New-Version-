@@ -40,8 +40,7 @@ export type AlgorithmTier = 'none' | 'moderate' | 'excellent';
 export type AiJobTier = 'none' | 'starter' | 'pro';
 
 export interface CustomAddonsSelection {
-  curatedServersQty: number; // $0.49 each (1+1 early subscriber bonus)
-  createCuratedNestQty: number; // $0.49 each (Create 1 curated nest)
+  curatedServersQty: number; // $0.49 each (Create or Join 1 Curated Nest · 1+1 early subscriber bonus)
   extraFeedPacksQty: number; // $0.49/mo each (+10 mins/day)
   extraConnectionsPacksQty: number; // $0.99/week each (+10 connections/week)
   adsBadgeTier: AdsBadgeTier; // blue: $1.49/mo, gold: $2.99/mo
@@ -56,7 +55,6 @@ export interface CustomAddonsSelection {
 
 export const EMPTY_ADDONS_SELECTION: CustomAddonsSelection = {
   curatedServersQty: 0,
-  createCuratedNestQty: 0,
   extraFeedPacksQty: 0,
   extraConnectionsPacksQty: 0,
   adsBadgeTier: 'none',
@@ -71,7 +69,6 @@ export const EMPTY_ADDONS_SELECTION: CustomAddonsSelection = {
 
 const ALL_DEFAULT_ADDONS_SELECTION: CustomAddonsSelection = {
   curatedServersQty: 1,
-  createCuratedNestQty: 1,
   extraFeedPacksQty: 1,
   extraConnectionsPacksQty: 1,
   adsBadgeTier: 'blue',
@@ -107,10 +104,6 @@ export function calculateAddonsTotals(sel: CustomAddonsSelection) {
 
   if (sel.curatedServersQty > 0) {
     oneTime += sel.curatedServersQty * 0.49;
-    selectedCount += 1;
-  }
-  if (sel.createCuratedNestQty > 0) {
-    oneTime += sel.createCuratedNestQty * 0.49;
     selectedCount += 1;
   }
   if (sel.extraFeedPacksQty > 0) {
@@ -188,7 +181,6 @@ export function resolveUnlockedPlanFromAddons(
     sel.algorithmTier === 'excellent' ||
     sel.impressionsTier === 'superb' ||
     sel.curatedServersQty >= 3 ||
-    sel.createCuratedNestQty >= 3 ||
     sel.extraFeedPacksQty >= 2 ||
     sel.extraConnectionsPacksQty >= 4 ||
     totals.selectedCount >= 4;
@@ -329,16 +321,16 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="text-[14.5px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
+                  <h3 className="text-[15.5px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
                     Only pay for what you need
                   </h3>
                   {activeTotals.selectedCount > 0 && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                       {activeTotals.selectedCount} active
                     </span>
                   )}
                 </div>
-                <p className="text-[12px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
+                <p className="text-[13px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
                   Pick small, separate dashboards individually or buy multiple at once — starting at{' '}
                   <span className="font-bold text-[#633BF5] dark:text-violet-300">$0.49</span>.
                 </p>
@@ -352,17 +344,17 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-indigo-100/80 dark:border-slate-800">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                Curated Nests
+              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                Create or Join Nest
               </span>
-              <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
                 AI Jobs 3-in-1
               </span>
-              <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                +9 more
+              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                +8 more
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 text-[12px] font-extrabold text-[#633BF5] dark:text-violet-300 shrink-0">
+            <span className="inline-flex items-center gap-1 text-[13px] font-extrabold text-[#633BF5] dark:text-violet-300 shrink-0">
               <span>{isExpanded ? 'Hide options' : 'Customize & Buy'}</span>
             </span>
           </div>
@@ -384,7 +376,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
       {isExpanded && (
         <div className="space-y-2.5 animate-in fade-in duration-200">
           {/* Quick Multi-Select Bar: buy multiple at once without deciding optional tiers */}
-          <div className="relative overflow-hidden p-2.5 rounded-2xl bg-white/88 dark:bg-slate-900/85 backdrop-blur-md border border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs">
+          <div className="relative overflow-hidden p-2.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 shadow-2xs">
             <RetailCardSnowDecor seed={0} compact />
             <div className="relative z-10 flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-slate-700 dark:text-slate-200">
@@ -411,11 +403,10 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   type="button"
                   onClick={() =>
                     onChangeDraft((prev) =>
-                      draftTotals.selectedCount === 11
+                      draftTotals.selectedCount === 10
                         ? { ...EMPTY_ADDONS_SELECTION }
                         : {
                             curatedServersQty: Math.max(1, prev.curatedServersQty),
-                            createCuratedNestQty: Math.max(1, prev.createCuratedNestQty),
                             extraFeedPacksQty: Math.max(1, prev.extraFeedPacksQty),
                             extraConnectionsPacksQty: Math.max(1, prev.extraConnectionsPacksQty),
                             adsBadgeTier:
@@ -441,14 +432,14 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                           }
                     )
                   }
-                  aria-pressed={draftTotals.selectedCount === 11}
+                  aria-pressed={draftTotals.selectedCount === 10}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
-                    draftTotals.selectedCount === 11
+                    draftTotals.selectedCount === 10
                       ? 'bg-[#633BF5] hover:bg-[#552EE8] text-white border-[#633BF5] shadow-2xs'
                       : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border-slate-200/80 dark:border-slate-700'
                   }`}
                 >
-                  Select All (11)
+                  Select All (10)
                 </button>
                 {draftTotals.selectedCount > 0 && (
                   <button
@@ -463,12 +454,10 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             </div>
           </div>
 
-          {/* 1. Curated Nests ($0.49, 1+1 for early subscribers) */}
+          {/* 1. Create or Join 1 Curated Nest ($0.49, 1+1 for early subscribers) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.curatedServersQty > 0
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.curatedServersQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={1} />
@@ -481,14 +470,14 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
-                      Curated Nests
+                      Create or Join 1 Curated Nest
                     </h4>
                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 border border-[#633BF5]/20 dark:border-violet-700/60">
                       1+1 Early Bonus
                     </span>
                   </div>
                   <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    $0.49 each · 1+1 free for early subscribers
+                    $0.49 each · Create with Auto-Invite or join · 1+1 free for early subscribers
                   </p>
                 </div>
               </div>
@@ -500,7 +489,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     curatedServersQty: prev.curatedServersQty > 0 ? 0 : 1,
                   }))
                 }
-                label="Curated Nests"
+                label="Create or Join 1 Curated Nest"
               />
             </div>
 
@@ -510,8 +499,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               onChange={(qty) => onChangeDraft((prev) => ({ ...prev, curatedServersQty: qty }))}
               unitText={
                 draft.curatedServersQty > 0
-                  ? `${draft.curatedServersQty} + ${draft.curatedServersQty} bonus = ${draft.curatedServersQty * 2} nests`
-                  : 'Default: 1 + 1 free (2 nests)'
+                  ? `${draft.curatedServersQty} + ${draft.curatedServersQty} bonus = ${draft.curatedServersQty * 2} curated nests`
+                  : 'Default: 1 + 1 free (create or join 2 nests)'
               }
             />
 
@@ -535,7 +524,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   triggerSingleBuy(
                     'servers',
                     { curatedServersQty: qty },
-                    `${qty * 2} Curated Nests (${qty}+${qty} bonus)`,
+                    `Create or Join ${qty * 2} Curated Nests (${qty}+${qty} bonus)`,
                     `${formatPrice(qty * 0.49)}`
                   );
                 }}
@@ -553,96 +542,10 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             </div>
           </div>
 
-          {/* 2. Create 1 Curated Nest ($0.49) */}
+          {/* 2. Additional 10 minutes / 12 hours of feed ($0.49/mo) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.createCuratedNestQty > 0
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
-            }`}
-          >
-            <RetailCardSnowDecor seed={2} />
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
-                    Create 1 Curated Nest
-                  </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    $0.49 · Create 1 curated nest with Auto-Invite
-                  </p>
-                </div>
-              </div>
-              <SelectToggleButton
-                selected={draft.createCuratedNestQty > 0}
-                onToggle={() =>
-                  onChangeDraft((prev) => ({
-                    ...prev,
-                    createCuratedNestQty: prev.createCuratedNestQty > 0 ? 0 : 1,
-                  }))
-                }
-                label="Create 1 Curated Nest"
-              />
-            </div>
-
-            <StepperControl
-              value={draft.createCuratedNestQty}
-              max={10}
-              onChange={(qty) => onChangeDraft((prev) => ({ ...prev, createCuratedNestQty: qty }))}
-              unitText={
-                draft.createCuratedNestQty > 0
-                  ? `Create ${draft.createCuratedNestQty} curated ${draft.createCuratedNestQty === 1 ? 'nest' : 'nests'}`
-                  : 'Default: Create 1 curated nest ($0.49)'
-              }
-            />
-
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
-                {active.createCuratedNestQty > 0 ? (
-                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                    Active: {active.createCuratedNestQty} curated {active.createCuratedNestQty === 1 ? 'nest' : 'nests'}
-                  </span>
-                ) : (
-                  'Subtotal: ' + formatPrice(draft.createCuratedNestQty * 0.49)
-                )}
-              </span>
-              <RetailGapHolidayAccent kind="presentsPlus" />
-              <button
-                type="button"
-                onClick={() => {
-                  const qty = Math.max(1, draft.createCuratedNestQty);
-                  onChangeDraft((prev) => ({ ...prev, createCuratedNestQty: qty }));
-                  triggerSingleBuy(
-                    'createCuratedNest',
-                    { createCuratedNestQty: qty },
-                    `Create ${qty} Curated ${qty === 1 ? 'Nest' : 'Nests'}`,
-                    `${formatPrice(qty * 0.49)}`
-                  );
-                }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
-                  recentlyBoughtKey === 'createCuratedNest'
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
-                }`}
-              >
-                {recentlyBoughtKey === 'createCuratedNest'
-                  ? 'Purchased ✓'
-                  : `Buy ${formatPrice(Math.max(1, draft.createCuratedNestQty) * 0.49)}`}
-              </button>
-            </div>
-            </div>
-          </div>
-
-          {/* 3. Additional 10 minutes / 12 hours of feed ($0.49/mo) */}
-          <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.extraFeedPacksQty > 0
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.extraFeedPacksQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={2} />
@@ -721,12 +624,10 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             </div>
           </div>
 
-          {/* 4. Extra 10 connections/week ($0.99/week) */}
+          {/* 3. Extra 10 connections/week ($0.99/week) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.extraConnectionsPacksQty > 0
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.extraConnectionsPacksQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={3} />
@@ -809,10 +710,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 4. Ads & Verification Badge ($1.49 Blue / $2.99 Gold) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.adsBadgeTier !== 'none'
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.adsBadgeTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={4} />
@@ -940,10 +839,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 5. Boost Impressions & Profile Viewers ($0.99 Medium -> $1.99 Superb) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.impressionsTier !== 'none'
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.impressionsTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={5} />
@@ -1072,10 +969,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 6. Smarter Algorithms ($0.99 Moderate -> $1.49 Excellent + Find Partners) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.algorithmTier !== 'none'
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.algorithmTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={6} />
@@ -1208,10 +1103,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 7. AI-Job-Driven Application 3-in-1 ($2.99/wk -> $5.99/wk) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.aiJobTier !== 'none'
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.aiJobTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={7} />
@@ -1405,10 +1298,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 8. AI-Powered Profile & Post Editing ($1.49/mo) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.aiProfileEditing
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.aiProfileEditing ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={8} />
@@ -1472,10 +1363,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 9. More than 3 Verified Links & 5 Talent Showcases ($0.99/mo) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.extraLinksShowcases
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.extraLinksShowcases ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={9} />
@@ -1542,10 +1431,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 10. Hide My Communities & Connections ($0.49/mo) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl border backdrop-blur-md transition-all ${
-              draft.hideCommunitiesConnections
-                ? 'bg-[#F5F2FF]/86 dark:bg-[#1E1A4D]/72 border-[#633BF5]/65 dark:border-violet-500/75 shadow-sm'
-                : 'bg-white/88 dark:bg-slate-900/84 border-[#C6D2FF]/80 dark:border-slate-700/80 shadow-2xs'
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+              draft.hideCommunitiesConnections ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
             <RetailCardSnowDecor seed={10} />

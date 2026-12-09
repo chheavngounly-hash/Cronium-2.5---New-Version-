@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { PromptHistoryItem } from '../types';
 import { ServerAvatar } from './ServerAvatar';
-import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
 
 interface PromptHistoryModalProps {
   isOpen: boolean;
@@ -63,7 +62,6 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'all' | 'restored'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isSearchPromptMode, setIsSearchPromptMode] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [stageFilter, setStageFilter] = useState<StageFilter>('all');
   const [expandedServerRecordIds, setExpandedServerRecordIds] = useState<Set<string>>(
@@ -248,59 +246,43 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
 
         {/* Search Input + Filter Sliders Button */}
         <div className="px-5 pb-3.5 shrink-0 space-y-2.5">
-          {isSearchPromptMode ? (
-            <PeoplePromptPanel
-              compact={true}
-              onExitPromptMode={() => setIsSearchPromptMode(false)}
-            />
-          ) : (
-            <div className="flex items-center gap-2.5">
-              <div className="relative flex-1 min-w-0">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search prompts, tags, or nests..."
-                  className={`w-full pl-10 ${
-                    searchQuery ? 'pr-[72px]' : 'pr-11'
-                  } py-2.5 rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all`}
-                />
-                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                      aria-label="Clear search"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                  <PeoplePromptToggleButton
-                    compact={true}
-                    onClick={() => setIsSearchPromptMode(true)}
-                    className="rounded-full"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowFilters((prev) => !prev)}
-                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer active:scale-95 ${
-                  showFilters || stageFilter !== 'all'
-                    ? 'bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-300 ring-1 ring-[#633BF5]/25'
-                    : 'bg-[#F1F5F9] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700'
-                }`}
-                title="Filter prompts by stage"
-                aria-label="Toggle stage filters"
-                aria-expanded={showFilters}
-              >
-                <SlidersHorizontal className="w-4 h-4 stroke-[2.1]" />
-              </button>
+          <div className="flex items-center gap-2.5">
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search prompts, tags, or nests..."
+                className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
-          )}
+
+            <button
+              type="button"
+              onClick={() => setShowFilters((prev) => !prev)}
+              className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer active:scale-95 ${
+                showFilters || stageFilter !== 'all'
+                  ? 'bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-300 ring-1 ring-[#633BF5]/25'
+                  : 'bg-[#F1F5F9] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700'
+              }`}
+              title="Filter prompts by stage"
+              aria-label="Toggle stage filters"
+              aria-expanded={showFilters}
+            >
+              <SlidersHorizontal className="w-4 h-4 stroke-[2.1]" />
+            </button>
+          </div>
 
           {showFilters && (
             <div className="flex items-center justify-between gap-2 pt-0.5 animate-in fade-in slide-in-from-top-1 duration-150">

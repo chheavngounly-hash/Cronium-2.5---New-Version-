@@ -46,11 +46,11 @@ export interface PeoplePromptSearchOptions {
 }
 
 export const SAMPLE_PEOPLE_PROMPTS: string[] = [
-  'Robotics or hardware engineer building autonomous systems',
-  'Startup founder or product designer who loves hiking',
-  'AI researcher working on deep learning or neural architectures',
-  'Creative filmmaker, digital artist, or analog synth musician',
-  'Biotech or climate tech builder focused on clean energy',
+  'Robotics & autonomous systems',
+  'Startup founder who hikes',
+  'AI & neural systems researcher',
+  'Filmmaker or synth musician',
+  'Climate & clean energy builder',
 ];
 
 const STOPWORDS = new Set<string>([

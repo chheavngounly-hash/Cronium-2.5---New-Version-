@@ -998,8 +998,8 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
         !canViewFeed ? 'bg-[#F8FAFC] dark:bg-slate-950' : 'bg-[#F5F8FF] dark:bg-slate-950'
       }`}
     >
-      {/* Top App Header - scrolls naturally out of view when scrolling down */}
-      {canViewFeed && (
+      {/* Top App Header - hidden during AI people prompt mode so there are no dashboards on top */}
+      {canViewFeed && !isSearchPromptMode && (
         <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0 font-sans">
           {/* Row 1: Brand Title + Circular Search Control */}
           <div className="max-w-lg mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-3">
@@ -1045,43 +1045,35 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
           {/* Smooth Expandable Search Input (only shown when Search icon is toggled or query active) */}
           {(showSearchBar || searchQuery.trim().length > 0) && (
             <div className="max-w-lg mx-auto px-4 pb-2 animate-in fade-in slide-in-from-top-1 duration-150">
-              {isSearchPromptMode ? (
-                <PeoplePromptPanel
-                  compact={true}
-                  onExitPromptMode={() => setIsSearchPromptMode(false)}
-                  onSelectPerson={(person) => setSelectedProfile(resolvePromptPersonProfile(person))}
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search posts, topics, or people..."
+                  className="w-full h-9 pl-9 pr-[70px] font-sans text-[13.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/70 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
                 />
-              ) : (
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    ref={searchInputRef}
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search hackathons, workplace topics, trails, or people..."
-                    className="w-full h-9 pl-9 pr-[70px] font-sans text-[13.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/70 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setShowSearchBar(false);
+                    }}
+                    className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                    aria-label="Close search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                  <PeoplePromptToggleButton
+                    compact={true}
+                    onClick={() => setIsSearchPromptMode(true)}
+                    className="rounded-full"
                   />
-                  <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchQuery('');
-                        setShowSearchBar(false);
-                      }}
-                      className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                      aria-label="Close search"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                    <PeoplePromptToggleButton
-                      compact={true}
-                      onClick={() => setIsSearchPromptMode(true)}
-                      className="rounded-full"
-                    />
-                  </div>
                 </div>
-              )}
+              </div>
             </div>
           )}
 
@@ -1270,6 +1262,26 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               </button>
             )}
           </div>
+        </div>
+      ) : isSearchPromptMode ? (
+        <div className="max-w-lg mx-auto w-full px-4 pt-3.5 pb-6 flex-1 animate-in fade-in duration-150">
+          <PeoplePromptPanel
+            onExitPromptMode={() => setIsSearchPromptMode(false)}
+            onSelectPerson={(person) => setSelectedProfile(resolvePromptPersonProfile(person))}
+            onStartDirectMessage={
+              onStartDirectChatWithUser
+                ? (member) =>
+                    onStartDirectChatWithUser({
+                      id: member.id,
+                      name: member.name,
+                      avatar: member.avatar,
+                      status: 'online',
+                    })
+                : undefined
+            }
+            userPlan={userPlan}
+            onUnlockPlan={onUnlockPlan}
+          />
         </div>
       ) : (
       <div className="w-full">
