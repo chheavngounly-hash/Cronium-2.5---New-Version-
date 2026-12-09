@@ -2528,13 +2528,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
                 <div className="flex items-center justify-between gap-2 px-1.5 py-1">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <Sparkles className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 fill-indigo-600 dark:fill-indigo-400 shrink-0" />
-                    <span className="text-[15px] font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white font-display truncate">
+                    <Sparkles className="w-5 h-5 text-indigo-600 dark:text-indigo-400 fill-indigo-600 dark:fill-indigo-400 shrink-0" />
+                    <span className="text-[16.5px] font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white font-display truncate">
                       Matched Communities for you
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="px-3.5 py-1.5 min-w-[112px] rounded-full text-[13px] font-medium bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 text-[#334155] dark:text-slate-200 shadow-2xs inline-flex items-center justify-center tabular-nums whitespace-nowrap">
+                    <span className="px-3 py-1.5 min-w-[96px] rounded-full text-[13px] font-medium bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 text-[#334155] dark:text-slate-200 shadow-2xs inline-flex items-center justify-center tabular-nums whitespace-nowrap">
                       {joinedCount}/{maxAllowedSlots} Nests
                     </span>
                   </div>

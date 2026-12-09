@@ -125,25 +125,31 @@
 /* Unlayered mobile safeguard: guarantee >=16px computed font size on all text inputs, textareas, and selects
    so iOS Safari / SFSafariViewController NEVER auto-zooms or locks the screen at an enlarged scale */
 @media (pointer: coarse) and (max-width: 767px), (max-width: 480px) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-  textarea,
-  select {
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
     font-size: 16px !important;
   }
 
-  [data-nest-modal-field="13"] {
+  input[data-nest-modal-field="13"],
+  textarea[data-nest-modal-field="13"],
+  select[data-nest-modal-field="13"] {
     font-size: 13px !important;
   }
 
-  [data-nest-modal-field="13.5"] {
+  input[data-nest-modal-field="13.5"],
+  textarea[data-nest-modal-field="13.5"],
+  select[data-nest-modal-field="13.5"] {
     font-size: 13.5px !important;
   }
 
-  [data-nest-modal-field="14"] {
+  input[data-nest-modal-field="14"],
+  textarea[data-nest-modal-field="14"],
+  select[data-nest-modal-field="14"] {
     font-size: 14px !important;
   }
 
-  [data-nest-modal-field="15"] {
+  input[data-nest-modal-field="15"],
+  textarea[data-nest-modal-field="15"],
+  select[data-nest-modal-field="15"] {
     font-size: 15px !important;
   }
 
@@ -151,7 +157,8 @@
     font-size: 14px !important;
   }
 
-  [data-create-nest-placeholder="14"]::placeholder {
+  input[data-create-nest-placeholder="14"]::placeholder,
+  textarea[data-create-nest-placeholder="14"]::placeholder {
     font-size: 14px !important;
   }
 
