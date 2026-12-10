@@ -7,12 +7,15 @@ import {
   ArrowDown,
   Calendar,
   Sparkles,
+  Search,
+  X,
 } from 'lucide-react';
 import { Community, DirectChat, UserPlan, ServerMember, User } from '../types';
 import { ServerAvatar } from './ServerAvatar';
 import { CommunityEventsModal } from './CommunityEventsModal';
 import { MemberProfileModal } from './MemberProfileModal';
 import { AIGroupCreatorModal } from './AIGroupCreatorModal';
+import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
 import { ensureUniqueServers } from '../utils/serverMatcher';
 
 interface ServersScreenProps {
@@ -59,6 +62,8 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
   const [showEventsModal, setShowEventsModal] = useState(false);
   const [showCreateGroupModal, setShowCreateGroupModal] = useState(false);
   const [selectedMemberForProfile, setSelectedMemberForProfile] = useState<ServerMember | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchPromptMode, setIsSearchPromptMode] = useState(false);
   const lastResetTriggerRef = useRef<number>(resetTrigger ?? 0);
 
   useEffect(() => {
@@ -67,6 +72,8 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
       setShowEventsModal(false);
       setShowCreateGroupModal(false);
       setSelectedMemberForProfile(null);
+      setSearchQuery('');
+      setIsSearchPromptMode(false);
     }
   }, [resetTrigger]);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -82,6 +89,27 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
     () => ensureUniqueServers(communities.filter((c) => c.joined)),
     [communities]
   );
+
+  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+
+  const filteredJoinedCommunities = useMemo(() => {
+    if (!normalizedSearchQuery) return joinedCommunities;
+    const tokens = normalizedSearchQuery.split(/\s+/).filter(Boolean);
+    return joinedCommunities.filter((community) => {
+      const searchableText = [
+        community.name,
+        community.description,
+        community.category,
+        ...(community.tags || []),
+        ...(community.topics || []),
+        ...(community.channels || []).flatMap((ch) => [ch.name, ch.topic || '']),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return tokens.every((token) => searchableText.includes(token));
+    });
+  }, [joinedCommunities, normalizedSearchQuery]);
 
   const clearHideArrowTimer = useCallback(() => {
     if (hideArrowTimerRef.current !== null) {
@@ -187,6 +215,41 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
         className="flex flex-col flex-1 h-full min-h-0 bg-[#F8FAFC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
       >
       {/* Main Content Area */}
+      {isSearchPromptMode ? (
+        <div className="max-w-lg mx-auto w-full px-4 pt-3.5 pb-16 flex-1 animate-in fade-in duration-150">
+          <PeoplePromptPanel
+            onExitPromptMode={() => setIsSearchPromptMode(false)}
+            onStartDirectMessage={(member) => {
+              setIsSearchPromptMode(false);
+              const userObj: User = {
+                id: member.id,
+                name: member.name,
+                avatar: member.avatar,
+                status: 'online',
+                customStatus: member.role,
+              };
+              if (onOpenDirectChat) {
+                onOpenDirectChat(userObj);
+              } else {
+                const matched = directChats.find(
+                  (c) =>
+                    c.user.id === member.id ||
+                    c.id === member.id ||
+                    c.id === `chat_${member.id}` ||
+                    c.user.name.toLowerCase() === member.name.toLowerCase()
+                );
+                if (matched) {
+                  onSelectChat(matched.id);
+                } else {
+                  onSelectChat(member.id);
+                }
+              }
+            }}
+            userPlan={userPlan}
+            onUnlockPlan={onUnlockPlan}
+          />
+        </div>
+      ) : (
       <div className="px-2 pb-16 pt-3.5 space-y-4 max-w-lg mx-auto w-full">
         {/* Events & Community Hubs Section */}
         <div className="space-y-3 text-left">
@@ -220,6 +283,35 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             </button>
           </div>
 
+          {/* Real-Time Keyword Search Filter with Feed AI-Powered Search */}
+          <div className="relative w-full">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search nests by keyword, topic, or channel..."
+              aria-label="Search communities by keyword"
+              className="w-full h-[44px] pl-10 pr-[76px] rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs text-[13.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] dark:focus:border-indigo-500 focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+            />
+            <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+              <PeoplePromptToggleButton
+                onClick={() => setIsSearchPromptMode(true)}
+                className="rounded-full"
+              />
+            </div>
+          </div>
+
           <div className="flex items-center justify-between px-[17px] pt-1">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white">
               <span className="w-5 h-5 flex items-center justify-center shrink-0">
@@ -229,6 +321,11 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 Your Nests
               </h2>
             </div>
+            {normalizedSearchQuery && joinedCommunities.length > 0 && (
+              <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                {filteredJoinedCommunities.length} of {joinedCommunities.length}
+              </span>
+            )}
           </div>
 
           {joinedCommunities.length === 0 ? (
@@ -259,10 +356,32 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 </div>
               )}
             </div>
+          ) : filteredJoinedCommunities.length === 0 ? (
+            /* Empty State when search query has no matches */
+            <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-2.5 shadow-2xs">
+              <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-400 dark:text-slate-500">
+                <Search className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
+                  No matching nests
+                </h3>
+                <p className="text-[13px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
+                  No joined communities match &ldquo;{searchQuery.trim()}&rdquo;.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-[#633BF5] dark:text-indigo-300 font-semibold text-[13px] transition-colors cursor-pointer"
+              >
+                Clear search
+              </button>
+            </div>
           ) : (
             /* Joined Servers List - Aligned to Home margins & corners with compact card height */
             <div className="space-y-2.5">
-              {joinedCommunities.map((community, idx) => (
+              {filteredJoinedCommunities.map((community, idx) => (
                 <div
                   key={`${community.id}_${idx}`}
                   onClick={() => onSelectCommunity(community)}
@@ -408,6 +527,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
           )}
         </div>
       </div>
+      )}
       </div>
 
       {/* Floating Temporary Down Arrow (Appears only while scrolling above Direct Messages) */}

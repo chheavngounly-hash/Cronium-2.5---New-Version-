@@ -727,7 +727,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
               </div>
 
               {/* Right Earned Stat Box */}
-              <div className="rounded-2xl bg-[#F5F2FF] dark:bg-violet-950/60 border border-[#ECE5FF] dark:border-violet-800/60 px-3 py-2.5 flex flex-col items-center justify-center min-w-[74px] @[440px]:min-w-[84px] shrink-0">
+              <div className="rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 px-3 py-2.5 flex flex-col items-center justify-center min-w-[74px] @[440px]:min-w-[84px] shrink-0">
                 {mode === 'feed' ? (
                   <Clock className="w-4 h-4 text-[#633BF5] dark:text-violet-400 stroke-[1.8]" />
                 ) : (

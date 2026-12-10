@@ -2793,25 +2793,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                     </button>
                   </div>
-
-                  {/* Quick Switch Bar */}
-                  <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <span className="text-xs font-bold text-slate-900 dark:text-white block">
-                        Active Workspace Theme
-                      </span>
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
-                        {darkMode ? 'Dark Obsidian Theme' : 'Light Executive Theme (Default)'}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={onToggleDarkMode}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
-                    >
-                      {darkMode ? 'Switch to Light' : 'Switch to Dark'}
-                    </button>
-                  </div>
                 </div>
               )}
             </div>
