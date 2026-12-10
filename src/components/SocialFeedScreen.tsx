@@ -1044,16 +1044,16 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
 
           {/* Smooth Expandable Search Input (only shown when Search icon is toggled or query active) */}
           {(showSearchBar || searchQuery.trim().length > 0) && (
-            <div className="max-w-lg mx-auto px-4 pb-2 animate-in fade-in slide-in-from-top-1 duration-150">
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <div className="max-w-lg mx-auto px-4 pb-2.5 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div className="relative w-full">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search posts, topics, or people..."
-                  className="w-full h-9 pl-9 pr-[70px] font-sans text-[13.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/70 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                  className="w-full h-11 pl-10 pr-[76px] font-sans text-[13.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
                 />
                 <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                   <button
@@ -1068,7 +1068,6 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     <X className="w-3.5 h-3.5" />
                   </button>
                   <PeoplePromptToggleButton
-                    compact={true}
                     onClick={() => setIsSearchPromptMode(true)}
                     className="rounded-full"
                   />

@@ -10,7 +10,6 @@ import {
   Clock,
   WifiOff,
   Sparkles,
-  Lock,
   Mic,
   Trash2,
   Pencil,
@@ -1995,22 +1994,6 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       >
                         <CornerUpLeft className="w-3.5 h-3.5" />
                       </button>
-
-                      {/* Inspect Cipher */}
-                      {msg.encryptedPayload && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedCipher(msg.encryptedPayload);
-                            setShowE2EEModal(true);
-                          }}
-                          className="p-0.5 text-slate-400 hover:text-emerald-500 cursor-pointer"
-                          title="View message privacy details"
-                        >
-                          <Lock className="w-3.5 h-3.5" />
-                        </button>
-                      )}
 
                       {/* Edit Message button for user's own text messages */}
                       {isMe && !msg.isVoiceNote && (

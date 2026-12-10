@@ -2493,21 +2493,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               >
                 {/* Active History Mode Banner */}
                 {activeHistoryPrompt && (
-                  <div className="p-3 rounded-2xl bg-gradient-to-r from-indigo-50/95 via-purple-50/90 to-indigo-50/95 dark:from-indigo-950/80 dark:via-purple-950/70 dark:to-indigo-950/80 border border-indigo-200/90 dark:border-indigo-800/80 flex items-center justify-between gap-3 text-left shadow-xs animate-in fade-in duration-150">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                        <History className="w-4 h-4" />
+                  <div className="px-4 py-3.5 rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 flex items-center justify-between gap-3 text-left shadow-[0_2px_12px_rgba(15,23,42,0.03)] animate-in fade-in duration-150">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
+                      <div className="w-10 h-10 rounded-full bg-[#633BF5] text-white flex items-center justify-center shrink-0 shadow-xs">
+                        <History className="w-[18px] h-[18px] stroke-[2]" />
                       </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-                            Viewing Past Nests From History
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[13.5px] font-semibold text-slate-900 dark:text-white leading-snug">
+                          Viewing past nests from history{' '}
+                          <span className="text-slate-500 dark:text-slate-400 font-medium">
+                            · {activeHistoryPrompt.timestamp}
                           </span>
-                          <span className="text-[11px] font-mono text-slate-400">
-                            • {activeHistoryPrompt.timestamp}
-                          </span>
-                        </div>
-                        <p className="text-[13px] font-bold text-slate-900 dark:text-white truncate">
+                        </p>
+                        <p className="text-[12.5px] font-normal text-slate-500 dark:text-slate-400 truncate mt-0.5">
                           "{activeHistoryPrompt.title}"
                         </p>
                       </div>
@@ -2518,7 +2516,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         setActiveHistoryPrompt(null);
                         setExtraMatchedCount(0);
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[12px] font-bold transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                      className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-[#F5F2FF] dark:hover:bg-slate-700 text-[#633BF5] dark:text-violet-300 border border-[#DDD0FF] dark:border-violet-800 text-[12.5px] font-semibold transition-all cursor-pointer shrink-0 active:scale-95 whitespace-nowrap"
                       title="Return to latest live recommended nests"
                     >
                       Reset to Latest
@@ -2567,9 +2565,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     {userPlan !== 'pro' && (
                       <button
                         onClick={() => setShowGamificationModal(true)}
-                        className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-bold shrink-0 transition-transform active:scale-95 shadow-xs cursor-pointer flex items-center gap-1.5"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13px] font-medium shrink-0 transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                       >
-                        <Zap className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
+                        <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
                         <span>Earn Nests</span>
                       </button>
                     )}

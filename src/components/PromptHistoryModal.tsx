@@ -244,44 +244,43 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
           </button>
         </div>
 
-        {/* Search Input + Filter Sliders Button */}
-        <div className="px-5 pb-3.5 shrink-0 space-y-2.5">
-          <div className="flex items-center gap-2.5">
-            <div className="relative flex-1 min-w-0">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search prompts, tags, or nests..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all"
-              />
+        {/* Unified Full-Width Search Pill Bar with Inline Filter Button */}
+        <div className="px-4 pb-3.5 shrink-0 space-y-2.5">
+          <div className="relative w-full">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search prompts, tags, or nests..."
+              className="w-full h-11 pl-10 pr-[76px] rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[13.5px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all"
+            />
+            <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                  className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => setShowFilters((prev) => !prev)}
+                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer active:scale-95 ${
+                  showFilters || stageFilter !== 'all'
+                    ? 'bg-[#633BF5] text-white shadow-xs'
+                    : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 hover:bg-[#ECE5FF] dark:hover:bg-violet-900/70'
+                }`}
+                title="Filter prompts by stage"
+                aria-label="Toggle stage filters"
+                aria-expanded={showFilters}
+              >
+                <SlidersHorizontal className="w-4 h-4 stroke-[2.1]" />
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setShowFilters((prev) => !prev)}
-              className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer active:scale-95 ${
-                showFilters || stageFilter !== 'all'
-                  ? 'bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-300 ring-1 ring-[#633BF5]/25'
-                  : 'bg-[#F1F5F9] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700'
-              }`}
-              title="Filter prompts by stage"
-              aria-label="Toggle stage filters"
-              aria-expanded={showFilters}
-            >
-              <SlidersHorizontal className="w-4 h-4 stroke-[2.1]" />
-            </button>
           </div>
 
           {showFilters && (
@@ -362,12 +361,16 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
               const topServer = item.matchedServers[0];
               const stageLabel =
                 item.stage === 'interests'
-                  ? '1 · INTERESTS'
+                  ? 'Interests'
                   : item.stage === 'hobbies'
-                  ? '2 · HOBBIES'
+                  ? 'Hobbies'
                   : item.stage === 'goals'
-                  ? '3 · GOALS'
-                  : 'FULL MATCH';
+                  ? 'Goals'
+                  : 'Full Match';
+              const stagePillClass =
+                item.stage === 'interests'
+                  ? 'bg-[#EFF6FF] dark:bg-blue-950/65 text-[#2563EB] dark:text-blue-300'
+                  : 'bg-[#F5F2FF] dark:bg-indigo-950/65 text-[#633BF5] dark:text-indigo-300';
 
               return (
                 <div
@@ -377,7 +380,9 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                   {/* Card Top Row: Stage Pill + Timestamp + Delete */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="text-[11.5px] font-extrabold uppercase tracking-[0.04em] px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/65 text-[#633BF5] dark:text-indigo-300 shrink-0">
+                      <span
+                        className={`text-[12px] font-semibold px-3 py-1 rounded-full shrink-0 ${stagePillClass}`}
+                      >
                         {stageLabel}
                       </span>
                       <span className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
@@ -525,9 +530,9 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleRestorePrompt(item)}
-                        className="px-4 py-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(5,150,105,0.28)] transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+                        className="px-4 py-2 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
                       >
-                        <Check className="w-3.5 h-3.5 stroke-[2.8]" />
+                        <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#334155] dark:text-slate-200" />
                         <span>Active on Home</span>
                       </button>
                     ) : (

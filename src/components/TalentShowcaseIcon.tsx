@@ -60,83 +60,82 @@ export const TalentShowcaseIcon: React.FC<TalentShowcaseIconProps> = ({
 }) => {
   const containerSizeClass =
     size === 'sm'
-      ? 'w-9 h-9 rounded-[12px]'
+      ? 'w-6 h-6'
       : size === 'lg'
-        ? 'w-12 h-12 rounded-[16px]'
-        : 'w-11 h-11 rounded-[14px]';
+        ? 'w-8 h-8'
+        : 'w-7 h-7';
 
   const glyphSizeClass =
-    size === 'sm' ? 'w-[18px] h-[18px]' : size === 'lg' ? 'w-6 h-6' : 'w-[22px] h-[22px]';
+    size === 'sm' ? 'w-5 h-5' : size === 'lg' ? 'w-6 h-6' : 'w-[22px] h-[22px]';
 
   const key = (icon || '').trim();
 
   const renderGlyph = () => {
-    const purpleClass = `${glyphSizeClass} text-[#5B35F8] dark:text-[#9D78FF] stroke-[1.9]`;
-    const emeraldClass = `${glyphSizeClass} text-[#15803D] dark:text-emerald-400 stroke-[2]`;
+    const iconClass = `${glyphSizeClass} text-slate-500 dark:text-slate-400 stroke-[1.9]`;
 
     switch (key) {
       case '🏆':
-        return <Award className={purpleClass} />;
+        return <Award className={iconClass} />;
       case '🌟':
       case '☀️':
-        return <Sun className={purpleClass} />;
+        return <Sun className={iconClass} />;
       case '🌿':
       case '🪴':
       case '🌱':
       case '🍅':
-        return <Sprout className={emeraldClass} />;
+        return <Sprout className={iconClass} />;
       case '☕':
-        return <Coffee className={purpleClass} />;
+        return <Coffee className={iconClass} />;
       case '📜':
-        return <ScrollText className={purpleClass} />;
+        return <ScrollText className={iconClass} />;
       case '🚀':
-        return <Rocket className={purpleClass} />;
+        return <Rocket className={iconClass} />;
       case '🎓':
-        return <GraduationCap className={purpleClass} />;
+        return <GraduationCap className={iconClass} />;
       case '🌐':
       case '🌍':
-        return <Globe className={purpleClass} />;
+        return <Globe className={iconClass} />;
       case '⚡':
-        return <Zap className={purpleClass} />;
+        return <Zap className={iconClass} />;
       case '💡':
-        return <Lightbulb className={purpleClass} />;
+        return <Lightbulb className={iconClass} />;
       case '🤖':
-        return <Bot className={purpleClass} />;
+        return <Bot className={iconClass} />;
       case '🛡️':
-        return <Shield className={purpleClass} />;
+        return <Shield className={iconClass} />;
       case '🎯':
-        return <Target className={purpleClass} />;
+        return <Target className={iconClass} />;
       case '⭐':
-        return <Star className={purpleClass} />;
+        return <Star className={iconClass} />;
       case '🏅':
       case '🎖️':
-        return <Medal className={purpleClass} />;
+        return <Medal className={iconClass} />;
       case '🎨':
-        return <Palette className={purpleClass} />;
+        return <Palette className={iconClass} />;
       case '🎧':
-        return <Headphones className={purpleClass} />;
+        return <Headphones className={iconClass} />;
       case '📻':
-        return <Radio className={purpleClass} />;
+        return <Radio className={iconClass} />;
       case '🛰️':
-        return <Satellite className={purpleClass} />;
+        return <Satellite className={iconClass} />;
       case '⌨️':
-        return <Keyboard className={purpleClass} />;
+        return <Keyboard className={iconClass} />;
       case '⛰️':
-        return <Mountain className={purpleClass} />;
+        return <Mountain className={iconClass} />;
       case '🕰️':
-        return <Clock className={purpleClass} />;
+        return <Clock className={iconClass} />;
       case '🔭':
-        return <Telescope className={purpleClass} />;
+        return <Telescope className={iconClass} />;
       case '🍞':
-        return <Flame className={purpleClass} />;
+        return <Flame className={iconClass} />;
       default:
-        return <Sparkles className={purpleClass} />;
+        return <Sparkles className={iconClass} />;
     }
   };
 
   return (
     <div
-      className={`${containerSizeClass} bg-[#F2EFFF] dark:bg-violet-950/65 flex items-center justify-center shrink-0 ${className}`}
+      className={`${containerSizeClass} flex items-center justify-center shrink-0 ${className}`}
       aria-hidden="true"
     >
       {renderGlyph()}

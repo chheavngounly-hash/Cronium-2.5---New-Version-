@@ -35,6 +35,7 @@ import { ChatView } from './ChatView';
 import { VerificationBadge } from './VerificationBadge';
 import { ServerAvatar } from './ServerAvatar';
 import { MemberProfileModal } from './MemberProfileModal';
+import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
 import { getServerMembers, getChannelInitialMessages } from '../utils/serverDomainData';
 import { MEMBER_PROFILES, MemberProfileDetail } from '../data/mockMemberProfiles';
 import {
@@ -1030,6 +1031,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   }, [community.id, selectedChannel?.id]);
 
   const [memberSearchQuery, setMemberSearchQuery] = useState('');
+  const [isMemberPromptMode, setIsMemberPromptMode] = useState(false);
   const [memberFilter, setMemberFilter] = useState<MemberFilter>('all');
   const [expandedMemberSkillIds, setExpandedMemberSkillIds] = useState<Record<string, boolean>>({});
   const [selectedMemberForProfile, setSelectedMemberForProfile] = useState<ServerMember | null>(null);
@@ -1902,31 +1904,70 @@ export const ServerView: React.FC<ServerViewProps> = ({
             onUnlockPlan={onUnlockPlan}
           />
         ) : (
-          /* Redesigned Members Directory matching blueprint */
+          /* Redesigned Members Directory matching Feed search engine & blueprint */
           <div
             data-subview-scroller="server-members"
-            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 py-4 space-y-3.5"
+            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 py-4"
           >
-            {/* Pill Search Bar */}
-            <div className="relative">
+            <div className="max-w-lg mx-auto w-full space-y-3.5">
+            {isMemberPromptMode ? (
+              <PeoplePromptPanel
+                onExitPromptMode={() => setIsMemberPromptMode(false)}
+                scopedMembers={serverMembers}
+                placeholder="Describe who you're looking for in this nest (role, hobby, city)..."
+                onSelectPerson={(person) => {
+                  const matched =
+                    person.sourceMember ||
+                    serverMembers.find((m) => m.id === person.id);
+                  if (matched) {
+                    setSelectedMemberForProfile(matched);
+                  }
+                }}
+                onStartDirectMessage={(member) => {
+                  const matched = serverMembers.find((m) => m.id === member.id);
+                  if (matched) {
+                    handleStartChatWithMember(matched);
+                  } else if (onOpenDirectChat) {
+                    onOpenDirectChat({
+                      id: member.id,
+                      name: member.name,
+                      avatar: member.avatar,
+                      status: 'online',
+                      customStatus: member.role,
+                    });
+                  }
+                }}
+                userPlan={userPlan}
+                onUnlockPlan={onUnlockPlan}
+              />
+            ) : (
+            <>
+            {/* Unified Full-Width Pill Search Bar with AI Prompt Star Toggle (matching Feed) */}
+            <div className="relative w-full">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={memberSearchQuery}
                 onChange={(e) => setMemberSearchQuery(e.target.value)}
                 placeholder="Search by name, role, company, or skill..."
-                className="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
+                className="w-full h-11 pl-10 pr-[76px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
               />
-              {memberSearchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setMemberSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
+              <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                {memberSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setMemberSearchQuery('')}
+                    className="p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <PeoplePromptToggleButton
+                  onClick={() => setIsMemberPromptMode(true)}
+                  className="rounded-full"
+                />
+              </div>
             </div>
 
             {/* Horizontal Filter Pills Strip */}
@@ -2154,6 +2195,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 })}
               </div>
             )}
+            </>
+            )}
+            </div>
           </div>
         )}
       </div>

@@ -307,7 +307,7 @@ function extractIntentTokens(query: string): {
   return { rawTokens, stemmedTokens, phrases, expandedTerms, locationTerms };
 }
 
-function serverMemberToPromptPerson(member: ServerMember, communityName?: string): PromptSearchPerson {
+export function serverMemberToPromptPerson(member: ServerMember, communityName?: string): PromptSearchPerson {
   const cleanHandle = `@${canonicalizeName(member.name).replace(/\s+/g, '')}`;
   return {
     id: member.id,

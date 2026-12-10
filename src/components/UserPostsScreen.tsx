@@ -161,17 +161,17 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
       </header>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto px-3.5 py-4 max-w-xl mx-auto w-full space-y-4">
+      <div className="flex-1 overflow-y-auto px-4 py-4 max-w-lg mx-auto w-full space-y-4">
         {/* Search & Filter Toolbar */}
         <div className="space-y-2">
-          <div className="relative">
+          <div className="relative w-full">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search keywords in ${user.name.split(' ')[0]}'s posts...`}
-              className="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40 shadow-xs"
+              className="w-full h-11 pl-10 pr-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-[13.5px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/20 shadow-2xs"
             />
             {searchQuery && (
               <button

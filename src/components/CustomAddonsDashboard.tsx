@@ -708,7 +708,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             </div>
           </div>
 
-          {/* 4. Ads & Verification Badge ($1.49 Blue / $2.99 Gold) */}
+          {/* 4. Ads & Verification Badge ($1.49 Green / $2.99 Gold) */}
           <div
             className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.adsBadgeTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
@@ -726,7 +726,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     Ads Control &amp; Verification Badge
                   </h4>
                   <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    Reduce Ads + Blue ($1.49) or Remove Ads + Gold ($2.99)
+                    Reduce Ads + Green ($1.49) or Remove Ads + Gold ($2.99)
                   </p>
                 </div>
               </div>
@@ -753,16 +753,16 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 }
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   draft.adsBadgeTier === 'blue'
-                    ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-500 ring-1 ring-blue-500/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-blue-400'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 ring-1 ring-emerald-500/30'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
                 }`}
               >
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 dark:text-blue-300">
-                  <VerificationBadge tier="blue" size={16} title="Blue badge verification" />
-                  Blue Badge
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                  <VerificationBadge tier="green" size={16} title="Green badge verification" />
+                  Green Badge
                 </span>
                 <p className="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-tight">
-                  Reduce Ads + Blue verification
+                  Reduce Ads + Green verification
                 </p>
                 <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-1.5">
                   $1.49 <span className="text-[10px] font-semibold text-slate-400">/ mo</span>
@@ -799,11 +799,11 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             <div className="flex items-center justify-between gap-2 pt-0.5">
               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.adsBadgeTier !== 'none' ? (
-                  <span className="text-blue-600 dark:text-blue-400 font-semibold">
-                    Active: {active.adsBadgeTier === 'gold' ? 'Remove Ads + Gold' : 'Reduce Ads + Blue'}
+                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                    Active: {active.adsBadgeTier === 'gold' ? 'Remove Ads + Gold' : 'Reduce Ads + Green'}
                   </span>
                 ) : (
-                  'Default: Blue ($1.49/mo)'
+                  'Default: Green ($1.49/mo)'
                 )}
               </span>
               <RetailGapHolidayAccent kind="presentsPlus" />
@@ -817,7 +817,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     { adsBadgeTier: tier },
                     tier === 'gold'
                       ? 'Remove Ads + Gold Verification'
-                      : 'Reduce Ads + Blue Verification',
+                      : 'Reduce Ads + Green Verification',
                     tier === 'gold' ? '$2.99/mo' : '$1.49/mo'
                   );
                 }}

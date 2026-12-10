@@ -234,45 +234,45 @@ const RewardsGiftIllustration: React.FC = () => (
 
 const renderFeedMilestoneIcon = (iconName: FeedMilestoneTask['iconName'], isClaimed: boolean) => {
   if (isClaimed) {
-    return <CheckCircle2 className="w-[18px] h-[18px] stroke-[1.9]" />;
+    return <CheckCircle2 className="w-5 h-5 stroke-[1.9]" />;
   }
   switch (iconName) {
     case 'PlayCircle':
-      return <PlayCircle className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <PlayCircle className="w-5 h-5 stroke-[1.9]" />;
     case 'Sparkles':
-      return <Sparkles className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <Sparkles className="w-5 h-5 stroke-[1.9]" />;
     case 'Heart':
-      return <Heart className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <Heart className="w-5 h-5 stroke-[1.9]" />;
     case 'MessageCircle':
-      return <MessageCircle className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <MessageCircle className="w-5 h-5 stroke-[1.9]" />;
     case 'Bookmark':
-      return <Bookmark className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <Bookmark className="w-5 h-5 stroke-[1.9]" />;
     case 'UserPlus':
-      return <UserPlus className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <UserPlus className="w-5 h-5 stroke-[1.9]" />;
     default:
-      return <Clock className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <Clock className="w-5 h-5 stroke-[1.9]" />;
   }
 };
 
 const renderMissionIcon = (iconName: GamificationTask['iconName'], isClaimed: boolean) => {
   if (isClaimed) {
-    return <CheckCircle2 className="w-[18px] h-[18px] stroke-[1.9]" />;
+    return <CheckCircle2 className="w-5 h-5 stroke-[1.9]" />;
   }
   switch (iconName) {
     case 'User':
-      return <User className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <User className="w-5 h-5 stroke-[1.9]" />;
     case 'FileText':
-      return <FileText className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <FileText className="w-5 h-5 stroke-[1.9]" />;
     case 'MessageCircle':
-      return <MessageCircle className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <MessageCircle className="w-5 h-5 stroke-[1.9]" />;
     case 'Handshake':
-      return <Handshake className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <Handshake className="w-5 h-5 stroke-[1.9]" />;
     case 'Trophy':
-      return <Trophy className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <Trophy className="w-5 h-5 stroke-[1.9]" />;
     case 'CalendarCheck':
-      return <CalendarCheck className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <CalendarCheck className="w-5 h-5 stroke-[1.9]" />;
     default:
-      return <Sparkles className="w-[18px] h-[18px] stroke-[1.75]" />;
+      return <Sparkles className="w-5 h-5 stroke-[1.9]" />;
   }
 };
 
@@ -647,11 +647,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-6 h-6 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               {mode === 'feed' ? (
-                <Clock className="w-[18px] h-[18px] stroke-[1.75]" />
+                <Clock className="w-5 h-5 stroke-[1.9]" />
               ) : (
-                <Gift className="w-[18px] h-[18px] stroke-[1.75]" />
+                <Gift className="w-5 h-5 stroke-[1.9]" />
               )}
             </div>
             <div className="min-w-0 flex-1">
@@ -987,10 +987,10 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                               {/* Icon + Title & Description */}
                               <div className="flex items-start @[460px]:items-center gap-3 min-w-0 flex-1">
                                 <div
-                                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                                  className={`w-6 h-6 flex items-center justify-center shrink-0 transition-colors mt-0.5 @[460px]:mt-0 ${
                                     isClaimed || status.isReady
-                                      ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400'
-                                      : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400'
+                                      ? 'text-emerald-600 dark:text-emerald-400'
+                                      : 'text-slate-500 dark:text-slate-400'
                                   }`}
                                 >
                                   {renderFeedMilestoneIcon(task.iconName, isClaimed)}
@@ -1018,11 +1018,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                               </div>
 
                               {/* Reward Pill + Action Button */}
-                              <div className="flex items-center justify-end gap-2 shrink-0 pl-[52px] @[460px]:pl-0">
+                              <div className="flex items-center justify-end gap-2 shrink-0 pl-[36px] @[460px]:pl-0">
                                 <span
-                                  className="px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200"
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium tabular-nums whitespace-nowrap bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200"
                                 >
-                                  <Zap className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 fill-[#334155] dark:fill-slate-200 shrink-0" />
+                                  <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
                                   <span>+{task.rewardMinutes}m</span>
                                 </span>
 
@@ -1101,10 +1101,10 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                               {/* Icon + Title & Description */}
                               <div className="flex items-start @[460px]:items-center gap-3 min-w-0 flex-1">
                                 <div
-                                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                                  className={`w-6 h-6 flex items-center justify-center shrink-0 transition-colors mt-0.5 @[460px]:mt-0 ${
                                     isClaimed || status.isReady
-                                      ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400'
-                                      : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400'
+                                      ? 'text-emerald-600 dark:text-emerald-400'
+                                      : 'text-slate-500 dark:text-slate-400'
                                   }`}
                                 >
                                   {renderMissionIcon(task.iconName, isClaimed)}
@@ -1133,11 +1133,15 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                               </div>
 
                               {/* Reward Pill + Verified Action Button */}
-                              <div className="flex items-center justify-end gap-2 shrink-0 pl-[52px] @[460px]:pl-0">
+                              <div
+                                className={`flex items-center justify-end gap-2 shrink-0 ${
+                                  isTierLocked ? 'flex-wrap pl-0' : 'pl-[36px] @[460px]:pl-0'
+                                }`}
+                              >
                                 <span
-                                  className="px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200"
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium tabular-nums whitespace-nowrap bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200"
                                 >
-                                  <Zap className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 fill-[#334155] dark:fill-slate-200 shrink-0" />
+                                  <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
                                   <span>{rewardBadgeText}</span>
                                 </span>
 
@@ -1150,7 +1154,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleStartOrContinueMission(task, true)}
-                                    className="h-9 w-[112px] px-2.5 rounded-full bg-[#F3F0FA] dark:bg-slate-800 text-[#8B83A8] dark:text-slate-400 text-[9.5px] font-semibold leading-tight text-center inline-flex items-center justify-center cursor-pointer hover:bg-[#ECE7F8] dark:hover:bg-slate-700/80 transition-colors"
+                                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 transition-all active:scale-95 cursor-pointer"
                                     title="Unlocks after completing above"
                                   >
                                     Unlocks after completing above

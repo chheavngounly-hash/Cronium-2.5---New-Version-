@@ -300,7 +300,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[440px] bg-white dark:bg-slate-900 rounded-[24px] px-3 pt-4 pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-[#ECEAF6] dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
+        className="w-full max-w-[440px] bg-white dark:bg-slate-900 rounded-[24px] px-4 pt-4 pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-[#ECEAF6] dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header Row */}
@@ -449,47 +449,46 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
           </div>
         </div>
 
-        {/* Search Input + Circular Filter Button Row */}
+        {/* Unified Full-Width Search Pill Bar with Inline Filter Button */}
         <div className="pb-4 shrink-0 space-y-2.5">
-          <div className="flex items-center gap-2.5">
-            <div className="relative flex-1">
-              <Search className="w-[17px] h-[17px] text-[#8D89A3] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search events..."
-                className="w-full pl-11 pr-9 py-2.5 text-sm bg-[#F5F5FA] dark:bg-slate-800/80 rounded-full border border-[#EAE8F4] dark:border-slate-700/80 text-[#14112C] dark:text-white placeholder-[#8D89A3] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-all"
-              />
+          <div className="relative w-full">
+            <Search className="w-4 h-4 text-[#8D89A3] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search events..."
+              className="w-full h-11 pl-10 pr-[76px] text-[13.5px] bg-[#F5F5FA] dark:bg-slate-800/80 rounded-full border border-[#EAE8F4] dark:border-slate-700/80 text-[#14112C] dark:text-white placeholder-[#8D89A3] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-all"
+            />
+            <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8D89A3] hover:text-[#14112C] dark:hover:text-white p-1 rounded-full cursor-pointer"
+                  className="text-[#8D89A3] hover:text-[#14112C] dark:hover:text-white p-1 rounded-full cursor-pointer"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => setShowFilters((prev) => !prev)}
+                className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all cursor-pointer relative ${
+                  showFilters || hasActiveFilters
+                    ? 'bg-[#633BF5] text-white shadow-xs'
+                    : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 hover:bg-[#ECE5FF] dark:hover:bg-violet-900/70'
+                }`}
+                title="Filter events"
+                aria-label="Filter events"
+                aria-expanded={showFilters}
+              >
+                <SlidersHorizontal className="w-4 h-4" />
+                {hasActiveFilters && !showFilters && (
+                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#633BF5] ring-2 ring-white dark:ring-slate-900" />
+                )}
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setShowFilters((prev) => !prev)}
-              className={`w-11 h-11 rounded-full shrink-0 flex items-center justify-center border transition-all cursor-pointer relative ${
-                showFilters || hasActiveFilters
-                  ? 'bg-[#ECE5FF] dark:bg-indigo-950/90 border-[#DDD0FF] dark:border-indigo-700 text-[#633BF5] dark:text-indigo-300'
-                  : 'bg-[#F5F2FF] dark:bg-slate-800 border-[#EAE8F4] dark:border-slate-700 text-[#1E1A36] dark:text-slate-200 hover:bg-[#EAE7FA] dark:hover:bg-slate-700'
-              }`}
-              title="Filter events"
-              aria-label="Filter events"
-              aria-expanded={showFilters}
-            >
-              <SlidersHorizontal className="w-[18px] h-[18px]" />
-              {hasActiveFilters && (
-                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#633BF5] ring-2 ring-white dark:ring-slate-900" />
-              )}
-            </button>
           </div>
 
           {/* Expandable Filter Controls */}

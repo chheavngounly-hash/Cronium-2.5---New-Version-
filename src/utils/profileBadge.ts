@@ -1,6 +1,6 @@
 import { UserPlan } from '../types';
 
-export type ProfileBadgeTier = 'standard' | 'blue' | 'gold';
+export type ProfileBadgeTier = 'standard' | 'green' | 'gold' | 'blue';
 
 export interface ProfileBadgeStyle {
   tier: ProfileBadgeTier;
@@ -13,17 +13,24 @@ export interface ProfileBadgeStyle {
 const BADGE_STYLES: Record<ProfileBadgeTier, ProfileBadgeStyle> = {
   standard: {
     tier: 'standard',
-    bgClass: 'bg-[#7C869B] dark:bg-slate-500',
-    iconClass: 'text-[#7C869B] dark:text-slate-400',
-    fillClass: 'fill-slate-100 dark:fill-slate-800',
-    title: 'Silver badge verification · Free tier',
+    bgClass: 'bg-slate-400',
+    iconClass: 'text-slate-400 dark:text-slate-400',
+    fillClass: 'fill-slate-100 dark:fill-slate-800/60',
+    title: 'Verified profile',
+  },
+  green: {
+    tier: 'green',
+    bgClass: 'bg-emerald-500',
+    iconClass: 'text-emerald-500 dark:text-emerald-400',
+    fillClass: 'fill-emerald-50 dark:fill-emerald-950/60',
+    title: 'Green badge verification · Cronium Plus',
   },
   blue: {
-    tier: 'blue',
-    bgClass: 'bg-blue-500',
-    iconClass: 'text-blue-500 dark:text-blue-400',
-    fillClass: 'fill-blue-50 dark:fill-blue-950/60',
-    title: 'Blue badge verification · Cronium Plus',
+    tier: 'green',
+    bgClass: 'bg-emerald-500',
+    iconClass: 'text-emerald-500 dark:text-emerald-400',
+    fillClass: 'fill-emerald-50 dark:fill-emerald-950/60',
+    title: 'Green badge verification · Cronium Plus',
   },
   gold: {
     tier: 'gold',
@@ -34,7 +41,7 @@ const BADGE_STYLES: Record<ProfileBadgeTier, ProfileBadgeStyle> = {
   },
 };
 
-const TIER_CYCLE: ProfileBadgeTier[] = ['blue', 'gold', 'standard'];
+const TIER_CYCLE: ProfileBadgeTier[] = ['green', 'gold', 'green'];
 
 let activeCurrentUserPlan: UserPlan = 'free';
 
@@ -57,7 +64,7 @@ function hashSeed(input: string): number {
     h ^= input.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
-  // Murmur3 avalanche finalizer for balanced distribution across all 3 tiers
+  // Murmur3 avalanche finalizer for balanced distribution
   h ^= h >>> 16;
   h = Math.imul(h, 0x85ebca6b);
   h ^= h >>> 13;
@@ -67,7 +74,7 @@ function hashSeed(input: string): number {
 }
 
 /**
- * Returns ONE permanent, deterministic badge colour (blue for Plus, gold for Pro, or silver for Free)
+ * Returns ONE permanent, deterministic badge colour (green for Plus/Verified, gold for Pro)
  * for each person across the entire platform—never changing between screens or reloads.
  */
 export function getProfileBadgeStyle(
@@ -85,7 +92,7 @@ export function getProfileBadgeStyle(
   if (isJennies) {
     const plan = options?.userPlan ?? activeCurrentUserPlan;
     if (plan === 'pro') return BADGE_STYLES.gold;
-    if (plan === 'plus') return BADGE_STYLES.blue;
+    if (plan === 'plus') return BADGE_STYLES.green;
     return BADGE_STYLES.standard;
   }
 

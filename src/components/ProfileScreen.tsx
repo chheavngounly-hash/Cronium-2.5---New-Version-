@@ -1524,10 +1524,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             >
               {/* Top Row: Icon + Title + 7d/30d Toggle */}
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-full bg-[#F2EFFF] dark:bg-indigo-950/70 text-[#5B35F8] dark:text-[#818CF8] flex items-center justify-center shrink-0">
-                    <Eye className="w-[18px] h-[18px] stroke-[2]" />
-                  </div>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Eye className="w-5 h-5 text-slate-500 dark:text-slate-400 stroke-[1.9] shrink-0" />
                   <span className="text-[16px] font-bold text-slate-950 dark:text-white tracking-tight truncate">
                     Profile Insights
                   </span>
@@ -1575,8 +1573,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F2EFFF] dark:bg-indigo-950/70 text-[#5B35F8] dark:text-[#818CF8] text-[12px] font-bold">
-                      <Zap className="w-3 h-3 fill-current" />
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[13px] font-medium whitespace-nowrap">
+                      <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
                       <span>{tierLabel}</span>
                     </span>
                     <span className="text-[12.5px] text-slate-500 dark:text-slate-400 font-normal">
@@ -1666,10 +1664,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         {/* Section 1: Verified Links */}
         <div className="px-[11px] py-4 rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
           <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#F2EFFF] dark:bg-indigo-950/70 text-[#5B35F8] dark:text-[#818CF8] flex items-center justify-center shrink-0">
-                <Building2 className="w-5 h-5" />
-              </div>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Building2 className="w-5 h-5 text-slate-500 dark:text-slate-400 stroke-[1.9] shrink-0" />
               <span className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight truncate">
                 Verified Links
               </span>
@@ -1881,10 +1877,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         >
           {/* Card Header */}
           <div className="px-[11px] py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#F2EFFF] dark:bg-violet-950/70 text-[#5B35F8] dark:text-[#9D78FF] flex items-center justify-center shrink-0">
-                <Trophy className="w-5 h-5 stroke-[2]" />
-              </div>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Trophy className="w-5 h-5 text-slate-500 dark:text-slate-400 stroke-[1.9] shrink-0" />
               <h3 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
                 Talent Showcase
               </h3>
@@ -1941,7 +1935,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 onClick={() => setSelectedAchievement(item)}
                 className="w-full py-3.5 flex items-start gap-3 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 -mx-[11px] px-[11px] box-content cursor-pointer group"
               >
-                <TalentShowcaseIcon icon={item.icon} size="sm" className="w-10 h-10 rounded-xl mt-0.5 shrink-0" />
+                <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="text-[14px] font-bold text-slate-900 dark:text-white leading-[1.35] truncate group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
@@ -1969,7 +1963,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowAllAchievements((prev) => !prev)}
-              className="w-full py-3 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#F2EFFF]/70 dark:hover:bg-violet-950/30 text-[12.5px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[12.5px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] hover:text-[#334155] dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               {showAllAchievements ? (
                 <>

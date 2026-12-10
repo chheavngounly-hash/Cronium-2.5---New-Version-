@@ -12,6 +12,7 @@ import {
   Smile,
   Sparkles,
   Trash2,
+  Plus,
 } from 'lucide-react';
 import { Post, PostComment, PostCommentReply } from '../types/social';
 import { CURRENT_USER } from '../data/mockData';
@@ -50,7 +51,12 @@ interface PostCommentsModalProps {
   ) => void;
 }
 
-const REACTION_EMOJIS = ['👍', '❤️', '🔥', '👏', '🚀', '💡', '💯', '🎯'];
+const REACTION_EMOJIS = ['👍', '❤️', '🔥', '👏', '🚀', '💡'];
+const MORE_REACTION_EMOJIS = [
+  '👍', '❤️', '🔥', '👏', '🚀', '💡', '💯', '🎯',
+  '😂', '😍', '🙌', '✨', '🎉', '😎', '🤯', '🤔',
+  '🥳', '💪', '🌟', '⚡', '👀', '🙏', '🫶', '🤖',
+];
 const BATCH_SIZE = 25;
 
 export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
@@ -78,6 +84,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
   // Active floating emoji tray state for comment or reply
   const [activeReactionCommentId, setActiveReactionCommentId] = useState<string | null>(null);
   const [activeReactionReplyId, setActiveReactionReplyId] = useState<string | null>(null);
+  const [expandedEmojiPickerFor, setExpandedEmojiPickerFor] = useState<string | null>(null);
 
   // Number of top-level comments currently rendered
   const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
@@ -110,6 +117,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
       setCommentText('');
       setActiveReactionCommentId(null);
       setActiveReactionReplyId(null);
+      setExpandedEmojiPickerFor(null);
 
       // Identify first two comments that have replies and make them visible by default
       const commentsWithReplies = currentList.filter(
@@ -358,34 +366,83 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       setActiveReactionCommentId(null);
+                                      setExpandedEmojiPickerFor(null);
                                     }}
                                   />
                                   <div
                                     onClick={(e) => e.stopPropagation()}
-                                    className="absolute left-0 bottom-full mb-1.5 z-30 p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1 animate-in fade-in slide-in-from-bottom-2 duration-150"
+                                    className="absolute left-0 bottom-full mb-1.5 z-30 flex flex-col items-start gap-1.5"
                                   >
-                                    {REACTION_EMOJIS.map((emoji) => {
-                                      const isSelected = activeCommentEmoji === emoji;
-                                      return (
-                                        <button
-                                          key={emoji}
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            onToggleCommentReaction(sanitizedPost.id, comment.id, emoji);
-                                            setActiveReactionCommentId(null);
-                                          }}
-                                          className={`w-7 h-7 flex items-center justify-center hover:scale-125 transition-transform text-sm cursor-pointer rounded-full ${
-                                            isSelected
-                                              ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400 scale-110'
-                                              : 'hover:bg-slate-100 dark:hover:bg-slate-700/70'
-                                          }`}
-                                          title={isSelected ? `Remove ${emoji}` : `React with ${emoji}`}
-                                        >
-                                          {emoji}
-                                        </button>
-                                      );
-                                    })}
+                                    {expandedEmojiPickerFor === `comment_${comment.id}` && (
+                                      <div className="p-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 grid grid-cols-6 gap-1 w-[228px] animate-in fade-in zoom-in-95 duration-150">
+                                        {MORE_REACTION_EMOJIS.map((emoji) => {
+                                          const isSelected = activeCommentEmoji === emoji;
+                                          return (
+                                            <button
+                                              key={emoji}
+                                              type="button"
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                onToggleCommentReaction(sanitizedPost.id, comment.id, emoji);
+                                                setActiveReactionCommentId(null);
+                                                setExpandedEmojiPickerFor(null);
+                                              }}
+                                              className={`w-8 h-8 flex items-center justify-center hover:scale-125 transition-transform text-base cursor-pointer rounded-xl ${
+                                                isSelected
+                                                  ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400 scale-105'
+                                                  : 'hover:bg-slate-100 dark:hover:bg-slate-700/70'
+                                              }`}
+                                              title={isSelected ? `Remove ${emoji}` : `React with ${emoji}`}
+                                            >
+                                              {emoji}
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
+                                    <div className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1 animate-in fade-in slide-in-from-bottom-2 duration-150">
+                                      {REACTION_EMOJIS.map((emoji) => {
+                                        const isSelected = activeCommentEmoji === emoji;
+                                        return (
+                                          <button
+                                            key={emoji}
+                                            type="button"
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              onToggleCommentReaction(sanitizedPost.id, comment.id, emoji);
+                                              setActiveReactionCommentId(null);
+                                              setExpandedEmojiPickerFor(null);
+                                            }}
+                                            className={`w-7 h-7 flex items-center justify-center hover:scale-125 transition-transform text-sm cursor-pointer rounded-full ${
+                                              isSelected
+                                                ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400 scale-110'
+                                                : 'hover:bg-slate-100 dark:hover:bg-slate-700/70'
+                                            }`}
+                                            title={isSelected ? `Remove ${emoji}` : `React with ${emoji}`}
+                                          >
+                                            {emoji}
+                                          </button>
+                                        );
+                                      })}
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setExpandedEmojiPickerFor((prev) =>
+                                            prev === `comment_${comment.id}` ? null : `comment_${comment.id}`
+                                          );
+                                        }}
+                                        aria-label="More emojis"
+                                        title="More emojis"
+                                        className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+                                          expandedEmojiPickerFor === `comment_${comment.id}`
+                                            ? 'bg-[#633BF5] text-white rotate-45 shadow-xs'
+                                            : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-[#F5F2FF] hover:text-[#633BF5] dark:hover:bg-violet-950/70 dark:hover:text-violet-300'
+                                        }`}
+                                      >
+                                        <Plus className="w-3.5 h-3.5 stroke-[2.4]" />
+                                      </button>
+                                    </div>
                                   </div>
                                 </>
                               )}
@@ -607,39 +664,93 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                                 onClick={(e) => {
                                                   e.stopPropagation();
                                                   setActiveReactionReplyId(null);
+                                                  setExpandedEmojiPickerFor(null);
                                                 }}
                                               />
                                               <div
                                                 onClick={(e) => e.stopPropagation()}
-                                                className="absolute left-0 bottom-full mb-1 z-30 p-1 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-1 animate-in fade-in duration-150"
+                                                className="absolute left-0 bottom-full mb-1 z-30 flex flex-col items-start gap-1.5"
                                               >
-                                                {REACTION_EMOJIS.map((emoji) => {
-                                                  const isSelected = activeReplyEmoji === emoji;
-                                                  return (
-                                                    <button
-                                                      key={emoji}
-                                                      type="button"
-                                                      onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        onToggleReplyReaction(
-                                                          sanitizedPost.id,
-                                                          comment.id,
-                                                          reply.id,
-                                                          emoji
-                                                        );
-                                                        setActiveReactionReplyId(null);
-                                                      }}
-                                                      className={`w-6 h-6 flex items-center justify-center hover:scale-125 transition-transform text-xs cursor-pointer rounded-full ${
-                                                        isSelected
-                                                          ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400 scale-110'
-                                                          : 'hover:bg-slate-100 dark:hover:bg-slate-700/70'
-                                                      }`}
-                                                      title={isSelected ? `Remove ${emoji}` : `React with ${emoji}`}
-                                                    >
-                                                      {emoji}
-                                                    </button>
-                                                  );
-                                                })}
+                                                {expandedEmojiPickerFor === `reply_${reply.id}` && (
+                                                  <div className="p-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 grid grid-cols-6 gap-1 w-[216px] animate-in fade-in zoom-in-95 duration-150">
+                                                    {MORE_REACTION_EMOJIS.map((emoji) => {
+                                                      const isSelected = activeReplyEmoji === emoji;
+                                                      return (
+                                                        <button
+                                                          key={emoji}
+                                                          type="button"
+                                                          onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            onToggleReplyReaction(
+                                                              sanitizedPost.id,
+                                                              comment.id,
+                                                              reply.id,
+                                                              emoji
+                                                            );
+                                                            setActiveReactionReplyId(null);
+                                                            setExpandedEmojiPickerFor(null);
+                                                          }}
+                                                          className={`w-7 h-7 flex items-center justify-center hover:scale-125 transition-transform text-sm cursor-pointer rounded-xl ${
+                                                            isSelected
+                                                              ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400 scale-105'
+                                                              : 'hover:bg-slate-100 dark:hover:bg-slate-700/70'
+                                                          }`}
+                                                          title={isSelected ? `Remove ${emoji}` : `React with ${emoji}`}
+                                                        >
+                                                          {emoji}
+                                                        </button>
+                                                      );
+                                                    })}
+                                                  </div>
+                                                )}
+                                                <div className="p-1 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-1 animate-in fade-in duration-150">
+                                                  {REACTION_EMOJIS.map((emoji) => {
+                                                    const isSelected = activeReplyEmoji === emoji;
+                                                    return (
+                                                      <button
+                                                        key={emoji}
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                          e.stopPropagation();
+                                                          onToggleReplyReaction(
+                                                            sanitizedPost.id,
+                                                            comment.id,
+                                                            reply.id,
+                                                            emoji
+                                                          );
+                                                          setActiveReactionReplyId(null);
+                                                          setExpandedEmojiPickerFor(null);
+                                                        }}
+                                                        className={`w-6 h-6 flex items-center justify-center hover:scale-125 transition-transform text-xs cursor-pointer rounded-full ${
+                                                          isSelected
+                                                            ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400 scale-110'
+                                                            : 'hover:bg-slate-100 dark:hover:bg-slate-700/70'
+                                                        }`}
+                                                        title={isSelected ? `Remove ${emoji}` : `React with ${emoji}`}
+                                                      >
+                                                        {emoji}
+                                                      </button>
+                                                    );
+                                                  })}
+                                                  <button
+                                                    type="button"
+                                                    onClick={(e) => {
+                                                      e.stopPropagation();
+                                                      setExpandedEmojiPickerFor((prev) =>
+                                                        prev === `reply_${reply.id}` ? null : `reply_${reply.id}`
+                                                      );
+                                                    }}
+                                                    aria-label="More emojis"
+                                                    title="More emojis"
+                                                    className={`w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+                                                      expandedEmojiPickerFor === `reply_${reply.id}`
+                                                        ? 'bg-[#633BF5] text-white rotate-45 shadow-xs'
+                                                        : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-[#F5F2FF] hover:text-[#633BF5] dark:hover:bg-violet-950/70 dark:hover:text-violet-300'
+                                                    }`}
+                                                  >
+                                                    <Plus className="w-3 h-3 stroke-[2.4]" />
+                                                  </button>
+                                                </div>
                                               </div>
                                             </>
                                           )}

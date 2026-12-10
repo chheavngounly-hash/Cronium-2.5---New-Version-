@@ -11,8 +11,10 @@ import {
   Check,
   MessageCircle,
   ChevronUp,
+  Loader2,
 } from 'lucide-react';
 import { ServerMember, UserPlan } from '../types';
+import { CURRENT_USER } from '../data/mockData';
 import {
   PromptMatchedPerson,
   PromptSearchPerson,
@@ -20,6 +22,7 @@ import {
   getAllCroniumPeople,
   resolvePromptPersonProfile,
   searchPeopleByPrompt,
+  serverMemberToPromptPerson,
 } from '../utils/peoplePromptMatcher';
 import { MemberProfileDetail } from '../data/mockMemberProfiles';
 import { UserProfileModal } from './UserProfileModal';
@@ -69,7 +72,7 @@ export const PeoplePromptToggleButton: React.FC<PeoplePromptToggleButtonProps> =
       } ${
         isPromptMode
           ? 'bg-[#633BF5] text-white hover:bg-[#552EE8] shadow-xs'
-          : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
+          : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
       } ${className}`}
     >
       {isPromptMode ? (
@@ -112,14 +115,25 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
   className = '',
 }) => {
   const [promptText, setPromptText] = useState('');
+  const [submittedPrompt, setSubmittedPrompt] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
   const [previewProfile, setPreviewProfile] = useState<MemberProfileDetail | null>(null);
   const [expandedSkillIds, setExpandedSkillIds] = useState<Record<string, boolean>>({});
   const [followedIds, setFollowedIds] = useState<Set<string>>(() => followService.getFollowingIds());
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const searchTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return followService.subscribe((ids) => setFollowedIds(ids));
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (searchTimerRef.current !== null) {
+        window.clearTimeout(searchTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -133,7 +147,7 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
 
   const trimmedPrompt = promptText.trim();
 
-  // Instant matching with zero loading delay — shows full directory immediately when empty
+  // Only updates the displayed list after the user clicks the send button (with 1s fetch delay)
   const displayedRows = useMemo<
     Array<{
       person: PromptSearchPerson;
@@ -141,8 +155,8 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
       matchSummary?: string;
     }>
   >(() => {
-    if (trimmedPrompt.length > 0) {
-      const matched: PromptMatchedPerson[] = searchPeopleByPrompt(trimmedPrompt, {
+    if (submittedPrompt.length > 0) {
+      const matched: PromptMatchedPerson[] = searchPeopleByPrompt(submittedPrompt, {
         scopedMembers,
         limit,
       });
@@ -153,9 +167,40 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
       }));
     }
 
+    if (scopedMembers && scopedMembers.length > 0) {
+      const currentNameLower = CURRENT_USER.name.trim().toLowerCase();
+      const scopedPool = scopedMembers
+        .filter(
+          (m) =>
+            m.id !== CURRENT_USER.id &&
+            m.id !== 'user_jennies' &&
+            m.name.trim().toLowerCase() !== currentNameLower
+        )
+        .slice(0, limit)
+        .map((m) => serverMemberToPromptPerson(m));
+      return scopedPool.map((person) => ({ person }));
+    }
+
     const basePeople = getAllCroniumPeople().slice(0, limit);
     return basePeople.map((person) => ({ person }));
-  }, [trimmedPrompt, scopedMembers, limit]);
+  }, [submittedPrompt, scopedMembers, limit]);
+
+  const handleSendSearch = () => {
+    const query = promptText.trim();
+    if (!query) {
+      inputRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (searchTimerRef.current !== null) {
+      window.clearTimeout(searchTimerRef.current);
+    }
+    setIsSearching(true);
+    searchTimerRef.current = window.setTimeout(() => {
+      setSubmittedPrompt(query);
+      setIsSearching(false);
+      searchTimerRef.current = null;
+    }, 1000);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Escape') {
@@ -165,7 +210,13 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
   };
 
   const handleClear = () => {
+    if (searchTimerRef.current !== null) {
+      window.clearTimeout(searchTimerRef.current);
+      searchTimerRef.current = null;
+    }
     setPromptText('');
+    setSubmittedPrompt('');
+    setIsSearching(false);
     inputRef.current?.focus({ preventScroll: true });
   };
 
@@ -236,19 +287,22 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
             </button>
           </div>
 
-          {/* Bottom-right Home-style circular accent button */}
+          {/* Bottom-right Home-style circular accent send button */}
           <button
             type="button"
-            onClick={() => inputRef.current?.focus({ preventScroll: true })}
-            title="Match people"
-            aria-label="Match people"
-            className={`absolute right-3 bottom-3 w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
-              trimmedPrompt
+            disabled={isSearching}
+            onClick={handleSendSearch}
+            title={isSearching ? 'Searching...' : 'Send prompt'}
+            aria-label={isSearching ? 'Searching...' : 'Send prompt'}
+            className={`absolute right-3 bottom-3 w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer disabled:cursor-wait ${
+              trimmedPrompt || isSearching
                 ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white shadow-[0_6px_16px_rgba(91,60,245,0.3)]'
                 : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300'
             }`}
           >
-            {trimmedPrompt ? (
+            {isSearching ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : trimmedPrompt ? (
               <ArrowUp className="w-4 h-4 stroke-[2.4]" />
             ) : (
               <Sparkles className="w-4 h-4" />
@@ -263,7 +317,10 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
               <button
                 key={sample}
                 type="button"
-                onClick={() => setPromptText(sample)}
+                onClick={() => {
+                  setPromptText(sample);
+                  inputRef.current?.focus({ preventScroll: true });
+                }}
                 className="px-2.5 py-1 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[11.5px] font-medium transition-colors cursor-pointer active:scale-95"
               >
                 {sample}
@@ -273,8 +330,17 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
         )}
       </div>
 
-      {/* Instant Single-Column Stacked Member Cards (matching Members layout) */}
-      {displayedRows.length === 0 ? (
+      {/* Results Area: 1s loading state after clicking send, then Single-Column Stacked Member Cards */}
+      {isSearching ? (
+        <div className="py-12 px-4 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 animate-in fade-in duration-150">
+          <div className="w-10 h-10 mx-auto rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 flex items-center justify-center">
+            <Loader2 className="w-5 h-5 animate-spin" />
+          </div>
+          <p className="text-[14px] font-semibold text-slate-800 dark:text-slate-200">
+            Finding matches...
+          </p>
+        </div>
+      ) : displayedRows.length === 0 ? (
         <div className="py-10 px-4 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2">
           <p className="text-[14.5px] font-bold text-slate-800 dark:text-slate-200">
             No matching people
