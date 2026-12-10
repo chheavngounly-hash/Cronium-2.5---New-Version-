@@ -9,7 +9,11 @@ import {
   MemberProfileDetail,
   getMemberProfile,
 } from '../data/mockMemberProfiles';
-import { getUniqueServerMembers } from '../data/uniqueServerRoster';
+import {
+  getUniqueServerMembers,
+  generateRelevantDomainMembers,
+  RosterDomain,
+} from '../data/uniqueServerRoster';
 
 export interface PromptSearchPerson {
   id: string;
@@ -361,6 +365,46 @@ function profileDetailToPromptPerson(profile: MemberProfileDetail): PromptSearch
   };
 }
 
+const ALL_DIVERSE_ROSTER_DOMAINS: RosterDomain[] = [
+  'ml',
+  'biotech',
+  'art',
+  'greentech',
+  'robotics',
+  'culinary',
+  'startups',
+  'music',
+  'cyber',
+  'space',
+  'cinema',
+  'travel',
+  'physics',
+  'gaming',
+  'chess',
+  'opensource',
+  'deeplearning',
+];
+
+const DOMAIN_COMMUNITY_LABELS: Record<RosterDomain, string> = {
+  ml: 'Machine Learning & AI',
+  deeplearning: 'Deep Learning Research',
+  space: 'Space & Aerospace',
+  robotics: 'Robotics & Hardware',
+  physics: 'Quantum & Physics',
+  gaming: 'Game Dev & Graphics',
+  travel: 'Travel & Outdoors',
+  music: 'Music & Spatial Audio',
+  art: 'Design & Digital Art',
+  startups: 'Startups & Founders',
+  greentech: 'Climate & Clean Energy',
+  cyber: 'Cybersecurity & Privacy',
+  chess: 'Chess & Strategy',
+  culinary: 'Culinary & Coffee Craft',
+  cinema: 'Indie Cinema & Visuals',
+  biotech: 'Biotech & Longevity',
+  opensource: 'Open-Source Systems',
+};
+
 let cachedDirectory: PromptSearchPerson[] | null = null;
 
 export function getAllCroniumPeople(): PromptSearchPerson[] {
@@ -409,7 +453,7 @@ export function getAllCroniumPeople(): PromptSearchPerson[] {
     members.forEach((m) => upsert(serverMemberToPromptPerson(m, comm?.name)));
   });
 
-  // 3. Unique server rosters across all Cronium communities (covers 17+ rich domains)
+  // 3. Unique server rosters across all Cronium communities
   INITIAL_COMMUNITIES.forEach((comm) => {
     try {
       const roster = getUniqueServerMembers(comm);
@@ -419,7 +463,42 @@ export function getAllCroniumPeople(): PromptSearchPerson[] {
     }
   });
 
-  cachedDirectory = Array.from(byCanon.values());
+  // 4. Diverse global multi-field cohort spanning all 17 disciplines (guarantees 120+ diverse peers)
+  const coreKeys = new Set(byCanon.keys());
+  const diverseCohort: PromptSearchPerson[] = [];
+  try {
+    const generated = generateRelevantDomainMembers({
+      domains: ALL_DIVERSE_ROSTER_DOMAINS,
+      count: 120,
+      seedKey: 'cronium_global_diverse_directory_v1',
+    });
+    generated.forEach((m, idx) => {
+      const domain = ALL_DIVERSE_ROSTER_DOMAINS[idx % ALL_DIVERSE_ROSTER_DOMAINS.length];
+      const person = serverMemberToPromptPerson(m, DOMAIN_COMMUNITY_LABELS[domain]);
+      const canon = canonicalizeName(person.name);
+      const wasExisting = byCanon.has(canon);
+      upsert(person);
+      if (!wasExisting && byCanon.has(canon)) {
+        diverseCohort.push(byCanon.get(canon)!);
+      }
+    });
+  } catch {
+    // Ignore if cohort generation fails
+  }
+
+  // Interleave core members with diverse multi-domain cohort so scrolling showcases every field right away
+  const coreList = Array.from(coreKeys)
+    .map((k) => byCanon.get(k))
+    .filter((p): p is PromptSearchPerson => Boolean(p));
+
+  const interleaved: PromptSearchPerson[] = [];
+  const maxLen = Math.max(coreList.length, diverseCohort.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (i < coreList.length) interleaved.push(coreList[i]);
+    if (i < diverseCohort.length) interleaved.push(diverseCohort[i]);
+  }
+
+  cachedDirectory = interleaved;
   return cachedDirectory;
 }
 
@@ -712,7 +791,7 @@ export function searchPeopleByPrompt(
     // Normalize relevance percentage gracefully between 68% and 98%
     const relative = maxScore > 0 ? item.rawScore / maxScore : 0.7;
     const strengthBonus = Math.min(10, item.directHits * 3.2);
-    const rawPct = Math.round(66 + relative * 24 + strengthBonus - idx * 1.1);
+    const rawPct = Math.round(66 + relative * 24 + strengthBonus - Math.min(18, idx * 0.45));
     const matchPercent = Math.max(64, Math.min(98, rawPct));
 
     // Craft a concise, readable match summary

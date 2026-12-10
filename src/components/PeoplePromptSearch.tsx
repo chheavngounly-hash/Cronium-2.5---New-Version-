@@ -12,7 +12,10 @@ import {
   MessageCircle,
   ChevronUp,
   Loader2,
+  Mic,
+  Square,
 } from 'lucide-react';
+import { useVoiceCapture } from '../hooks/useVoiceCapture';
 import { ServerMember, UserPlan } from '../types';
 import { CURRENT_USER } from '../data/mockData';
 import {
@@ -122,6 +125,12 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
   const [previewProfile, setPreviewProfile] = useState<MemberProfileDetail | null>(null);
   const [expandedSkillIds, setExpandedSkillIds] = useState<Record<string, boolean>>({});
   const [followedIds, setFollowedIds] = useState<Set<string>>(() => followService.getFollowingIds());
+  const {
+    isRecording,
+    audioLevels,
+    toggleRecording,
+    stopRecording,
+  } = useVoiceCapture();
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const searchTimerRef = useRef<number | null>(null);
@@ -203,6 +212,9 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
   }, [submittedPrompt, scopedMembers, limit]);
 
   const handleSendSearch = () => {
+    if (isRecording) {
+      stopRecording();
+    }
     const query = promptText.trim();
     if (!query) {
       inputRef.current?.focus({ preventScroll: true });
@@ -222,11 +234,15 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Escape') {
       e.preventDefault();
+      if (isRecording) stopRecording();
       onExitPromptMode();
     }
   };
 
   const handleClear = () => {
+    if (isRecording) {
+      stopRecording();
+    }
     if (searchTimerRef.current !== null) {
       window.clearTimeout(searchTimerRef.current);
       searchTimerRef.current = null;
@@ -235,6 +251,12 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
     setSubmittedPrompt('');
     setIsSearching(false);
     inputRef.current?.focus({ preventScroll: true });
+  };
+
+  const handleVoiceToggle = () => {
+    toggleRecording('people', promptText, (fullText) => {
+      setPromptText(fullText);
+    });
   };
 
   const handlePersonClick = (person: PromptSearchPerson) => {
@@ -276,8 +298,9 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
             value={promptText}
             onChange={(e) => setPromptText(e.target.value)}
             onKeyDown={handleKeyDown}
+            data-search-bar-font="13"
             placeholder={placeholder}
-            className="w-full min-h-[104px] py-3.5 pl-4 pr-14 text-[14.5px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-sm focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+            className="w-full min-h-[104px] py-3.5 pl-4 pr-14 pb-12 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-sm focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
           />
 
           {/* Top-right subtle back-to-search toggle inside prompt bar */}
@@ -295,36 +318,75 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
             )}
             <button
               type="button"
-              onClick={onExitPromptMode}
-              title="Back to Seeds"
-              aria-label="Back to Seeds"
+              onClick={() => {
+                if (isRecording) stopRecording();
+                onExitPromptMode();
+              }}
+              title="Back to search"
+              aria-label="Back to search"
               className="w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Bottom-right Home-style circular accent send button */}
-          <button
-            type="button"
-            disabled={isSearching}
-            onClick={handleSendSearch}
-            title={isSearching ? 'Searching...' : 'Send prompt'}
-            aria-label={isSearching ? 'Searching...' : 'Send prompt'}
-            className={`absolute right-3 bottom-3 w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer disabled:cursor-wait ${
-              trimmedPrompt || isSearching
-                ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white shadow-[0_6px_16px_rgba(91,60,245,0.3)]'
-                : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300'
-            }`}
-          >
-            {isSearching ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : trimmedPrompt ? (
-              <ArrowUp className="w-4 h-4 stroke-[2.4]" />
-            ) : (
-              <Sparkles className="w-4 h-4" />
-            )}
-          </button>
+          {/* Bottom-left live listening badge while voice capture is active */}
+          {isRecording && (
+            <div className="absolute left-3.5 bottom-3.5 flex items-center gap-1.5 text-[11.5px] font-semibold text-[#2B8EF4] dark:text-sky-400 select-none pointer-events-none">
+              <div className="flex items-end gap-0.5 h-3.5">
+                {audioLevels.map((lvl, idx) => (
+                  <span
+                    key={idx}
+                    style={{ height: `${Math.max(4, Math.min(14, lvl * 3.5))}px` }}
+                    className="w-0.5 rounded-full bg-gradient-to-t from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] transition-all duration-100"
+                  />
+                ))}
+              </div>
+              <span>Listening...</span>
+            </div>
+          )}
+
+          {/* Bottom-right Voice + Star/Send action controls */}
+          <div className="absolute right-3 bottom-3 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleVoiceToggle}
+              title={isRecording ? 'Stop voice input' : 'Speak who you are looking for'}
+              aria-label={isRecording ? 'Stop voice input' : 'Start voice input'}
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
+                isRecording
+                  ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] text-white ring-4 ring-[#2B8EF4]/30 shadow-[0_6px_16px_rgba(43,142,244,0.35)] animate-pulse'
+                  : 'bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              {isRecording ? (
+                <Square className="w-3.5 h-3.5 fill-current" />
+              ) : (
+                <Mic className="w-4 h-4" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              disabled={isSearching}
+              onClick={handleSendSearch}
+              title={isSearching ? 'Searching...' : 'Send prompt'}
+              aria-label={isSearching ? 'Searching...' : 'Send prompt'}
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer disabled:cursor-wait ${
+                trimmedPrompt || isSearching
+                  ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white shadow-[0_6px_16px_rgba(91,60,245,0.3)]'
+                  : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300'
+              }`}
+            >
+              {isSearching ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : trimmedPrompt ? (
+                <ArrowUp className="w-4 h-4 stroke-[2.4]" />
+              ) : (
+                <Sparkles className="w-4 h-4" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Compact shrunk prompt phrases */}
@@ -415,6 +477,8 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
                       <img
                         src={person.avatar}
                         alt={person.name}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full rounded-full object-cover bg-white dark:bg-slate-900 group-hover:scale-[1.03] transition-transform"
                       />

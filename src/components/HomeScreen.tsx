@@ -1397,10 +1397,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <button
                 type="button"
                 onClick={() => toggleRecording('interests', interestInput, handleVoiceTranscript)}
-                className={`absolute right-3.5 bottom-3.5 w-10 h-10 rounded-full text-white flex items-center justify-center shadow-md transition-all active:scale-90 cursor-pointer ${
+                className={`absolute right-3.5 bottom-3.5 w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
                   isRecording && recordingStage === 'interests'
-                    ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] ring-4 ring-[#2B8EF4]/35 dark:ring-[#2B8EF4]/40 shadow-[0_8px_22px_rgba(43,142,244,0.38)] animate-pulse'
-                    : 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] shadow-[0_6px_16px_rgba(91,60,245,0.32)]'
+                    ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] text-white ring-4 ring-[#2B8EF4]/30 shadow-[0_6px_16px_rgba(43,142,244,0.35)] animate-pulse'
+                    : 'bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
                 }`}
                 title={isRecording && recordingStage === 'interests' ? 'Stop voice capture' : 'Speak your favorite topics'}
                 aria-label={isRecording && recordingStage === 'interests' ? 'Stop voice capture' : 'Start voice capture'}
@@ -1708,10 +1708,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <button
                 type="button"
                 onClick={() => toggleRecording('hobbies', hobbyInput, handleVoiceTranscript)}
-                className={`absolute right-3.5 bottom-3.5 w-10 h-10 rounded-full text-white flex items-center justify-center shadow-md transition-all active:scale-90 cursor-pointer ${
+                className={`absolute right-3.5 bottom-3.5 w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
                   isRecording && recordingStage === 'hobbies'
-                    ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] ring-4 ring-[#2B8EF4]/35 dark:ring-[#2B8EF4]/40 shadow-[0_8px_22px_rgba(43,142,244,0.38)] animate-pulse'
-                    : 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] shadow-[0_6px_16px_rgba(91,60,245,0.32)]'
+                    ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] text-white ring-4 ring-[#2B8EF4]/30 shadow-[0_6px_16px_rgba(43,142,244,0.35)] animate-pulse'
+                    : 'bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
                 }`}
                 title={isRecording && recordingStage === 'hobbies' ? 'Stop voice capture' : 'Speak your offline & fun hobbies'}
                 aria-label={isRecording && recordingStage === 'hobbies' ? 'Stop voice capture' : 'Start voice capture'}
@@ -2187,11 +2187,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => toggleRecording(activeVoiceStage, activeValue, handleVoiceTranscript)}
-                    className={`absolute right-3.5 bottom-3.5 w-10 h-10 rounded-full text-white flex items-center justify-center shadow-md transition-all active:scale-90 cursor-pointer ${
+                    className={`absolute right-3.5 bottom-3.5 w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
                       isStageRecording
-                        ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] ring-4 ring-[#2B8EF4]/35 dark:ring-[#2B8EF4]/40 shadow-[0_8px_22px_rgba(43,142,244,0.38)] animate-pulse'
-                        : 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] shadow-[0_6px_16px_rgba(91,60,245,0.32)]'
-                    } ${activeGuidanceStep === 1 && !isStageRecording ? 'ring-4 ring-[#7C86FF]/45 shadow-xl shadow-[#4F39F6]/35 scale-105' : ''}`}
+                        ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] text-white ring-4 ring-[#2B8EF4]/30 shadow-[0_6px_16px_rgba(43,142,244,0.35)] animate-pulse'
+                        : 'bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
+                    } ${activeGuidanceStep === 1 && !isStageRecording ? 'ring-4 ring-[#7C86FF]/45 shadow-md scale-105' : ''}`}
                     title={isStageRecording ? 'Stop voice capture' : 'Tap to speak your prompt'}
                     aria-label={isStageRecording ? 'Stop voice capture' : 'Start voice capture'}
                   >

@@ -1052,8 +1052,9 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  data-search-bar-font="12.5"
                   placeholder="Search posts, topics, or people..."
-                  className="w-full h-11 pl-10 pr-[76px] font-sans text-[13.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                  className="w-full h-11 pl-10 pr-[76px] font-sans text-[12.5px] placeholder:text-[12.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
                 />
                 <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                   <button
@@ -1549,7 +1550,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   </div>
                 </div>
 
-                {/* Post Content Text with inline "... See More" and "See Less" */}
+                {/* Post Content Text with inline "See More" and "See Less" */}
                 <div className="px-4 py-2 text-[14px] text-slate-800 dark:text-slate-200 leading-[1.5]">
                   {isLongPost && !isContentExpanded ? (
                     <div className="whitespace-pre-line">
@@ -1557,11 +1558,11 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                         text={previewText}
                         onHashtagClick={(tag) => setActiveHashtag(tag)}
                       />
-                      <span>... </span>
+                      {' '}
                       <button
                         type="button"
                         onClick={() => toggleExpandContent(post.id)}
-                        className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-bold text-[#633BF5] hover:text-[#4F2BE0] dark:text-[#9D78FF] dark:hover:text-[#C4ADFF] hover:underline cursor-pointer select-none transition-colors"
+                        className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                       >
                         See More
                       </button>
@@ -1578,7 +1579,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                           <button
                             type="button"
                             onClick={() => toggleExpandContent(post.id)}
-                            className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-bold text-[#633BF5] hover:text-[#4F2BE0] dark:text-[#9D78FF] dark:hover:text-[#C4ADFF] hover:underline cursor-pointer select-none transition-colors"
+                            className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                           >
                             See Less
                           </button>

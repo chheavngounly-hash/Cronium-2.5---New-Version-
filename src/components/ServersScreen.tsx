@@ -218,6 +218,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
       {isSearchPromptMode ? (
         <div className="max-w-lg mx-auto w-full px-4 pt-3.5 pb-16 flex-1 animate-in fade-in duration-150">
           <PeoplePromptPanel
+            limit={120}
             onExitPromptMode={() => setIsSearchPromptMode(false)}
             onStartDirectMessage={(member) => {
               setIsSearchPromptMode(false);
@@ -283,32 +284,35 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             </button>
           </div>
 
-          {/* Real-Time Keyword Search Filter with Feed AI-Powered Search */}
-          <div className="relative w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search nests by keyword, topic, or channel..."
-              aria-label="Search communities by keyword"
-              className="w-full h-[44px] pl-10 pr-[76px] rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs text-[13.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] dark:focus:border-indigo-500 focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
-            />
-            <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-              <PeoplePromptToggleButton
-                onClick={() => setIsSearchPromptMode(true)}
-                className="rounded-full"
+          {/* Real-Time Keyword Search Filter with Feed AI-Powered Search — width matched to Members (effective px-4) */}
+          <div className="px-2">
+            <div className="relative w-full">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                data-search-bar-font="12.5"
+                placeholder="Search nests by keyword, topic, or channel..."
+                aria-label="Search communities by keyword"
+                className="w-full h-[44px] pl-10 pr-[76px] rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs text-[12.5px] placeholder:text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] dark:focus:border-indigo-500 focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
               />
+              <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <PeoplePromptToggleButton
+                  onClick={() => setIsSearchPromptMode(true)}
+                  className="rounded-full"
+                />
+              </div>
             </div>
           </div>
 

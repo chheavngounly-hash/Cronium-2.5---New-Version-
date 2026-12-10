@@ -1930,8 +1930,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 type="text"
                 value={memberSearchQuery}
                 onChange={(e) => setMemberSearchQuery(e.target.value)}
+                data-search-bar-font="12.5"
                 placeholder="Search by name, role, company, or skill..."
-                className="w-full h-11 pl-10 pr-[76px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
+                className="w-full h-11 pl-10 pr-[76px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[12.5px] placeholder:text-[12.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
               />
               <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 {memberSearchQuery && (
@@ -3250,8 +3251,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           type="text"
                           value={cloneMemberSearch}
                           onChange={(e) => setCloneMemberSearch(e.target.value)}
+                          data-search-bar-font="12.5"
                           placeholder="Filter members by name, role, or company..."
-                          className="w-full h-11 pl-10 pr-[76px] font-sans text-[13.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                          className="w-full h-11 pl-10 pr-[76px] font-sans text-[12.5px] placeholder:text-[12.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
                         />
                         <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                           {cloneMemberSearch && (

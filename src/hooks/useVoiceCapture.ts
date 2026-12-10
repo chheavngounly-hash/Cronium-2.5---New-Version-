@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 
-export type VoicePromptStage = 'interests' | 'hobbies' | 'goals';
+export type VoicePromptStage = 'interests' | 'hobbies' | 'goals' | 'people';
 
 interface SpeechRecognitionAlternativeLike {
   transcript: string;
@@ -60,6 +60,11 @@ const STAGE_VOICE_SAMPLES: Record<VoicePromptStage, string[]> = {
     'join a study group and publish research papers',
     'contribute to open-source projects and meet local hikers',
   ],
+  people: [
+    'robotics engineer in San Francisco who enjoys hiking',
+    'AI researcher or startup founder based in Tokyo',
+    'filmmaker or analog synth musician in London',
+  ],
 };
 
 function mergeSpokenText(base: string, spoken: string): string {
@@ -88,6 +93,7 @@ export function useVoiceCapture() {
     interests: 0,
     hobbies: 0,
     goals: 0,
+    people: 0,
   });
   const hasRealSpeechResultRef = useRef(false);
   const isRecordingRef = useRef(false);

@@ -165,6 +165,16 @@
   textarea[data-share-commentary="true"]::placeholder {
     font-size: 13.5px !important;
   }
+
+  input[data-search-bar-font="12.5"],
+  input[data-search-bar-font="12.5"]::placeholder {
+    font-size: 12.5px !important;
+  }
+
+  textarea[data-search-bar-font="13"],
+  textarea[data-search-bar-font="13"]::placeholder {
+    font-size: 13px !important;
+  }
 }
 
 /* Smooth momentum vertical scrolling without iOS Safari boundary scroll-lock or page bounce */
