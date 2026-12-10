@@ -297,7 +297,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
             <button
               type="button"
               onClick={() => setIsContentExpanded(true)}
-              className="inline-flex items-center gap-1 ml-1.5 px-2 py-0.5 rounded-md text-[12.5px] font-bold text-[#633BF5] dark:text-[#9D78FF] hover:text-[#552EE8] dark:hover:text-[#C4ADFF] hover:bg-[#F5F2FF] dark:hover:bg-[#210F63]/60 transition-colors cursor-pointer select-none"
+              className="inline-flex items-center gap-1 ml-1.5 px-3 py-1 rounded-full text-[12.5px] font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-2xs select-none active:scale-95"
             >
               <span>See More</span>
               <ChevronDown className="w-3.5 h-3.5 stroke-[2.5]" />

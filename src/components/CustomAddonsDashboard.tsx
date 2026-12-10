@@ -542,7 +542,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             </div>
           </div>
 
-          {/* 2. Additional 10 minutes / 12 hours of feed ($0.49/mo) */}
+          {/* 2. Additional 10 minutes / 6 hours of feed ($0.49/mo) */}
           <div
             className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.extraFeedPacksQty > 0 ? 'shadow-sm' : 'shadow-2xs'
@@ -560,7 +560,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     Extra Feed Time
                   </h4>
                   <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    $0.49/mo · +10 minutes / 12 hours of feed
+                    $0.49/mo · +10 minutes / 6 hours of feed
                   </p>
                 </div>
               </div>
@@ -582,8 +582,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               onChange={(qty) => onChangeDraft((prev) => ({ ...prev, extraFeedPacksQty: qty }))}
               unitText={
                 draft.extraFeedPacksQty > 0
-                  ? `+${draft.extraFeedPacksQty * 10} minutes / 12 hours of feed`
-                  : 'Default: +10 minutes / 12 hours of feed'
+                  ? `+${draft.extraFeedPacksQty * 10} minutes / 6 hours of feed`
+                  : 'Default: +10 minutes / 6 hours of feed'
               }
             />
 
@@ -591,7 +591,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.extraFeedPacksQty > 0 ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                    Active: +{active.extraFeedPacksQty * 10} mins / 12 hours
+                    Active: +{active.extraFeedPacksQty * 10} mins / 6 hours
                   </span>
                 ) : (
                   'Subtotal: ' + formatPrice(draft.extraFeedPacksQty * 0.49) + '/mo'
@@ -606,7 +606,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   triggerSingleBuy(
                     'feed',
                     { extraFeedPacksQty: qty },
-                    `+${qty * 10} minutes / 12 hours of feed`,
+                    `+${qty * 10} minutes / 6 hours of feed`,
                     `${formatPrice(qty * 0.49)}/mo`
                   );
                 }}

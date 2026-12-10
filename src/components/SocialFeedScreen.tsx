@@ -89,7 +89,7 @@ const COMMENT_QUICK_EMOJIS = ['👏', '🔥', '🚀', '💡', '💯', '❤️', 
 const getTimeUntilFeedReset = (): string => {
   const now = new Date();
   const nextReset = new Date(now);
-  const nextCycleHour = now.getHours() < 12 ? 12 : 24;
+  const nextCycleHour = Math.floor(now.getHours() / 6) * 6 + 6;
   nextReset.setHours(nextCycleHour, 0, 0, 0);
   const diffMs = Math.max(60_000, nextReset.getTime() - now.getTime());
   const totalMinutes = Math.floor(diffMs / 60_000);
@@ -1561,7 +1561,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => toggleExpandContent(post.id)}
-                        className="inline-flex items-center gap-1 ml-1.5 px-2 py-0.5 rounded-md text-[12.5px] font-bold text-[#633BF5] dark:text-[#9D78FF] hover:text-[#552EE8] dark:hover:text-[#C4ADFF] hover:bg-[#F5F2FF] dark:hover:bg-[#210F63]/60 transition-colors cursor-pointer select-none"
+                        className="inline-flex items-center gap-1 ml-1.5 px-3 py-1 rounded-full text-[12.5px] font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-2xs select-none active:scale-95"
                       >
                         <span>See More</span>
                         <ChevronDown className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -1797,12 +1797,12 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-100/80 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-[13.5px] font-bold">
                 <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
                 <span>
-                  12-Hour Limit Reached · {FEED_LIMIT}/{FEED_LIMIT} mins used
+                  6-Hour Limit Reached · {FEED_LIMIT}/{FEED_LIMIT} mins used
                 </span>
               </div>
 
               <h3 className="text-[17.5px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
-                {`You've used your ${FEED_LIMIT} minutes for this 12-hour cycle`}
+                {`You've used your ${FEED_LIMIT} minutes for this 6-hour cycle`}
               </h3>
 
               <p className="text-[13px] text-slate-500 dark:text-slate-400 italic leading-[1.6] px-1">
@@ -1810,7 +1810,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   <>
                     You&apos;ve reached your{' '}
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
-                      Cronium Pro ({FEED_LIMIT} minutes / 12 hours)
+                      Cronium Pro ({FEED_LIMIT} minutes / 6 hours)
                     </span>{' '}
                     allowance. Earn extra time via Milestones or continue chatting in your nests.
                   </>
@@ -1818,7 +1818,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   <>
                     Expand your Seeds time to{' '}
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
-                      40 minutes / 12 hours
+                      40 minutes / 6 hours
                     </span>{' '}
                     with Cronium Pro, plus unlimited connections and zero ads.
                   </>
@@ -1826,11 +1826,11 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   <>
                     Expand your Seeds time to{' '}
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
-                      30 minutes / 12 hours
+                      30 minutes / 6 hours
                     </span>{' '}
                     with Cronium Plus, or{' '}
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
-                      40 minutes / 12 hours
+                      40 minutes / 6 hours
                     </span>{' '}
                     with Cronium Pro.
                   </>
@@ -2036,10 +2036,10 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             setShowUpgradeModal(false);
             setToastMessage(
               plan === 'pro'
-                ? 'Cronium Pro Active: Seeds up to 40 minutes / 12 hours!'
+                ? 'Cronium Pro Active: Seeds up to 40 minutes / 6 hours!'
                 : plan === 'plus'
-                ? 'Cronium Plus Active: Up to 30 minutes Seeds time / 12 hours!'
-                : 'Free tier Active: Only 20 minutes Seeds time / 12 hours'
+                ? 'Cronium Plus Active: Up to 30 minutes Seeds time / 6 hours!'
+                : 'Free tier Active: Only 20 minutes Seeds time / 6 hours'
             );
             setTimeout(() => setToastMessage(null), 1000);
           }}

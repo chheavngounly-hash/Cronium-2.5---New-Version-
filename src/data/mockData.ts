@@ -371,7 +371,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     postsPerDay: 20,
     statements: [
       '2 default nests',
-      'Only 20 minutes Seeds time / 12 hours',
+      'Only 20 minutes Seeds time / 6 hours',
       '20 connections/week',
       'Featured achievements limitations',
       'Ads',
@@ -394,7 +394,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     postsPerDay: 30,
     statements: [
       'With 5 curated nests joining',
-      'Up to 30 minutes Seeds time / 12 hours',
+      'Up to 30 minutes Seeds time / 6 hours',
       'Up to 50 connections / day',
       'Recommend with higher-quality networks',
       'Green badge verification',
@@ -419,7 +419,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanLimits> = {
     postsPerDay: 40,
     statements: [
       '10 curated nests allowed',
-      'Seeds up to 40 minutes / 12 hours',
+      'Seeds up to 40 minutes / 6 hours',
       'Unlimited connections',
       'AI-powered profile and post editing',
       'AI-driven Job application',

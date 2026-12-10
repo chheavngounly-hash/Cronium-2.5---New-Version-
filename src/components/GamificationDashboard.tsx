@@ -647,26 +647,34 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <div className="w-6 h-6 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-6 h-6 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               {mode === 'feed' ? (
                 <Clock className="w-5 h-5 stroke-[1.9]" />
               ) : (
                 <Gift className="w-5 h-5 stroke-[1.9]" />
               )}
             </div>
-            <div className="min-w-0 flex-1">
-              <h3 className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">
-                {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Nests'}
-              </h3>
-              <p className="text-[11.5px] @[440px]:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1 truncate">
-                <span className="truncate">
-                  {mode === 'feed'
-                    ? 'Simple activities, instant extra minutes'
-                    : 'Complete missions, unlock rewards'}
+            {mode === 'feed' ? (
+              <div className="min-w-0 flex-1">
+                <h3 className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">
+                  Earn Seeds Time
+                </h3>
+                <p className="text-[11.5px] @[440px]:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1 truncate">
+                  <span className="truncate">Simple activities, instant extra minutes</span>
+                  <Sparkles className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5]/20 shrink-0" />
+                </p>
+              </div>
+            ) : (
+              <div className="min-w-0 flex-1 flex items-center gap-2 flex-wrap">
+                <h3 className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight leading-tight shrink-0">
+                  Earn Nests
+                </h3>
+                <span className="text-[12.5px] text-slate-500 dark:text-slate-400 inline-flex items-center gap-1 truncate">
+                  <span className="truncate">Unlock rewards</span>
+                  <Sparkles className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5]/20 shrink-0" />
                 </span>
-                <Sparkles className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5]/20 shrink-0" />
-              </p>
-            </div>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -914,7 +922,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <p className="text-[11.5px] text-violet-100/90 leading-relaxed">
                   Keep this spotlight open for {adSecondsRemaining} more{' '}
                   {adSecondsRemaining === 1 ? 'second' : 'seconds'} to unlock{' '}
-                  <span className="font-bold text-white">+10 minutes</span> of extra Seeds browsing this 12-hour cycle.
+                  <span className="font-bold text-white">+10 minutes</span> of extra Seeds browsing this 6-hour cycle.
                 </p>
 
                 <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
@@ -990,7 +998,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                   className={`w-6 h-6 flex items-center justify-center shrink-0 transition-colors mt-0.5 @[460px]:mt-0 ${
                                     isClaimed || status.isReady
                                       ? 'text-emerald-600 dark:text-emerald-400'
-                                      : 'text-slate-500 dark:text-slate-400'
+                                      : 'text-slate-700 dark:text-slate-300'
                                   }`}
                                 >
                                   {renderFeedMilestoneIcon(task.iconName, isClaimed)}
@@ -1104,7 +1112,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                   className={`w-6 h-6 flex items-center justify-center shrink-0 transition-colors mt-0.5 @[460px]:mt-0 ${
                                     isClaimed || status.isReady
                                       ? 'text-emerald-600 dark:text-emerald-400'
-                                      : 'text-slate-500 dark:text-slate-400'
+                                      : 'text-slate-700 dark:text-slate-300'
                                   }`}
                                 >
                                   {renderMissionIcon(task.iconName, isClaimed)}

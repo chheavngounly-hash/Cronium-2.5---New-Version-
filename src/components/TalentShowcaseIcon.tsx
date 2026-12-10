@@ -71,7 +71,7 @@ export const TalentShowcaseIcon: React.FC<TalentShowcaseIconProps> = ({
   const key = (icon || '').trim();
 
   const renderGlyph = () => {
-    const iconClass = `${glyphSizeClass} text-slate-500 dark:text-slate-400 stroke-[1.9]`;
+    const iconClass = `${glyphSizeClass} text-slate-700 dark:text-slate-300 stroke-[1.9]`;
 
     switch (key) {
       case '🏆':

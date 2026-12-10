@@ -368,9 +368,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                   ? 'Goals'
                   : 'Full Match';
               const stagePillClass =
-                item.stage === 'interests'
-                  ? 'bg-[#EFF6FF] dark:bg-blue-950/65 text-[#2563EB] dark:text-blue-300'
-                  : 'bg-[#F5F2FF] dark:bg-indigo-950/65 text-[#633BF5] dark:text-indigo-300';
+                'bg-[#F5F2FF] dark:bg-indigo-950/65 text-[#633BF5] dark:text-indigo-300';
 
               return (
                 <div
