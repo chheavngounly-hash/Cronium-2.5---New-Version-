@@ -19,7 +19,9 @@ import {
   PromptMatchedPerson,
   PromptSearchPerson,
   SAMPLE_PEOPLE_PROMPTS,
+  computeBaselineMatchPercent,
   getAllCroniumPeople,
+  getNormalizedInterestTags,
   resolvePromptPersonProfile,
   searchPeopleByPrompt,
   serverMemberToPromptPerson,
@@ -178,11 +180,26 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
         )
         .slice(0, limit)
         .map((m) => serverMemberToPromptPerson(m));
-      return scopedPool.map((person) => ({ person }));
+      return scopedPool.map((person) => ({
+        person,
+        matchPercent: computeBaselineMatchPercent(
+          person.id,
+          person.name,
+          person.sourceMember?.sharedInterestsCount ?? 3
+        ),
+      }));
     }
 
     const basePeople = getAllCroniumPeople().slice(0, limit);
-    return basePeople.map((person) => ({ person }));
+    return basePeople.map((person) => ({
+      person,
+      matchPercent: computeBaselineMatchPercent(
+        person.id,
+        person.name,
+        person.sourceMember?.sharedInterestsCount ??
+          Math.max(2, Math.min(6, person.skills.length || 3))
+      ),
+    }));
   }, [submittedPrompt, scopedMembers, limit]);
 
   const handleSendSearch = () => {
@@ -360,15 +377,19 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
         <div className="space-y-3 pb-2">
           {displayedRows.map(({ person, matchPercent, matchSummary }) => {
             const isFollowing = followedIds.has(person.id);
-            const allSkills =
-              person.skills.length > 0
-                ? person.skills
-                : [person.role, person.company].filter(Boolean);
+            const allSkills = getNormalizedInterestTags(
+              person.id,
+              person.name,
+              person.skills,
+              [person.role, person.company].filter(Boolean)
+            );
             const isSkillsExpanded = Boolean(expandedSkillIds[person.id]);
             const displayedSkills = isSkillsExpanded ? allSkills : allSkills.slice(0, 3);
             const remainingSkills = Math.max(0, allSkills.length - 3);
             const badge = getProfileBadgeStyle(person.name);
-            const sharedCount = Math.max(2, Math.min(6, allSkills.length));
+            const sharedCount =
+              person.sourceMember?.sharedInterestsCount ??
+              Math.max(2, Math.min(6, allSkills.length));
 
             return (
               <div

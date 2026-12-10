@@ -128,7 +128,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
   const [networkSheetTab, setNetworkSheetTab] = useState<'communities' | 'connections' | null>(null);
   const [nestedConnectionProfile, setNestedConnectionProfile] = useState<MemberProfileDetail | null>(null);
   const [nestedFollowing, setNestedFollowing] = useState(false);
-  const [showAllAchievements, setShowAllAchievements] = useState(true);
+  const [showAllAchievements, setShowAllAchievements] = useState(false);
   const [selectedAchievement, setSelectedAchievement] = useState<UnifiedProfileAchievement | null>(null);
   const [showAllPostsScreen, setShowAllPostsScreen] = useState(false);
   const [targetPostId, setTargetPostId] = useState<string | null>(null);
@@ -541,13 +541,13 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                         </p>
                       )}
                       {(displayedOrg || displayLocation) && (
-                        <div className="flex items-center flex-nowrap gap-2 mt-3 min-[410px]:mt-3.5 text-[12.5px] min-[410px]:text-[13px] text-slate-600 dark:text-slate-300 font-normal min-w-0">
+                        <div className="flex items-center flex-nowrap gap-2 mt-3 min-[410px]:mt-3.5 text-[12.5px] min-[410px]:text-[13px] text-[#5A6577] dark:text-slate-400 font-normal min-w-0">
                           {displayedOrg && (
                             <span className="inline-flex items-center gap-1.5 min-w-0">
                               {useGraduationCap ? (
-                                <GraduationCap className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 shrink-0 stroke-[1.9]" />
+                                <GraduationCap className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0 stroke-[1.9]" />
                               ) : (
-                                <Landmark className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 shrink-0 stroke-[1.9]" />
+                                <Landmark className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0 stroke-[1.9]" />
                               )}
                               <span className="truncate">{displayedOrg}</span>
                             </span>
@@ -562,7 +562,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                           )}
                           {displayLocation && (
                             <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                              <MapPin className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 shrink-0 stroke-[1.9]" />
+                              <MapPin className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0 stroke-[1.9]" />
                               <span>{displayLocation}</span>
                             </span>
                           )}
@@ -634,7 +634,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             <div className="px-[11px] py-4 rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
               <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Building2 className="w-5 h-5 text-slate-600 dark:text-slate-300 stroke-[1.9] shrink-0" />
+                  <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
                   <span className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight truncate">
                     Verified Links
                   </span>
@@ -773,7 +773,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 {/* Card Header */}
                 <div className="px-[11px] py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Trophy className="w-5 h-5 text-slate-600 dark:text-slate-300 stroke-[1.9] shrink-0" />
+                    <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
                     <h3 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
                       Talent Showcase
                     </h3>
@@ -781,35 +781,35 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 </div>
 
                 {/* Inline 3-Column Metrics Strip */}
-                <div className="grid grid-cols-3 divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-3.5 px-2 text-center bg-white dark:bg-slate-900">
-                  <div className="px-1">
-                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight">
+                <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-4 px-0 text-center bg-white dark:bg-slate-900">
+                  <div className="px-2">
+                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
                       {profile.metrics.honors}
                     </span>
-                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">
+                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Honor
                     </span>
                   </div>
-                  <div className="px-1">
-                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                  <div className="px-2">
+                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums whitespace-nowrap">
                       {profile.metrics.patentsCount}
                     </span>
-                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">
+                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Projects &amp; Works
                     </span>
                   </div>
-                  <div className="px-1">
-                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight">
+                  <div className="px-2">
+                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
                       {profile.metrics.contributorRank}
                     </span>
-                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">
+                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Contributor
                     </span>
                   </div>
                 </div>
 
                 {/* Vertically Aligned Hairline-Divided Showcase List */}
-                <div className="divide-y divide-slate-100 dark:divide-slate-800/90 px-[11px]">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800/90">
                   {(() => {
                     const sortedAchievements = [...profile.achievements]
                       .map((item, idx) => {
@@ -828,26 +828,28 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       key={item.id || idx}
                       type="button"
                       onClick={() => setSelectedAchievement(item)}
-                      className="w-full py-3.5 flex items-start gap-3 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 -mx-[11px] px-[11px] box-content cursor-pointer group"
+                      className="w-full py-3.5 px-3 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
                     >
-                      <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <h4 className="text-[14px] font-bold text-slate-900 dark:text-white leading-[1.35] truncate group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
-                            {item.title}
-                          </h4>
-                          <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-[1.35]">
-                            {String(item.year || '').replace(/\s*–\s*/g, '–')}
-                          </span>
+                      <div className="flex items-start gap-2.5">
+                        <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <h4 className="text-[14px] font-bold text-slate-900 dark:text-white leading-[1.35] truncate group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
+                              {item.title}
+                            </h4>
+                            <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-[1.35]">
+                              {String(item.year || '').replace(/\s*–\s*/g, '–')}
+                            </span>
+                          </div>
+                          <p className="text-[12.5px] font-medium text-[#5B35F8] dark:text-[#9D78FF] leading-[1.35] mt-0.5 truncate">
+                            {item.organization}
+                          </p>
                         </div>
-                        <p className="text-[12.5px] font-medium text-[#5B35F8] dark:text-[#9D78FF] leading-[1.35] mt-0.5 truncate">
-                          {item.organization}
-                        </p>
-                        <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.45] mt-1 line-clamp-2 min-h-[36px]">
-                          {item.description ||
-                            `Recognized by ${item.organization} (${item.year}) for ${item.title}.`}
-                        </p>
                       </div>
+                      <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.48] mt-1.5 line-clamp-2">
+                        {item.description ||
+                          `Recognized by ${item.organization} (${item.year}) for ${item.title}.`}
+                      </p>
                     </button>
                   ))}
                 </div>
@@ -866,7 +868,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       </>
                     ) : (
                       <>
-                        <span>Show all {profile.achievements.length}</span>
+                        <span>See all {profile.achievements.length}</span>
                         <ChevronDown className="w-4 h-4 stroke-[2.2]" />
                       </>
                     )}

@@ -1514,7 +1514,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     title="Message options"
                     aria-label="Message options"
                   >
-                    <MoreVertical className="w-[19px] h-[19px]" />
+                    <MoreVertical className="w-[21px] h-[21px]" />
                   </button>
 
                   {showDmMenu && (

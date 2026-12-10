@@ -739,3 +739,95 @@ export function searchPeopleByPrompt(
     };
   });
 }
+
+const FALLBACK_INTEREST_TAGS: string[] = [
+  'Photography',
+  'Hiking',
+  'Bouldering',
+  'Coffee',
+  'Reading',
+  'Chess',
+  'Cycling',
+  'Cooking',
+  'Stargazing',
+  'Vinyl Collecting',
+  'Running',
+  'Board Games',
+  'Sketching',
+  'Podcasting',
+  '3D Printing',
+  'Travel',
+  'Film',
+  'Music',
+  'Gardening',
+  'Surfing',
+  'Woodworking',
+  'Camping',
+  'Baking',
+  'Tennis',
+];
+
+function hashPersonKey(id: string, name: string): number {
+  const key = `${id}::${name}`;
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+/**
+ * Computes a deterministic baseline match percentage (78%–97%) for a person
+ * so Members and pre-search profile cards consistently display a match percentage.
+ */
+export function computeBaselineMatchPercent(
+  id: string,
+  name: string,
+  sharedCount = 3
+): number {
+  const hash = hashPersonKey(id, name);
+  const sharedBonus = Math.min(8, Math.max(0, sharedCount - 2) * 2);
+  return Math.min(97, 78 + (hash % 13) + sharedBonus);
+}
+
+/**
+ * Returns 4–8 unique interest/skill tags (3 visible + 1..5 overflow) so the
+ * "+N" overflow pill consistently varies between +1 and +5 and never exceeds 5.
+ */
+export function getNormalizedInterestTags(
+  id: string,
+  name: string,
+  rawSkills: string[],
+  fallbackTerms: string[] = []
+): string[] {
+  const hash = hashPersonKey(id, name);
+  const extraCount = 1 + (hash % 5); // strictly varies between 1 and 5
+  const targetTotal = 3 + extraCount;
+
+  const unique: string[] = [];
+  const seen = new Set<string>();
+  const addItem = (label: string) => {
+    const trimmed = (label || '').trim();
+    if (!trimmed) return;
+    const lower = trimmed.toLowerCase();
+    if (seen.has(lower)) return;
+    seen.add(lower);
+    unique.push(trimmed);
+  };
+
+  (rawSkills || []).forEach(addItem);
+  if (unique.length === 0) {
+    fallbackTerms.forEach(addItem);
+  }
+
+  let offset = 0;
+  while (unique.length < targetTotal && offset < FALLBACK_INTEREST_TAGS.length) {
+    const candidate =
+      FALLBACK_INTEREST_TAGS[(hash + offset * 5) % FALLBACK_INTEREST_TAGS.length];
+    addItem(candidate);
+    offset++;
+  }
+
+  return unique.slice(0, targetTotal);
+}
