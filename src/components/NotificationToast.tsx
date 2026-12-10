@@ -46,7 +46,7 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({ onSelectCh
   if (!toast) return null;
 
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm px-3 pointer-events-none animate-in slide-in-from-top-6 duration-200">
+    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[120] w-full max-w-sm px-3 pointer-events-none animate-in slide-in-from-top-6 duration-200">
       <div
         onClick={() => {
           if (toast.chatId && onSelectChat) {

@@ -6,7 +6,6 @@ import {
   Users,
   Search,
   SlidersHorizontal,
-  CheckCircle2,
   X,
   Check,
   Globe,
@@ -88,7 +87,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   const [selectedProfileMember, setSelectedProfileMember] = useState<ServerMember | null>(null);
   const [selectedProfileContext, setSelectedProfileContext] = useState<string>('Events');
   const [showCreateEventModal, setShowCreateEventModal] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const listContainerRef = useRef<HTMLDivElement>(null);
 
@@ -185,12 +183,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
           const nextAttendees = nextRsvp
             ? e.attendeesCount + 1
             : Math.max(0, e.attendeesCount - 1);
-          setToastMessage(
-            nextRsvp
-              ? `Registered to attend "${e.title}"`
-              : `Removed attendance for "${e.title}"`
-          );
-          setTimeout(() => setToastMessage(null), 2500);
           return {
             ...e,
             isRsvpd: nextRsvp,
@@ -200,31 +192,44 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         return e;
       });
 
-      if (targetEvent && willJoin) {
+      if (targetEvent) {
         const ev = targetEvent as CommunityEvent;
-        notificationService.notify({
-          title: `Event Confirmed: ${ev.title}`,
-          body: `You are attending ${ev.title} (${ev.dateStr}) in ${ev.communityName}. RSVP confirmed!`,
-          avatar: ev.coverImage || ev.communityAvatar,
-          type: 'event',
-        });
+        if (willJoin) {
+          setTimeout(() => {
+            notificationService.notify({
+              title: `Joined ${ev.title}`,
+              body: `You are attending ${ev.title} (${ev.dateStr}) in ${ev.communityName}. RSVP confirmed!`,
+              avatar: ev.coverImage || ev.communityAvatar,
+              type: 'event',
+            });
+          }, 0);
 
-        const otherAttendees = [
-          { name: 'Mateo Silva', avatar: portraitMateoSilva },
-          { name: 'Astrid Lindholm', avatar: portraitAstridLindholm },
-          { name: 'Kenji Takahashi', avatar: portraitKenjiTakahashi },
-          { name: 'Camille Laurent', avatar: portraitCamilleLaurent },
-        ];
-        const randomPeer = otherAttendees[Math.floor(Math.random() * otherAttendees.length)];
+          const otherAttendees = [
+            { name: 'Mateo Silva', avatar: portraitMateoSilva },
+            { name: 'Astrid Lindholm', avatar: portraitAstridLindholm },
+            { name: 'Kenji Takahashi', avatar: portraitKenjiTakahashi },
+            { name: 'Camille Laurent', avatar: portraitCamilleLaurent },
+          ];
+          const randomPeer = otherAttendees[Math.floor(Math.random() * otherAttendees.length)];
 
-        setTimeout(() => {
-          notificationService.notify({
-            title: `${randomPeer.name} joined ${ev.title}`,
-            body: `${randomPeer.name} just registered to attend "${ev.title}" in ${ev.communityName}.`,
-            avatar: randomPeer.avatar,
-            type: 'event',
-          });
-        }, 2600);
+          setTimeout(() => {
+            notificationService.notify({
+              title: `${randomPeer.name} joined ${ev.title}`,
+              body: `${randomPeer.name} just registered to attend "${ev.title}" in ${ev.communityName}.`,
+              avatar: randomPeer.avatar,
+              type: 'event',
+            });
+          }, 2600);
+        } else {
+          setTimeout(() => {
+            notificationService.notify({
+              title: `Removed Attendance`,
+              body: `Removed attendance for "${ev.title}".`,
+              avatar: ev.coverImage || ev.communityAvatar,
+              type: 'event',
+            });
+          }, 0);
+        }
       }
 
       return updated;
@@ -247,8 +252,13 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
     }
     try {
       await navigator.clipboard.writeText(`${text} ${window.location.href}`);
-      setToastMessage('Event link copied to clipboard');
-      setTimeout(() => setToastMessage(null), 2000);
+      notificationService.playSentChime();
+      notificationService.notify({
+        title: 'Event Link Copied',
+        body: `Copied invite link for "${evt.title}".`,
+        avatar: evt.coverImage || evt.communityAvatar,
+        type: 'event',
+      });
     } catch {
       // ignore
     }
@@ -261,8 +271,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
     setSearchQuery('');
     setLocationFilter('all');
     setCommunityScope('all');
-    setToastMessage(`Published "${newEvent.title}"`);
-    setTimeout(() => setToastMessage(null), 2800);
     notificationService.notify({
       id: `evt_created_${newEvent.id}`,
       title: `Event Published: ${newEvent.title}`,
@@ -555,14 +563,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             </div>
           )}
         </div>
-
-        {/* Inline Toast Confirmation */}
-        {toastMessage && (
-          <div className="mb-3 px-3.5 py-2.5 rounded-2xl bg-[#ECE5FF] dark:bg-indigo-950/80 border border-[#DDD0FF] dark:border-indigo-800 text-[#552EE8] dark:text-indigo-200 text-xs font-semibold flex items-center gap-2 shrink-0 animate-in fade-in">
-            <CheckCircle2 className="w-4 h-4 text-[#633BF5] dark:text-indigo-400 shrink-0" />
-            <span className="truncate">{toastMessage}</span>
-          </div>
-        )}
 
         {/* Scrollable Event Cards Area */}
         <div

@@ -69,7 +69,7 @@ export const PeoplePromptToggleButton: React.FC<PeoplePromptToggleButtonProps> =
       } ${
         isPromptMode
           ? 'bg-[#633BF5] text-white hover:bg-[#552EE8] shadow-xs'
-          : 'text-[#633BF5] hover:text-[#552EE8] hover:bg-[#EFE9FF] bg-[#F5F2FF] border border-[#DDD0FF]/80'
+          : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
       } ${className}`}
     >
       {isPromptMode ? (

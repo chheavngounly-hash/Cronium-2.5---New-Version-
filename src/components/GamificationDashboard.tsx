@@ -1020,13 +1020,9 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                               {/* Reward Pill + Action Button */}
                               <div className="flex items-center justify-end gap-2 shrink-0 pl-[52px] @[460px]:pl-0">
                                 <span
-                                  className={`px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap ${
-                                    isClaimed || status.isReady
-                                      ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300'
-                                      : 'bg-[#F5F2FF] dark:bg-violet-950/60 text-[#633BF5] dark:text-violet-300'
-                                  }`}
+                                  className="px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200"
                                 >
-                                  <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
+                                  <Zap className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 fill-[#334155] dark:fill-slate-200 shrink-0" />
                                   <span>+{task.rewardMinutes}m</span>
                                 </span>
 
@@ -1072,7 +1068,6 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                   const sectionTasks = INITIAL_GAMIFICATION_TASKS.filter(
                     (task) => task.tier === section.tier
                   );
-                  const sectionSlotSum = sectionTasks.reduce((sum, t) => sum + t.rewardSlots, 0);
                   const isTierLocked = section.tier === 'advanced' && !areAdvancedUnlocked;
 
                   return (
@@ -1088,9 +1083,6 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                             {section.title}
                           </span>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 text-[11px] font-bold tabular-nums whitespace-nowrap shrink-0">
-                          {sectionSlotSum} {sectionSlotSum === 1 ? 'slot' : 'slots'}
-                        </span>
                       </div>
 
                       {/* Mission Rows */}
@@ -1143,13 +1135,9 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                               {/* Reward Pill + Verified Action Button */}
                               <div className="flex items-center justify-end gap-2 shrink-0 pl-[52px] @[460px]:pl-0">
                                 <span
-                                  className={`px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap ${
-                                    isClaimed || status.isReady
-                                      ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300'
-                                      : 'bg-[#F5F2FF] dark:bg-violet-950/60 text-[#633BF5] dark:text-violet-300'
-                                  }`}
+                                  className="px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200"
                                 >
-                                  <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
+                                  <Zap className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 fill-[#334155] dark:fill-slate-200 shrink-0" />
                                   <span>{rewardBadgeText}</span>
                                 </span>
 

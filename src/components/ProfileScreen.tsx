@@ -2134,7 +2134,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 text-[12px] font-semibold">
+                      <span className="px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 text-[12px] font-semibold">
                         Verified
                       </span>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -2154,7 +2154,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
                             <ShieldCheck className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0">
@@ -2178,7 +2178,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                       >
                         <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <div className="w-9 h-9 rounded-xl bg-[#EEF0FF] dark:bg-indigo-950/60 text-[#635BFF] dark:text-indigo-400 flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
                             <Laptop className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -2202,7 +2202,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
                             <Database className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0">
@@ -2232,7 +2232,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
                             <Bell className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0">
@@ -2256,7 +2256,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
                             {darkMode ? (
                               <Moon className="w-[18px] h-[18px] stroke-[2]" />
                             ) : (
@@ -2340,7 +2340,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold shrink-0">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 text-[11px] font-semibold shrink-0">
                       Verified
                     </span>
                   </div>
@@ -2349,7 +2349,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   {onResetToDefaults && (
                     <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
                       <div className="flex items-start gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
                           <RotateCcw className="w-[18px] h-[18px] stroke-[2]" />
                         </div>
                         <div className="min-w-0">
@@ -2368,7 +2368,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           setActiveSettingsSection(null);
                           onResetToDefaults();
                         }}
-                        className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold transition-colors cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2"
+                        className="w-full py-2.5 px-4 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[13px] font-semibold transition-colors cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>Reset to Default State</span>
@@ -2382,7 +2382,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <Fingerprint className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                        <Fingerprint className="w-5 h-5 text-[#633BF5] dark:text-violet-400 shrink-0" />
                         <div className="min-w-0">
                           <span className="text-xs font-bold text-slate-900 dark:text-white block">
                             Face ID &amp; Touch ID Sign-In
@@ -2396,7 +2396,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         type="button"
                         onClick={handleToggleBiometrics}
                         className={`w-11 h-6 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
-                          biometricsEnabled ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+                          biometricsEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         aria-label="Toggle Biometric Passkey Auth"
                       >
@@ -2424,7 +2424,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           setActiveSettingsSection(null);
                           onLockApp();
                         }}
-                        className="px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs shrink-0"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs shrink-0"
                       >
                         <Lock className="w-3.5 h-3.5" />
                         <span>Lock Now</span>
@@ -2434,13 +2434,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   {/* Account Protection Details */}
                   <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs">
-                    <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider text-[11px]">
+                    <div className="flex items-center gap-2 text-[#633BF5] dark:text-violet-400 font-bold uppercase tracking-wider text-[11px]">
                       <ShieldCheck className="w-4 h-4" />
                       <span>Account Protection</span>
                     </div>
                     <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
                       <span className="text-slate-500 dark:text-slate-400">Sign-in Protection</span>
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-semibold text-[#633BF5] dark:text-violet-300">
                         {biometricsEnabled ? 'Active & Ready' : 'Not Enabled'}
                       </span>
                     </div>
@@ -2467,8 +2467,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </span>
                       <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${
                         authUser
-                          ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                          : 'text-amber-600 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+                          ? 'text-[#633BF5] bg-[#F5F2FF] dark:bg-violet-950/60 dark:text-violet-300 border-[#DDD0FF] dark:border-violet-800'
+                          : 'text-[#633BF5] bg-[#F5F2FF] dark:bg-violet-950/60 dark:text-violet-300 border-[#DDD0FF] dark:border-violet-800'
                       }`}>
                         {authUser ? `${syncedDevices.length} Synced` : 'Local Only'}
                       </span>
@@ -2482,11 +2482,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             {device.type === 'desktop' ? (
-                              <Laptop className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                              <Laptop className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
                             ) : device.type === 'tablet' ? (
-                              <Tablet className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
+                              <Tablet className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
                             ) : (
-                              <Smartphone className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                              <Smartphone className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
                             )}
                             <div className="min-w-0">
                               <span className="font-semibold text-slate-800 dark:text-slate-200 block truncate">
@@ -2497,7 +2497,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               </span>
                             </div>
                           </div>
-                          <span className={`text-[11px] font-semibold shrink-0 ${device.isCurrent ? 'text-emerald-600' : 'text-slate-400'}`}>
+                          <span className={`text-[11px] font-semibold shrink-0 ${device.isCurrent ? 'text-[#633BF5] dark:text-violet-400' : 'text-slate-400'}`}>
                             {device.isCurrent ? 'This Device' : device.lastSync}
                           </span>
                         </div>
@@ -2522,7 +2522,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           setActiveSettingsSection(null);
                           onOpenDeviceSync();
                         }}
-                        className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs touch-manipulation"
+                        className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs touch-manipulation"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         <span>Manage Cross-Device Sync</span>
@@ -2549,14 +2549,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onClick={onToggleOfflineMode}
                         className={`px-3 py-1 text-xs font-semibold rounded-full flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
                           isOfflineMode
-                            ? 'bg-amber-500 text-white'
+                            ? 'bg-[#633BF5] text-white'
                             : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
                         }`}
                       >
                         {isOfflineMode ? (
                           <WifiOff className="w-3.5 h-3.5" />
                         ) : (
-                          <Wifi className="w-3.5 h-3.5 text-emerald-500" />
+                          <Wifi className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400" />
                         )}
                         <span>{isOfflineMode ? 'Offline' : 'Online'}</span>
                       </button>
@@ -2586,7 +2586,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   {/* Storage Breakdown */}
                   <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs">
-                    <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-bold uppercase tracking-wider text-[11px]">
+                    <div className="flex items-center gap-2 text-[#633BF5] dark:text-violet-400 font-bold uppercase tracking-wider text-[11px]">
                       <Database className="w-4 h-4" />
                       <span>Storage Breakdown</span>
                     </div>
@@ -2616,7 +2616,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
                         {soundEnabled ? (
-                          <Volume2 className="w-5 h-5 text-violet-600 dark:text-violet-400 shrink-0" />
+                          <Volume2 className="w-5 h-5 text-[#633BF5] dark:text-violet-400 shrink-0" />
                         ) : (
                           <VolumeX className="w-5 h-5 text-slate-400 shrink-0" />
                         )}
@@ -2635,7 +2635,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         type="button"
                         onClick={handleToggleSound}
                         className={`w-11 h-6 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
-                          soundEnabled ? 'bg-violet-600' : 'bg-slate-300 dark:bg-slate-700'
+                          soundEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         aria-label="Toggle notification audio"
                       >
@@ -2650,7 +2650,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <button
                       type="button"
                       onClick={onTriggerTestPush}
-                      className="w-full py-2.5 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                      className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                     >
                       <Bell className="w-3.5 h-3.5" />
                       <span>Simulate Incoming Push Notification</span>
@@ -2676,7 +2676,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         type="button"
                         onClick={() => setDmAlertsEnabled((v) => !v)}
                         className={`w-10 h-5.5 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
-                          dmAlertsEnabled ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+                          dmAlertsEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         aria-label="Toggle Direct Messages notifications"
                       >
@@ -2701,7 +2701,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         type="button"
                         onClick={() => setCommunityAlertsEnabled((v) => !v)}
                         className={`w-10 h-5.5 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
-                          communityAlertsEnabled ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+                          communityAlertsEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         aria-label="Toggle Community Mentions notifications"
                       >
@@ -2726,7 +2726,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         type="button"
                         onClick={() => setConnectionAlertsEnabled((v) => !v)}
                         className={`w-10 h-5.5 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
-                          connectionAlertsEnabled ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+                          connectionAlertsEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         aria-label="Toggle Network Connections notifications"
                       >
@@ -2750,15 +2750,15 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       }}
                       className={`p-3.5 rounded-2xl border text-left transition-colors cursor-pointer space-y-2 ${
                         !darkMode
-                          ? 'bg-indigo-50/70 dark:bg-indigo-950/50 border-indigo-500 ring-2 ring-indigo-500/20'
+                          ? 'bg-[#F5F2FF]/80 dark:bg-violet-950/50 border-[#633BF5] ring-2 ring-[#633BF5]/20'
                           : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center">
                           <Sun className="w-4 h-4" />
                         </div>
-                        {!darkMode && <CheckCircle2 className="w-4 h-4 text-indigo-600" />}
+                        {!darkMode && <CheckCircle2 className="w-4 h-4 text-[#633BF5]" />}
                       </div>
                       <div>
                         <span className="text-xs font-bold text-slate-900 dark:text-white block">
@@ -2777,15 +2777,15 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       }}
                       className={`p-3.5 rounded-2xl border text-left transition-colors cursor-pointer space-y-2 ${
                         darkMode
-                          ? 'bg-indigo-950/60 border-indigo-500 ring-2 ring-indigo-500/20'
+                          ? 'bg-violet-950/60 border-[#633BF5] ring-2 ring-[#633BF5]/20'
                           : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="w-8 h-8 rounded-xl bg-slate-900 text-indigo-400 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-xl bg-slate-900 text-[#9D78FF] flex items-center justify-center">
                           <Moon className="w-4 h-4" />
                         </div>
-                        {darkMode && <CheckCircle2 className="w-4 h-4 text-indigo-400" />}
+                        {darkMode && <CheckCircle2 className="w-4 h-4 text-[#9D78FF]" />}
                       </div>
                       <div>
                         <span className="text-xs font-bold text-slate-900 dark:text-white block">
@@ -2811,7 +2811,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <button
                       type="button"
                       onClick={onToggleDarkMode}
-                      className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                     >
                       {darkMode ? 'Switch to Light' : 'Switch to Dark'}
                     </button>
