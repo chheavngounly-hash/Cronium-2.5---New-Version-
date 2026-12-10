@@ -647,20 +647,18 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
+            <div className="w-6 h-6 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              {mode === 'feed' ? (
+                <Clock className="w-5 h-5 stroke-[1.9]" />
+              ) : (
+                <Gift className="w-5 h-5 stroke-[1.9]" />
+              )}
+            </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-6 h-6 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  {mode === 'feed' ? (
-                    <Clock className="w-5 h-5 stroke-[1.9]" />
-                  ) : (
-                    <Gift className="w-5 h-5 stroke-[1.9]" />
-                  )}
-                </div>
-                <h3 className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">
-                  {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Nests'}
-                </h3>
-              </div>
-              <p className="text-[11.5px] @[440px]:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 pl-[34px] flex items-center gap-1 truncate">
+              <h3 className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">
+                {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Nests'}
+              </h3>
+              <p className="text-[11.5px] @[440px]:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1 truncate">
                 <span className="truncate">
                   {mode === 'feed'
                     ? 'Simple activities, instant extra minutes'

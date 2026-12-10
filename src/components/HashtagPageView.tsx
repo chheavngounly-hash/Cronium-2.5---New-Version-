@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   Hash,
@@ -1084,12 +1085,12 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
     });
   };
 
-  return (
+  const modalContent = (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`${pageTitle} page`}
-      className="fixed inset-0 z-[60] flex items-center justify-center p-3 animate-in fade-in duration-150"
+      className="fixed top-0 left-0 right-0 h-[var(--app-height,100dvh)] z-[60] flex items-center justify-center p-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))] animate-in fade-in duration-150"
     >
       {/* Dedicated Backdrop so nested child modals never bubble clicks to close this page */}
       <div
@@ -1098,32 +1099,32 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
         className="absolute inset-0 bg-slate-950/65 backdrop-blur-sm"
       />
 
-      {/* iPhone 15 Screen-Sized Container (exact same size as Events modal) */}
-      <div className="relative z-10 w-full max-w-[440px] h-[90vh] max-h-[820px] bg-[#F5F8FF] dark:bg-slate-950 rounded-[28px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans animate-in zoom-in-95 duration-200">
-        {/* Minimal Top Navigation Bar */}
-        <header className="shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-3.5 py-2 flex items-center justify-between gap-2">
+      {/* iPhone 15 Screen-Sized Container (exact same size as Events modal across devices) */}
+      <div className="relative z-10 w-full max-w-[440px] h-[min(90%,820px)] max-h-full bg-[#F5F8FF] dark:bg-slate-950 rounded-[28px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans isolate animate-in zoom-in-95 duration-200">
+        {/* Minimal Top Navigation Bar — locked to exact laptop pixel proportions across all devices */}
+        <header className="shrink-0 h-[49px] bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-[14px] flex items-center justify-between gap-2 rounded-t-[28px]">
           <button
             type="button"
             onClick={handleBack}
-            className="w-8 h-8 -ml-0.5 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95 cursor-pointer shrink-0"
+            className="w-[32px] h-[32px] -ml-[2px] rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95 cursor-pointer shrink-0"
             aria-label="Go back"
             title={tagHistory.length > 1 ? 'Previous page' : 'Back to feed'}
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-[16px] h-[16px]" />
           </button>
 
           <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
               onClick={handleCopyTagLink}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-[32px] h-[32px] rounded-full flex items-center justify-center text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               title={`Share ${pageTitle}`}
               aria-label={`Share ${pageTitle}`}
             >
               {copiedLink ? (
-                <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Check className="w-[16px] h-[16px] text-emerald-600 dark:text-emerald-400" />
               ) : (
-                <Share2 className="w-4 h-4" />
+                <Share2 className="w-[16px] h-[16px]" />
               )}
             </button>
           </div>
@@ -1498,4 +1499,6 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       )}
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 };

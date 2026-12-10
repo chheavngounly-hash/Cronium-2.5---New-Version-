@@ -3083,60 +3083,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 </>
               ) : (
                 <>
-                  {/* Feed-Style AI-Powered Search Engine Alternative (above New Nest Name) */}
-                  <div className="pb-3 border-b border-slate-100 dark:border-slate-800/80">
-                    {isClonePromptMode ? (
-                      <PeoplePromptPanel
-                        onExitPromptMode={() => setIsClonePromptMode(false)}
-                        placeholder="Describe who you're looking for (role, hobby, city)..."
-                        onStartDirectMessage={(member) => {
-                          closeGroupSettings();
-                          const matched = serverMembers.find((m) => m.id === member.id);
-                          if (matched) {
-                            handleStartChatWithMember(matched);
-                          } else if (onOpenDirectChat) {
-                            onOpenDirectChat({
-                              id: member.id,
-                              name: member.name,
-                              avatar: member.avatar,
-                              status: 'online',
-                              customStatus: member.role,
-                            });
-                          }
-                        }}
-                        userPlan={userPlan}
-                        onUnlockPlan={onUnlockPlan}
-                      />
-                    ) : (
-                      <div className="relative w-full">
-                        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                        <input
-                          type="text"
-                          value={cloneMemberSearch}
-                          onChange={(e) => setCloneMemberSearch(e.target.value)}
-                          placeholder="Search posts, topics, or people..."
-                          className="w-full h-11 pl-10 pr-[76px] font-sans text-[13.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
-                        />
-                        <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                          {cloneMemberSearch && (
-                            <button
-                              type="button"
-                              onClick={() => setCloneMemberSearch('')}
-                              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                              aria-label="Clear search"
-                            >
-                              <X className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-                          <PeoplePromptToggleButton
-                            onClick={() => setIsClonePromptMode(true)}
-                            className="rounded-full"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
                   {/* New Server Name */}
                   <div className="space-y-1.5">
                     <label
@@ -3274,28 +3220,59 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       </button>
                     </div>
 
-                    {/* Member Filter Input */}
-                    <div className="relative">
-                      <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="text"
-                        value={cloneMemberSearch}
-                        onChange={(e) => setCloneMemberSearch(e.target.value)}
-                        placeholder="Filter members by name, role, or company..."
-                        className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    {/* Merged AI-Powered Search & Member Filter */}
+                    {isClonePromptMode ? (
+                      <PeoplePromptPanel
+                        onExitPromptMode={() => setIsClonePromptMode(false)}
+                        placeholder="Describe who you're looking for (role, hobby, city)..."
+                        onStartDirectMessage={(member) => {
+                          closeGroupSettings();
+                          const matched = serverMembers.find((m) => m.id === member.id);
+                          if (matched) {
+                            handleStartChatWithMember(matched);
+                          } else if (onOpenDirectChat) {
+                            onOpenDirectChat({
+                              id: member.id,
+                              name: member.name,
+                              avatar: member.avatar,
+                              status: 'online',
+                              customStatus: member.role,
+                            });
+                          }
+                        }}
+                        userPlan={userPlan}
+                        onUnlockPlan={onUnlockPlan}
                       />
-                      {cloneMemberSearch && (
-                        <button
-                          type="button"
-                          onClick={() => setCloneMemberSearch('')}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                          aria-label="Clear search"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
+                    ) : (
+                      <div className="relative w-full">
+                        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          type="text"
+                          value={cloneMemberSearch}
+                          onChange={(e) => setCloneMemberSearch(e.target.value)}
+                          placeholder="Filter members by name, role, or company..."
+                          className="w-full h-11 pl-10 pr-[76px] font-sans text-[13.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                        />
+                        <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                          {cloneMemberSearch && (
+                            <button
+                              type="button"
+                              onClick={() => setCloneMemberSearch('')}
+                              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                              aria-label="Clear search"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                          <PeoplePromptToggleButton
+                            onClick={() => setIsClonePromptMode(true)}
+                            className="rounded-full"
+                          />
+                        </div>
+                      </div>
+                    )}
 
+                    {!isClonePromptMode && (
                     <div className="space-y-2 max-h-[260px] overflow-y-auto pr-0.5 no-scrollbar">
                       {filteredCloneMembers.length === 0 ? (
                         <p className="text-[13.5px] text-slate-500 dark:text-slate-400 text-center py-4">
@@ -3367,6 +3344,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         })
                       )}
                     </div>
+                    )}
                   </div>
                 </>
               )}
