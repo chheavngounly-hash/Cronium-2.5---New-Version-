@@ -541,13 +541,13 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                         </p>
                       )}
                       {(displayedOrg || displayLocation) && (
-                        <div className="flex items-center flex-nowrap gap-2 mt-3 min-[410px]:mt-3.5 text-[12.5px] min-[410px]:text-[13px] text-slate-700 dark:text-slate-300 font-normal min-w-0">
+                        <div className="flex items-center flex-nowrap gap-2 mt-3 min-[410px]:mt-3.5 text-[12.5px] min-[410px]:text-[13px] text-slate-600 dark:text-slate-300 font-normal min-w-0">
                           {displayedOrg && (
                             <span className="inline-flex items-center gap-1.5 min-w-0">
                               {useGraduationCap ? (
-                                <GraduationCap className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300 shrink-0 stroke-[1.9]" />
+                                <GraduationCap className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 shrink-0 stroke-[1.9]" />
                               ) : (
-                                <Landmark className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300 shrink-0 stroke-[1.9]" />
+                                <Landmark className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 shrink-0 stroke-[1.9]" />
                               )}
                               <span className="truncate">{displayedOrg}</span>
                             </span>
@@ -562,7 +562,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                           )}
                           {displayLocation && (
                             <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                              <MapPin className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300 shrink-0 stroke-[1.9]" />
+                              <MapPin className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 shrink-0 stroke-[1.9]" />
                               <span>{displayLocation}</span>
                             </span>
                           )}
@@ -634,7 +634,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             <div className="px-[11px] py-4 rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
               <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Building2 className="w-5 h-5 text-slate-700 dark:text-slate-300 stroke-[1.9] shrink-0" />
+                  <Building2 className="w-5 h-5 text-slate-600 dark:text-slate-300 stroke-[1.9] shrink-0" />
                   <span className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight truncate">
                     Verified Links
                   </span>
@@ -773,7 +773,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 {/* Card Header */}
                 <div className="px-[11px] py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Trophy className="w-5 h-5 text-slate-700 dark:text-slate-300 stroke-[1.9] shrink-0" />
+                    <Trophy className="w-5 h-5 text-slate-600 dark:text-slate-300 stroke-[1.9] shrink-0" />
                     <h3 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
                       Talent Showcase
                     </h3>
@@ -799,7 +799,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     </span>
                   </div>
                   <div className="px-1">
-                    <span className="block text-[16px] font-bold text-[#5B35F8] dark:text-[#9D78FF] leading-tight">
+                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight">
                       {profile.metrics.contributorRank}
                     </span>
                     <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1">

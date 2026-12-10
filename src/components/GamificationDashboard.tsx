@@ -647,7 +647,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <div className="w-6 h-6 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-6 h-6 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               {mode === 'feed' ? (
                 <Clock className="w-5 h-5 stroke-[1.9]" />
               ) : (
@@ -998,7 +998,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                   className={`w-6 h-6 flex items-center justify-center shrink-0 transition-colors mt-0.5 @[460px]:mt-0 ${
                                     isClaimed || status.isReady
                                       ? 'text-emerald-600 dark:text-emerald-400'
-                                      : 'text-slate-700 dark:text-slate-300'
+                                      : 'text-slate-600 dark:text-slate-300'
                                   }`}
                                 >
                                   {renderFeedMilestoneIcon(task.iconName, isClaimed)}
@@ -1112,7 +1112,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                   className={`w-6 h-6 flex items-center justify-center shrink-0 transition-colors mt-0.5 @[460px]:mt-0 ${
                                     isClaimed || status.isReady
                                       ? 'text-emerald-600 dark:text-emerald-400'
-                                      : 'text-slate-700 dark:text-slate-300'
+                                      : 'text-slate-600 dark:text-slate-300'
                                   }`}
                                 >
                                   {renderMissionIcon(task.iconName, isClaimed)}
