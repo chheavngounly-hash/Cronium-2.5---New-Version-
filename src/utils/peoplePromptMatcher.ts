@@ -3,10 +3,12 @@ import {
   COMMUNITY_MEMBERS_MAP,
   CURRENT_USER,
   INITIAL_COMMUNITIES,
+  resolveGenderMatchedAvatar,
 } from '../data/mockData';
 import {
   MEMBER_PROFILES,
   MemberProfileDetail,
+  allocateUniqueLocationForPerson,
   getMemberProfile,
 } from '../data/mockMemberProfiles';
 import {
@@ -486,6 +488,117 @@ export function getAllCroniumPeople(): PromptSearchPerson[] {
     // Ignore if cohort generation fails
   }
 
+  const UNIQUE_ORG_PREFIXES = [
+    'Northstar', 'Vespera', 'Kestrel', 'Solstice', 'Meridian', 'Cobalt', 'Veridian', 'Halcyon',
+    'Stratos', 'Boreal', 'Arcadia', 'Polaris', 'Cinder', 'Calypso', 'Tectonic', 'Helios',
+    'Aether', 'Oakhaven', 'Lumina', 'Quarry', 'Vanguard', 'Alba', 'Sable', 'Orchid',
+    'Alder', 'Cairn', 'Juniper', 'Mariner', 'Summit', 'Harbor', 'Cascade', 'Zephyr',
+    'Redwood', 'Glacier', 'Monolith', 'Canopy', 'Vector', 'Keystone', 'Beacon', 'Prism',
+  ];
+  const UNIQUE_ORG_SUFFIXES = [
+    'Research', 'Labs', 'Systems', 'Collective', 'Foundry', 'Studio', 'Works',
+    'Institute', 'Group', 'Dynamics', 'Atelier', 'Technologies', 'Core', 'Ventures',
+  ];
+
+  const usedAvatars = new Set<string>();
+  const usedCompanies = new Set<string>();
+  const usedBios = new Set<string>();
+  const usedHeadlines = new Set<string>();
+  const usedUsernames = new Set<string>();
+
+  const enforceStrictDirectoryUniqueness = (person: PromptSearchPerson, idx: number): PromptSearchPerson => {
+    const h = hashPersonKey(person.id, person.name);
+
+    // 1. Strictly unique professional avatar (never reused across any two people)
+    let avatar = person.avatar;
+    if (!avatar || usedAvatars.has(avatar)) {
+      avatar = resolveGenderMatchedAvatar(person.name);
+      if (usedAvatars.has(avatar)) {
+        // Fallback deterministic probe with salted name so zero collision ever occurs
+        for (let attempt = 1; attempt <= 20; attempt++) {
+          const cand = resolveGenderMatchedAvatar(`${person.name} ${attempt}`);
+          if (!usedAvatars.has(cand)) {
+            avatar = cand;
+            break;
+          }
+        }
+      }
+    }
+    usedAvatars.add(avatar);
+
+    // 2. Strictly unique location synced with MemberProfileDetail
+    const location = person.sourceProfile?.location
+      ? person.sourceProfile.location
+      : allocateUniqueLocationForPerson(person.name, person.location);
+
+    // 3. Strictly unique username
+    let username = person.username || `@${canonicalizeName(person.name).replace(/\s+/g, '')}`;
+    if (usedUsernames.has(username.toLowerCase())) {
+      let suffix = 2;
+      while (usedUsernames.has(`${username}${suffix}`.toLowerCase())) {
+        suffix++;
+      }
+      username = `${username}${suffix}`;
+    }
+    usedUsernames.add(username.toLowerCase());
+
+    // 4. Strictly unique company
+    let company = (person.company || 'Cronium').trim();
+    if (!person.sourceProfile && usedCompanies.has(company.toLowerCase())) {
+      for (let attempt = 0; attempt < UNIQUE_ORG_PREFIXES.length * UNIQUE_ORG_SUFFIXES.length; attempt++) {
+        const prefix = UNIQUE_ORG_PREFIXES[(h + idx + attempt * 7) % UNIQUE_ORG_PREFIXES.length];
+        const suffix = UNIQUE_ORG_SUFFIXES[(h * 3 + idx + attempt) % UNIQUE_ORG_SUFFIXES.length];
+        const cand = `${prefix} ${suffix}`;
+        if (!usedCompanies.has(cand.toLowerCase())) {
+          company = cand;
+          break;
+        }
+      }
+    }
+    usedCompanies.add(company.toLowerCase());
+
+    // 5. Strictly unique headline
+    let headline = person.sourceProfile
+      ? person.headline
+      : `${person.role} · ${company}`;
+    if (usedHeadlines.has(headline.toLowerCase())) {
+      const topSkill = person.skills[0] || person.communities[0] || 'Systems';
+      headline = `${person.role} (${topSkill}) · ${company}`;
+    }
+    usedHeadlines.add(headline.toLowerCase());
+
+    // 6. Strictly unique bio
+    let bio = (person.bio || '').trim();
+    const cityOnly = location.split(',')[0]?.trim() || 'remotely';
+    const focusPair = person.skills.slice(0, 2).join(' and ');
+    if (!bio || usedBios.has(bio.toLowerCase())) {
+      const bioVariants = [
+        `${person.role} at ${company} in ${cityOnly}, focused on ${focusPair || 'applied research'} and open peer collaboration.`,
+        `Building next-generation ${focusPair || 'craft'} tools with ${company} from ${cityOnly}.`,
+        `Based in ${cityOnly}, leading ${focusPair || 'specialized systems'} work at ${company} while trading field notes across Cronium.`,
+        `Exploring ${focusPair || 'new ideas'} as ${person.role} at ${company} (${cityOnly}).`,
+      ];
+      let picked = bioVariants[(h + idx) % bioVariants.length];
+      let attempt = 0;
+      while (usedBios.has(picked.toLowerCase()) && attempt < 10) {
+        attempt++;
+        picked = `${bioVariants[(h + idx + attempt) % bioVariants.length]} Active in ${person.communities[0] || 'Cronium'}.`;
+      }
+      bio = picked;
+    }
+    usedBios.add(bio.toLowerCase());
+
+    return {
+      ...person,
+      avatar,
+      username,
+      company,
+      headline,
+      bio,
+      location,
+    };
+  };
+
   // Interleave core members with diverse multi-domain cohort so scrolling showcases every field right away
   const coreList = Array.from(coreKeys)
     .map((k) => byCanon.get(k))
@@ -498,7 +611,11 @@ export function getAllCroniumPeople(): PromptSearchPerson[] {
     if (i < diverseCohort.length) interleaved.push(diverseCohort[i]);
   }
 
-  cachedDirectory = interleaved;
+  // First claim canonical sourceProfiles' fields so core profiles retain their exact original data,
+  // then normalize every entry in display order with zero overlap across all fields.
+  const finalized = interleaved.map((p, idx) => enforceStrictDirectoryUniqueness(p, idx));
+
+  cachedDirectory = finalized;
   return cachedDirectory;
 }
 

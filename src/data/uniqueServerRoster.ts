@@ -2649,7 +2649,12 @@ function pickDistinctAvatarForCohort(
     usedInCohort.add(portraitKiraHalvorsen);
     return portraitKiraHalvorsen;
   }
-  const pool = gender === 'female' ? ALL_COHORT_FEMALE_PORTRAITS : ALL_COHORT_MALE_PORTRAITS;
+  const resolved = resolveGenderMatchedAvatar(name, undefined, gender);
+  if (resolved && !usedInCohort.has(resolved)) {
+    usedInCohort.add(resolved);
+    return resolved;
+  }
+  const pool = gender === 'female' ? EXTRA_FEMALE_PORTRAITS : EXTRA_MALE_PORTRAITS;
   const start = (cohortSeed + idx * 3) % pool.length;
   for (let offset = 0; offset < pool.length; offset++) {
     const candidate = pool[(start + offset) % pool.length];
@@ -2658,8 +2663,6 @@ function pickDistinctAvatarForCohort(
       return candidate;
     }
   }
-  // If all gender-matched real portraits are already used in this large cohort,
-  // generate a strictly unique editorial monogram avatar so no photo is ever duplicated.
   const monogram = buildUniqueMonogramAvatar(name, cohortSeed + idx * 37);
   usedInCohort.add(monogram);
   return monogram;

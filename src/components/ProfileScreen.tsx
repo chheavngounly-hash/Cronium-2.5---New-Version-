@@ -1397,7 +1397,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  setShowAllAchievements(true);
                   setTimeout(() => {
                     achievementsSectionRef.current?.scrollIntoView({
                       behavior: 'smooth',
@@ -1969,12 +1968,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             >
               {showAllAchievements ? (
                 <>
-                  <span>Show less</span>
+                  <span>See Less</span>
                   <ChevronUp className="w-4 h-4 stroke-[2.2]" />
                 </>
               ) : (
                 <>
-                  <span>See all {achievements.length}</span>
+                  <span>See More</span>
                   <ChevronDown className="w-4 h-4 stroke-[2.2]" />
                 </>
               )}

@@ -519,7 +519,7 @@ Writing up a plain-English summary of what worked best so other small teams can 
       content: `Brewed a bright Ethiopian pour-over this morning with fresh filtered water — crisp citrus and floral notes, the coziest way to start a busy day.`,
       tags: ['SpecialtyCoffee', 'MorningRoutine', 'Brewing', 'Craft'],
       mediaType: 'image',
-      mediaUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&auto=format&fit=crop&q=80',
+      mediaUrl: 'https://picsum.photos/id/971/1200/800',
       reactions: { love: 148, like: 94, celebrate: 62 },
       totalCommentsCount: 144,
       sharesCount: 15,
@@ -682,7 +682,7 @@ Writing up a plain-English summary of what worked best so other small teams can 
       content: `Finished compass-free optical-flow calibration in a GPS-denied hangar. Onboard IMU + stereo-event fusion held position drift under 3.2 cm over a 12-minute autonomous hover.`,
       tags: ['Drones', 'OpticalFlow', 'Autonomy', 'FlightControl'],
       mediaType: 'image',
-      mediaUrl: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=1200&auto=format&fit=crop&q=80',
+      mediaUrl: 'https://picsum.photos/id/972/1200/800',
       reactions: { like: 156, brilliant: 94, celebrate: 58 },
       totalCommentsCount: 139,
       sharesCount: 28,
@@ -1397,6 +1397,38 @@ const FALLBACK_UNIQUE_MEDIA: Array<{
   { url: 'https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   { url: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   { url: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ...[
+    310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327,
+    328, 329, 330, 331, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 347, 348,
+    349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 360, 361, 362, 363, 364, 365, 366, 367,
+    368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385,
+    386, 387, 388, 389, 390, 391, 392, 393, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404,
+    405, 406, 407, 408, 409, 410, 411, 412, 413, 415, 416, 417, 418, 419, 420, 421, 423, 424,
+    425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 439, 440, 441, 442, 443,
+    444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461,
+    464, 465, 466, 467, 468, 469, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482,
+    483, 484, 485, 487, 488, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502,
+    503, 504, 505, 506, 507, 509, 510, 511, 513, 515, 516, 517, 518, 519, 521, 523, 524, 525,
+    526, 527, 528, 529, 531, 532, 533, 534, 536, 538, 539, 541, 542, 543, 544, 545, 546, 547,
+    548, 549, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 562, 563, 564, 565, 566, 568,
+    569, 570, 571, 572, 573, 574, 575, 576, 577, 579, 580, 581, 582, 583, 584, 585, 586, 588,
+    590, 594, 596, 598, 599, 600, 602, 603, 604, 605, 606, 608, 609, 610, 611, 612, 614, 615,
+    616, 617, 618, 619, 620, 621, 622, 623, 625, 626, 627, 628, 629, 630, 631, 633, 634, 635,
+    637, 639, 640, 641, 642, 643, 645, 646, 648, 649, 650, 651, 652, 653, 654, 655, 656, 658,
+    659, 660, 661, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 674, 675, 676, 677, 678,
+    681, 683, 684, 685, 686, 687, 688, 689, 690, 691, 692, 693, 694, 695, 696, 698, 699, 700,
+    701, 702, 703, 704, 705, 715, 716, 717, 718, 719, 721, 723, 724, 726, 727, 729, 730, 731,
+    732, 733, 737, 739, 741, 743, 744, 755, 756, 757, 760, 764, 765, 766, 767, 768, 769, 770,
+    772, 773, 774, 775, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790,
+    791, 793, 794, 795, 796, 797, 798, 799, 800, 802, 803, 804, 805, 807, 808, 809, 810, 811,
+    813, 814, 815, 816, 817, 818, 820, 821, 822, 823, 824, 825, 826, 828, 830, 831, 832, 835,
+    836, 837, 838, 839, 841, 844, 845, 846, 847, 848, 849, 851, 852, 853, 855, 856, 857, 858,
+    860, 861, 862, 863, 864, 865, 866, 867, 869, 871, 872, 875, 876, 877, 878, 879, 880, 881,
+    882, 883, 884, 885, 886, 887, 888, 889, 890, 891, 892, 893, 894, 896, 900, 902, 903, 904,
+    905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 918, 919, 921, 922, 923, 924,
+    925, 926, 927, 928, 929, 931, 932, 933, 935, 937, 938, 939, 941, 942, 943, 944, 945, 946,
+    947, 950, 951, 952, 953, 954, 955, 957, 958, 959, 960, 961, 962, 964, 965, 966, 967, 969,
+  ].map((id) => ({ url: `https://picsum.photos/id/${id}/1200/800`, mediaType: 'image' as const })),
 ];
 
 // Global registry ensuring NO TWO PEOPLE EVER share a post photo AND NO post photo collides with any cover banner
@@ -1411,6 +1443,7 @@ for (const list of Object.values(DEDICATED_USER_POSTS)) {
 }
 
 const finalizedPostsByPerson = new Map<string, Post[]>();
+const claimedProfilePostMediaUrls = new Set<string>(getAllReservedCoverUrls());
 
 // Diverse personalized fallback post archetypes — every template incorporates person-specific metrics & focus
 interface FallbackArchetype {
@@ -1930,7 +1963,25 @@ export function getUserPosts(
     pushUnique(post);
   }
 
-  const finalized = enforceTwoThirdsVisualPosts(merged, seed, feedPostIds);
+  const finalizedRaw = enforceTwoThirdsVisualPosts(merged, seed, feedPostIds);
+  const finalized = finalizedRaw.map((post, idx) => {
+    if (!post.mediaUrl) return post;
+    if (!claimedProfilePostMediaUrls.has(post.mediaUrl)) {
+      claimedProfilePostMediaUrls.add(post.mediaUrl);
+      return post;
+    }
+    const replacement = claimUniqueFallbackMedia(seed + idx * 31 + 13);
+    if (replacement) {
+      claimedProfilePostMediaUrls.add(replacement.url);
+      return {
+        ...post,
+        mediaType: replacement.mediaType,
+        mediaUrl: replacement.url,
+        videoDuration: replacement.videoDuration,
+      };
+    }
+    return post;
+  });
   finalizedPostsByPerson.set(personKey, finalized);
   return syncWithAuthor(finalized);
 }

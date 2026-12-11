@@ -141,7 +141,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
   const achievementsSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setShowAllAchievements(true);
+    setShowAllAchievements(false);
     setSelectedAchievement(null);
     setShowAllPostsScreen(false);
     setTargetPostId(null);
@@ -605,7 +605,6 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      setShowAllAchievements(true);
                       setTimeout(() => {
                         achievementsSectionRef.current?.scrollIntoView({
                           behavior: 'smooth',
@@ -863,12 +862,12 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   >
                     {showAllAchievements ? (
                       <>
-                        <span>Show less</span>
+                        <span>See Less</span>
                         <ChevronUp className="w-4 h-4 stroke-[2.2]" />
                       </>
                     ) : (
                       <>
-                        <span>See all {profile.achievements.length}</span>
+                        <span>See More</span>
                         <ChevronDown className="w-4 h-4 stroke-[2.2]" />
                       </>
                     )}

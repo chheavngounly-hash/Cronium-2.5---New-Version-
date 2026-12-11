@@ -1922,6 +1922,22 @@ const UNIQUE_COVER_POOL: string[] = [
   'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=1200&auto=format&fit=crop&q=80',
   'https://images.unsplash.com/photo-1477346611705-65d1883cee1e?w=1200&auto=format&fit=crop&q=80',
   'https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=1200&auto=format&fit=crop&q=80',
+  ...[
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26,
+    27, 28, 29, 30, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51,
+    52, 54, 55, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 76, 77, 80,
+    81, 82, 83, 84, 85, 87, 89, 90, 91, 92, 93, 94, 96, 98, 99, 100, 101, 102, 103, 104, 106,
+    107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124,
+    125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 141, 142, 143, 144, 145,
+    146, 149, 151, 152, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167,
+    168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185,
+    186, 187, 188, 189, 190, 191, 193, 194, 196, 197, 198, 199, 200, 201, 202, 203, 204, 206,
+    208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 225, 227,
+    228, 229, 231, 232, 233, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 247, 248, 249,
+    250, 251, 252, 254, 255, 256, 257, 258, 259, 261, 264, 265, 266, 267, 268, 269, 270, 271,
+    272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 287, 288, 289, 290, 291,
+    292, 293, 294, 295, 296, 297, 299, 300, 301, 302, 304, 305, 306, 307, 308, 309,
+  ].map((id) => `https://picsum.photos/id/${id}/1200/480`),
 ];
 
 export function getAllReservedCoverUrls(): string[] {
@@ -2169,6 +2185,37 @@ const UNIQUE_LOCATION_POOL: string[] = [
   'Cordoba, Argentina', 'Santiago, Chile', 'Valparaiso, Chile', 'Bogota, Colombia', 'Medellin, Colombia',
   'Lima, Peru', 'Montevideo, Uruguay', 'San Jose, Costa Rica', 'Mexico City, Mexico', 'Guadalajara, Mexico',
   'Monterrey, Mexico', 'Merida, Mexico', 'Oaxaca, Mexico',
+  'Strasbourg, France', 'Nantes, France', 'Lille, France', 'Montpellier, France', 'Rennes, France',
+  'Verona, Italy', 'Padua, Italy', 'Genoa, Italy', 'Naples, Italy', 'Palermo, Italy',
+  'Zaragoza, Spain', 'Granada, Spain', 'San Sebastian, Spain', 'Alicante, Spain', 'Palma, Spain',
+  'Braga, Portugal', 'Faro, Portugal', 'Aveiro, Portugal', 'Aachen, Germany', 'Bonn, Germany',
+  'Leipzig, Germany', 'Dresden, Germany', 'Nuremberg, Germany', 'Bremen, Germany', 'Hannover, Germany',
+  'Salzburg, Austria', 'Linz, Austria', 'St. Gallen, Switzerland', 'Winterthur, Switzerland', 'Lucerne, Switzerland',
+  'Groningen, Netherlands', 'Maastricht, Netherlands', 'Haarlem, Netherlands', 'Nijmegen, Netherlands', 'Tilburg, Netherlands',
+  'Stavanger, Norway', 'Tromso, Norway', 'Odense, Denmark', 'Aalborg, Denmark', 'Turku, Finland',
+  'Oulu, Finland', 'Linkoping, Sweden', 'Umea, Sweden', 'Cardiff, UK', 'Belfast, UK',
+  'Leeds, UK', 'Liverpool, UK', 'Sheffield, UK', 'Newcastle, UK', 'Brighton, UK',
+  'York, UK', 'Exeter, UK', 'Limerick, Ireland', 'Wroclaw, Poland', 'Poznan, Poland',
+  'Ljubljana, Slovenia', 'Zagreb, Croatia', 'Split, Croatia', 'Bratislava, Slovakia', 'Bucharest, Romania',
+  'Cluj-Napoca, Romania', 'Sofia, Bulgaria', 'Belgrade, Serbia', 'Nicosia, Cyprus', 'Valletta, Malta',
+  'Izmir, Turkey', 'Ankara, Turkey', 'Istanbul, Turkey', 'Tbilisi, Georgia', 'Yerevan, Armenia',
+  'Muscat, Oman', 'Riyadh, Saudi Arabia', 'Jeddah, Saudi Arabia', 'Tunis, Tunisia', 'Rabat, Morocco',
+  'Marrakech, Morocco', 'Addis Ababa, Ethiopia', 'Kampala, Uganda', 'Dar es Salaam, Tanzania', 'Lusaka, Zambia',
+  'Windhoek, Namibia', 'Gaborone, Botswana', 'Dakar, Senegal', 'Abidjan, Ivory Coast', 'Almaty, Kazakhstan',
+  'Tashkent, Uzbekistan', 'Colombo, Sri Lanka', 'Kathmandu, Nepal', 'Dhaka, Bangladesh', 'Cebu, Philippines',
+  'Surabaya, Indonesia', 'Yogyakarta, Indonesia', 'Hanoi, Vietnam', 'Phnom Penh, Cambodia', 'Vientiane, Laos',
+  'Incheon, South Korea', 'Daegu, South Korea', 'Gwangju, South Korea', 'Hiroshima, Japan', 'Kanazawa, Japan',
+  'Naha, Japan', 'Kaohsiung, Taiwan', 'Taichung, Taiwan', 'Dunedin, New Zealand', 'Queenstown, New Zealand',
+  'Gold Coast, Australia', 'Newcastle, Australia', 'Wollongong, Australia', 'Darwin, Australia', 'Saskatoon, Canada',
+  'Regina, Canada', 'Kelowna, Canada', 'Kingston, Canada', 'Hamilton, Canada', 'London, Canada',
+  'Cupertino, CA', 'Mountain View, CA', 'Santa Cruz, CA', 'Carmel, CA', 'Monterey, CA',
+  'Bend, OR', 'Tacoma, WA', 'Spokane, WA', 'Bellingham, WA', 'Fort Collins, CO',
+  'Colorado Springs, CO', 'Albuquerque, NM', 'Flagstaff, AZ', 'Sedona, AZ', 'Provo, UT',
+  'Park City, UT', 'Jackson, WY', 'Cheyenne, WY', 'Iowa City, IA', 'Lawrence, KS',
+  'Norman, OK', 'Baton Rouge, LA', 'Birmingham, AL', 'Huntsville, AL', 'Athens, GA',
+  'Durham, NC', 'Chapel Hill, NC', 'Charlottesville, VA', 'Roanoke, VA', 'Annapolis, MD',
+  'Lancaster, PA', 'State College, PA', 'Syracuse, NY', 'Albany, NY', 'Saratoga Springs, NY',
+  'Amherst, MA', 'Worcester, MA', 'Hanover, NH', 'Bar Harbor, ME', 'Newport, RI',
 ];
 
 const assignedLocationByPerson = new Map<string, string>();
@@ -2239,6 +2286,15 @@ function allocateUniqueLocation(
   const fallback = UNIQUE_LOCATION_POOL[startIdx];
   assignedLocationByPerson.set(personKey, fallback);
   return fallback;
+}
+
+export function allocateUniqueLocationForPerson(
+  personName: string,
+  preferredLocation?: string
+): string {
+  const canonicalKey = canonicalizeProfilePersonKey(personName);
+  const absHash = stableProfileHash(canonicalKey);
+  return allocateUniqueLocation(canonicalKey, absHash, preferredLocation);
 }
 
 function allocateUniqueOrgPair(
