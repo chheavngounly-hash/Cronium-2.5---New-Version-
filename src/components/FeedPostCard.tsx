@@ -19,6 +19,7 @@ import { followService } from '../utils/followService';
 import { HashtagText } from './HashtagText';
 import { PostReactionControl } from './PostReactionControl';
 import { resolvePostReaction } from '../utils/postReactions';
+import { FeedVideoPlayer } from './FeedVideoPlayer';
 
 interface FeedPostCardProps {
   post: Post;
@@ -363,42 +364,13 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
       {(post.mediaUrl || (post as any).media?.url) && (
         <div className="relative bg-slate-950 overflow-hidden border-y border-slate-200/80 dark:border-slate-800">
           {post.mediaType === 'video' ? (
-            <div
-              onClick={() => onOpenMedia?.(post)}
-              className="relative group cursor-pointer overflow-hidden min-h-[220px] max-h-[460px] bg-slate-900 flex items-center justify-center"
-            >
-              <img
-                src={post.mediaUrl || (post as any).media?.url}
-                alt="Video preview"
-                className="w-full h-auto min-h-[220px] max-h-[460px] object-cover group-hover:scale-[1.01] transition-transform duration-300 block"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-                <div className="w-14 h-14 rounded-full bg-white/90 text-slate-900 group-hover:scale-110 group-hover:bg-white transition-all shadow-xl flex items-center justify-center pl-1 backdrop-blur-xs">
-                  <Play className="w-6 h-6 fill-current text-indigo-600" />
-                </div>
-              </div>
-              <div className="absolute bottom-3 left-3 flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md bg-black/80 text-white text-[11px] font-mono font-medium backdrop-blur-xs flex items-center gap-1.5 shadow-md">
-                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                  <span>▶ {post.videoDuration || '1:04'}</span>
-                </span>
-                <span className="px-2 py-0.5 rounded bg-indigo-950/80 text-indigo-200 border border-indigo-700/50 text-[10px] font-bold uppercase tracking-wider backdrop-blur-xs shadow-md">
-                  HD Video
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onOpenMedia?.(post);
-                }}
-                className="absolute top-3 right-3 p-2 rounded-lg bg-black/60 hover:bg-black/80 text-white backdrop-blur-sm transition-all cursor-pointer opacity-80 hover:opacity-100"
-                title="Open Fullscreen Theater View"
-              >
-                <Maximize2 className="w-4 h-4" />
-              </button>
-            </div>
+            <FeedVideoPlayer
+              postId={post.id}
+              mediaUrl={post.mediaUrl || (post as any).media?.url || ''}
+              mediaThumbnail={post.mediaThumbnail}
+              videoDuration={post.videoDuration}
+              onOpenFullscreen={() => onOpenMedia?.(post)}
+            />
           ) : (
             <div
               onClick={() => onOpenMedia?.(post)}

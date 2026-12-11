@@ -474,7 +474,28 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [planModalTargetTab, setPlanModalTargetTab] = useState<'free' | 'plus' | 'pro'>('plus');
   const [showImpressionsModal, setShowImpressionsModal] = useState(false);
   const [visibilityRange, setVisibilityRange] = useState<'7d' | '30d'>('30d');
-  const [visibilityMultiplier, setVisibilityMultiplier] = useState<'1x' | '3.4x' | '5x'>('1x');
+  const [visibilityMultiplier, setVisibilityMultiplier] = useState<'1x' | '3.4x' | '5x'>(() =>
+    userPlan === 'pro' ? '5x' : userPlan === 'plus' ? '3.4x' : '1x'
+  );
+
+  useEffect(() => {
+    if (userPlan === 'pro') {
+      setVisibilityMultiplier('5x');
+    } else if (userPlan === 'plus') {
+      setVisibilityMultiplier('3.4x');
+    } else {
+      setVisibilityMultiplier('1x');
+    }
+  }, [userPlan]);
+
+  const effectiveVisibilityMultiplier: '1x' | '3.4x' | '5x' =
+    userPlan === 'pro'
+      ? visibilityMultiplier
+      : userPlan === 'plus'
+      ? visibilityMultiplier === '5x'
+        ? '3.4x'
+        : visibilityMultiplier
+      : '1x';
   const [connectedViewerIds, setConnectedViewerIds] = useState<Set<string>>(() => new Set());
   const [showAllAchievements, setShowAllAchievements] = useState(false);
   const [selectedAchievement, setSelectedAchievement] = useState<AchievementItem | null>(null);
@@ -1471,18 +1492,75 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         {/* Profile Visibility & Boost Card (Matching attached design) */}
         {(() => {
           const multiplierFactor =
-            visibilityMultiplier === '5x' ? 5 : visibilityMultiplier === '3.4x' ? 3.4 : 1;
+            effectiveVisibilityMultiplier === '5x'
+              ? 5
+              : effectiveVisibilityMultiplier === '3.4x'
+              ? 3.4
+              : 1;
           const baseViews = visibilityRange === '30d' ? 1420 : 385;
           const displayedViews = Math.round(baseViews * multiplierFactor);
-          const growthPct = visibilityRange === '30d' ? '+42%' : '+18%';
+          const growthPct =
+            effectiveVisibilityMultiplier === '5x'
+              ? visibilityRange === '30d'
+                ? '+215%'
+                : '+96%'
+              : effectiveVisibilityMultiplier === '3.4x'
+              ? visibilityRange === '30d'
+                ? '+128%'
+                : '+64%'
+              : visibilityRange === '30d'
+              ? '+42%'
+              : '+18%';
+          const peerViewerCount =
+            effectiveVisibilityMultiplier === '5x'
+              ? 76
+              : effectiveVisibilityMultiplier === '3.4x'
+              ? 48
+              : 14;
           const tierLabel =
-            visibilityMultiplier === '5x'
+            effectiveVisibilityMultiplier === '5x'
               ? 'Spotlight 5x'
-              : visibilityMultiplier === '3.4x'
+              : effectiveVisibilityMultiplier === '3.4x'
               ? 'Pro Boost 3.4x'
               : 'Standard 1x';
           const sparklinePoints =
-            visibilityRange === '30d'
+            effectiveVisibilityMultiplier === '5x'
+              ? visibilityRange === '30d'
+                ? [
+                    { x: 6, y: 44 },
+                    { x: 30, y: 34 },
+                    { x: 54, y: 24 },
+                    { x: 78, y: 15 },
+                    { x: 102, y: 9 },
+                    { x: 126, y: 4 },
+                  ]
+                : [
+                    { x: 6, y: 42 },
+                    { x: 30, y: 35 },
+                    { x: 54, y: 26 },
+                    { x: 78, y: 18 },
+                    { x: 102, y: 11 },
+                    { x: 126, y: 6 },
+                  ]
+              : effectiveVisibilityMultiplier === '3.4x'
+              ? visibilityRange === '30d'
+                ? [
+                    { x: 6, y: 43 },
+                    { x: 30, y: 35 },
+                    { x: 54, y: 28 },
+                    { x: 78, y: 19 },
+                    { x: 102, y: 12 },
+                    { x: 126, y: 6 },
+                  ]
+                : [
+                    { x: 6, y: 41 },
+                    { x: 30, y: 36 },
+                    { x: 54, y: 28 },
+                    { x: 78, y: 22 },
+                    { x: 102, y: 14 },
+                    { x: 126, y: 8 },
+                  ]
+              : visibilityRange === '30d'
               ? [
                   { x: 6, y: 42 },
                   { x: 30, y: 36 },
@@ -1572,7 +1650,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[13px] font-medium whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#6C2CF6] dark:text-violet-400 text-[13px] font-semibold whitespace-nowrap">
                       <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
                       <span>{tierLabel}</span>
                     </span>
@@ -1648,7 +1726,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     )}
                   </div>
                   <span className="text-[12px] font-medium text-slate-700 dark:text-slate-300 truncate">
-                    +14 peers viewed
+                    +{peerViewerCount} peers viewed
                   </span>
                 </div>
 
@@ -3426,7 +3504,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           { id: '5x', title: 'Spotlight', reach: '6.8K – 7.9K/wk', factor: 5 },
         ];
         const activeOption =
-          multiplierOptions.find((m) => m.id === visibilityMultiplier) || multiplierOptions[0];
+          multiplierOptions.find((m) => m.id === effectiveVisibilityMultiplier) || multiplierOptions[0];
         const baseViews = visibilityRange === '30d' ? 1420 : 385;
         const projectedViews = Math.round(baseViews * activeOption.factor);
         const isFreePlan = userPlan === 'free';
@@ -3458,11 +3536,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           },
         ];
 
-        const discoverySources = [
-          { label: '#High-Throughput Systems', pct: 48, barColor: 'bg-[#7C3AED]' },
-          { label: '#a16z Seeds', pct: 32, barColor: 'bg-[#6366F1]' },
-          { label: 'Direct Search', pct: 20, barColor: 'bg-[#10B981]' },
-        ];
+        const discoverySources =
+          effectiveVisibilityMultiplier === '5x'
+            ? [
+                { label: '#High-Throughput Systems', pct: 58, barColor: 'bg-[#7C3AED]' },
+                { label: '#a16z Seeds', pct: 29, barColor: 'bg-[#6366F1]' },
+                { label: 'Direct Search', pct: 13, barColor: 'bg-[#10B981]' },
+              ]
+            : effectiveVisibilityMultiplier === '3.4x'
+            ? [
+                { label: '#High-Throughput Systems', pct: 54, barColor: 'bg-[#7C3AED]' },
+                { label: '#a16z Seeds', pct: 30, barColor: 'bg-[#6366F1]' },
+                { label: 'Direct Search', pct: 16, barColor: 'bg-[#10B981]' },
+              ]
+            : [
+                { label: '#High-Throughput Systems', pct: 48, barColor: 'bg-[#7C3AED]' },
+                { label: '#a16z Seeds', pct: 32, barColor: 'bg-[#6366F1]' },
+                { label: 'Direct Search', pct: 20, barColor: 'bg-[#10B981]' },
+              ];
 
         return (
           <div
@@ -3523,36 +3614,76 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   <div className="grid grid-cols-3 gap-2.5">
                     {multiplierOptions.map((opt) => {
-                      const isSelected = visibilityMultiplier === opt.id;
+                      const isLocked =
+                        (opt.id === '3.4x' && userPlan === 'free') ||
+                        (opt.id === '5x' && userPlan !== 'pro');
+                      const isSelected = !isLocked && effectiveVisibilityMultiplier === opt.id;
                       return (
                         <button
                           key={opt.id}
                           type="button"
-                          onClick={() => setVisibilityMultiplier(opt.id)}
-                          className={`p-3 rounded-2xl border text-left transition-all cursor-pointer relative ${
-                            isSelected
-                              ? 'border-[#6C2CF6] bg-[#FAF7FF] dark:bg-violet-950/30 shadow-[0_2px_10px_rgba(108,44,246,0.08)]'
-                              : 'border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
+                          disabled={isLocked}
+                          aria-disabled={isLocked}
+                          title={
+                            isLocked
+                              ? opt.id === '3.4x'
+                                ? 'Locked — Subscribe to Cronium Plus to unlock 3.4x Pro Boost'
+                                : 'Locked — Subscribe to Cronium Pro to unlock 5x Spotlight'
+                              : `${opt.id} ${opt.title}`
+                          }
+                          onClick={() => {
+                            if (isLocked) return;
+                            setVisibilityMultiplier(opt.id);
+                          }}
+                          className={`p-3 rounded-2xl border text-left transition-all relative ${
+                            isLocked
+                              ? 'border-slate-200/80 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-800/40 opacity-75 cursor-not-allowed select-none'
+                              : isSelected
+                              ? 'border-[#6C2CF6] bg-[#FAF7FF] dark:bg-violet-950/30 shadow-[0_2px_10px_rgba(108,44,246,0.08)] cursor-pointer'
+                              : 'border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer'
                           }`}
                         >
                           <div className="flex items-center justify-between">
                             <span
                               className={`text-[14px] font-extrabold ${
-                                isSelected
+                                isLocked
+                                  ? 'text-slate-400 dark:text-slate-500'
+                                  : isSelected || opt.id === '1x'
                                   ? 'text-[#6C2CF6] dark:text-violet-400'
                                   : 'text-slate-950 dark:text-white'
                               }`}
                             >
                               {opt.id}
                             </span>
-                            {isSelected && (
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#6C2CF6]" />
+                            {isLocked ? (
+                              <Lock
+                                className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0"
+                                aria-label="Locked tier"
+                              />
+                            ) : (
+                              isSelected && (
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#6C2CF6]" />
+                              )
                             )}
                           </div>
-                          <span className="block text-[12px] font-bold text-slate-900 dark:text-white mt-1.5">
+                          <span
+                            className={`block text-[12px] font-bold mt-1.5 ${
+                              isLocked
+                                ? 'text-slate-400 dark:text-slate-500'
+                                : opt.id === '1x'
+                                ? 'text-[#6C2CF6] dark:text-violet-400'
+                                : 'text-slate-900 dark:text-white'
+                            }`}
+                          >
                             {opt.title}
                           </span>
-                          <span className="block text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                          <span
+                            className={`block text-[10.5px] mt-0.5 whitespace-nowrap ${
+                              isLocked
+                                ? 'text-slate-400/90 dark:text-slate-500'
+                                : 'text-slate-500 dark:text-slate-400'
+                            }`}
+                          >
                             {opt.reach}
                           </span>
                         </button>

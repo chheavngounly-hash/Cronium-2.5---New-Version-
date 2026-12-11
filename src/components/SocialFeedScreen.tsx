@@ -43,6 +43,7 @@ import {
   portraitCamilleLaurent,
   resolveGenderMatchedAvatar,
 } from '../data/mockData';
+import { FeedVideoPlayer } from './FeedVideoPlayer';
 import { MediaViewerModal } from './MediaViewerModal';
 import { CreatePostModal, CreatePostMode } from './CreatePostModal';
 import { PostCommentsModal } from './PostCommentsModal';
@@ -1646,80 +1647,13 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 {(post.mediaUrl || (post as any).media?.url) && (
                   <div className="relative bg-slate-950 overflow-hidden border-y border-slate-200/80 dark:border-slate-800">
                     {post.mediaType === 'video' ? (
-                      (() => {
-                        const url = post.mediaUrl || (post as any).media?.url || '';
-                        return (
-                          url.startsWith('blob:') ||
-                          url.startsWith('data:video/') ||
-                          /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url)
-                        );
-                      })() ? (
-                        <div className="relative group">
-                          <video
-                            src={post.mediaUrl || (post as any).media?.url}
-                            poster={post.mediaThumbnail}
-                            playsInline
-                            preload="metadata"
-                            controls
-                            className="w-full max-h-[380px] object-contain bg-black"
-                          />
-                          <button
-                            onClick={() => setSelectedMediaPost(post)}
-                            className="absolute top-3 right-3 p-2 rounded-lg bg-black/60 hover:bg-black/80 text-white backdrop-blur-sm transition-all cursor-pointer opacity-80 hover:opacity-100"
-                            title="Open Fullscreen Theater View"
-                          >
-                            <Maximize2 className="w-4 h-4" />
-                          </button>
-                          {post.videoDuration && (
-                            <span className="absolute bottom-12 left-3 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-mono pointer-events-none">
-                              ▶ {post.videoDuration}
-                            </span>
-                          )}
-                        </div>
-                      ) : (
-                        <div
-                          onClick={() => setSelectedMediaPost(post)}
-                          className="relative group cursor-pointer overflow-hidden w-full aspect-[16/10] bg-slate-900"
-                        >
-                          <img
-                            src={post.mediaUrl || (post as any).media?.url}
-                            alt="Video preview"
-                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 block"
-                            loading="lazy"
-                            decoding="async"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src =
-                                'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&auto=format&fit=crop&q=80';
-                            }}
-                          />
-                          {/* Play Button Overlay */}
-                          <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-                            <div className="w-14 h-14 rounded-full bg-white/90 text-slate-900 group-hover:scale-110 group-hover:bg-white transition-transform duration-150 shadow-xl flex items-center justify-center pl-1">
-                              <Play className="w-6 h-6 fill-current text-indigo-600" />
-                            </div>
-                          </div>
-                          {/* Duration Badge & HD Video Tag */}
-                          <div className="absolute bottom-3 left-3 flex items-center gap-2">
-                            <span className="px-2.5 py-1 rounded-md bg-black/80 text-white text-[11px] font-mono font-medium flex items-center gap-1.5 shadow-md">
-                              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                              <span>▶ {post.videoDuration || '0:48'}</span>
-                            </span>
-                            <span className="px-2 py-0.5 rounded bg-indigo-950/80 text-indigo-200 border border-indigo-700/50 text-[10px] font-bold uppercase tracking-wider shadow-md">
-                              HD Video
-                            </span>
-                          </div>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedMediaPost(post);
-                            }}
-                            className="absolute top-3 right-3 p-2 rounded-lg bg-black/65 hover:bg-black/85 text-white transition-opacity cursor-pointer opacity-80 hover:opacity-100"
-                            title="Open Fullscreen Theater View"
-                          >
-                            <Maximize2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      )
+                      <FeedVideoPlayer
+                        postId={post.id}
+                        mediaUrl={post.mediaUrl || (post as any).media?.url || ''}
+                        mediaThumbnail={post.mediaThumbnail}
+                        videoDuration={post.videoDuration}
+                        onOpenFullscreen={() => setSelectedMediaPost(post)}
+                      />
                     ) : (
                       <div
                         onClick={() => setSelectedMediaPost(post)}

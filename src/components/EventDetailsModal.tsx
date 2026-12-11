@@ -454,7 +454,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 <>
                   {primaryOverview}
                   {hasExtraDescription && (
-                    <span className="block mt-2 text-slate-500 dark:text-slate-400">
+                    <span className="block mt-2 text-slate-600 dark:text-slate-300">
                       {event.description}
                     </span>
                   )}

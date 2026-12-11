@@ -416,9 +416,9 @@ export const MediaViewerModal: React.FC<MediaViewerModalProps> = ({
                 draggable={false}
                 className="max-h-[82vh] max-w-full object-contain rounded-2xl select-none"
               />
-              <div className="absolute inset-0 bg-black/30 flex items-center justify-center pointer-events-none">
-                <div className="w-16 h-16 rounded-full bg-white/90 text-slate-900 shadow-2xl flex items-center justify-center pl-1 backdrop-blur-xs">
-                  <Play className="w-8 h-8 fill-current text-indigo-600" />
+              <div className="absolute inset-0 bg-black/20 flex items-center justify-center pointer-events-none">
+                <div className="w-16 h-16 rounded-full bg-black/60 backdrop-blur-sm ring-1 ring-white/25 text-white shadow-2xl flex items-center justify-center pl-1">
+                  <Play className="w-8 h-8 fill-white text-white" />
                 </div>
               </div>
               {post.videoDuration && (
