@@ -480,7 +480,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                         {hasReplies ? (
                           <button
                             onClick={() => toggleReplies(comment.id)}
-                            className="flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline cursor-pointer font-semibold ml-1"
+                            className="flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline cursor-pointer font-semibold ml-1 transition-colors"
                           >
                             <MessageSquare className="w-3.5 h-3.5" />
                             <span>
@@ -498,7 +498,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                             <button
                               type="button"
                               onClick={() => handleStartReply(comment.id, comment.authorName)}
-                              className="flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors cursor-pointer"
+                              className="flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                             >
                               <Reply className="w-3.5 h-3.5" />
                               <span>Reply</span>
@@ -792,7 +792,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                         <button
                                           type="button"
                                           onClick={() => handleStartReply(comment.id, reply.authorName)}
-                                          className="hover:text-indigo-600 cursor-pointer font-medium ml-1"
+                                          className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer font-medium ml-1 transition-colors"
                                         >
                                           Reply
                                         </button>

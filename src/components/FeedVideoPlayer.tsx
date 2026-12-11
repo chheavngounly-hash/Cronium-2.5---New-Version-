@@ -235,7 +235,7 @@ export const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
           className={`w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-all duration-150 ${
             centerStyle === 'light'
               ? 'bg-white/90 text-slate-900 group-hover:bg-white group-hover:scale-105'
-              : 'bg-black/60 backdrop-blur-sm ring-1 ring-white/25 text-white group-hover:bg-black/80 group-hover:ring-white/40 group-hover:scale-105'
+              : 'bg-black/60 backdrop-blur-sm text-white group-hover:bg-black/80 group-hover:scale-105'
           } ${isPlaying ? '' : 'pl-1'}`}
         >
           {isPlaying ? (

@@ -275,7 +275,7 @@ const ZoomControlsBar: React.FC<ZoomControlsBarProps> = ({
 }) => (
   <div
     data-allow-zoom="true"
-    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/15 shadow-lg text-white"
+    className="h-10 flex items-center gap-1.5 px-2.5 rounded-full bg-white/12 backdrop-blur-md border border-white/15 shadow-lg text-white shrink-0"
   >
     <button
       type="button"
@@ -357,27 +357,27 @@ export const MediaViewerModal: React.FC<MediaViewerModalProps> = ({
     if (next <= 1) setOffset({ x: 0, y: 0 });
   };
 
-  return (
+  return createPortal(
     <div
       data-allow-zoom="true"
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-black/95 backdrop-blur-md p-4 animate-in fade-in duration-200"
+      className="fixed top-0 left-0 right-0 h-[var(--app-height,100dvh)] w-full z-[130] flex flex-col bg-black/95 backdrop-blur-md overflow-hidden animate-in fade-in duration-200"
+      onClick={(e) => e.stopPropagation()}
     >
       {/* Background click to close */}
       <div className="absolute inset-0 cursor-pointer" onClick={onClose} />
 
-      {/* Floating Back Button Top Left */}
-      <button
-        type="button"
-        onClick={onClose}
-        className="absolute top-4 left-4 z-20 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95"
-        aria-label="Back"
-        title="Back (Esc)"
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </button>
+      {/* Consistent Non-Clipped Top Bar across smartphones, tablets, and laptops */}
+      <header className="relative z-20 shrink-0 w-full flex items-center justify-between gap-3 px-4 pt-[max(16px,env(safe-area-inset-top,0px))] pb-3">
+        <button
+          type="button"
+          onClick={onClose}
+          className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95 flex items-center justify-center shrink-0"
+          aria-label="Back"
+          title="Back (Esc)"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
 
-      {/* Top-Right Zoom Controls */}
-      <div className="absolute top-4 right-4 z-20">
         <ZoomControlsBar
           scale={scale}
           onZoomOut={() => stepZoom(-0.5)}
@@ -387,69 +387,72 @@ export const MediaViewerModal: React.FC<MediaViewerModalProps> = ({
           }}
           onZoomIn={() => stepZoom(0.5)}
         />
-      </div>
+      </header>
 
       {/* Pure Media Display with Pinch/Wheel/Button Zoom */}
-      <div className="relative z-10 w-full max-w-5xl max-h-[92vh] flex flex-col items-center justify-center pointer-events-auto">
-        <ZoomableStage
-          scale={scale}
-          offset={offset}
-          onChangeZoom={(nextScale, nextOffset) => {
-            setScale(nextScale);
-            setOffset(nextOffset);
-          }}
-        >
-          {isNativeVideo ? (
-            <video
-              src={mediaSrc}
-              controls
-              autoPlay
-              playsInline
-              className="max-h-[82vh] max-w-full rounded-2xl object-contain bg-black shadow-2xl"
-            />
-          ) : isVideo ? (
-            <div className="relative w-full h-full max-h-[82vh] flex items-center justify-center bg-black rounded-2xl overflow-hidden">
+      <div className="relative z-10 flex-1 min-h-0 w-full max-w-5xl mx-auto px-4 pb-[max(20px,env(safe-area-inset-bottom,0px))] flex flex-col items-center justify-center pointer-events-none">
+        <div className="w-full max-h-full flex flex-col items-center justify-center pointer-events-auto">
+          <ZoomableStage
+            scale={scale}
+            offset={offset}
+            onChangeZoom={(nextScale, nextOffset) => {
+              setScale(nextScale);
+              setOffset(nextOffset);
+            }}
+          >
+            {isNativeVideo ? (
+              <video
+                src={mediaSrc}
+                controls
+                autoPlay
+                playsInline
+                className="max-h-[calc(var(--app-height,100dvh)-168px)] max-w-full rounded-2xl object-contain bg-black shadow-2xl"
+              />
+            ) : isVideo ? (
+              <div className="relative w-full h-full max-h-[calc(var(--app-height,100dvh)-168px)] flex items-center justify-center bg-black rounded-2xl overflow-hidden">
+                <img
+                  src={mediaSrc || post.mediaUrl}
+                  alt={post.authorName}
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  className="max-h-[calc(var(--app-height,100dvh)-168px)] max-w-full object-contain rounded-2xl select-none"
+                />
+                <div className="absolute inset-0 bg-black/20 flex items-center justify-center pointer-events-none">
+                  <div className="w-16 h-16 rounded-full bg-black/60 backdrop-blur-sm text-white shadow-2xl flex items-center justify-center pl-1">
+                    <Play className="w-8 h-8 fill-white text-white" />
+                  </div>
+                </div>
+                {post.videoDuration && (
+                  <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-lg bg-black/80 text-white text-xs font-mono backdrop-blur-sm shadow-md pointer-events-none">
+                    ▶ Playing {post.videoDuration}
+                  </div>
+                )}
+              </div>
+            ) : (
               <img
                 src={mediaSrc || post.mediaUrl}
                 alt={post.authorName}
                 referrerPolicy="no-referrer"
                 draggable={false}
-                className="max-h-[82vh] max-w-full object-contain rounded-2xl select-none"
+                className="max-h-[calc(var(--app-height,100dvh)-168px)] max-w-full object-contain rounded-2xl shadow-2xl select-none"
               />
-              <div className="absolute inset-0 bg-black/20 flex items-center justify-center pointer-events-none">
-                <div className="w-16 h-16 rounded-full bg-black/60 backdrop-blur-sm ring-1 ring-white/25 text-white shadow-2xl flex items-center justify-center pl-1">
-                  <Play className="w-8 h-8 fill-white text-white" />
-                </div>
-              </div>
-              {post.videoDuration && (
-                <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-lg bg-black/80 text-white text-xs font-mono backdrop-blur-sm shadow-md pointer-events-none">
-                  ▶ Playing {post.videoDuration}
-                </div>
-              )}
-            </div>
-          ) : (
-            <img
-              src={mediaSrc || post.mediaUrl}
-              alt={post.authorName}
-              referrerPolicy="no-referrer"
-              draggable={false}
-              className="max-h-[82vh] max-w-full object-contain rounded-2xl shadow-2xl select-none"
-            />
-          )}
-        </ZoomableStage>
+            )}
+          </ZoomableStage>
 
-        {/* Clean Done Button */}
-        <div className="mt-4 flex items-center justify-center">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-6 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold backdrop-blur-md transition-all cursor-pointer shadow-lg border border-white/20 active:scale-95"
-          >
-            Done
-          </button>
+          {/* Clean Done Button */}
+          <div className="mt-4 flex items-center justify-center shrink-0">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-6 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold backdrop-blur-md transition-all cursor-pointer shadow-lg border border-white/20 active:scale-95"
+            >
+              Done
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -499,21 +502,21 @@ export const ZoomableImageModal: React.FC<ZoomableImageModalProps> = ({
   return createPortal(
     <div
       data-allow-zoom="true"
-      className="fixed inset-0 z-[130] flex items-center justify-center bg-black/95 backdrop-blur-md p-4 animate-in fade-in duration-200"
+      className="fixed top-0 left-0 right-0 h-[var(--app-height,100dvh)] w-full z-[130] flex flex-col bg-black/95 backdrop-blur-md overflow-hidden animate-in fade-in duration-200"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="absolute inset-0 cursor-pointer" onClick={onClose} />
 
-      <button
-        type="button"
-        onClick={onClose}
-        className="absolute top-4 left-4 z-20 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95"
-        aria-label="Close image viewer"
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </button>
+      <header className="relative z-20 shrink-0 w-full flex items-center justify-between gap-3 px-4 pt-[max(16px,env(safe-area-inset-top,0px))] pb-3">
+        <button
+          type="button"
+          onClick={onClose}
+          className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-all cursor-pointer shadow-lg active:scale-95 flex items-center justify-center shrink-0"
+          aria-label="Close image viewer"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
 
-      <div className="absolute top-4 right-4 z-20">
         <ZoomControlsBar
           scale={scale}
           onZoomOut={() => stepZoom(-0.5)}
@@ -523,43 +526,45 @@ export const ZoomableImageModal: React.FC<ZoomableImageModalProps> = ({
           }}
           onZoomIn={() => stepZoom(0.5)}
         />
-      </div>
+      </header>
 
-      <div className="relative z-10 w-full max-w-4xl max-h-[90vh] flex flex-col items-center justify-center pointer-events-auto">
-        <ZoomableStage
-          scale={scale}
-          offset={offset}
-          onChangeZoom={(nextScale, nextOffset) => {
-            setScale(nextScale);
-            setOffset(nextOffset);
-          }}
-        >
-          <img
-            src={src}
-            alt={alt}
-            referrerPolicy="no-referrer"
-            draggable={false}
-            className={
-              circular && scale <= 1.05
-                ? 'w-[min(82vw,360px)] h-[min(82vw,360px)] object-cover object-top rounded-full shadow-2xl border-2 border-white/15 select-none'
-                : 'max-h-[80vh] max-w-full object-contain rounded-2xl shadow-2xl select-none'
-            }
-          />
-        </ZoomableStage>
-
-        <div className="mt-4 flex flex-col items-center gap-2">
-          {label && (
-            <span className="text-xs font-medium text-white/70">
-              {label} · Pinch or double-tap to zoom
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-6 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold backdrop-blur-md transition-all cursor-pointer shadow-lg border border-white/20 active:scale-95"
+      <div className="relative z-10 flex-1 min-h-0 w-full max-w-4xl mx-auto px-4 pb-[max(20px,env(safe-area-inset-bottom,0px))] flex flex-col items-center justify-center pointer-events-none">
+        <div className="w-full max-h-full flex flex-col items-center justify-center pointer-events-auto">
+          <ZoomableStage
+            scale={scale}
+            offset={offset}
+            onChangeZoom={(nextScale, nextOffset) => {
+              setScale(nextScale);
+              setOffset(nextOffset);
+            }}
           >
-            Done
-          </button>
+            <img
+              src={src}
+              alt={alt}
+              referrerPolicy="no-referrer"
+              draggable={false}
+              className={
+                circular && scale <= 1.05
+                  ? 'w-[min(82vw,360px)] h-[min(82vw,360px)] object-cover object-top rounded-full shadow-2xl border-2 border-white/15 select-none'
+                  : 'max-h-[calc(var(--app-height,100dvh)-180px)] max-w-full object-contain rounded-2xl shadow-2xl select-none'
+              }
+            />
+          </ZoomableStage>
+
+          <div className="mt-4 flex flex-col items-center gap-2 shrink-0">
+            {label && (
+              <span className="text-xs font-medium text-white/70">
+                {label} · Pinch or double-tap to zoom
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-6 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold backdrop-blur-md transition-all cursor-pointer shadow-lg border border-white/20 active:scale-95"
+            >
+              Done
+            </button>
+          </div>
         </div>
       </div>
     </div>,
