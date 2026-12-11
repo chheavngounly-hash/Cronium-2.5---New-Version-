@@ -66,12 +66,9 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
   const [stageFilter, setStageFilter] = useState<StageFilter>('all');
   const effectiveActiveId = activeHistoryId || historyItems[0]?.id || null;
 
-  const [expandedServerRecordIds, setExpandedServerRecordIds] = useState<Set<string>>(() => {
-    const initial = new Set<string>();
-    const defaultId = activeHistoryId || historyItems[0]?.id;
-    if (defaultId) initial.add(defaultId);
-    return initial;
-  });
+  const [expandedServerRecordIds, setExpandedServerRecordIds] = useState<Set<string>>(
+    () => new Set()
+  );
   const [expandedTagRecordIds, setExpandedTagRecordIds] = useState<Set<string>>(
     () => new Set()
   );
@@ -86,15 +83,10 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
   });
 
   useEffect(() => {
-    if (isOpen && effectiveActiveId) {
-      setExpandedServerRecordIds((prev) => {
-        if (prev.has(effectiveActiveId)) return prev;
-        const next = new Set(prev);
-        next.add(effectiveActiveId);
-        return next;
-      });
+    if (!isOpen) {
+      setExpandedServerRecordIds(new Set());
     }
-  }, [isOpen, effectiveActiveId]);
+  }, [isOpen]);
 
   useEffect(() => {
     setRestoredIds((prev) => {
@@ -449,8 +441,8 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
 
                   {/* Matched Nests Summary Strip */}
                   <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/90">
-                    <div className="flex items-center justify-between gap-2.5">
-                      <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
                         <div className="flex items-center -space-x-2 shrink-0">
                           {item.matchedServers.slice(0, 3).map((server, sIdx) => (
                             <ServerAvatar
@@ -462,7 +454,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                             />
                           ))}
                         </div>
-                        <p className="text-[14px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
+                        <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
                           <span className="font-semibold text-slate-900 dark:text-white">
                             {item.matchedServers.length} matched{' '}
                             {item.matchedServers.length === 1 ? 'nest' : 'nests'}
@@ -475,7 +467,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleExpandServers(item.id)}
-                          className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#633BF5] dark:text-indigo-400 hover:text-[#552EE8] dark:hover:text-indigo-300 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                          className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#633BF5] dark:text-indigo-400 hover:text-[#552EE8] dark:hover:text-indigo-300 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                         >
                           <span>View {item.matchedServers.length}</span>
                           {isServersExpanded ? (

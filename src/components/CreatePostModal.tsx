@@ -1552,7 +1552,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   value={selectedCommunity}
                   onChange={(e) => setSelectedCommunity(e.target.value)}
                   data-nest-modal-field="13"
-                  className="text-[13px] text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-medium px-2 py-0.5 rounded-md border border-indigo-200/60 dark:border-indigo-800/60 focus:outline-none cursor-pointer"
+                  className="text-[13px] text-slate-900 dark:text-white bg-slate-100/90 dark:bg-slate-800/80 font-medium px-2.5 py-0.5 rounded-md border border-slate-200/90 dark:border-slate-700/80 focus:outline-none cursor-pointer"
                 >
                   {COMMUNITIES.map((c) => (
                     <option key={c} value={c} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">

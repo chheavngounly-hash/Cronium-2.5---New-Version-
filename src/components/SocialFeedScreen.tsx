@@ -1110,11 +1110,11 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             </div>
           )}
 
-          {/* Row 2: Soft Rounded Category Filter Pills */}
-          <div className="max-w-lg mx-auto relative">
+          {/* Row 2: Uniform Category Filter Pill Bars with Pale Slate Underline Below Selected Item */}
+          <div className="max-w-lg mx-auto relative mb-1">
             <div
               ref={filterStripRef}
-              className="relative flex items-center gap-2 px-4 pt-0.5 pb-2.5 overflow-x-auto no-scrollbar"
+              className="relative flex items-center gap-2 px-4 pt-0.5 pb-1 overflow-x-auto no-scrollbar"
             >
               {FILTER_TAGS.map((filter) => {
                 const isActive = activeFilter === filter.id && !showSavedOnly;
@@ -1129,13 +1129,20 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                       setShowSavedOnly(false);
                       setActiveFilter(filter.id);
                     }}
-                    className={`px-3.5 py-1.5 rounded-full font-sans text-[13.5px] leading-snug whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 ${
-                      isActive
-                        ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white font-semibold shadow-xs'
-                        : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 font-medium'
-                    }`}
+                    className="relative pb-2 shrink-0 cursor-pointer group"
                   >
-                    {filter.label}
+                    <span
+                      className={`block px-3.5 py-1.5 rounded-full font-sans text-[13.5px] leading-snug whitespace-nowrap transition-colors bg-[#F1F5F9] group-hover:bg-slate-200/80 dark:bg-slate-800/90 dark:group-hover:bg-slate-700 ${
+                        isActive
+                          ? 'text-slate-900 dark:text-white font-semibold'
+                          : 'text-slate-700 dark:text-slate-300 font-medium'
+                      }`}
+                    >
+                      {filter.label}
+                    </span>
+                    {isActive && (
+                      <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-slate-400/80 dark:bg-slate-400/70" />
+                    )}
                   </button>
                 );
               })}
