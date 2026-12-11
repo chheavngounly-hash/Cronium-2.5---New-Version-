@@ -43,6 +43,7 @@ interface PremiumUnlockModalProps {
     title: string;
     subtitle: string;
     highlightPlan?: 'plus' | 'pro';
+    focusAddon?: 'hideCommunitiesConnections';
   } | null;
 }
 
@@ -66,6 +67,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
     loadActiveCustomAddons()
   );
   const [isCustomAddonsExpanded, setIsCustomAddonsExpanded] = useState<boolean>(false);
+  const [addonScrollTrigger, setAddonScrollTrigger] = useState<number>(0);
   const [lastAddonPurchaseSummary, setLastAddonPurchaseSummary] = useState<string | null>(null);
   const proCardRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -76,11 +78,17 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
       setActiveAddons(saved);
       setDraftAddons(saved);
       setLastAddonPurchaseSummary(null);
-      if (bannerNotice?.highlightPlan === 'pro') {
-        const timer = window.setTimeout(() => {
-          proCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 120);
-        return () => window.clearTimeout(timer);
+      if (bannerNotice?.focusAddon) {
+        setIsCustomAddonsExpanded(true);
+        setAddonScrollTrigger((n) => n + 1);
+      } else {
+        setIsCustomAddonsExpanded(false);
+        if (bannerNotice?.highlightPlan === 'pro') {
+          const timer = window.setTimeout(() => {
+            proCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 120);
+          return () => window.clearTimeout(timer);
+        }
       }
     }
   }, [isOpen, currentPlan, bannerNotice]);
@@ -471,7 +479,32 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
             {/* Vertical Stacked Subscription Plan Cards */}
             <div className="p-4.5 space-y-3.5 overflow-y-auto flex-1 text-left relative z-10">
               {bannerNotice && (
-                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#FAF5FF] via-[#EEF2FF] to-[#FAF5FF] dark:from-[#3C0366]/60 dark:via-[#1E1A4D]/60 dark:to-[#3C0366]/60 border border-[#C27AFF] dark:border-[#9810FA] shadow-xs flex items-start gap-2.5">
+                <div
+                  role={bannerNotice.focusAddon ? 'button' : undefined}
+                  tabIndex={bannerNotice.focusAddon ? 0 : undefined}
+                  onClick={
+                    bannerNotice.focusAddon
+                      ? () => {
+                          setIsCustomAddonsExpanded(true);
+                          setAddonScrollTrigger((n) => n + 1);
+                        }
+                      : undefined
+                  }
+                  onKeyDown={
+                    bannerNotice.focusAddon
+                      ? (e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setIsCustomAddonsExpanded(true);
+                            setAddonScrollTrigger((n) => n + 1);
+                          }
+                        }
+                      : undefined
+                  }
+                  className={`p-3.5 rounded-2xl bg-gradient-to-r from-[#FAF5FF] via-[#EEF2FF] to-[#FAF5FF] dark:from-[#3C0366]/60 dark:via-[#1E1A4D]/60 dark:to-[#3C0366]/60 border border-[#C27AFF] dark:border-[#9810FA] shadow-xs flex items-start gap-2.5 ${
+                    bannerNotice.focusAddon ? 'cursor-pointer hover:border-[#633BF5] transition-colors' : ''
+                  }`}
+                >
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#9810FA] to-[#4F39F6] text-white flex items-center justify-center shrink-0">
                     <Sparkles className="w-4 h-4 fill-white" />
                   </div>
@@ -552,6 +585,8 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 isExpanded={isCustomAddonsExpanded}
                 onToggleExpanded={() => setIsCustomAddonsExpanded((prev) => !prev)}
                 lastPurchaseSummary={lastAddonPurchaseSummary}
+                highlightedAddonKey={bannerNotice?.focusAddon ?? null}
+                scrollTrigger={addonScrollTrigger}
               />
 
               {/* 3. Cronium Plus Card */}

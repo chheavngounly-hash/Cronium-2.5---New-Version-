@@ -26,6 +26,7 @@ interface UserPostsSectionProps {
   posts: Post[];
   onOpenAllPosts: (targetPostId?: string) => void;
   onOpenProfile?: (authorId: string, authorName: string, authorAvatar: string, authorHeadline: string) => void;
+  onStartDirectMessage?: (member: { id: string; name: string; avatar: string; role?: string }) => void;
   onDeletePost?: (postId: string) => void;
   onRepostPost?: (post: Post, thoughts: string) => void;
   className?: string;
@@ -38,6 +39,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
   posts,
   onOpenAllPosts,
   onOpenProfile,
+  onStartDirectMessage,
   onDeletePost,
   onRepostPost,
   className = '',
@@ -208,6 +210,21 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
         allPosts={posts}
         onClose={() => setActiveHashtag(null)}
         onRepostPost={handleExecuteRepost}
+        onStartDirectChatWithUser={
+          onStartDirectMessage
+            ? (user) => {
+                setActiveHashtag(null);
+                onStartDirectMessage({
+                  id: user.id,
+                  name: user.name,
+                  avatar: user.avatar,
+                  role: user.customStatus,
+                });
+              }
+            : undefined
+        }
+        userPlan={userPlan}
+        onUnlockPlan={onUnlockPlan}
       />
 
       {/* Delete Confirmation Modal */}
@@ -345,6 +362,15 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
             const nextVal = followService.toggleFollow(selectedProfile.id, selectedProfile.name);
             setIsFollowingProfile(nextVal);
           }}
+          onStartDirectMessage={
+            onStartDirectMessage
+              ? (member) => {
+                  setSelectedProfile(null);
+                  setSelectedCommentsPost(null);
+                  onStartDirectMessage(member);
+                }
+              : undefined
+          }
           userPlan={userPlan}
           onUnlockPlan={onUnlockPlan}
           zIndexClass="z-[85]"

@@ -198,6 +198,8 @@ interface CustomAddonsDashboardProps {
   isExpanded: boolean;
   onToggleExpanded: () => void;
   lastPurchaseSummary: string | null;
+  highlightedAddonKey?: 'hideCommunitiesConnections' | null;
+  scrollTrigger?: number;
 }
 
 export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
@@ -208,12 +210,24 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
   isExpanded,
   onToggleExpanded,
   lastPurchaseSummary,
+  highlightedAddonKey = null,
+  scrollTrigger = 0,
 }) => {
   const catalogRef = useRef<HTMLDivElement | null>(null);
+  const hidePrivacyCardRef = useRef<HTMLDivElement | null>(null);
   const [recentlyBoughtKey, setRecentlyBoughtKey] = useState<string | null>(null);
 
   const activeTotals = useMemo(() => calculateAddonsTotals(active), [active]);
   const draftTotals = useMemo(() => calculateAddonsTotals(draft), [draft]);
+
+  React.useEffect(() => {
+    if (isExpanded && highlightedAddonKey === 'hideCommunitiesConnections') {
+      const timer = window.setTimeout(() => {
+        hidePrivacyCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 140);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isExpanded, highlightedAddonKey, scrollTrigger]);
 
   const handleBarClick = () => {
     const nextExpanded = !isExpanded;
@@ -1431,8 +1445,13 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 10. Hide My Communities & Connections ($0.49/mo) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
-              draft.hideCommunitiesConnections ? 'shadow-sm' : 'shadow-2xs'
+            ref={hidePrivacyCardRef}
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 transition-all scroll-mt-6 ${
+              highlightedAddonKey === 'hideCommunitiesConnections'
+                ? 'border-[#633BF5] dark:border-violet-400 ring-2 ring-[#633BF5]/25 dark:ring-violet-400/30 shadow-md'
+                : `border-[#C6D2FF] dark:border-[#4F39F6]/60 ${
+                    draft.hideCommunitiesConnections ? 'shadow-sm' : 'shadow-2xs'
+                  }`
             }`}
           >
             <RetailCardSnowDecor seed={10} />

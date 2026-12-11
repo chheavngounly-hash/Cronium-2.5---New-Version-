@@ -1484,6 +1484,8 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
           onStartDirectMessage={(member) => {
             const headline = member.role || selectedProfile.title;
             setSelectedProfile(null);
+            setSelectedCommentsPost(null);
+            onClose();
             onStartDirectChatWithUser?.({
               id: member.id,
               name: member.name,

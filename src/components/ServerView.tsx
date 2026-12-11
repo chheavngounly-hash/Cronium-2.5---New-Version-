@@ -36,10 +36,7 @@ import { VerificationBadge } from './VerificationBadge';
 import { ServerAvatar } from './ServerAvatar';
 import { MemberProfileModal } from './MemberProfileModal';
 import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
-import {
-  computeBaselineMatchPercent,
-  getNormalizedInterestTags,
-} from '../utils/peoplePromptMatcher';
+import { getNormalizedInterestTags } from '../utils/peoplePromptMatcher';
 import { getServerMembers, getChannelInitialMessages } from '../utils/serverDomainData';
 import { MEMBER_PROFILES, MemberProfileDetail } from '../data/mockMemberProfiles';
 import {
@@ -1930,9 +1927,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 type="text"
                 value={memberSearchQuery}
                 onChange={(e) => setMemberSearchQuery(e.target.value)}
-                data-search-bar-font="12.5"
+                data-search-bar-font="13"
                 placeholder="Search by name, role, company, or skill..."
-                className="w-full h-11 pl-10 pr-[76px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[12.5px] placeholder:text-[12.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
+                className="w-full h-11 pl-10 pr-[76px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[13px] placeholder:text-[13px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
               />
               <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 {memberSearchQuery && (
@@ -2011,11 +2008,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     : allMemberInterests.slice(0, 3);
                   const remainingSkills = Math.max(0, allMemberInterests.length - 3);
                   const sharedCount = member.sharedInterestsCount ?? 3;
-                  const memberMatchPercent = computeBaselineMatchPercent(
-                    member.id,
-                    member.name,
-                    sharedCount
-                  );
 
                   return (
                     <div
@@ -2055,7 +2047,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           />
                         </div>
 
-                        {/* Name, Verified Badge, Match %, Role • Company, Location • Shared Interests */}
+                        {/* Name, Verified Badge, Role • Company, Location • Shared Interests */}
                         <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-1.5 min-w-0">
@@ -2069,9 +2061,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                 );
                               })()}
                             </div>
-                            <span className="text-[11.5px] font-semibold text-[#633BF5] dark:text-violet-300 shrink-0 tabular-nums">
-                              {memberMatchPercent}% match
-                            </span>
                           </div>
 
                           <p className="text-[12.5px] text-slate-600 dark:text-slate-300 truncate">
@@ -2262,10 +2251,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <textarea
               value={quickMessageText}
               onChange={(e) => setQuickMessageText(e.target.value)}
+              data-nest-modal-field="14"
+              data-create-nest-placeholder="14"
               placeholder={`Write a direct message to ${quickMessageMember.name}...`}
               rows={4}
               autoFocus
-              className="w-full p-3.5 rounded-2xl border-2 border-[#633BF5]/85 focus:border-[#633BF5] bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 resize-none transition-all"
+              className="w-full p-3.5 rounded-2xl border-2 border-[#633BF5]/85 focus:border-[#633BF5] bg-white dark:bg-slate-950 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 resize-none transition-all"
             />
 
             {/* Bottom Action Buttons */}
@@ -3098,8 +3089,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       value={cloneServerName}
                       onChange={(e) => setCloneServerName(e.target.value)}
                       maxLength={60}
+                      data-nest-modal-field="14"
+                      data-create-nest-placeholder="14"
                       placeholder="Enter a name for the cloned nest..."
-                      className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                      className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                     />
                   </div>
 
@@ -3119,6 +3112,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       maxLength={240}
                       rows={3}
                       data-nest-modal-field="14"
+                      data-create-nest-placeholder="14"
                       placeholder="Optional details about the new nest..."
                       className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                     />
@@ -3251,9 +3245,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           type="text"
                           value={cloneMemberSearch}
                           onChange={(e) => setCloneMemberSearch(e.target.value)}
-                          data-search-bar-font="12.5"
+                          data-search-bar-font="13"
                           placeholder="Filter members by name, role, or company..."
-                          className="w-full h-11 pl-10 pr-[76px] font-sans text-[12.5px] placeholder:text-[12.5px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                          className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
                         />
                         <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                           {cloneMemberSearch && (

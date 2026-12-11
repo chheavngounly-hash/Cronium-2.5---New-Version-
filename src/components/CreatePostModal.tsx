@@ -671,6 +671,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                           setShowVideoUrlInput(false);
                         }
                       }}
+                      data-nest-modal-field="14"
+                      data-create-nest-placeholder="14"
                       placeholder="https://example.com/demo-clip.mp4"
                       className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     />
@@ -760,6 +762,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 <textarea
                   value={videoDescription}
                   onChange={(e) => setVideoDescription(e.target.value.slice(0, 500))}
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
                   placeholder="Write a caption for your video..."
                   maxLength={500}
                   rows={2}
@@ -779,6 +783,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   type="text"
                   value={videoLocation}
                   onChange={(e) => setVideoLocation(e.target.value)}
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
                   placeholder="Add location (optional)"
                   className="flex-1 min-w-0 w-full text-[14px] bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none"
                 />
@@ -815,6 +821,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 type="text"
                 value={videoTags}
                 onChange={(e) => setVideoTags(e.target.value)}
+                data-nest-modal-field="14"
+                data-create-nest-placeholder="14"
                 placeholder="Tags (Video, Demo, Engineering)"
                 className="flex-1 text-[14px] bg-transparent text-slate-700 dark:text-slate-300 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none"
               />
@@ -980,6 +988,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                           setShowPhotoUrlInput(false);
                         }
                       }}
+                      data-nest-modal-field="14"
+                      data-create-nest-placeholder="14"
                       placeholder="https://example.com/photo.jpg"
                       className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     />
@@ -1058,6 +1068,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 <textarea
                   value={photoCaption}
                   onChange={(e) => setPhotoCaption(e.target.value.slice(0, 500))}
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
                   placeholder="Write a caption for your photo..."
                   maxLength={500}
                   rows={2}
@@ -1077,6 +1089,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   type="text"
                   value={photoLocation}
                   onChange={(e) => setPhotoLocation(e.target.value)}
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
                   placeholder="Add location (optional)"
                   className="flex-1 min-w-0 w-full text-[14px] bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none"
                 />
@@ -1113,6 +1127,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 type="text"
                 value={photoTags}
                 onChange={(e) => setPhotoTags(e.target.value)}
+                data-nest-modal-field="14"
+                data-create-nest-placeholder="14"
                 placeholder="Tags (Photography, Lab, Hardware)"
                 className="flex-1 text-[14px] bg-transparent text-slate-700 dark:text-slate-300 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none"
               />
@@ -1263,8 +1279,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                           setShowStoryUrlInput(false);
                         }
                       }}
+                      data-nest-modal-field="14"
+                      data-create-nest-placeholder="14"
                       placeholder="https://example.com/story-cover.jpg"
-                      className="flex-1 min-w-0 text-[13px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                      className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
@@ -1369,8 +1387,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               type="text"
               value={storyHeadline}
               onChange={(e) => setStoryHeadline(e.target.value)}
+              data-nest-modal-field="14"
+              data-create-nest-placeholder="14"
               placeholder={activeCat.headlinePlaceholder}
-              className="w-full min-h-[48px] bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3.5 py-3 text-[13.5px] font-semibold text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500"
+              className="w-full min-h-[48px] bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3.5 py-3 text-[14px] font-semibold text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:font-normal placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500"
             />
 
             {/* Story Narrative Box parallel to Photo & Video Caption Box */}
@@ -1380,10 +1400,12 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 <textarea
                   value={storyBody}
                   onChange={(e) => setStoryBody(e.target.value.slice(0, 500))}
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
                   placeholder={activeCat.bodyPlaceholder}
                   maxLength={500}
                   rows={2}
-                  className="w-full min-h-[68px] resize-none bg-transparent text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none pb-3.5"
+                  className="w-full min-h-[68px] resize-none bg-transparent text-[14px] text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder-slate-400 focus:outline-none pb-3.5 leading-relaxed"
                 />
               </div>
               <span className="absolute bottom-2.5 right-3.5 text-[11px] font-medium text-slate-400 dark:text-slate-500 tabular-nums pointer-events-none">
@@ -1399,17 +1421,19 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   type="text"
                   value={storyMilestone}
                   onChange={(e) => setStoryMilestone(e.target.value)}
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
                   placeholder={activeCat.milestonePlaceholder}
-                  className="flex-1 min-w-0 w-full text-[13px] bg-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none"
+                  className="flex-1 min-w-0 w-full text-[14px] bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder-slate-400 focus:outline-none"
                 />
               </div>
               <div className="relative min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500">
                 <Users className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[10.5px] leading-tight text-slate-400 dark:text-slate-500">
+                  <span className="block text-[12px] leading-tight text-slate-400 dark:text-slate-500">
                     Who can see this?
                   </span>
-                  <span className="block text-[13px] font-medium leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
+                  <span className="block text-[14px] font-medium leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
                     {storyAudience}
                   </span>
                 </div>
@@ -1436,8 +1460,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 type="url"
                 value={storyLink}
                 onChange={(e) => setStoryLink(e.target.value)}
+                data-nest-modal-field="14"
+                data-create-nest-placeholder="14"
                 placeholder="Demo / repo link (optional)"
-                className="flex-1 min-w-0 w-full text-[13px] bg-transparent text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none"
+                className="flex-1 min-w-0 w-full text-[14px] bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder-slate-400 focus:outline-none"
               />
             </div>
 
@@ -1448,8 +1474,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 type="text"
                 value={storyTags}
                 onChange={(e) => setStoryTags(e.target.value)}
+                data-nest-modal-field="14"
+                data-create-nest-placeholder="14"
                 placeholder="Tags (Story, BuildInPublic, DemoDay)"
-                className="flex-1 text-[13px] bg-transparent text-slate-700 dark:text-slate-300 placeholder-slate-400 focus:outline-none"
+                className="flex-1 text-[14px] bg-transparent text-slate-700 dark:text-slate-300 placeholder:text-[14px] placeholder-slate-400 focus:outline-none"
               />
             </div>
 
@@ -1484,7 +1512,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 animate-in fade-in duration-150">
       <div className="absolute inset-0" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+      <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col font-sans">
         {/* Modal Header */}
         <div className="flex items-center gap-2.5 px-5 py-4 border-b border-slate-100 dark:border-slate-800">
           <button
@@ -1499,7 +1527,9 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             <div className="w-8 h-8 rounded-full bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
               <Sparkles className="w-4 h-4" />
             </div>
-            <h2 className="font-bold text-slate-900 dark:text-white text-base">Create a Post</h2>
+            <h2 className="text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight">
+              Create a Post
+            </h2>
           </div>
         </div>
 
@@ -1513,7 +1543,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               className="w-10 h-10 rounded-full object-cover ring-2 ring-indigo-500/20"
             />
             <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-slate-900 dark:text-white text-sm">
+              <h3 className="font-semibold text-slate-900 dark:text-white text-[14.5px]">
                 {CURRENT_USER.name}
               </h3>
               <div className="flex items-center gap-2 mt-0.5">
@@ -1521,7 +1551,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 <select
                   value={selectedCommunity}
                   onChange={(e) => setSelectedCommunity(e.target.value)}
-                  className="text-xs text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-medium px-2 py-0.5 rounded-md border border-indigo-200/60 dark:border-indigo-800/60 focus:outline-none cursor-pointer"
+                  data-nest-modal-field="13"
+                  className="text-[13px] text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-medium px-2 py-0.5 rounded-md border border-indigo-200/60 dark:border-indigo-800/60 focus:outline-none cursor-pointer"
                 >
                   {COMMUNITIES.map((c) => (
                     <option key={c} value={c} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
@@ -1537,21 +1568,25 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
           <textarea
             value={postContent}
             onChange={(e) => setPostContent(e.target.value)}
+            data-nest-modal-field="14"
+            data-create-nest-placeholder="14"
             placeholder="What's happening in your engineering orbit? Share insights, architecture patterns, or quick updates..."
             rows={4}
-            className="w-full resize-none bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+            className="w-full resize-none bg-[#F8FAFC] dark:bg-slate-800/70 rounded-2xl px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 leading-relaxed transition-colors"
             autoFocus
           />
 
           {/* Tags row */}
           <div className="flex items-center gap-2 px-1">
-            <Hash className="w-3.5 h-3.5 text-slate-400" />
+            <Hash className="w-4 h-4 text-slate-400" />
             <input
               type="text"
               value={postTags}
               onChange={(e) => setPostTags(e.target.value)}
+              data-nest-modal-field="14"
+              data-create-nest-placeholder="14"
               placeholder="Tags separated by commas (e.g. AI, CUDA, Hardware)"
-              className="flex-1 text-xs bg-transparent text-slate-700 dark:text-slate-300 placeholder-slate-400 focus:outline-none"
+              className="flex-1 text-[14px] bg-transparent text-slate-700 dark:text-slate-300 placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none"
             />
           </div>
 
@@ -1561,19 +1596,19 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <button
                 type="button"
                 onClick={() => setMode('photo')}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition-colors cursor-pointer"
                 title="Switch to Photo composer"
               >
-                <ImageIcon className="w-3.5 h-3.5 text-sky-500" />
+                <ImageIcon className="w-4 h-4 text-sky-500" />
                 <span>Photo</span>
               </button>
               <button
                 type="button"
                 onClick={() => setMode('video')}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600 transition-colors cursor-pointer"
                 title="Switch to Video composer"
               >
-                <Video className="w-3.5 h-3.5 text-emerald-500" />
+                <Video className="w-4 h-4 text-emerald-500" />
                 <span>Video</span>
               </button>
             </div>
@@ -1582,16 +1617,16 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3.5 py-1.5 text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+                className="px-4 py-2 text-[14px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!postContent.trim()}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-md transition-all active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-[14px] font-semibold shadow-md transition-all active:scale-95 cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-4 h-4" />
                 <span>Publish</span>
               </button>
             </div>

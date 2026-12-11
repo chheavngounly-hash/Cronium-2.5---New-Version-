@@ -111,6 +111,36 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
             }
           : undefined
       }
+      onStartDirectMessage={
+        onDirectMessage
+          ? (target) => {
+              const targetProfile = getMemberProfile(
+                target.id,
+                target.name,
+                target.avatar,
+                target.role || ''
+              );
+              onClose();
+              onDirectMessage({
+                id: target.id,
+                name: target.name,
+                avatar: target.avatar || targetProfile.avatar,
+                role: target.role || targetProfile.title || 'Member',
+                status: targetProfile.status || 'online',
+                company: targetProfile.organization || 'Cronium Network',
+                headline: target.role || targetProfile.title || 'Community Member',
+                bio: targetProfile.bio || '',
+                location: targetProfile.location || '',
+                linkedinUrl: targetProfile.linkedinUrl,
+                githubUrl: targetProfile.githubUrl,
+                skills: [],
+                contributionsCount: targetProfile.achievements?.length || 0,
+                joinedDate: '2024',
+                safetyNumber: targetProfile.safetyNumber,
+              });
+            }
+          : undefined
+      }
       userPlan={userPlan}
       onUnlockPlan={onUnlockPlan}
       zIndexClass={zIndexClass}

@@ -43,6 +43,9 @@ import {
   ReplyContextOptions,
   findKnownServerMemberByName,
 } from '../utils/serverDomainData';
+import aiServerArchitecturePhoto from '../assets/images/ai_server_architecture_1796983396440.jpg';
+import sunlitStudioWorkspacePhoto from '../assets/images/sunlit_studio_workspace_1796983397430.jpg';
+import quantumOpticsLabPhoto from '../assets/images/quantum_optics_lab_1796983398184.jpg';
 
 interface ChatViewProps {
   chatId: string;
@@ -519,33 +522,33 @@ export const ChatView: React.FC<ChatViewProps> = ({
       {
         id: 'img_cluster_h100',
         type: 'image',
-        name: 'H100_Cluster_Topology.png',
-        url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80',
-        size: '840 KB',
-        fileExtension: 'PNG',
+        name: 'AI_Compute_Architecture.jpg',
+        url: aiServerArchitecturePhoto,
+        size: '1.4 MB',
+        fileExtension: 'JPG',
       },
       {
         id: 'img_mesh_arch',
         type: 'image',
-        name: 'Zero_Knowledge_Mesh_Architecture.png',
-        url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80',
-        size: '620 KB',
-        fileExtension: 'PNG',
+        name: 'Studio_Workspace_Setup.jpg',
+        url: sunlitStudioWorkspacePhoto,
+        size: '1.2 MB',
+        fileExtension: 'JPG',
       },
       {
         id: 'img_quantum_phase',
         type: 'image',
-        name: 'Cryogenic_Quantum_Telemetry.png',
-        url: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&auto=format&fit=crop&q=80',
-        size: '1.1 MB',
-        fileExtension: 'PNG',
+        name: 'Quantum_Optics_Lab.jpg',
+        url: quantumOpticsLabPhoto,
+        size: '1.5 MB',
+        fileExtension: 'JPG',
       },
     ],
     files: [
       {
         id: 'file_triton',
         type: 'file',
-        name: 'triton_flash_attention3.py',
+        name: 'Flash Attention',
         url: '#',
         size: '18.4 KB',
         fileExtension: 'PY',
@@ -553,7 +556,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       {
         id: 'file_benchmarks',
         type: 'file',
-        name: 'scaling_benchmarks_256node.csv',
+        name: 'Scaling Benchmarks',
         url: '#',
         size: '74.2 KB',
         fileExtension: 'CSV',
@@ -561,7 +564,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       {
         id: 'file_spec',
         type: 'file',
-        name: 'e2ee_quantum_resilient_spec.pdf',
+        name: 'Quantum Resilience',
         url: '#',
         size: '1.2 MB',
         fileExtension: 'PDF',
@@ -569,7 +572,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       {
         id: 'file_yaml',
         type: 'file',
-        name: 'cluster_slurm_orchestrator.yaml',
+        name: 'Cluster Orchestrator',
         url: '#',
         size: '8.6 KB',
         fileExtension: 'YAML',
@@ -1437,26 +1440,29 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 ) : isServerChannel ? (
                   channelTopic || 'Community discussion'
                 ) : contactUser?.status === 'online' ? (
-                  <>
+                  <span className="inline-flex items-center gap-1.5">
                     <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                       Online
                     </span>
-                    <span> • Private chat</span>
-                  </>
+                    <span aria-hidden="true">•</span>
+                    <span>Private chat</span>
+                  </span>
                 ) : contactUser?.status === 'away' ? (
-                  <>
+                  <span className="inline-flex items-center gap-1.5">
                     <span className="text-orange-600 dark:text-orange-400 font-semibold">
                       Just Away
                     </span>
-                    <span> • Private chat</span>
-                  </>
+                    <span aria-hidden="true">•</span>
+                    <span>Private chat</span>
+                  </span>
                 ) : (
-                  <>
+                  <span className="inline-flex items-center gap-1.5">
                     <span className="text-slate-500 dark:text-slate-400 font-semibold">
                       Offline
                     </span>
-                    <span> • Private chat</span>
-                  </>
+                    <span aria-hidden="true">•</span>
+                    <span>Private chat</span>
+                  </span>
                 )}
               </p>
             </div>
@@ -2387,6 +2393,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     <img
                       src={img.url}
                       alt={img.name}
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                     />
                   </button>
@@ -2416,13 +2423,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     key={file.id}
                     type="button"
                     onClick={() => handleSelectPresetAttachment(file)}
-                    className="aspect-square rounded-[18px] p-2 bg-slate-50 dark:bg-slate-800/80 hover:bg-[#F5F2FF] dark:hover:bg-violet-950/40 border border-slate-200/80 dark:border-slate-700 hover:border-[#633BF5]/50 flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer active:scale-95"
+                    className="aspect-square rounded-[18px] p-2 bg-white dark:bg-slate-800/80 hover:bg-[#F5F2FF] dark:hover:bg-violet-950/40 border border-slate-200/80 dark:border-slate-700 hover:border-[#633BF5]/50 flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer active:scale-95"
                     title={`${file.name} (${file.size})`}
                   >
                     <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F5F2FF] dark:bg-violet-950/80 text-[#633BF5] dark:text-violet-300 uppercase">
                       {file.fileExtension}
                     </span>
-                    <span className="text-[10.5px] font-semibold text-slate-700 dark:text-slate-200 line-clamp-2 leading-tight w-full break-all">
+                    <span className="text-[11px] font-semibold text-slate-800 dark:text-slate-100 line-clamp-2 leading-tight w-full break-normal">
                       {file.name}
                     </span>
                   </button>
@@ -2519,6 +2526,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
+                data-nest-modal-field="14"
+                data-create-nest-placeholder="14"
                 placeholder={
                   pendingAttachment
                     ? `Add a message with ${pendingAttachment.name}...`
@@ -2526,7 +2535,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     ? `Message #${chatTitle}...`
                     : `Message ${chatTitle}...`
                 }
-                className="w-full py-2.5 pl-4 pr-10 text-[14px] bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
+                className="w-full py-2.5 pl-4 pr-10 text-[14px] placeholder:text-[14px] bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none"
               />
               <button
                 type="button"

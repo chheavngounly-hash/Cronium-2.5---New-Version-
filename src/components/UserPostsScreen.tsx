@@ -42,6 +42,7 @@ interface UserPostsScreenProps {
   isOpen: boolean;
   onClose: () => void;
   targetPostId?: string | null;
+  onStartDirectMessage?: (member: { id: string; name: string; avatar: string; role?: string }) => void;
   onDeletePost?: (postId: string) => void;
   onRepostPost?: (post: Post, thoughts: string) => void;
   userPlan?: UserPlan;
@@ -54,6 +55,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
   isOpen,
   onClose,
   targetPostId,
+  onStartDirectMessage,
   onDeletePost,
   onRepostPost,
   userPlan = 'free',
@@ -170,8 +172,9 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              data-search-bar-font="13"
               placeholder={`Search keywords in ${user.name.split(' ')[0]}'s posts...`}
-              className="w-full h-11 pl-10 pr-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-[13.5px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/20 shadow-2xs"
+              className="w-full h-11 pl-10 pr-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-[13px] placeholder:text-[13px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/20 shadow-2xs"
             />
             {searchQuery && (
               <button
@@ -272,6 +275,22 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
         allPosts={posts}
         onClose={() => setActiveHashtag(null)}
         onRepostPost={handleExecuteRepost}
+        onStartDirectChatWithUser={
+          onStartDirectMessage
+            ? (targetUser) => {
+                setActiveHashtag(null);
+                onClose();
+                onStartDirectMessage({
+                  id: targetUser.id,
+                  name: targetUser.name,
+                  avatar: targetUser.avatar,
+                  role: targetUser.customStatus,
+                });
+              }
+            : undefined
+        }
+        userPlan={userPlan}
+        onUnlockPlan={onUnlockPlan}
       />
 
       {/* Delete Confirmation Modal */}
@@ -401,6 +420,16 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
             const nowFollowing = followService.toggleFollow(authorId, authorName);
             showToast(nowFollowing ? `Following ${authorName}` : `Unfollowed ${authorName}`);
           }}
+          onStartDirectMessage={
+            onStartDirectMessage
+              ? (member) => {
+                  setSelectedProfile(null);
+                  setSelectedCommentsPost(null);
+                  onClose();
+                  onStartDirectMessage(member);
+                }
+              : undefined
+          }
           userPlan={userPlan}
           onUnlockPlan={onUnlockPlan}
           zIndexClass="z-[80]"

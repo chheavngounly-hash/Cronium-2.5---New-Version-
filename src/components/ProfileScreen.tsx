@@ -1875,7 +1875,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden scroll-mt-4"
         >
           {/* Card Header */}
-          <div className="px-[11px] py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
+          <div className="px-3.5 py-[18px] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
               <h3 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
@@ -1898,7 +1898,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
 
           {/* Inline 3-Column Metrics Strip */}
-          <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-4 px-0 text-center bg-white dark:bg-slate-900">
+          <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
             <div className="px-2">
               <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
                 {achievementMetrics.honors}
@@ -1932,7 +1932,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 key={item.id || index}
                 type="button"
                 onClick={() => setSelectedAchievement(item)}
-                className="w-full py-3.5 px-3 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
+                className="w-full py-5 px-3.5 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
               >
                 <div className="flex items-start gap-2.5">
                   <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
@@ -1950,7 +1950,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </p>
                   </div>
                 </div>
-                <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.48] mt-1.5 line-clamp-2">
+                <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.5] mt-2 line-clamp-2">
                   {item.description.length > 96 && CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     ? CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     : item.description}
@@ -1989,6 +1989,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             setTargetPostId(postId || null);
             setShowAllPostsScreen(true);
           }}
+          onStartDirectMessage={
+            onStartDirectChatWithUser
+              ? (member) => {
+                  onStartDirectChatWithUser({
+                    id: member.id,
+                    name: member.name,
+                    avatar: member.avatar,
+                    status: 'online',
+                    customStatus: member.role || 'Community Member',
+                  });
+                }
+              : undefined
+          }
           onDeletePost={handleDeleteJenniesPost}
           onRepostPost={handleRepostJenniesPost}
           userPlan={userPlan}
@@ -2129,7 +2142,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 text-[12px] font-semibold">
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[12px] font-semibold">
                         Verified
                       </span>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -2335,24 +2348,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 text-[11px] font-semibold shrink-0">
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold shrink-0">
                       Verified
                     </span>
                   </div>
 
-                  {/* Reset to Default State Card */}
+                  {/* Reset to Default Card */}
                   {onResetToDefaults && (
-                    <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
-                      <div className="flex items-start gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
+                    <div className="p-4.5 rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-4">
+                      <div className="flex items-start gap-3.5">
+                        <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
                           <RotateCcw className="w-[18px] h-[18px] stroke-[2]" />
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[13.5px] font-bold text-slate-900 dark:text-white block">
-                            Reset to Default State
+                          <span className="text-[14.5px] font-bold text-slate-900 dark:text-white leading-snug block">
+                            Reset to Default
                           </span>
-                          <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block mt-0.5 leading-relaxed">
-                            Restore your workspace, communities, and local preferences back to their original default state.
+                          <span className="text-[12.5px] text-slate-500 dark:text-slate-400 block mt-1 leading-snug">
+                            Restore workspace, communities, and preferences.
                           </span>
                         </div>
                       </div>
@@ -2363,10 +2376,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           setActiveSettingsSection(null);
                           onResetToDefaults();
                         }}
-                        className="w-full py-2.5 px-4 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[13px] font-semibold transition-colors cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2"
+                        className="w-full py-3 px-4 rounded-2xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[14px] font-semibold transition-all cursor-pointer active:scale-[0.99] flex items-center justify-center gap-2 shadow-xs"
                       >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                        <span>Reset to Default State</span>
+                        <RotateCcw className="w-4 h-4 stroke-[2]" />
+                        <span>Reset to Default</span>
                       </button>
                     </div>
                   )}
@@ -3862,6 +3875,21 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             setTargetPostId(null);
           }}
           targetPostId={targetPostId}
+          onStartDirectMessage={
+            onStartDirectChatWithUser
+              ? (member) => {
+                  setShowAllPostsScreen(false);
+                  setTargetPostId(null);
+                  onStartDirectChatWithUser({
+                    id: member.id,
+                    name: member.name,
+                    avatar: member.avatar,
+                    status: 'online',
+                    customStatus: member.role || 'Community Member',
+                  });
+                }
+              : undefined
+          }
           onDeletePost={handleDeleteJenniesPost}
           onRepostPost={handleRepostJenniesPost}
           userPlan={userPlan}

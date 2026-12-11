@@ -252,8 +252,9 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              data-search-bar-font="13"
               placeholder="Search prompts, tags, or nests..."
-              className="w-full h-11 pl-10 pr-[76px] rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[13.5px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all"
+              className="w-full h-11 pl-10 pr-[76px] rounded-full bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[13px] placeholder:text-[13px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#633BF5]/20 focus:border-[#633BF5]/45 transition-all"
             />
             <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
               {searchQuery && (

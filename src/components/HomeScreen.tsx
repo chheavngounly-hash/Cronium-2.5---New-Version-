@@ -1377,9 +1377,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     handleSearchSubmit();
                   }
                 }}
+                data-search-bar-font="13"
                 placeholder="e.g., AI agents, quantum physics, indie game design..."
                 rows={4}
-                className="w-full h-[126px] py-3.5 pl-4 pr-14 text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+                className="w-full h-[126px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
               />
               {isRecording && recordingStage === 'interests' && (
                 <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
@@ -1414,8 +1415,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </form>
 
             {promptGuidanceMessage && (
-              <div className="p-2.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-[13px] font-semibold animate-in fade-in duration-150">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <div className="px-3.5 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 flex items-center gap-2 text-[#334155] dark:text-slate-200 text-[13px] font-medium animate-in fade-in duration-150">
+                <Sparkles className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 shrink-0" />
                 <span>{promptGuidanceMessage}</span>
               </div>
             )}
@@ -1688,9 +1689,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     handleHobbiesSubmit();
                   }
                 }}
+                data-search-bar-font="13"
                 placeholder="e.g., weekend hiking, mechanical keyboards, street photography..."
                 rows={4}
-                className="w-full h-[126px] py-3.5 pl-4 pr-14 text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+                className="w-full h-[126px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
               />
               {isRecording && recordingStage === 'hobbies' && (
                 <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
@@ -1725,8 +1727,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </form>
 
             {promptGuidanceMessage && (
-              <div className="p-2.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-[13px] font-semibold animate-in fade-in duration-150">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <div className="px-3.5 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 flex items-center gap-2 text-[#334155] dark:text-slate-200 text-[13px] font-medium animate-in fade-in duration-150">
+                <Sparkles className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 shrink-0" />
                 <span>{promptGuidanceMessage}</span>
               </div>
             )}
@@ -2149,8 +2151,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     : 'e.g., find a hackathon co-founder, join a study group, meet local hikers...'
                   : 'e.g., find a hackathon co-founder, join a study group, meet local hikers...'
               }
+              data-search-bar-font="13"
               rows={4}
-              className={`w-full h-[124px] py-3.5 pl-4 pr-14 text-[15px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl transition-all resize-none leading-relaxed ${
+              className={`w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl transition-all resize-none leading-relaxed ${
                 activeGuidanceStep === 1
                   ? 'border-2 border-[#7C86FF] dark:border-[#615FFF] ring-4 ring-[#7C86FF]/35 shadow-xl shadow-[#4F39F6]/15'
                   : 'border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-md focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60'
@@ -2207,8 +2210,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </form>
 
           {promptGuidanceMessage && (
-            <div className="p-2 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-900/60 flex items-center gap-2 text-indigo-900 dark:text-indigo-200 text-[13px] font-semibold animate-in fade-in duration-150">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <div className="px-3.5 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 flex items-center gap-2 text-[#334155] dark:text-slate-200 text-[13px] font-medium animate-in fade-in duration-150">
+              <Sparkles className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 shrink-0" />
               <span>{promptGuidanceMessage}</span>
             </div>
           )}

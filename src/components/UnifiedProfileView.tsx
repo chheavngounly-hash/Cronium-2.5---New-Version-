@@ -77,6 +77,7 @@ interface UnifiedProfileViewProps {
   isFollowing: boolean;
   onToggleFollow?: () => void;
   onMessage?: () => void;
+  onStartDirectMessage?: (member: { id: string; name: string; avatar: string; role?: string }) => void;
   showMessageButton?: boolean;
   showFollowButton?: boolean;
   userPlan?: UserPlan;
@@ -116,6 +117,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
   isFollowing,
   onToggleFollow,
   onMessage,
+  onStartDirectMessage,
   showMessageButton = true,
   showFollowButton = true,
   userPlan = 'free',
@@ -770,7 +772,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden scroll-mt-4"
               >
                 {/* Card Header */}
-                <div className="px-[11px] py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
+                <div className="px-3.5 py-[18px] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
                     <h3 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
@@ -780,7 +782,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 </div>
 
                 {/* Inline 3-Column Metrics Strip */}
-                <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-4 px-0 text-center bg-white dark:bg-slate-900">
+                <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
                   <div className="px-2">
                     <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
                       {profile.metrics.honors}
@@ -827,7 +829,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       key={item.id || idx}
                       type="button"
                       onClick={() => setSelectedAchievement(item)}
-                      className="w-full py-3.5 px-3 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
+                      className="w-full py-5 px-3.5 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
                     >
                       <div className="flex items-start gap-2.5">
                         <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
@@ -845,7 +847,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                           </p>
                         </div>
                       </div>
-                      <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.48] mt-1.5 line-clamp-2">
+                      <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.5] mt-2 line-clamp-2">
                         {item.description ||
                           `Recognized by ${item.organization} (${item.year}) for ${item.title}.`}
                       </p>
@@ -885,6 +887,14 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   setTargetPostId(postId || null);
                   setShowAllPostsScreen(true);
                 }}
+                onStartDirectMessage={
+                  onStartDirectMessage
+                    ? (member) => {
+                        onStartDirectMessage(member);
+                        onClose();
+                      }
+                    : undefined
+                }
                 userPlan={userPlan}
                 onUnlockPlan={onUnlockPlan}
               />
@@ -1006,6 +1016,16 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             setTargetPostId(null);
           }}
           targetPostId={targetPostId}
+          onStartDirectMessage={
+            onStartDirectMessage
+              ? (member) => {
+                  setShowAllPostsScreen(false);
+                  setTargetPostId(null);
+                  onStartDirectMessage(member);
+                  onClose();
+                }
+              : undefined
+          }
           userPlan={userPlan}
           onUnlockPlan={onUnlockPlan}
         />
@@ -1025,6 +1045,20 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
           onUnlockPlan={onUnlockPlan}
           isOwnProfile={isCurrentUserProfile}
           zIndexClass={networkSheetZIndexClass}
+          onMessageUser={
+            onStartDirectMessage
+              ? (user) => {
+                  setNetworkSheetTab(null);
+                  onStartDirectMessage({
+                    id: user.id,
+                    name: user.name,
+                    avatar: user.avatar,
+                    role: user.customStatus,
+                  });
+                  onClose();
+                }
+              : undefined
+          }
           onOpenProfile={(person) => {
             const detail = getMemberProfile(person.id, person.name, person.avatar, person.headline, {
               company: person.company,
@@ -1096,7 +1130,32 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             isFollowing={nestedFollowing}
             onToggleFollow={() => setNestedFollowing((prev) => !prev)}
             showFollowButton={!isNestedMe}
-            showMessageButton={false}
+            showMessageButton={!isNestedMe && !!onStartDirectMessage}
+            onMessage={
+              !isNestedMe && onStartDirectMessage
+                ? () => {
+                    setNestedConnectionProfile(null);
+                    setNetworkSheetTab(null);
+                    onStartDirectMessage({
+                      id: nestedUnified.id,
+                      name: nestedUnified.name,
+                      avatar: nestedUnified.avatar,
+                      role: nestedUnified.title,
+                    });
+                    onClose();
+                  }
+                : undefined
+            }
+            onStartDirectMessage={
+              onStartDirectMessage
+                ? (member) => {
+                    setNestedConnectionProfile(null);
+                    setNetworkSheetTab(null);
+                    onStartDirectMessage(member);
+                    onClose();
+                  }
+                : undefined
+            }
             userPlan={userPlan}
             onUnlockPlan={onUnlockPlan}
             zIndexClass={nestedProfileZIndexClass}

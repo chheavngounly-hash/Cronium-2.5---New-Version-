@@ -437,7 +437,7 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
         </div>
       ) : (
         <div className="space-y-3 pb-2">
-          {displayedRows.map(({ person, matchPercent, matchSummary }) => {
+          {displayedRows.map(({ person, matchSummary }) => {
             const isFollowing = followedIds.has(person.id);
             const allSkills = getNormalizedInterestTags(
               person.id,
@@ -505,11 +505,6 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
                           <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
                         )}
                       </div>
-                      {typeof matchPercent === 'number' && (
-                        <span className="text-[11.5px] font-semibold text-[#633BF5] dark:text-violet-300 shrink-0 tabular-nums">
-                          {matchPercent}% match
-                        </span>
-                      )}
                     </div>
 
                     <p className="text-[12.5px] text-slate-600 dark:text-slate-300 truncate">

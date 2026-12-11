@@ -171,6 +171,8 @@
     font-size: 12.5px !important;
   }
 
+  input[data-search-bar-font="13"],
+  input[data-search-bar-font="13"]::placeholder,
   textarea[data-search-bar-font="13"],
   textarea[data-search-bar-font="13"]::placeholder {
     font-size: 13px !important;

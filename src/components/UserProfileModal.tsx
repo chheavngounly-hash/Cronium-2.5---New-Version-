@@ -48,7 +48,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   if (!isOpen || !profile) return null;
 
-  const isMe = profile.id === CURRENT_USER.id || profile.id === 'user_jennies';
+  const isMe =
+    profile.id === CURRENT_USER.id ||
+    profile.id === 'user_jennies' ||
+    profile.name.trim().toLowerCase() === CURRENT_USER.name.trim().toLowerCase();
 
   const linkedinHandle =
     profile.linkedinUrl || `linkedin.com/in/${profile.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`;
@@ -106,6 +109,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 avatar: profile.avatar,
                 role: profile.title,
               });
+              onClose();
+            }
+          : undefined
+      }
+      onStartDirectMessage={
+        onStartDirectMessage
+          ? (member) => {
+              onStartDirectMessage(member);
               onClose();
             }
           : undefined

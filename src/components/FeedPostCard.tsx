@@ -285,7 +285,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
         </div>
       </div>
 
-      {/* Post Content Text with inline "See More" and "See Less" */}
+      {/* Post Content Text with inline "see more" and "see less" */}
       <div className="px-4 py-2 text-[14px] text-slate-800 dark:text-slate-200 leading-[1.5]">
         {isLongPost && !isContentExpanded ? (
           <div className="whitespace-pre-line">
@@ -297,9 +297,9 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
             <button
               type="button"
               onClick={() => setIsContentExpanded(true)}
-              className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
+              className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
             >
-              See More
+              see more
             </button>
           </div>
         ) : (
@@ -311,9 +311,9 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setIsContentExpanded(false)}
-                  className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
+                  className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                 >
-                  See Less
+                  see less
                 </button>
               </>
             )}

@@ -1721,7 +1721,15 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
             ? {
                 title: 'Subscribe to Hide My Connections',
                 subtitle:
-                  'Choose a subscription plan to hide selected connections from others.',
+                  'Choose Hide My Communities & Connections inside Only pay for what you need or a membership plan.',
+                focusAddon: 'hideCommunitiesConnections',
+              }
+            : pendingPrivacyToggle === 'communities'
+            ? {
+                title: 'Subscribe to Hide My Communities',
+                subtitle:
+                  'Choose Hide My Communities & Connections inside Only pay for what you need or a membership plan.',
+                focusAddon: 'hideCommunitiesConnections',
               }
             : unlockSource === 'community'
             ? {
