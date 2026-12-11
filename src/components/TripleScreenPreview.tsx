@@ -142,9 +142,12 @@ export const TripleScreenPreview: React.FC<TripleScreenPreviewProps> = ({
                         <h5 className="text-[11px] font-bold text-slate-900 truncate">
                           {comm.name}
                         </h5>
-                        <span className="text-[9px] text-emerald-600 font-medium flex items-center gap-1">
+                        <span className="text-[9px] text-emerald-600 font-medium flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                          {comm.activeMembers} online
+                          <span className="inline-flex items-center gap-1">
+                            <span>{comm.activeMembers}</span>
+                            <span>Online</span>
+                          </span>
                         </span>
                       </div>
                     </div>

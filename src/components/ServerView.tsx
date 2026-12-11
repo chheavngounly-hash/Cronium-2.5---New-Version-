@@ -1719,9 +1719,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
             </h2>
             <p className="text-[11.5px] font-medium text-slate-600 dark:text-slate-300 truncate leading-tight mt-0.5 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-              <span>
-                {community.activeMembers}{' '}
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">online</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span>{community.activeMembers}</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Online</span>
               </span>
             </p>
           </div>
@@ -2322,8 +2322,13 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     <h2 className="text-[19px] font-bold tracking-tight text-[#14112C] dark:text-white leading-tight truncate">
                       {editServerName.trim() || community.name}
                     </h2>
-                    <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                      {community.activeMembers} online · {serverMembers.length + 1} members
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5 flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>{community.activeMembers}</span>
+                        <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Online</span>
+                      </span>
+                      <span aria-hidden="true">•</span>
+                      <span>{serverMembers.length + 1} members</span>
                     </p>
                   </div>
                 </div>

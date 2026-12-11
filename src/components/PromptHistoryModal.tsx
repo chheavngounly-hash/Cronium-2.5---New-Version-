@@ -454,12 +454,16 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                             />
                           ))}
                         </div>
-                        <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
+                        <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate tabular-nums flex items-center gap-1.5">
                           <span className="font-semibold text-slate-900 dark:text-white">
                             {item.matchedServers.length} matched{' '}
                             {item.matchedServers.length === 1 ? 'nest' : 'nests'}
-                          </span>{' '}
-                          · {totalOnline.toLocaleString()} online
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <span>{totalOnline.toLocaleString()}</span>
+                            <span>Online</span>
+                          </span>
                         </p>
                       </div>
 
@@ -500,8 +504,9 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
                               <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                              <span className="text-[13.5px] text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
-                                {server.activeMembers} online
+                              <span className="text-[13.5px] text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap inline-flex items-center gap-1.5">
+                                <span>{server.activeMembers}</span>
+                                <span>Online</span>
                               </span>
                             </div>
                           </div>

@@ -1015,7 +1015,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="e.g. Self-Watering Balcony Herb Box"
-                  className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
@@ -1028,7 +1030,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   value={formOrg}
                   onChange={(e) => setFormOrg(e.target.value)}
                   placeholder="e.g. Weekend Home Project"
-                  className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
@@ -1042,7 +1046,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                     value={formYear}
                     onChange={(e) => setFormYear(e.target.value)}
                     placeholder="2025"
-                    className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
+                    data-nest-modal-field="14"
+                    data-create-nest-placeholder="14"
+                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
                 <div>
@@ -1054,7 +1060,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                     value={formBadge}
                     onChange={(e) => setFormBadge(e.target.value)}
                     placeholder="Featured Project"
-                    className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
+                    data-nest-modal-field="14"
+                    data-create-nest-placeholder="14"
+                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
               </div>
@@ -1068,7 +1076,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   value={formDesc}
                   onChange={(e) => setFormDesc(e.target.value)}
                   placeholder="Share what you built or why this moment stood out..."
-                  className="w-full text-[13.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white resize-none"
+                  data-nest-modal-field="14"
+                  data-create-nest-placeholder="14"
+                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                 />
               </div>
 
@@ -1097,7 +1107,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       type="text"
                       value={draftMetrics.honors}
                       onChange={(e) => handleMetricChange('honors', e.target.value)}
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-[#5B35F8] text-slate-900 dark:text-white"
+                      data-nest-modal-field="14"
+                      data-create-nest-placeholder="14"
+                      className="w-full text-[14px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
                     />
                   </div>
                   <div>
@@ -1108,7 +1120,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       type="text"
                       value={draftMetrics.patents}
                       onChange={(e) => handleMetricChange('patents', e.target.value)}
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-[#5B35F8] text-slate-900 dark:text-white"
+                      data-nest-modal-field="14"
+                      data-create-nest-placeholder="14"
+                      className="w-full text-[14px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
                     />
                   </div>
                   <div>
@@ -1119,7 +1133,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       type="text"
                       value={draftMetrics.contributor}
                       onChange={(e) => handleMetricChange('contributor', e.target.value)}
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-[#5B35F8] text-[#5B35F8] dark:text-[#9D78FF]"
+                      data-nest-modal-field="14"
+                      data-create-nest-placeholder="14"
+                      className="w-full text-[14px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-[#5B35F8] dark:text-[#9D78FF] transition-colors"
                     />
                   </div>
                 </div>
