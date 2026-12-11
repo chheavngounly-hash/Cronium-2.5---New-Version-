@@ -874,10 +874,43 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     showToast('Reposted to your network feed!');
   };
 
-  const handleCopyPostLink = (post: Post) => {
-    if (navigator?.clipboard) {
-      navigator.clipboard.writeText(`${window.location.origin}/#post-${post.id}`);
+  const copyTextReliably = (text: string) => {
+    const fallbackCopy = () => {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        // ignore clipboard errors
+      }
+    };
+
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
+  };
+
+  const handleCopyPostText = (post: Post) => {
+    copyTextReliably(post.content);
+    gamificationService.recordFeedSaveOrShare(post.id);
+    showToast('Post text copied to clipboard!');
+    setActiveMenuPostId(null);
+  };
+
+  const handleCopyPostLink = (post: Post) => {
+    copyTextReliably(`${window.location.origin}/#post-${post.id}`);
     gamificationService.recordFeedSaveOrShare(post.id);
     showToast('Link copied to clipboard!');
     setShareModalPost(null);
@@ -1000,14 +1033,14 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     >
       {/* Top App Header - hidden during AI people prompt mode so there are no dashboards on top */}
       {canViewFeed && !isSearchPromptMode && (
-        <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0 font-sans">
-          {/* Row 1: Brand Title + Circular Search Control */}
-          <div className="max-w-lg mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+        <div className="bg-white dark:bg-slate-900 border-b border-slate-200/75 dark:border-slate-800 shrink-0 font-sans">
+          {/* Row 1: Brand Title + Circular Search Control (no notification icon) */}
+          <div className="max-w-lg mx-auto px-4 pt-3 pb-2.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-sm shadow-indigo-500/25 shrink-0">
+              <div className="w-10 h-10 rounded-[13px] bg-[#633BF5] text-white flex items-center justify-center shadow-sm shadow-indigo-500/25 shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <h2 className="font-sans text-[20px] font-bold text-slate-900 dark:text-white leading-tight tracking-normal truncate">
+              <h2 className="font-sans text-[21px] font-bold text-slate-950 dark:text-white leading-tight tracking-[-0.02em] truncate">
                 Seeds
               </h2>
             </div>
@@ -1029,15 +1062,15 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     return next;
                   });
                 }}
-                className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                   showSearchBar || searchQuery.trim()
-                    ? 'bg-[#EFE9FF] dark:bg-violet-950/70 text-[#6C3BF5] dark:text-violet-300'
-                    : 'bg-[#F4F6F9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200/75 dark:hover:bg-slate-700'
+                    ? 'bg-[#EFE9FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300'
+                    : 'bg-[#F1F5F9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-700'
                 }`}
                 title="Search posts, topics, or people"
                 aria-label="Search Seeds"
               >
-                <Search className="w-[17px] h-[17px] stroke-[2]" />
+                <Search className="w-[18px] h-[18px] stroke-[2]" />
               </button>
             </div>
           </div>
@@ -1054,7 +1087,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   data-search-bar-font="13"
                   placeholder="Search posts, topics, or people..."
-                  className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                  className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
                 />
                 <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                   <button
@@ -1077,11 +1110,11 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             </div>
           )}
 
-          {/* Row 2: Crisp Underline Editorial Category Tabs with Subtle Right Scroll-Fade Cue */}
+          {/* Row 2: Soft Rounded Category Filter Pills */}
           <div className="max-w-lg mx-auto relative">
             <div
               ref={filterStripRef}
-              className="relative flex items-center gap-5 px-4 overflow-x-auto no-scrollbar"
+              className="relative flex items-center gap-2 px-4 pt-0.5 pb-2.5 overflow-x-auto no-scrollbar"
             >
               {FILTER_TAGS.map((filter) => {
                 const isActive = activeFilter === filter.id && !showSavedOnly;
@@ -1096,26 +1129,72 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                       setShowSavedOnly(false);
                       setActiveFilter(filter.id);
                     }}
-                    className={`relative py-2.5 font-sans text-[13.5px] tracking-normal leading-relaxed whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                    className={`px-3.5 py-1.5 rounded-full font-sans text-[13.5px] leading-snug whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 ${
                       isActive
-                        ? 'text-slate-900 dark:text-white font-semibold'
-                        : 'text-slate-600 dark:text-slate-400 font-normal hover:text-slate-800 dark:hover:text-slate-200'
+                        ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white font-semibold shadow-xs'
+                        : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 font-medium'
                     }`}
                   >
-                    <span>{filter.label}</span>
-                    {isActive && (
-                      <span className="absolute left-0 right-0 bottom-0 h-[2.5px] rounded-full bg-[#6C3BF5]" />
-                    )}
+                    {filter.label}
                   </button>
                 );
               })}
-              <div className="w-5 shrink-0" aria-hidden="true" />
+              <div className="w-4 shrink-0" aria-hidden="true" />
             </div>
-            {/* Subtle right fade cue so clipped tab labels indicate smooth horizontal scrolling */}
+            {/* Subtle right fade cue for horizontal scroll */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-0 bottom-0 w-9 bg-gradient-to-l from-white dark:from-slate-900 via-white/80 dark:via-slate-900/80 to-transparent"
+              className="pointer-events-none absolute top-0 right-0 bottom-0 w-8 bg-gradient-to-l from-white dark:from-slate-900 via-white/75 dark:via-slate-900/75 to-transparent"
             />
+          </div>
+
+          {/* Row 3: Rounded-Pill Inline Composer Strip */}
+          <div className="max-w-lg mx-auto px-4 pt-0.5 pb-3.5 flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onNavigateToProfile?.()}
+              className="relative shrink-0 cursor-pointer group"
+              title="Open your profile"
+            >
+              <img
+                src={CURRENT_USER.avatar}
+                alt={CURRENT_USER.name}
+                className="w-10 h-10 rounded-full object-cover ring-1 ring-slate-200/90 dark:ring-slate-700 group-hover:ring-[#633BF5]/50 transition-all"
+              />
+              <span
+                aria-hidden="true"
+                className="w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900 absolute -bottom-0.5 -right-0.5"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCreateModalMode('post')}
+              className="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-[#F1F5F9] dark:bg-slate-800/90 hover:bg-slate-200/75 dark:hover:bg-slate-700/90 text-left font-sans text-[14.5px] font-normal text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer truncate"
+            >
+              Share a win, topic, or story...
+            </button>
+
+            <div className="flex items-center gap-0.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setCreateModalMode('photo')}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#633BF5] dark:hover:text-violet-400 transition-colors cursor-pointer"
+                title="Add Photo"
+                aria-label="Add Photo"
+              >
+                <ImageIcon className="w-[19px] h-[19px] stroke-[1.75]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCreateModalMode('video')}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+                title="Add Video"
+                aria-label="Add Video"
+              >
+                <Video className="w-[19px] h-[19px] stroke-[1.75]" />
+              </button>
+            </div>
           </div>
 
           {/* Active Saved Posts Filter Strip */}
@@ -1127,7 +1206,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSavedOnly(false)}
-                className="font-bold text-[#6C3BF5] dark:text-violet-300 hover:underline cursor-pointer"
+                className="font-bold text-[#633BF5] dark:text-violet-300 hover:underline cursor-pointer"
               >
                 Back to For You
               </button>
@@ -1285,57 +1364,6 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
         </div>
       ) : (
       <div className="w-full">
-        {/* Streamlined Single-Row Inline Composer Strip */}
-        <div className="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 font-sans">
-          <div className="max-w-lg mx-auto px-4 py-2.5 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigateToProfile?.()}
-              className="relative shrink-0 cursor-pointer group"
-              title="Open your profile"
-            >
-              <img
-                src={CURRENT_USER.avatar}
-                alt={CURRENT_USER.name}
-                className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200/90 dark:ring-slate-700 group-hover:ring-[#6C3BF5]/50 transition-all"
-              />
-              <span
-                aria-hidden="true"
-                className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900 absolute -bottom-0.5 -right-0.5"
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCreateModalMode('post')}
-              className="flex-1 min-w-0 py-1.5 text-left font-sans text-[14px] font-normal tracking-normal leading-relaxed text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer truncate"
-            >
-              Share a win, topic, or story...
-            </button>
-
-            <div className="flex items-center gap-0.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setCreateModalMode('photo')}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#6C3BF5] dark:hover:text-violet-400 transition-colors cursor-pointer"
-                title="Add Photo"
-                aria-label="Add Photo"
-              >
-                <ImageIcon className="w-[18px] h-[18px] stroke-[1.8]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setCreateModalMode('video')}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
-                title="Add Video"
-                aria-label="Add Video"
-              >
-                <Video className="w-[18px] h-[18px] stroke-[1.8]" />
-              </button>
-            </div>
-          </div>
-        </div>
-
         <div className="max-w-lg mx-auto w-full px-2 pt-3.5 pb-10 space-y-4">
         {/* Posts List */}
         {filteredPosts.length === 0 ? (
@@ -1538,11 +1566,11 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                           </button>
 
                           <button
-                            onClick={() => handleCopyPostLink(post)}
+                            onClick={() => handleCopyPostText(post)}
                             className="w-full px-3 py-2 text-left text-[13px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-750 flex items-center gap-2 cursor-pointer transition-colors"
                           >
                             <Copy className="w-4 h-4 text-slate-500" />
-                            <span>Copy Post Link</span>
+                            <span>Copy Post Text</span>
                           </button>
                         </div>
                       </>
@@ -1550,7 +1578,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   </div>
                 </div>
 
-                {/* Post Content Text with inline "see more" and "see less" */}
+                {/* Post Content Text with inline "... See more" and "See less" */}
                 <div className="px-4 py-2 text-[14px] text-slate-800 dark:text-slate-200 leading-[1.5]">
                   {isLongPost && !isContentExpanded ? (
                     <div className="whitespace-pre-line">
@@ -1558,13 +1586,12 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                         text={previewText}
                         onHashtagClick={(tag) => setActiveHashtag(tag)}
                       />
-                      {' '}
                       <button
                         type="button"
                         onClick={() => toggleExpandContent(post.id)}
                         className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                       >
-                        see more
+                        ... See more
                       </button>
                     </div>
                   ) : (
@@ -1581,7 +1608,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                             onClick={() => toggleExpandContent(post.id)}
                             className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                           >
-                            see less
+                            See less
                           </button>
                         </>
                       )}

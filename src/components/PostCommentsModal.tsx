@@ -531,7 +531,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
 
                       {/* Nested Replies Section */}
                       {hasReplies && isRepliesOpen && (
-                        <div className="mt-3 ml-2 pl-3.5 border-l-2 border-slate-800 dark:border-slate-200 space-y-2.5 animate-in fade-in duration-150">
+                        <div className="mt-3 ml-2 pl-3.5 border-l-2 border-slate-500/30 dark:border-slate-400/30 space-y-2.5 animate-in fade-in duration-150">
                           {comment.replies!.map((reply) => {
                             const isReplyByCreator = isPostCreator(reply.authorId, reply.authorName);
                             const isMyReply = isCurrentUserAuthor(reply.authorId, reply.authorName);

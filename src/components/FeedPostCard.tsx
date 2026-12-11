@@ -99,14 +99,34 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
-    try {
-      navigator.clipboard.writeText(post.content);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2000);
-      setIsMenuOpen(false);
-    } catch {
-      // ignore
+    const fallbackCopy = () => {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = post.content;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, post.content.length);
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        // ignore
+      }
+    };
+
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(post.content).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+    setIsMenuOpen(false);
   };
 
   return (
@@ -285,7 +305,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
         </div>
       </div>
 
-      {/* Post Content Text with inline "see more" and "see less" */}
+      {/* Post Content Text with inline "... See more" and "See less" */}
       <div className="px-4 py-2 text-[14px] text-slate-800 dark:text-slate-200 leading-[1.5]">
         {isLongPost && !isContentExpanded ? (
           <div className="whitespace-pre-line">
@@ -293,13 +313,12 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
               text={previewText}
               onHashtagClick={onOpenHashtag}
             />
-            {' '}
             <button
               type="button"
               onClick={() => setIsContentExpanded(true)}
               className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
             >
-              see more
+              ... See more
             </button>
           </div>
         ) : (
@@ -313,7 +332,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                   onClick={() => setIsContentExpanded(false)}
                   className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                 >
-                  see less
+                  See less
                 </button>
               </>
             )}

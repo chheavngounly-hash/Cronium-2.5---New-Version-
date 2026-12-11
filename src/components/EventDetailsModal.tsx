@@ -466,9 +466,9 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOverviewExpanded((prev) => !prev)}
-                  className="ml-1.5 text-[13px] font-semibold text-[#633BF5] dark:text-indigo-400 hover:underline cursor-pointer inline"
+                  className="ml-1.5 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:underline cursor-pointer inline"
                 >
-                  {isOverviewExpanded ? 'Show less' : 'Read more'}
+                  {isOverviewExpanded ? 'See less' : 'Read more'}
                 </button>
               )}
             </p>
@@ -529,9 +529,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {event.schedule.map((item, idx) => {
                   const matchedSpeaker = findSpeakerGuest(item.speaker);
-                  const shortCompany = matchedSpeaker?.company
-                    ? matchedSpeaker.company.replace(/\s+Systems$/i, '')
-                    : null;
+                  const speakerActivityRole = matchedSpeaker?.role?.trim() || 'Session Lead';
 
                   return (
                     <div
@@ -542,7 +540,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                         <span
                           className={`text-xs font-semibold tabular-nums block ${
                             idx === 0
-                              ? 'text-[#633BF5] dark:text-indigo-400'
+                              ? 'text-slate-600 dark:text-slate-300'
                               : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
@@ -575,9 +573,9 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                               <span className="px-2 py-0.5 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/80 text-[#633BF5] dark:text-indigo-300 text-[10.5px] font-semibold">
                                 Host
                               </span>
-                            ) : shortCompany ? (
+                            ) : speakerActivityRole ? (
                               <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 text-[10.5px] font-medium">
-                                {shortCompany}
+                                {speakerActivityRole}
                               </span>
                             ) : null}
                           </button>

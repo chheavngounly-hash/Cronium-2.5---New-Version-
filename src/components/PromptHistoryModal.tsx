@@ -64,9 +64,14 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [stageFilter, setStageFilter] = useState<StageFilter>('all');
-  const [expandedServerRecordIds, setExpandedServerRecordIds] = useState<Set<string>>(
-    () => new Set()
-  );
+  const effectiveActiveId = activeHistoryId || historyItems[0]?.id || null;
+
+  const [expandedServerRecordIds, setExpandedServerRecordIds] = useState<Set<string>>(() => {
+    const initial = new Set<string>();
+    const defaultId = activeHistoryId || historyItems[0]?.id;
+    if (defaultId) initial.add(defaultId);
+    return initial;
+  });
   const [expandedTagRecordIds, setExpandedTagRecordIds] = useState<Set<string>>(
     () => new Set()
   );
@@ -79,6 +84,17 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
     }
     return initial;
   });
+
+  useEffect(() => {
+    if (isOpen && effectiveActiveId) {
+      setExpandedServerRecordIds((prev) => {
+        if (prev.has(effectiveActiveId)) return prev;
+        const next = new Set(prev);
+        next.add(effectiveActiveId);
+        return next;
+      });
+    }
+  }, [isOpen, effectiveActiveId]);
 
   useEffect(() => {
     setRestoredIds((prev) => {
@@ -95,8 +111,6 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
       return next;
     });
   }, [activeHistoryId, historyItems]);
-
-  const effectiveActiveId = activeHistoryId || historyItems[0]?.id || null;
 
   const restoredItems = useMemo(
     () => historyItems.filter((item) => restoredIds.has(item.id)),
@@ -324,7 +338,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
         </div>
 
         {/* Scrollable Card Stream */}
-        <div className="overflow-y-auto flex-1 px-5 pt-0.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3.5 bg-white dark:bg-slate-900">
+        <div className="overflow-y-auto flex-1 px-4 pt-1 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4 bg-white dark:bg-slate-900">
           {filteredItems.length === 0 ? (
             <div className="my-2 py-12 text-center space-y-3 bg-[#F8FAFC] dark:bg-slate-800/40 rounded-[24px] border border-slate-100 dark:border-slate-800">
               <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center mx-auto text-slate-400 shadow-2xs">
@@ -369,22 +383,22 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                   ? 'Goals'
                   : 'Full Match';
               const stagePillClass =
-                'bg-[#F5F2FF] dark:bg-indigo-950/65 text-[#633BF5] dark:text-indigo-300';
+                'bg-[#F3EEFF] dark:bg-indigo-950/65 text-[#633BF5] dark:text-indigo-300';
 
               return (
                 <div
                   key={item.id}
-                  className="rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 shadow-[0_4px_20px_rgba(15,23,42,0.045)] p-4.5 transition-all text-left"
+                  className="rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_16px_rgba(15,23,42,0.035)] p-5 transition-all text-left"
                 >
                   {/* Card Top Row: Stage Pill + Timestamp + Delete */}
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className={`text-[12px] font-semibold px-3 py-1 rounded-full shrink-0 ${stagePillClass}`}
+                        className={`text-[13px] font-bold px-3.5 py-1.5 rounded-full leading-none shrink-0 ${stagePillClass}`}
                       >
                         {stageLabel}
                       </span>
-                      <span className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                      <span className="text-[13.5px] font-normal text-slate-500 dark:text-slate-400 truncate">
                         {item.timestamp}
                       </span>
                     </div>
@@ -396,27 +410,27 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                           e.stopPropagation();
                           onDeletePrompt(item.id);
                         }}
-                        className="p-1.5 -mr-1 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer shrink-0"
+                        className="p-1.5 -mr-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer shrink-0"
                         title="Delete this prompt record"
                         aria-label="Delete this prompt record"
                       >
-                        <Trash2 className="w-4 h-4 stroke-[1.9]" />
+                        <Trash2 className="w-[18px] h-[18px] stroke-[1.75]" />
                       </button>
                     )}
                   </div>
 
                   {/* Prompt Title */}
-                  <h4 className="mt-2.5 text-[16px] font-extrabold text-slate-950 dark:text-white leading-snug tracking-[-0.02em]">
+                  <h4 className="mt-3.5 text-[18px] font-bold text-slate-950 dark:text-white leading-[1.35] tracking-[-0.015em]">
                     {item.title}
                   </h4>
 
-                  {/* Interest Hashtag Pills + Overflow Counter (Matched to Server Tag Pill Colors) */}
+                  {/* Interest Hashtag Pills + Overflow Counter */}
                   {allTags.length > 0 && (
-                    <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
+                    <div className="mt-3 flex items-center gap-2 flex-wrap">
                       {visibleTags.map((tag, tagIdx) => (
                         <span
                           key={`${tag}_${tagIdx}`}
-                          className="px-2.5 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[12px] font-medium leading-none"
+                          className="px-3.5 py-1.5 rounded-full bg-[#F5F7FA] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[13px] font-medium leading-none"
                         >
                           #{tag}
                         </span>
@@ -425,7 +439,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleExpandTags(item.id)}
-                          className="px-2.5 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200/60 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[12px] font-semibold leading-none transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-full bg-[#F5F7FA] dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[13px] font-semibold leading-none transition-colors cursor-pointer"
                         >
                           {isTagsExpanded ? 'Less' : `+${hiddenTagCount}`}
                         </button>
@@ -433,23 +447,23 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                     </div>
                   )}
 
-                  {/* Matched Servers Summary Strip */}
-                  <div className="mt-3.5 pt-3.5 border-t border-slate-100 dark:border-slate-800/90">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                  {/* Matched Nests Summary Strip */}
+                  <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/90">
+                    <div className="flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-3 min-w-0">
                         <div className="flex items-center -space-x-2 shrink-0">
                           {item.matchedServers.slice(0, 3).map((server, sIdx) => (
                             <ServerAvatar
                               key={`${server.id || server.name}_${sIdx}`}
                               community={server}
-                              size="xs"
+                              size="sm"
                               shape="rounded"
-                              className="w-7 h-7 rounded-[7px] ring-2 ring-white dark:ring-slate-900"
+                              className="rounded-[9px] ring-2 ring-white dark:ring-slate-900"
                             />
                           ))}
                         </div>
-                        <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
-                          <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        <p className="text-[14px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
+                          <span className="font-semibold text-slate-900 dark:text-white">
                             {item.matchedServers.length} matched{' '}
                             {item.matchedServers.length === 1 ? 'nest' : 'nests'}
                           </span>{' '}
@@ -461,40 +475,40 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleExpandServers(item.id)}
-                          className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#633BF5] dark:text-indigo-400 hover:text-[#552EE8] dark:hover:text-indigo-300 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#633BF5] dark:text-indigo-400 hover:text-[#552EE8] dark:hover:text-indigo-300 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                         >
                           <span>View {item.matchedServers.length}</span>
                           {isServersExpanded ? (
-                            <ChevronUp className="w-3.5 h-3.5 stroke-[2.4]" />
+                            <ChevronUp className="w-4 h-4 stroke-[2.4]" />
                           ) : (
-                            <ChevronDown className="w-3.5 h-3.5 stroke-[2.4]" />
+                            <ChevronDown className="w-4 h-4 stroke-[2.4]" />
                           )}
                         </button>
                       )}
                     </div>
 
-                    {/* Expandable Matched Servers List */}
+                    {/* Expandable Matched Nests List */}
                     {isServersExpanded && item.matchedServers.length > 0 && (
-                      <div className="mt-3 pt-2 border-t border-slate-100/80 dark:border-slate-800/80 divide-y divide-slate-100/80 dark:divide-slate-800/70 animate-in fade-in slide-in-from-top-1 duration-150">
+                      <div className="mt-4 pt-1 border-t border-slate-100 dark:border-slate-800/80 divide-y divide-slate-100 dark:divide-slate-800/70 animate-in fade-in slide-in-from-top-1 duration-150">
                         {item.matchedServers.map((server, sIdx) => (
                           <div
                             key={`${server.id || server.name}_exp_${sIdx}`}
-                            className="flex items-center justify-between gap-2.5 py-2 first:pt-1 last:pb-0.5"
+                            className="flex items-center justify-between gap-3 py-3 first:pt-2.5 last:pb-2"
                           >
-                            <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="flex items-center gap-3 min-w-0">
                               <ServerAvatar
                                 community={server}
-                                size="xs"
+                                size="sm"
                                 shape="rounded"
-                                className="w-6.5 h-6.5 rounded-[7px] ring-1 ring-slate-200/80 dark:ring-slate-700"
+                                className="rounded-[9px] ring-1 ring-slate-200/70 dark:ring-slate-700"
                               />
-                              <span className="text-[13.5px] font-medium text-slate-800 dark:text-slate-100 truncate">
+                              <span className="text-[14.5px] font-medium text-slate-900 dark:text-slate-100 truncate">
                                 {server.name}
                               </span>
                             </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                              <span className="text-[12.5px] text-slate-500 dark:text-slate-400 tabular-nums">
+                            <div className="flex items-center gap-2 shrink-0">
+                              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                              <span className="text-[13.5px] text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
                                 {server.activeMembers} online
                               </span>
                             </div>
@@ -504,20 +518,20 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                     )}
                   </div>
 
-                  {/* Card Footer: Top Server + Active / Restore CTA */}
-                  <div className="mt-3.5 pt-3 border-t border-slate-100/90 dark:border-slate-800/80 flex items-center justify-between gap-2.5">
-                    <div className="flex items-center gap-2 min-w-0 flex-1">
+                  {/* Card Footer: Top Nest + Active / Restore CTA */}
+                  <div className="mt-2 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       {topServer && (
                         <>
                           <ServerAvatar
                             community={topServer}
-                            size="xs"
+                            size="sm"
                             shape="rounded"
-                            className="w-7 h-7 rounded-[7px] ring-1 ring-slate-200/80 dark:ring-slate-700 shrink-0"
+                            className="rounded-[9px] ring-1 ring-slate-200/70 dark:ring-slate-700 shrink-0"
                           />
-                          <p className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate">
+                          <p className="text-[14px] text-slate-500 dark:text-slate-400 truncate">
                             Top:{' '}
-                            <span className="font-bold text-slate-900 dark:text-white">
+                            <span className="font-bold text-slate-950 dark:text-white">
                               {topServer.name}
                             </span>
                           </p>
@@ -529,16 +543,16 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleRestorePrompt(item)}
-                        className="px-4 py-2 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+                        className="px-4 py-2.5 rounded-full bg-[#EEF2F6] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[13.5px] font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
                       >
-                        <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#334155] dark:text-slate-200" />
+                        <Check className="w-4 h-4 stroke-[2.3] text-slate-700 dark:text-slate-200" />
                         <span>Active on Home</span>
                       </button>
                     ) : (
                       <button
                         type="button"
                         onClick={() => handleRestorePrompt(item)}
-                        className="relative overflow-hidden group px-4 py-2 rounded-full bg-[#633BF5] text-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_8px_22px_rgba(99,59,245,0.28)] hover:shadow-[0_10px_26px_rgba(91,60,245,0.36)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+                        className="relative overflow-hidden group px-4 py-2.5 rounded-full bg-[#633BF5] text-white text-[13.5px] font-bold inline-flex items-center justify-center gap-1.5 shadow-[0_8px_22px_rgba(99,59,245,0.28)] hover:shadow-[0_10px_26px_rgba(91,60,245,0.36)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
                       >
                         <span className="absolute inset-0 bg-gradient-to-r from-[#4F32E6] to-[#5C2DE8] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                         <RotateCcw className="relative z-10 w-3.5 h-3.5 stroke-[2.3]" />

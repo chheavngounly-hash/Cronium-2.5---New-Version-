@@ -1238,8 +1238,9 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                     rows={2}
                     value={inlinePostText}
                     onChange={(e) => setInlinePostText(e.target.value)}
+                    data-search-bar-font="13"
                     placeholder={`Share an update with ${pageTitle}...`}
-                    className="w-full text-xs p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
+                    className="w-full text-[13px] placeholder:text-[13px] p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
                   />
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">

@@ -60,7 +60,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
     ],
     guests: [
       { id: 'g_marcus', name: 'Dr. Marcus Vance', avatar: portraitMarcusVance, role: 'Lead Host', company: 'Cronium Systems', isHost: true },
-      { id: 'g_anna', name: 'Anna San', avatar: portraitAnnaSan, role: 'Guest Speaker', company: 'Cerebras Systems' },
+      { id: 'g_anna', name: 'Anna San', avatar: portraitAnnaSan, role: 'Workshop Lead', company: 'Cerebras Systems' },
       { id: 'g_jason', name: 'Jason Zhao', avatar: portraitJasonZhao, role: 'Benchmark Mentor', company: 'HyperScale AI' },
     ],
     prerequisites: [
@@ -98,7 +98,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
     ],
     guests: [
       { id: 'g_anna', name: 'Anna San', avatar: portraitAnnaSan, role: 'Keynote Host', company: 'Cerebras Systems', isHost: true },
-      { id: 'g_elena', name: 'Elena Rostova', avatar: portraitElenaRostova, role: 'Lead Panelist', company: 'ETH Zurich' },
+      { id: 'g_elena', name: 'Elena Rostova', avatar: portraitElenaRostova, role: 'Demo Moderator', company: 'ETH Zurich' },
       { id: 'g_alex', name: 'Alexander Patrick', avatar: portraitAlexanderPatrick, role: 'Judge', company: 'Stanford AI Lab' },
     ],
     prerequisites: [
@@ -211,7 +211,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
     ],
     guests: [
       { id: 'g_jennies', name: 'Jennies Vance', avatar: jenniesPortrait, role: 'Host & Founder', company: 'Cronium Infra', isHost: true },
-      { id: 'g_kaelen', name: 'Kaelen Miller', avatar: portraitKaelenMiller, role: 'Founding Partner', company: 'Frontier Ventures' },
+      { id: 'g_kaelen', name: 'Kaelen Miller', avatar: portraitKaelenMiller, role: 'Pitch Panelist', company: 'Frontier Ventures' },
       { id: 'g_classie', name: 'Classie Willey', avatar: portraitClassieWilley, role: 'Product Advisor', company: 'World Changers' },
     ],
     prerequisites: [
@@ -249,7 +249,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
     ],
     guests: [
       { id: 'g_hiroshi', name: 'Hiroshi Tanaka', avatar: portraitHiroshiTanaka, role: 'Colloquium Chair', company: 'JAXA Quantum Lab', isHost: true },
-      { id: 'g_anton', name: 'Dr. Anton Zeilinger', avatar: portraitAntonZeilinger, role: 'Distinguished Speaker', company: 'Vienna Quantum' },
+      { id: 'g_anton', name: 'Dr. Anton Zeilinger', avatar: portraitAntonZeilinger, role: 'Keynote Speaker', company: 'Vienna Quantum' },
       { id: 'g_nadia', name: 'Nadia Chernova', avatar: portraitNadiaChernova, role: 'Discussant', company: 'Optical Compute Lab' },
     ],
     prerequisites: [
@@ -287,7 +287,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
     ],
     guests: [
       { id: 'g_elena', name: 'Elena Rostova', avatar: portraitElenaRostova, role: 'Lead Host', company: 'ETH Zurich', isHost: true },
-      { id: 'g_malik', name: 'Malik Washington', avatar: portraitMalikWashington, role: 'Core Researcher', company: 'ZK Core' },
+      { id: 'g_malik', name: 'Malik Washington', avatar: portraitMalikWashington, role: 'Session Lead', company: 'ZK Core' },
       { id: 'g_astrid', name: 'Astrid Lindholm', avatar: portraitAstridLindholm, role: 'Security Auditor', company: 'Nordic Security' },
     ],
     prerequisites: [
@@ -325,7 +325,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
     ],
     guests: [
       { id: 'g_liam', name: 'Liam Chen', avatar: portraitLiamChen, role: 'Forum Host', company: 'Engine Labs', isHost: true },
-      { id: 'g_nadia', name: 'Nadia Chernova', avatar: portraitNadiaChernova, role: 'Principal Scientist', company: 'Optical Compute' },
+      { id: 'g_nadia', name: 'Nadia Chernova', avatar: portraitNadiaChernova, role: 'Forum Speaker', company: 'Optical Compute' },
       { id: 'g_priya', name: 'Priya Patel', avatar: portraitPriyaPatel, role: 'Power Systems Lead', company: 'CleanTech Alliance' },
     ],
     prerequisites: [
@@ -363,7 +363,7 @@ export const INITIAL_COMMUNITY_EVENTS: CommunityEvent[] = [
     ],
     guests: [
       { id: 'g_george', name: 'George Allan', avatar: portraitGeorgeAllan, role: 'Lead Host', company: 'TensorCloud', isHost: true },
-      { id: 'g_mateo', name: 'Mateo Silva', avatar: portraitMateoSilva, role: 'Flight Controls Lead', company: 'AeroMesh Dynamics' },
+      { id: 'g_mateo', name: 'Mateo Silva', avatar: portraitMateoSilva, role: 'Lab Instructor', company: 'AeroMesh Dynamics' },
       { id: 'g_kenji', name: 'Kenji Takahashi', avatar: portraitKenjiTakahashi, role: 'Guidance Advisor', company: 'Spacecraft Dynamics' },
     ],
     prerequisites: [

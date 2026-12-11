@@ -632,19 +632,19 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
           {/* Lower Card Stack with Vertically Aligned Left-Column Icons */}
           <div className="px-2 pt-2 pb-6 space-y-4 text-left bg-white dark:bg-slate-950">
             {/* Section 1: Verified Links */}
-            <div className="px-[11px] py-4 rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
+              <div className="px-3.5 py-[18px] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                  <span className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight truncate">
+                  <span className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight truncate leading-tight">
                     Verified Links
                   </span>
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="divide-y divide-slate-100 dark:divide-slate-800/90">
                 {/* Work Email */}
-                <div className="flex items-center justify-between py-1">
+                <div className="flex items-center justify-between gap-3 px-3.5 py-5">
                   <div className="flex items-center gap-3 min-w-0">
                     <RealisticBrandIcon kind="email" size="md" />
                     <div className="min-w-0">
@@ -679,7 +679,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
 
                 {/* LinkedIn Profile */}
                 {linkedinDisplay && (
-                  <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800 pt-2.5">
+                  <div className="flex items-center justify-between gap-3 px-3.5 py-5">
                     <div className="flex items-center gap-3 min-w-0">
                       <RealisticBrandIcon kind="linkedin" size="md" />
                       <div className="min-w-0">
@@ -722,7 +722,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
 
                 {/* GitHub Profile */}
                 {githubDisplay && (
-                  <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800 pt-2.5">
+                  <div className="flex items-center justify-between gap-3 px-3.5 py-5">
                     <div className="flex items-center gap-3 min-w-0">
                       <RealisticBrandIcon kind="github" size="md" />
                       <div className="min-w-0">

@@ -14,7 +14,7 @@ import {
   SwitchCamera,
   RefreshCw,
 } from 'lucide-react';
-import { CURRENT_USER, resolveGenderMatchedAvatar } from '../data/mockData';
+import { CURRENT_USER, getHighResPortraitUrl } from '../data/mockData';
 
 interface CallModalProps {
   call?: {
@@ -68,9 +68,8 @@ export const CallModal: React.FC<CallModalProps> = ({
 
   const peerName = call?.user?.name || calleeName || 'Member';
   const rawPeerAvatar = call?.user?.avatar || calleeAvatar || '';
-  const peerAvatar =
-    (rawPeerAvatar && rawPeerAvatar.trim()) ||
-    resolveGenderMatchedAvatar(peerName, rawPeerAvatar);
+  const peerAvatar = getHighResPortraitUrl(rawPeerAvatar, peerName, 'video');
+  const selfAvatar = getHighResPortraitUrl(CURRENT_USER.avatar, CURRENT_USER.name, 'video');
   const displaySubtitle =
     calleeSubtitle &&
     calleeSubtitle !== 'Direct Encrypted Voice Call' &&
@@ -260,7 +259,7 @@ export const CallModal: React.FC<CallModalProps> = ({
             {/* Top-Right Picture-in-Picture (PiP) Self View */}
             <div className="absolute top-4 right-3.5 z-10 w-[104px] h-[148px] rounded-[20px] overflow-hidden border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.65)] bg-slate-900">
               <img
-                src={CURRENT_USER.avatar}
+                src={selfAvatar}
                 alt={CURRENT_USER.name}
                 className={`w-full h-full object-cover object-top transition-transform duration-300 ${
                   isCameraFlipped ? '-scale-x-100' : ''
