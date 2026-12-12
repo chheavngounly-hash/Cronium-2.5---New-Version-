@@ -2356,10 +2356,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     </span>
                   </button>
                   <div className="min-w-0">
-                    <h2 className="text-[19px] font-bold tracking-tight text-[#14112C] dark:text-white leading-tight truncate">
+                    <h2 className="text-[17px] font-bold tracking-tight text-[#14112C] dark:text-white leading-tight truncate">
                       {editServerName.trim() || community.name}
                     </h2>
-                    <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5 flex items-center gap-1.5">
+                    <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5 flex items-center gap-1.5">
                       <span className="inline-flex items-center gap-1.5">
                         <span>{community.activeMembers}</span>
                         <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Online</span>
@@ -2623,7 +2623,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               setVisibleMediaCount(6);
                             }
                           }}
-                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#F5F2FF] dark:bg-slate-800/70 dark:hover:bg-violet-950/50 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-[#633BF5] dark:text-violet-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
                         >
                           {visibleMediaCount < nestMediaItems.length ? (
                             <>
@@ -2722,7 +2722,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               setVisibleLinksCount(4);
                             }
                           }}
-                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#F5F2FF] dark:bg-slate-800/70 dark:hover:bg-violet-950/50 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-[#633BF5] dark:text-violet-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
                         >
                           {visibleLinksCount < nestSharedLinks.length ? (
                             <>
