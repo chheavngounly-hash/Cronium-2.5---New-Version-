@@ -83,28 +83,28 @@ let sessionCompletedPointActivityIds: string[] = [];
 
 const FUN_POINTS_ACTIVITIES = [
   {
-    id: 'streak_3day',
-    title: '3-Day Community Streak',
-    description: 'Check in and contribute across 3 days in a row',
-    points: 45,
-  },
-  {
-    id: 'spark_discussion',
-    title: 'Spark a Nest Discussion',
-    description: 'Post a helpful tip or question that gets 3+ replies',
+    id: 'streak_5day',
+    title: '5-Day Community Streak',
+    description: 'Check in and contribute across 5 consecutive days',
     points: 55,
   },
   {
+    id: 'spark_discussion',
+    title: 'Spark an Active Discussion',
+    description: 'Post a question or insight that receives 5+ community replies',
+    points: 65,
+  },
+  {
     id: 'seed_story_polls',
-    title: 'Share a Seed & 2 Polls',
-    description: 'Publish a Seed post and vote in 2 community polls',
-    points: 60,
+    title: 'Share a Seed & Vote in 3 Polls',
+    description: 'Publish a Seed post and participate in 3 community polls',
+    points: 70,
   },
   {
     id: 'meetup_intro',
-    title: 'Join an Event & Say Hi',
-    description: 'RSVP to a Nest meetup and introduce yourself to 2 people',
-    points: 70,
+    title: 'Attend an Event & Meet 3 Peers',
+    description: 'RSVP to a Nest meetup and connect with 3 community members',
+    points: 80,
   },
 ];
 
@@ -1160,10 +1160,10 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleRedeemPointsForAutoInvite('compose')}
-                          className={`w-full py-2.5 px-3 rounded-xl text-[13.5px] font-bold transition-colors cursor-pointer ${
+                          className={`w-full py-2.5 px-3 rounded-xl text-[13.5px] font-semibold transition-colors cursor-pointer ${
                             croniumPoints >= AUTO_INVITE_POINTS_COST
                               ? 'bg-[#633BF5] hover:bg-[#552EE8] text-white'
-                              : 'bg-[#F1F5F9] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100'
+                              : 'bg-[#F1F5F9] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100'
                           }`}
                         >
                           {croniumPoints >= AUTO_INVITE_POINTS_COST
@@ -1176,10 +1176,10 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     {showPointsActivitiesTarget === 'compose' && (
                       <div
                         ref={pointsChallengesRef}
-                        className="pt-1 animate-in fade-in duration-150"
+                        className="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
                       >
-                        <div className="flex items-center justify-between gap-2 pb-1.5">
-                          <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
+                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
                             Community Challenges to Save Points
                           </span>
                           <span className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-300 tabular-nums shrink-0">
@@ -1192,9 +1192,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                             return (
                               <div
                                 key={act.id}
-                                className="flex items-center justify-between gap-3 py-3 first:pt-2.5 last:pb-1"
+                                className="flex items-center justify-between gap-3 py-3.5 first:pt-3 last:pb-0.5"
                               >
-                                <div className="min-w-0">
+                                <div className="min-w-0 flex-1">
                                   <div className="text-[14px] font-semibold text-slate-900 dark:text-white leading-snug">
                                     {act.title}
                                   </div>
@@ -1676,7 +1676,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                           className={`w-full py-2.5 px-3 rounded-xl text-[13.5px] font-semibold transition-colors cursor-pointer ${
                             croniumPoints >= AUTO_INVITE_POINTS_COST
                               ? 'bg-[#633BF5] hover:bg-[#552EE8] text-white'
-                              : 'bg-[#F1F5F9] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100'
+                              : 'bg-[#F1F5F9] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100'
                           }`}
                         >
                           {croniumPoints >= AUTO_INVITE_POINTS_COST
@@ -1689,10 +1689,10 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     {showPointsActivitiesTarget === 'review' && (
                       <div
                         ref={pointsChallengesRef}
-                        className="pt-1 animate-in fade-in duration-150"
+                        className="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
                       >
-                        <div className="flex items-center justify-between gap-2 pb-1.5">
-                          <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
+                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
                             Community Challenges to Save Points
                           </span>
                           <span className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-300 tabular-nums shrink-0">
@@ -1705,9 +1705,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                             return (
                               <div
                                 key={act.id}
-                                className="flex items-center justify-between gap-3 py-3 first:pt-2.5 last:pb-1"
+                                className="flex items-center justify-between gap-3 py-3.5 first:pt-3 last:pb-0.5"
                               >
-                                <div className="min-w-0">
+                                <div className="min-w-0 flex-1">
                                   <div className="text-[14px] font-semibold text-slate-900 dark:text-white leading-snug">
                                     {act.title}
                                   </div>
