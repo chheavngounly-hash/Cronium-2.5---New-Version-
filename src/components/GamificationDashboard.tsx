@@ -703,13 +703,13 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
               <h3 className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] leading-snug truncate">
                 {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Nests'}
               </h3>
-              <p className="text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 truncate">
+              <p className="text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 truncate">
                 <span className="truncate">
                   {mode === 'feed'
                     ? 'Simple activities, instant extra minutes'
                     : 'Complete missions, unlock rewards'}
                 </span>
-                <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-violet-400 fill-[#633BF5]/15 shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5]/15 shrink-0" />
               </p>
             </div>
           </div>

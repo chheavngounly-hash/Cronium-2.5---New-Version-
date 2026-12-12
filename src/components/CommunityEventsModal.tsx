@@ -343,7 +343,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             >
               <ArrowLeft className="w-5 h-5 stroke-[2]" />
             </button>
-            <CalendarCheck className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+            <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0">
+              <CalendarCheck className="w-4.5 h-4.5 stroke-[2]" />
+            </div>
             <h2 className="text-[20px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">
               Events
             </h2>

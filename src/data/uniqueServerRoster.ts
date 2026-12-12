@@ -186,7 +186,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'AI Reasoning Lead',
       company: 'Veritas Foundation AI',
       headline: 'Helping AI think through tricky math and logic problems step by step.',
-      bio: 'Building clear, reliable reasoning tools that check their own work before answering complex questions.',
+      bio: 'Building reliable reasoning tools that check their own work before answering tough questions.',
       skills: ['AI Reasoning', 'Problem Solving', 'Math', 'Open AI', 'Research'],
       badge: 'Reasoning Fellow',
     },
@@ -210,7 +210,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'On-Device AI Designer',
       company: 'TinyTensor Systems',
       headline: 'Shrinking smart AI tools so they run smoothly right on your phone.',
-      bio: 'Making private, instant AI features work offline on everyday phones and laptops without draining the battery.',
+      bio: 'Making private AI features run offline on everyday phones and laptops without draining battery.',
       skills: ['Mobile AI', 'Offline Apps', 'Privacy', 'Performance', 'Hardware'],
       badge: 'Edge AI Architect',
     },
@@ -218,7 +218,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'AI Learning Data Lead',
       company: 'Northstar Research Collective',
       headline: 'Curating cleaner, higher-quality study materials to train smarter AI.',
-      bio: 'Organizing trustworthy science and learning datasets so AI models learn faster with less wasted energy.',
+      bio: 'Organizing trustworthy science datasets so AI models learn faster with far less wasted energy.',
       skills: ['Data Quality', 'AI Training', 'Education', 'Science', 'Systems'],
       badge: 'Data Systems Fellow',
     },
@@ -242,7 +242,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Smart Search & Memory Lead',
       company: 'HyperIndex AI',
       headline: 'Helping AI read huge libraries and find exact answers in seconds.',
-      bio: 'Building fast search tools that remember long documents and conversations without losing track of details.',
+      bio: 'Building fast search tools that remember long documents and chats without losing key details.',
       skills: ['Smart Search', 'Knowledge Tools', 'Fast Systems', 'AI Memory', 'Coding'],
       badge: 'Context Systems Lead',
     },
@@ -282,7 +282,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Private Health AI Engineer',
       company: 'CipherLearn Health',
       headline: 'Helping hospitals improve care together while keeping patient data private.',
-      bio: 'Building privacy-first health tools so clinics can share medical insights without ever sharing personal records.',
+      bio: 'Building privacy-first health tools so clinics share medical insights without personal records.',
       skills: ['Health Tech', 'Privacy', 'Security', 'Medical AI', 'Collaboration'],
       badge: 'Privacy ML Fellow',
     },
@@ -298,7 +298,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Weather & Forecast Scientist',
       company: 'Chronos Analytics Lab',
       headline: 'Forecasting weather patterns, clean energy needs, and supply trends.',
-      bio: 'Building clear forecasting tools that help cities prepare for heat waves and balance renewable power.',
+      bio: 'Building clear forecasting tools that help cities plan for heat waves and clean power loads.',
       skills: ['Forecasting', 'Climate Data', 'Analytics', 'Energy', 'Research'],
       badge: 'Forecasting Lead',
     },
@@ -348,7 +348,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Eco Cooling Systems Lead',
       company: 'CryoRack Systems',
       headline: 'Keeping busy data centers cool using quiet, water-saving liquid loops.',
-      bio: 'Designing smarter cooling hardware that keeps powerful computers safe while cutting energy waste.',
+      bio: 'Designing smarter cooling hardware that keeps powerful computers safe with less energy waste.',
       skills: ['Green Cooling', 'Hardware', 'Energy Saving', 'Thermal Design', 'Sustainability'],
       badge: 'Thermal Systems Lead',
     },
@@ -558,7 +558,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Small Satellite Mission Lead',
       company: 'MicroOrbital Collective',
       headline: 'Coordinating fleets of shoebox-sized satellites that monitor Earth’s forests.',
-      bio: 'Helping university teams launch affordable open-source satellites for climate and ocean tracking.',
+      bio: 'Helping university teams launch affordable open satellites for climate and ocean tracking.',
       skills: ['Small Satellites', 'Earth Science', 'Open Source', 'Mission Ops', 'Radio'],
       badge: 'Mission Director',
     },
@@ -576,7 +576,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Walking Robots Lead',
       company: 'Stride Dynamics Lab',
       headline: 'Teaching walking robots to stay balanced on icy hills and rocky ground.',
-      bio: 'Helping two-legged robots walk smoothly, recover from bumps, and navigate everyday environments safely.',
+      bio: 'Helping two-legged robots walk smoothly, handle bumps, and navigate everyday spaces safely.',
       skills: ['Walking Robots', 'Balance & Motion', 'AI Learning', '3D Simulation', 'Robotics'],
       badge: 'Locomotion Fellow',
     },
@@ -584,7 +584,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Robot Hands & Touch Lead',
       company: 'GripSense Robotics',
       headline: 'Helping robot hands gently feel and pick up fragile everyday objects.',
-      bio: 'Giving robot fingertips a gentle sense of touch so they can fold laundry, plug in cables, and help around the home.',
+      bio: 'Giving robot hands a gentle sense of touch so they can fold laundry and help around the home.',
       skills: ['Robot Hands', 'Touch Sensors', 'AI Learning', 'Prototyping', 'Robotics'],
       badge: 'Manipulation Pioneer',
     },
@@ -688,7 +688,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Human-Robot Safety Lead',
       company: 'SafeCollab Automation',
       headline: 'Making sure factory and studio robots pause gently whenever people step close.',
-      bio: 'Designing friendly safety skins and smart spacing rules so people and robots work comfortably side by side.',
+      bio: 'Designing soft safety skins and spacing rules so people and robots work smoothly side by side.',
       skills: ['Robot Safety', 'Human-Centered', 'Sensors', 'Teamwork', 'Standards'],
       badge: 'Safety Fellow',
     },
@@ -722,7 +722,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Laser-Trapped Atom Lead',
       company: 'OpticalTweezer Labs',
       headline: 'Using gentle laser beams to hold and arrange single atoms like tiny building blocks.',
-      bio: 'Operating precision optical setups that move hundreds of atoms cleanly to run quantum experiments.',
+      bio: 'Operating precision optical setups that move hundreds of atoms cleanly for quantum research.',
       skills: ['Laser Optics', 'Atomic Physics', 'Quantum Tech', 'Lab Craft', 'Research'],
       badge: 'Atomic Physics Lead',
     },
@@ -738,7 +738,7 @@ const DOMAIN_ARCHETYPES: Record<RosterDomain, DomainArchetype[]> = {
       role: 'Computational Physics Lead',
       company: 'EntangleSim Collective',
       headline: 'Simulating how electrons dance inside new superconductors and batteries.',
-      bio: 'Using fast computer models to help discover materials that carry electricity with zero energy loss.',
+      bio: 'Using fast computer models to discover materials that carry electricity with zero energy loss.',
       skills: ['Simulations', 'Superconductors', 'Math Models', 'Computing', 'Science'],
       badge: 'Many-Body Theorist',
     },
@@ -2696,9 +2696,20 @@ export function getUniqueServerMembers(community: Community): ServerMember[] {
     const status: ServerMember['status'] =
       i < 11 ? 'online' : i < 14 ? 'away' : 'offline';
 
+    const city = identity.location.split(',')[0];
+    const fullSuffix = ` Active in ${community.name} from ${city}.`;
+    const shortSuffix = ` Active in ${community.name}.`;
+    const citySuffix = ` Based in ${city}.`;
+    const fitsBalancedLength = (len: number) => len <= 94 || (len >= 124 && len <= 138);
     const bioSuffix =
       domainOccurrence > 0
-        ? ` Active core contributor in ${community.name}, collaborating with specialists across ${identity.location.split(',')[0]}.`
+        ? fitsBalancedLength(archetype.bio.length + fullSuffix.length)
+          ? fullSuffix
+          : fitsBalancedLength(archetype.bio.length + shortSuffix.length)
+          ? shortSuffix
+          : fitsBalancedLength(archetype.bio.length + citySuffix.length)
+          ? citySuffix
+          : ''
         : '';
 
     const member: ServerMember = {

@@ -1858,7 +1858,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
       {activeTab === 'chat' && (
         <div
           ref={channelStripRef}
-          className="relative px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0"
+          className="relative px-3.5 pt-2 pb-1.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0"
         >
           {orderedTextChannels.map((channel) => {
             const isSelected = selectedChannel.id === channel.id;
@@ -1873,13 +1873,20 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   setSelectedChannel(channel);
                   setActiveTab('chat');
                 }}
-                className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer flex items-center gap-1.5 ${
-                  isSelected
-                    ? 'bg-[#633BF5] text-white border-[#633BF5] shadow-xs'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700'
-                }`}
+                className="relative pb-[4px] shrink-0 cursor-pointer group"
               >
-                <span>#{channel.name}</span>
+                <span
+                  className={`block px-3.5 py-1.5 rounded-full text-[12.5px] leading-snug whitespace-nowrap transition-colors bg-[#F1F5F9] group-hover:bg-slate-200/80 dark:bg-slate-800/90 dark:group-hover:bg-slate-700 ${
+                    isSelected
+                      ? 'text-slate-900 dark:text-white font-semibold'
+                      : 'text-slate-700 dark:text-slate-300 font-medium'
+                  }`}
+                >
+                  #{channel.name}
+                </span>
+                {isSelected && (
+                  <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-slate-400/80 dark:bg-slate-400/70" />
+                )}
               </button>
             );
           })}
@@ -1991,13 +1998,20 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     key={chip.id}
                     type="button"
                     onClick={() => setMemberFilter(chip.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap shrink-0 border transition-all cursor-pointer active:scale-95 ${
-                      isActive
-                        ? 'bg-[#633BF5] text-white border-[#633BF5] shadow-xs'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
-                    }`}
+                    className="relative pb-[4px] shrink-0 cursor-pointer group"
                   >
-                    {chip.label}
+                    <span
+                      className={`block px-3.5 py-1.5 rounded-full text-[12.5px] leading-snug whitespace-nowrap transition-colors bg-[#EEF2F6] group-hover:bg-slate-200/80 dark:bg-slate-800/90 dark:group-hover:bg-slate-700 ${
+                        isActive
+                          ? 'text-slate-900 dark:text-white font-semibold'
+                          : 'text-slate-700 dark:text-slate-300 font-medium'
+                      }`}
+                    >
+                      {chip.label}
+                    </span>
+                    {isActive && (
+                      <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-slate-400/80 dark:bg-slate-400/70" />
+                    )}
                   </button>
                 );
               })}

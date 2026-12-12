@@ -648,10 +648,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   <div className="flex items-center gap-3.5 min-w-0">
                     <RealisticBrandIcon kind="email" size="md" />
                     <div className="min-w-0">
-                      <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                      <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                         Work Email
                       </span>
-                      <span className="text-[15px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
+                      <span className="text-[14px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
                         {profile.email}
                       </span>
                     </div>
@@ -685,14 +685,14 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     <div className="flex items-center gap-3.5 min-w-0">
                       <RealisticBrandIcon kind="linkedin" size="md" />
                       <div className="min-w-0">
-                        <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                        <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                           LinkedIn Profile
                         </span>
                         <a
                           href={normalizeExternalUrl(linkedinDisplay)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                          className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                         >
                           {linkedinDisplay}
                         </a>
@@ -730,14 +730,14 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     <div className="flex items-center gap-3.5 min-w-0">
                       <RealisticBrandIcon kind="github" size="md" />
                       <div className="min-w-0">
-                        <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                        <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                           GitHub Profile
                         </span>
                         <a
                           href={normalizeExternalUrl(githubDisplay)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                          className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                         >
                           {githubDisplay}
                         </a>
@@ -790,26 +790,26 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 {/* Inline 3-Column Metrics Strip */}
                 <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
                   <div className="px-2">
-                    <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
+                    <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.honors}
                     </span>
-                    <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                    <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Honor
                     </span>
                   </div>
                   <div className="px-2">
-                    <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
+                    <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                       {profile.metrics.patentsCount}
                     </span>
-                    <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                    <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Projects &amp; Works
                     </span>
                   </div>
                   <div className="px-2">
-                    <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
+                    <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.contributorRank}
                     </span>
-                    <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                    <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Contributor
                     </span>
                   </div>
@@ -835,25 +835,25 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       key={item.id || idx}
                       type="button"
                       onClick={() => setSelectedAchievement(item)}
-                      className="w-full py-5 px-4 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
+                      className="w-full py-4.5 px-4 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
                     >
                       <div className="flex items-start gap-3">
                         <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <h4 className="text-[15.5px] font-bold text-slate-950 dark:text-white leading-snug tracking-[-0.015em] truncate">
+                            <h4 className="text-[14.5px] font-bold text-slate-950 dark:text-white leading-snug tracking-[-0.015em] truncate">
                               {item.title}
                             </h4>
-                            <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
+                            <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
                               {String(item.year || '').replace(/\s*–\s*/g, '–')}
                             </span>
                           </div>
-                          <p className="text-[13.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
+                          <p className="text-[12.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
                             {item.organization}
                           </p>
                         </div>
                       </div>
-                      <p className="text-[14px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2.5">
+                      <p className="text-[13px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2">
                         {item.description ||
                           `Recognized by ${item.organization} (${item.year}) for ${item.title}.`}
                       </p>

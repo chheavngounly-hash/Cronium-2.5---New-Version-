@@ -474,7 +474,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     Choose Your Membership Tier
                   </h2>
                   <p className="text-[13px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
-                    Select the plan that matches your networking, community, and Seeds access needs.
+                    Select the plan that matches your networking, Nests, profile insights, and Seeds access needs.
                   </p>
                 </div>
               </div>

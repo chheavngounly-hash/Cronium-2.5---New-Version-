@@ -1799,10 +1799,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="flex items-center gap-3.5 min-w-0">
                 <RealisticBrandIcon kind="email" size="md" />
                 <div className="min-w-0">
-                  <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                  <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                     Work Email
                   </span>
-                  <span className="text-[15px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
+                  <span className="text-[14px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
                     {workEmail}
                   </span>
                 </div>
@@ -1836,14 +1836,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <div className="flex items-center gap-3.5 min-w-0">
                   <RealisticBrandIcon kind="linkedin" size="md" />
                   <div className="min-w-0">
-                    <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                    <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                       LinkedIn Profile
                     </span>
                     <a
                       href={normalizeExternalHref(linkedinUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                      className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                     >
                       {formatDisplayUrl(linkedinUrl)}
                     </a>
@@ -1881,14 +1881,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <div className="flex items-center gap-3.5 min-w-0">
                   <RealisticBrandIcon kind="github" size="md" />
                   <div className="min-w-0">
-                    <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                    <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                       GitHub Profile
                     </span>
                     <a
                       href={normalizeExternalHref(githubUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                      className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                     >
                       {formatDisplayUrl(githubUrl)}
                     </a>
@@ -1931,14 +1931,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <div className="flex items-center gap-3.5 min-w-0">
                     <RealisticBrandIcon kind={link.platform} size="md" />
                     <div className="min-w-0">
-                      <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block truncate">
+                      <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block truncate">
                         {link.label}
                       </span>
                       <a
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                        className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                       >
                         {formatDisplayUrl(link.url)}
                       </a>
@@ -2021,26 +2021,26 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           {/* Inline 3-Column Metrics Strip */}
           <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
             <div className="px-2">
-              <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
+              <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.honors}
               </span>
-              <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                 Honor
               </span>
             </div>
             <div className="px-2">
-              <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
+              <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                 {achievementMetrics.patents}
               </span>
-              <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                 Projects &amp; Works
               </span>
             </div>
             <div className="px-2">
-              <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
+              <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.contributor}
               </span>
-              <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                 Contributor
               </span>
             </div>
@@ -2053,25 +2053,25 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 key={item.id || index}
                 type="button"
                 onClick={() => setSelectedAchievement(item)}
-                className="w-full py-5 px-4 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
+                className="w-full py-4.5 px-4 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
               >
                 <div className="flex items-start gap-3">
                   <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-[15.5px] font-bold text-slate-950 dark:text-white leading-snug tracking-[-0.015em] truncate">
+                      <h4 className="text-[14.5px] font-bold text-slate-950 dark:text-white leading-snug tracking-[-0.015em] truncate">
                         {item.title}
                       </h4>
-                      <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
+                      <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
                         {item.year.replace(/\s*–\s*/g, '–')}
                       </span>
                     </div>
-                    <p className="text-[13.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
+                    <p className="text-[12.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
                       {item.organization}
                     </p>
                   </div>
                 </div>
-                <p className="text-[14px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2.5">
+                <p className="text-[13px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2">
                   {item.description.length > 96 && CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     ? CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     : item.description}
@@ -3756,11 +3756,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <Crown className="w-5 h-5 text-amber-300" />
                         </div>
                         <div className="min-w-0">
-                          <span className="block text-[14px] font-bold leading-snug truncate">
+                          <span className="block text-[14px] font-bold leading-snug">
                             Subscribe to view profiles
                           </span>
-                          <span className="block text-[12px] text-violet-100 leading-snug mt-0.5 truncate">
-                            Reveal all 17 viewers &amp; unlock Pro Boost
+                          <span className="block text-[12px] text-violet-100 leading-snug mt-0.5">
+                            See all 17 viewers &amp; Pro Boost
                           </span>
                         </div>
                       </div>

@@ -74,7 +74,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: coverKyotoBamboo,
     badge: 'Founding Member',
     title: 'Head of AI Product & Systems Architecture • Founder',
-    bio: 'Product architect & systems researcher specializing in zero-knowledge mesh messaging, autonomous agents, and human-computer symbiosis.',
+    bio: 'Product architect & systems researcher building zero-knowledge mesh messaging, autonomous agents, and resilient everyday AI tools.',
     organization: 'Cronium Infrastructure Core • Stanford AI Lab Alum',
     location: 'Austin, TX',
     email: 'jennies.vance@cronium.network',
@@ -137,7 +137,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&auto=format&fit=crop&q=80',
     badge: 'Community Host & Fellow',
     title: 'AI Product Lead • Workplace Culture & Wellness Advocate',
-    bio: 'Leading decentralized product teams with deep empathy. Championing outdoor syncs, cognitive wellness, and ethical AI development.',
+    bio: 'Leading remote product teams with deep empathy while championing outdoor syncs, cognitive wellness, and ethical everyday AI tools.',
     organization: 'World Changers Studio • UC Santa Barbara Alum',
     email: 'classie.willey@worldchangers.ai',
     safetyNumber: '7192-3341-9012-4412',
@@ -192,7 +192,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1200&auto=format&fit=crop&q=80',
     badge: 'Senior Fellow',
     title: 'Senior Infrastructure Engineer @ TensorCloud • Alpine Trekker',
-    bio: 'Building ultra-resilient distributed storage clusters by day; summiting high Sierra passes and tracking meteor showers by night.',
+    bio: 'Building resilient cloud storage clusters by day while summiting rugged Sierra passes and tracking bright summer meteor showers outdoors.',
     organization: 'TensorCloud Infrastructure • University of Colorado Boulder Alum',
     email: 'george.allan@tensorcloud.io',
     safetyNumber: '5512-8901-2344-1290',
@@ -240,7 +240,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=1200&auto=format&fit=crop&q=80',
     badge: 'Core Contributor',
     title: 'Lead Engine Architect • Low-Latency Systems & Specialty Coffee',
-    bio: 'Obsessed with mechanical keyboard ergonomics, cache line alignment, and roasting natural processed Ethiopian coffees.',
+    bio: 'Obsessed with ergonomic mechanical keyboards, cache-line tuning, and small-batch home roasting of bright natural Ethiopian coffees.',
     organization: 'Low-Latency Engine Labs • University of Waterloo Alum',
     email: 'liam.chen@enginelabs.dev',
     safetyNumber: '9921-4412-8871-3310',
@@ -302,7 +302,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1439853949127-fa647821eba0?w=1200&auto=format&fit=crop&q=80',
     badge: 'Research Scientist',
     title: 'Neuromorphic Hardware Researcher • Baker & Urban Gardener',
-    bio: 'Designing bio-inspired silicon architectures for brain-computer interfaces. Believer in wild fermentation sourdough and slow living.',
+    bio: 'Designing bio-inspired silicon for brain-computer interfaces while baking crusty wild sourdough and enjoying slow weekend mornings.',
     organization: 'Quantum Neuromorphic Lab • ETH Zürich Alum',
     email: 'elena.rostova@cronium.network',
     safetyNumber: '3129-8472-1092-7714',
@@ -357,7 +357,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200&auto=format&fit=crop&q=80',
     badge: 'Staff Research Fellow',
     title: 'Staff Research Fellow @ Stanford AI & Robotics Lab',
-    bio: 'Mentoring the next generation of hardware robotics builders. Exploring human-robot collaboration and multi-modal edge sensor belts.',
+    bio: 'Mentoring hardware robotics builders and exploring safe human-robot teamwork using responsive tactile and multi-modal edge sensors.',
     organization: 'Palo Alto Robotics Collective • Georgia Tech Alum',
     email: 'alexander.patrick@stanford-robotics.org',
     safetyNumber: '4481-2290-7711-3829',
@@ -405,7 +405,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?w=1200&auto=format&fit=crop&q=80',
     badge: 'Distinguished Fellow',
     title: 'Distributed Systems Fellow • Compiler Architect',
-    bio: 'Pioneering asynchronous zero-copy network compilers and formal protocol verification for decentralized mesh networks.',
+    bio: 'Pioneering asynchronous zero-copy network compilers and formal protocol verification for ultra-reliable decentralized mesh networks.',
     organization: 'Decentralized Protocol Core • University of Michigan Alum',
     email: 'marcus.vance@mit-csail.org',
     safetyNumber: '8839-1029-4481-9920',
@@ -467,7 +467,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1200&auto=format&fit=crop&q=80',
     badge: 'CleanTech Fellow',
     title: 'CleanTech Microgrid Specialist • Energy Systems Researcher',
-    bio: 'Designing decentralized autonomous solar-battery microgrids for resilient community power. Enthusiast of community urban gardens.',
+    bio: 'Designing decentralized autonomous solar-battery microgrids for resilient local power while tending vibrant neighborhood urban gardens.',
     organization: 'SunGrid Micro-Energy Collective • IIT Bombay Alum',
     email: 'priya.patel@cleantech-grid.org',
     safetyNumber: '1192-4820-9938-2211',
@@ -536,7 +536,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=1200&auto=format&fit=crop&q=80',
     badge: 'Principal Fellow',
     title: 'Principal Quantum Physicist & JAXA Fellow',
-    bio: 'Investigating topological superconducting qubits and cosmic ray noise suppression in deep cryogenic environments.',
+    bio: 'Investigating topological superconducting qubits and cosmic-ray noise suppression inside ultra-cold deep cryogenic space laboratories.',
     organization: 'JAXA Quantum Aeronautics Lab • Kyoto University Alum',
     email: 'hiroshi.tanaka@jaxa.quantum.jp',
     safetyNumber: '7721-9940-1123-5582',
@@ -591,7 +591,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=1200&auto=format&fit=crop&q=80',
     badge: 'Wafer Systems Lead',
     title: 'Lead Architect @ Cerebras Systems • Wafer-Scale AI',
-    bio: 'Specializing in Agent Orchestration, Diffusion Models & Edge Inference Optimization. Active contributor in Cronium communities.',
+    bio: 'Specializing in agent orchestration, fast diffusion models, and edge inference tuning while mentoring curious builders across Cronium.',
     organization: 'Cerebras Systems Architecture Core • Cornell University Alum',
     email: 'anna.san@cerebras.systems',
     safetyNumber: '3321-9984-7712-4401',
@@ -653,7 +653,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=1200&auto=format&fit=crop&q=80',
     badge: 'Propulsion Fellow',
     title: 'Aerospace Propulsion & Spacecraft Guidance Specialist',
-    bio: 'Designing next-generation Xenon Hall-effect plasma thrusters and autonomous deep-space guidance algorithms.',
+    bio: 'Designing next-generation Xenon Hall-effect plasma thrusters and autonomous deep-space guidance software for upcoming lunar missions.',
     organization: 'Orbital Dynamics Studio • Purdue Aeronautics Alum',
     email: 'kenji.takahashi@deepspace.aero',
     safetyNumber: '9912-3012-7721-4450',
@@ -756,7 +756,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=1200&auto=format&fit=crop&q=80',
     badge: 'Interaction Fellow',
     title: 'Design Systems Architect & Human-Computer Interface Lead',
-    bio: 'Crafting fluid zero-latency micro-interactions and tactile visual feedback systems for collaborative spatial canvases.',
+    bio: 'Crafting fluid zero-latency micro-interactions, calm editorial typography, and tactile visual feedback for shared spatial workspaces.',
     organization: 'Interaction Science Institute • Seoul National University Alum',
     email: 'zoe.kim@interaction.design',
     safetyNumber: '6612-4412-8819-0012',
@@ -818,7 +818,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&auto=format&fit=crop&q=80',
     badge: 'BioSystems Lead',
     title: 'Bio-Computing Systems Researcher & Computational Geneticist',
-    bio: 'Merging synthetic biology with distributed edge computing architectures to accelerate personalized genomic medicine.',
+    bio: 'Merging synthetic biology with distributed edge computing systems to accelerate accessible, personalized genomic care for clinics.',
     organization: 'Pan-African Genomics Consortium • University of Oxford Alum',
     email: 'amara.okafor@genomics.org',
     safetyNumber: '7821-3312-9981-4412',
@@ -873,7 +873,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&auto=format&fit=crop&q=80',
     badge: 'Smart Infrastructure Fellow',
     title: 'Smart Urban Grids & Autonomous Mobility Architect',
-    bio: 'Architecting zero-emission autonomous transit grids and sensor-mesh networks for next-generation sovereign smart cities.',
+    bio: 'Architecting zero-emission autonomous transit grids and resilient sensor-mesh networks for cleaner, calmer modern sovereign cities.',
     organization: 'Future Cities Transit Lab • TU Delft Alum',
     email: 'tariq.almansoor@futurecities.ae',
     safetyNumber: '5512-9901-2244-1102',
@@ -921,7 +921,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&auto=format&fit=crop&q=80',
     badge: 'Protein Design Fellow',
     title: 'Principal Computational Biologist • HelixCraft BioLabs',
-    bio: 'Pioneering diffusion-based de novo enzyme engineering and closed-loop robotic wet-lab synthesis for rare metabolic therapies.',
+    bio: 'Pioneering diffusion-based de novo enzyme engineering and closed-loop robotic wet-lab synthesis for rare pediatric metabolic cures.',
     organization: 'HelixCraft BioLabs • Johns Hopkins Alum',
     email: 'sofia.mendoza@helixcraft.bio',
     safetyNumber: '6412-8821-3104-7729',
@@ -979,7 +979,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80',
     badge: 'Photonics Architect',
     title: 'Silicon Photonics Architect • LumenMatrix Compute',
-    bio: 'Designing co-packaged optical matrix processors and 1.6 Tbps wafer-scale photonic interconnects to break the AI memory wall.',
+    bio: 'Designing co-packaged optical matrix processors and 1.6 Tbps wafer-scale photonic interconnects to surpass the modern AI memory wall.',
     organization: 'LumenMatrix Compute • University of Cambridge Alum',
     email: 'aisha.haddad@lumenmatrix.io',
     safetyNumber: '5182-9920-4712-8361',
@@ -1007,7 +1007,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&auto=format&fit=crop&q=80',
     badge: 'Alpine Fellow',
     title: 'Glaciologist & High-Latitude Field Cartographer • Nordic Polar Institute',
-    bio: 'Combining synthetic-aperture radar snowpack telemetry with backcountry alpine traverses to publish open safety maps for mountain explorers.',
+    bio: 'Combining radar snowpack telemetry with backcountry alpine traverses to publish free winter avalanche safety maps for all hikers.',
     organization: 'Nordic Polar Institute • NTNU Trondheim Alum',
     email: 'henrik.solberg@nordicpolar.no',
     safetyNumber: '8391-2104-6641-5901',
@@ -1037,7 +1037,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&auto=format&fit=crop&q=80',
     badge: 'Electrochemistry Fellow',
     title: 'Director of Solid-State Electrochemistry • NordCell Energy',
-    bio: 'Scaling sulfide solid-state silicon-anode battery packs past 500 Wh/kg with zero dendrite propagation for electric regional aviation.',
+    bio: 'Scaling solid-state silicon-anode battery packs past 500 Wh/kg with zero dendrites to power clean electric regional commuter aircraft.',
     organization: 'NordCell Energy • IISc Bengaluru Alum',
     email: 'meera.subramanian@nordcell.energy',
     safetyNumber: '4920-7182-2201-9418',
@@ -1066,7 +1066,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1200&auto=format&fit=crop&q=80',
     badge: 'Spatial DSP Laureate',
     title: 'Spatial Audio Director & C++ DSP Craftsman • ResonanceDSP Studios',
-    bio: 'Engineering zero-delay analog synthesizer models and head-tracked 7.1.4 Dolby Atmos rendering pipelines for musicians and cinema.',
+    bio: 'Engineering zero-delay analog synthesizer models and head-tracked 7.1.4 Dolby Atmos spatial rendering pipelines for modern cinema.',
     organization: 'ResonanceDSP Studios • Imperial College London Alum',
     email: 'julian.mercer@resonancedsp.audio',
     safetyNumber: '3109-5582-7920-4192',
@@ -1097,7 +1097,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     coverUrl: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&auto=format&fit=crop&q=80',
     badge: 'Autonomy Fellow',
     title: 'Staff Bipedal Control Engineer • Stride Dynamics Tokyo',
-    bio: 'Bridging GPU-accelerated MuJoCo reinforcement learning policies to real-world humanoid and quadruped locomotion on rugged terrain.',
+    bio: 'Bridging GPU-accelerated MuJoCo control policies to real-world humanoid and quadruped robots navigating steep, rugged outdoor terrain.',
     organization: 'Stride Dynamics Tokyo • University of Tokyo Alum',
     email: 'naomi.watanabe@stridedynamics.jp',
     safetyNumber: '9281-6310-4820-1592',
@@ -2591,11 +2591,19 @@ export function getMemberProfile(
       ? `${mergedContext.role} • ${workplace}`
       : memberDirectoryTitle || `${authorName.split(' ')[0]}'s Applied Craft • ${workplace}`;
 
+  const headlineBio = authorHeadline
+    ? `Working on ${authorHeadline.toLowerCase()} at ${workplace}, sharing weekend prototypes and practical open notes.`
+    : '';
+  const compactHeadlineBio = authorHeadline
+    ? `Working on ${authorHeadline.toLowerCase()} at ${workplace}.`
+    : '';
   const distinctBio =
     mergedContext.bio ||
-    (authorHeadline
-      ? `Working on ${authorHeadline.toLowerCase()} at ${workplace} with a soft spot for tiny weekend hardware builds and open field notes.`
-      : `${authorName} builds thoughtful systems at ${workplace} and trades quirky weekend prototypes across Cronium communities.`);
+    (headlineBio && (headlineBio.length <= 92 || (headlineBio.length >= 124 && headlineBio.length <= 138))
+      ? headlineBio
+      : compactHeadlineBio && compactHeadlineBio.length <= 92
+      ? compactHeadlineBio
+      : `Building thoughtful tools at ${workplace} and sharing weekend prototypes across Cronium.`);
 
   return {
     id: authorId,

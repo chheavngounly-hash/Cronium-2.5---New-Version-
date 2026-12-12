@@ -190,8 +190,8 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
           </button>
 
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-[14px] bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-300 flex items-center justify-center shrink-0">
-              <History className="w-5 h-5 stroke-[2.1]" />
+            <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+              <History className="w-4.5 h-4.5 stroke-[2]" />
             </div>
             <h3 className="text-[20px] font-extrabold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
               Prompt History
@@ -471,7 +471,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleExpandServers(item.id)}
-                          className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#633BF5] dark:text-indigo-400 hover:text-[#552EE8] dark:hover:text-indigo-300 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                          className="inline-flex items-center gap-1 text-[13.5px] font-bold text-slate-950 dark:text-white hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                         >
                           <span>View {item.matchedServers.length}</span>
                           {isServersExpanded ? (
