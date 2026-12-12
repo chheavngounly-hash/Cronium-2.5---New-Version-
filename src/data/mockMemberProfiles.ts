@@ -20,6 +20,7 @@ import {
   resolveGenderMatchedAvatar,
 } from './mockData';
 import { findRosterMemberByName } from './uniqueServerRoster';
+import { allocateUniqueBioForPerson, registerReservedBio } from './uniqueProfileBios';
 import profileCoverSkyscrapers from '../assets/images/profile_cover_skyscrapers_1795793589966.jpg';
 import coverKyotoBamboo from '../assets/images/cover_kyoto_bamboo_1796327296269.jpg';
 
@@ -1146,6 +1147,10 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     statusLabel: 'On Location',
   },
 };
+
+Object.values(MEMBER_PROFILES).forEach((profile) => {
+  registerReservedBio(profile.name, profile.bio);
+});
 
 function canonicalizeProfilePersonKey(name: string): string {
   return (name || 'member')
@@ -2486,9 +2491,7 @@ export function getMemberProfile(
       username: existing.username || cleanUsername,
       coverUrl: existing.coverUrl,
       title: hasDirectoryContext ? memberDirectoryTitle || existing.title : authorHeadline || existing.title,
-      bio: hasDirectoryContext
-        ? memberContext?.bio || existing.bio
-        : existing.bio,
+      bio: existing.bio,
       organization:
         hasDirectoryContext && memberContext?.company
           ? `${memberContext.company} • ${
@@ -2591,19 +2594,14 @@ export function getMemberProfile(
       ? `${mergedContext.role} • ${workplace}`
       : memberDirectoryTitle || `${authorName.split(' ')[0]}'s Applied Craft • ${workplace}`;
 
-  const headlineBio = authorHeadline
-    ? `Working on ${authorHeadline.toLowerCase()} at ${workplace}, sharing weekend prototypes and practical open notes.`
-    : '';
-  const compactHeadlineBio = authorHeadline
-    ? `Working on ${authorHeadline.toLowerCase()} at ${workplace}.`
-    : '';
-  const distinctBio =
-    mergedContext.bio ||
-    (headlineBio && (headlineBio.length <= 92 || (headlineBio.length >= 124 && headlineBio.length <= 138))
-      ? headlineBio
-      : compactHeadlineBio && compactHeadlineBio.length <= 92
-      ? compactHeadlineBio
-      : `Building thoughtful tools at ${workplace} and sharing weekend prototypes across Cronium.`);
+  const distinctBio = allocateUniqueBioForPerson({
+    name: authorName,
+    absHash,
+    preferredBio: mergedContext.bio,
+    role: mergedContext.role,
+    headline: authorHeadline || rosterMeta?.headline,
+    workplace,
+  });
 
   return {
     id: authorId,

@@ -197,7 +197,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
       role,
       company,
       headline: `${role} · ${company}`,
-      bio: person.bio || (isEventHost ? event.hostBio : undefined) || `Participating in ${event.title}.`,
+      bio: person.bio || (isEventHost ? event.hostBio : undefined) || '',
       location: event.city || 'Global',
       skills: event.tags || [],
       contributionsCount: 18,

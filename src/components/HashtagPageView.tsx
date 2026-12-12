@@ -1296,7 +1296,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
             <div className="rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs p-4 space-y-3 text-left">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#633BF5] dark:text-indigo-400" />
+                  <Building2 className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                   <h3 className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug">
                     Relevant Pages
                   </h3>
