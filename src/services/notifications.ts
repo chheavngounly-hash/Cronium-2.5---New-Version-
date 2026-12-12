@@ -2,12 +2,27 @@
  * Push Notification Service & Sound Synthesis
  */
 
+export type NotificationTargetTab = 'home' | 'servers' | 'feed' | 'profile';
+export type NotificationTargetAction =
+  | 'events'
+  | 'earn-nests'
+  | 'subscription'
+  | 'addons'
+  | 'post-comments'
+  | 'profile-insights';
+
 export interface InAppNotificationPayload {
   id?: string;
   title: string;
   body: string;
   avatar?: string;
   chatId?: string;
+  communityId?: string;
+  channelId?: string;
+  postId?: string;
+  eventId?: string;
+  targetTab?: NotificationTargetTab;
+  targetAction?: NotificationTargetAction;
   type?: 'comment' | 'event' | 'message' | 'system';
   silent?: boolean;
 }

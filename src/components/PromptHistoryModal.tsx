@@ -278,8 +278,8 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 onClick={() => setShowFilters((prev) => !prev)}
                 className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer active:scale-95 ${
                   showFilters || stageFilter !== 'all'
-                    ? 'bg-[#633BF5] text-white shadow-xs'
-                    : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 hover:bg-[#ECE5FF] dark:hover:bg-violet-900/70'
+                    ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white shadow-xs'
+                    : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
                 }`}
                 title="Filter prompts by stage"
                 aria-label="Toggle stage filters"

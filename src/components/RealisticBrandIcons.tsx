@@ -30,7 +30,7 @@ export const RealisticBrandIcon: React.FC<RealisticBrandIconProps> = ({
       ? 'w-4 h-4 rounded-[5px]'
       : size === 'sm'
         ? 'w-7 h-7 rounded-[8px]'
-        : 'w-10 h-10 rounded-[12px]';
+        : 'w-11 h-11 rounded-[13px]';
 
   switch (kind) {
     case 'email':

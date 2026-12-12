@@ -252,6 +252,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
       title: 'Mini-Dashboard Activated',
       body: `${label} (${priceSummary}) is now active on your account.`,
       type: 'system',
+      targetTab: 'profile',
+      targetAction: 'addons',
     });
     window.setTimeout(() => {
       setRecentlyBoughtKey((curr) => (curr === key ? null : curr));
@@ -1390,10 +1392,10 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
-                    Expanded Links &amp; Talent Showcases
+                    Expanded Links &amp; Highlights
                   </h4>
                   <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    $0.99/mo · More than 3 verified links &amp; 5 Talent showcases
+                    $0.99/mo · More than 3 verified links &amp; 5 highlights
                   </p>
                 </div>
               </div>
@@ -1405,7 +1407,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     extraLinksShowcases: !prev.extraLinksShowcases,
                   }))
                 }
-                label="Expanded Links & Talent Showcases"
+                label="Expanded Links & Highlights"
               />
             </div>
 
@@ -1416,7 +1418,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     Active ($0.99/mo)
                   </span>
                 ) : (
-                  '3+ verified links & 5+ showcases'
+                  '3+ verified links & 5+ highlights'
                 )}
               </span>
               <RetailGapHolidayAccent kind="spruce" />
@@ -1427,7 +1429,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   triggerSingleBuy(
                     'linksShowcases',
                     { extraLinksShowcases: true },
-                    '3+ Verified Links & 5+ Talent Showcases',
+                    '3+ Verified Links & 5+ Highlights',
                     '$0.99/mo'
                   );
                 }}

@@ -9,14 +9,27 @@ import {
   Sparkles,
   Search,
   X,
+  UserPlus,
 } from 'lucide-react';
 import { Community, DirectChat, UserPlan, ServerMember, User } from '../types';
 import { ServerAvatar } from './ServerAvatar';
 import { CommunityEventsModal } from './CommunityEventsModal';
 import { MemberProfileModal } from './MemberProfileModal';
+import { UserProfileModal } from './UserProfileModal';
 import { AIGroupCreatorModal } from './AIGroupCreatorModal';
-import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
+import {
+  PeoplePromptPanel,
+  PeoplePromptToggleButton,
+  PromptPersonCard,
+} from './PeoplePromptSearch';
 import { ensureUniqueServers } from '../utils/serverMatcher';
+import {
+  PromptSearchPerson,
+  getAllCroniumPeople,
+  resolvePromptPersonProfile,
+} from '../utils/peoplePromptMatcher';
+import { MemberProfileDetail } from '../data/mockMemberProfiles';
+import { followService } from '../utils/followService';
 
 interface ServersScreenProps {
   communities: Community[];
@@ -41,6 +54,7 @@ interface ServersScreenProps {
   onNavigateToHome?: () => void;
   bottomNav?: React.ReactNode;
   resetTrigger?: number;
+  eventsDeepLink?: { nonce: number; eventId?: string } | null;
 }
 
 export const ServersScreen: React.FC<ServersScreenProps> = ({
@@ -58,13 +72,28 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
   onUnlockPlan,
   onNavigateToHome,
   resetTrigger,
+  eventsDeepLink,
 }) => {
   const [showEventsModal, setShowEventsModal] = useState(false);
+  const lastEventsDeepLinkNonceRef = useRef<number>(0);
+
+  useEffect(() => {
+    if (!eventsDeepLink || eventsDeepLink.nonce === lastEventsDeepLinkNonceRef.current) return;
+    lastEventsDeepLinkNonceRef.current = eventsDeepLink.nonce;
+    setShowEventsModal(true);
+  }, [eventsDeepLink]);
   const [showCreateGroupModal, setShowCreateGroupModal] = useState(false);
   const [selectedMemberForProfile, setSelectedMemberForProfile] = useState<ServerMember | null>(null);
+  const [selectedPersonProfile, setSelectedPersonProfile] = useState<MemberProfileDetail | null>(null);
+  const [followedIds, setFollowedIds] = useState<Set<string>>(() => followService.getFollowingIds());
+  const [expandedSkillIds, setExpandedSkillIds] = useState<Record<string, boolean>>({});
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchPromptMode, setIsSearchPromptMode] = useState(false);
   const lastResetTriggerRef = useRef<number>(resetTrigger ?? 0);
+
+  useEffect(() => {
+    return followService.subscribe((ids) => setFollowedIds(ids));
+  }, []);
 
   useEffect(() => {
     if (resetTrigger !== undefined && resetTrigger !== lastResetTriggerRef.current) {
@@ -72,6 +101,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
       setShowEventsModal(false);
       setShowCreateGroupModal(false);
       setSelectedMemberForProfile(null);
+      setSelectedPersonProfile(null);
       setSearchQuery('');
       setIsSearchPromptMode(false);
     }
@@ -92,6 +122,89 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
 
   const normalizedSearchQuery = searchQuery.trim().toLowerCase();
 
+  // Full searchable people directory matching the alternative AI-powered prompt + active DM contacts
+  const allSearchablePeople = useMemo<PromptSearchPerson[]>(() => {
+    const basePeople = getAllCroniumPeople();
+    const seenIds = new Set(basePeople.map((p) => p.id));
+    const seenNames = new Set(basePeople.map((p) => p.name.trim().toLowerCase()));
+    const merged = [...basePeople];
+
+    directChats.forEach((chat) => {
+      const nameLower = chat.user.name.trim().toLowerCase();
+      if (!seenIds.has(chat.user.id) && !seenNames.has(nameLower)) {
+        seenIds.add(chat.user.id);
+        seenNames.add(nameLower);
+        merged.push({
+          id: chat.user.id,
+          name: chat.user.name,
+          username: `@${nameLower.replace(/[^a-z0-9]+/g, '')}`,
+          avatar: chat.user.avatar,
+          role: chat.user.customStatus || 'Community Member',
+          company: 'Cronium Network',
+          headline: chat.user.bio || chat.user.customStatus || 'Active member on Cronium.',
+          bio: chat.user.bio || 'Active participant and builder on Cronium.',
+          location: 'San Francisco, CA',
+          skills: ['Community', 'Product', 'Collaboration'],
+          communities: [],
+          achievements: [],
+          status: chat.user.status === 'typing' ? 'online' : chat.user.status,
+          verified: true,
+          openToConnect: true,
+        });
+      }
+    });
+
+    return merged;
+  }, [directChats]);
+
+  const { matchedPeople, hasDirectNameMatch } = useMemo(() => {
+    if (!normalizedSearchQuery) {
+      return { matchedPeople: [] as PromptSearchPerson[], hasDirectNameMatch: false };
+    }
+    const tokens = normalizedSearchQuery.split(/\s+/).filter(Boolean);
+    const scored: Array<{ person: PromptSearchPerson; score: number; isNameMatch: boolean }> = [];
+
+    for (const person of allSearchablePeople) {
+      const nameLower = person.name.toLowerCase();
+      const usernameLower = person.username.toLowerCase();
+      const nameWords = nameLower.split(/\s+/).filter(Boolean);
+      const isNameMatch = tokens.every(
+        (token) => nameLower.includes(token) || usernameLower.includes(token)
+      );
+
+      if (isNameMatch) {
+        let score = 60;
+        if (nameLower === normalizedSearchQuery) score = 120;
+        else if (nameLower.startsWith(normalizedSearchQuery)) score = 100;
+        else if (nameWords.some((w) => w.startsWith(tokens[0]))) score = 85;
+        scored.push({ person, score, isNameMatch: true });
+        continue;
+      }
+
+      const broadText = [
+        person.name,
+        person.username,
+        person.role,
+        person.company,
+        person.location,
+        ...(person.skills || []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+
+      if (tokens.every((token) => broadText.includes(token))) {
+        scored.push({ person, score: 25, isNameMatch: false });
+      }
+    }
+
+    scored.sort((a, b) => b.score - a.score || a.person.name.localeCompare(b.person.name));
+    return {
+      matchedPeople: scored.slice(0, 40).map((s) => s.person),
+      hasDirectNameMatch: scored.some((s) => s.isNameMatch),
+    };
+  }, [allSearchablePeople, normalizedSearchQuery]);
+
   const filteredJoinedCommunities = useMemo(() => {
     if (!normalizedSearchQuery) return joinedCommunities;
     const tokens = normalizedSearchQuery.split(/\s+/).filter(Boolean);
@@ -110,6 +223,47 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
       return tokens.every((token) => searchableText.includes(token));
     });
   }, [joinedCommunities, normalizedSearchQuery]);
+
+  const filteredDirectChats = useMemo(() => {
+    if (!normalizedSearchQuery) return directChats;
+    const tokens = normalizedSearchQuery.split(/\s+/).filter(Boolean);
+    return directChats.filter((chat) => {
+      const text = [chat.user.name, chat.user.customStatus, chat.lastMessage]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return tokens.every((token) => text.includes(token));
+    });
+  }, [directChats, normalizedSearchQuery]);
+
+  const handleOpenMessageForPerson = useCallback(
+    (member: { id: string; name: string; avatar: string; role?: string }) => {
+      const userObj: User = {
+        id: member.id,
+        name: member.name,
+        avatar: member.avatar,
+        status: 'online',
+        customStatus: member.role,
+      };
+      if (onOpenDirectChat) {
+        onOpenDirectChat(userObj);
+      } else {
+        const matched = directChats.find(
+          (c) =>
+            c.user.id === member.id ||
+            c.id === member.id ||
+            c.id === `chat_${member.id}` ||
+            c.user.name.toLowerCase() === member.name.toLowerCase()
+        );
+        if (matched) {
+          onSelectChat(matched.id);
+        } else {
+          onSelectChat(member.id);
+        }
+      }
+    },
+    [directChats, onOpenDirectChat, onSelectChat]
+  );
 
   const clearHideArrowTimer = useCallback(() => {
     if (hideArrowTimerRef.current !== null) {
@@ -293,8 +447,8 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 data-search-bar-font="13"
-                placeholder="Search nests by keyword, topic, or channel..."
-                aria-label="Search communities by keyword"
+                placeholder="Search nests, people, or topics..."
+                aria-label="Search nests or people by name"
                 className="w-full h-[44px] pl-10 pr-[76px] rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs text-[13px] placeholder:text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] dark:focus:border-indigo-500 focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
               />
               <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -316,130 +470,238 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between px-[17px] pt-1">
-            <div className="flex items-center gap-2 text-slate-900 dark:text-white">
-              <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                <Users className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
-              </span>
-              <h2 className="text-[15px] font-bold tracking-tight font-display">
-                Your Nests
-              </h2>
-            </div>
-            {normalizedSearchQuery && joinedCommunities.length > 0 && (
-              <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                {filteredJoinedCommunities.length} of {joinedCommunities.length}
-              </span>
-            )}
-          </div>
-
-          {joinedCommunities.length === 0 ? (
-            /* Empty State when no servers joined yet */
-            <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-3 shadow-2xs">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900 flex items-center justify-center mx-auto text-indigo-600 dark:text-indigo-400">
-                <Users className="w-6 h-6" />
-              </div>
-              <div className="space-y-1.5 pt-0.5">
-                <h3 className="text-[15.5px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
-                  No joined nests yet
-                </h3>
-                <p className="text-[13.5px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
-                  Submit your interests and let Cronium find the best communities for you.
-                </p>
-              </div>
-              {onNavigateToHome && (
-                <div className="pt-1.5">
-                  <button
-                    type="button"
-                    onClick={onNavigateToHome}
-                    className="px-6 py-3 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white font-semibold text-[14px] flex items-center justify-center gap-2.5 mx-auto shadow-[0_8px_20px_rgba(91,60,245,0.28)] transition-all active:scale-[0.98] cursor-pointer"
-                  >
-                    <Sparkles className="w-4 h-4 shrink-0" />
-                    <span>Discover Nests for You</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : filteredJoinedCommunities.length === 0 ? (
-            /* Empty State when search query has no matches */
-            <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-2.5 shadow-2xs">
-              <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-400 dark:text-slate-500">
-                <Search className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
-                  No matching nests
-                </h3>
-                <p className="text-[13px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
-                  No joined communities match &ldquo;{searchQuery.trim()}&rdquo;.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-[#633BF5] dark:text-indigo-300 font-semibold text-[13px] transition-colors cursor-pointer"
-              >
-                Clear search
-              </button>
-            </div>
-          ) : (
-            /* Joined Servers List - Aligned to Home margins & corners with compact card height */
-            <div className="space-y-2.5">
-              {filteredJoinedCommunities.map((community, idx) => (
-                <div
-                  key={`${community.id}_${idx}`}
-                  onClick={() => onSelectCommunity(community)}
-                  className="w-full px-4 py-4 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/70 shadow-2xs hover:shadow-[0_4px_16px_rgba(99,102,241,0.09)] transition-shadow duration-150 flex flex-col gap-2.5 cursor-pointer group text-left active:scale-[0.99]"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    {/* Left: Server Icon + Name + Active Members */}
-                    <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <ServerAvatar
-                        community={community}
-                        size="lg"
-                        className="group-hover:scale-102 transition-transform shrink-0"
-                      />
-                      <div className="min-w-0 flex-1 flex flex-col justify-center">
-                        <h3
-                          title={community.name}
-                          className="text-[15px] font-bold text-black dark:text-white truncate leading-snug"
-                        >
-                          {community.name}
-                        </h3>
-                        <div className="flex items-center gap-1.5 mt-0.5">
-                          <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
-                          <span className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
-                            {Math.min(1000, community.activeMembers)} active members
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right: Clean Chevron Arrow */}
-                    <div className="shrink-0 flex items-center">
-                      <ChevronRight className="w-5 h-5 text-[#633BF5] dark:text-indigo-400 stroke-[2.2] group-hover:translate-x-0.5 transition-transform" />
-                    </div>
+          {/* People Results First when searching by person's name or when only people match */}
+          {normalizedSearchQuery &&
+            matchedPeople.length > 0 &&
+            (hasDirectNameMatch || filteredJoinedCommunities.length === 0) && (
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center justify-between px-[17px]">
+                  <div className="flex items-center gap-2 text-slate-900 dark:text-white">
+                    <span className="w-5 h-5 flex items-center justify-center shrink-0">
+                      <UserPlus className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                    </span>
+                    <h2 className="text-[15px] font-bold tracking-tight font-display">
+                      People
+                    </h2>
                   </div>
+                  <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                    {matchedPeople.length} {matchedPeople.length === 1 ? 'person' : 'people'}
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {matchedPeople.map((person) => (
+                    <PromptPersonCard
+                      key={person.id}
+                      person={person}
+                      isFollowing={followedIds.has(person.id)}
+                      isSkillsExpanded={Boolean(expandedSkillIds[person.id])}
+                      onToggleExpandSkills={() =>
+                        setExpandedSkillIds((prev) => ({
+                          ...prev,
+                          [person.id]: !prev[person.id],
+                        }))
+                      }
+                      onSelectPerson={(p) => setSelectedPersonProfile(resolvePromptPersonProfile(p))}
+                      onToggleFollow={(p) => {
+                        followService.toggleFollow(p.id, p.name);
+                        setFollowedIds(followService.getFollowingIds());
+                      }}
+                      onMessageClick={(p) =>
+                        handleOpenMessageForPerson({
+                          id: p.id,
+                          name: p.name,
+                          avatar: p.avatar,
+                          role: p.role,
+                        })
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
 
-                  {community.tags && community.tags.length > 0 && (
-                    <div className="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar">
-                      {community.tags.slice(0, 3).map((tag, tagIdx) => (
-                        <span
-                          key={`${tag}_${tagIdx}`}
-                          className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+          {(!normalizedSearchQuery ||
+            filteredJoinedCommunities.length > 0 ||
+            (matchedPeople.length === 0 && filteredDirectChats.length === 0)) && (
+            <>
+              <div className="flex items-center justify-between px-[17px] pt-1">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-white">
+                  <span className="w-5 h-5 flex items-center justify-center shrink-0">
+                    <Users className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                  </span>
+                  <h2 className="text-[15px] font-bold tracking-tight font-display">
+                    Your Nests
+                  </h2>
+                </div>
+                {normalizedSearchQuery && joinedCommunities.length > 0 && (
+                  <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                    {filteredJoinedCommunities.length} of {joinedCommunities.length}
+                  </span>
+                )}
+              </div>
+
+              {joinedCommunities.length === 0 && !normalizedSearchQuery ? (
+                /* Empty State when no servers joined yet */
+                <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-3 shadow-2xs">
+                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900 flex items-center justify-center mx-auto text-indigo-600 dark:text-indigo-400">
+                    <Users className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-1.5 pt-0.5">
+                    <h3 className="text-[15.5px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
+                      No joined nests yet
+                    </h3>
+                    <p className="text-[13.5px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
+                      Submit your interests and let Cronium find the best communities for you.
+                    </p>
+                  </div>
+                  {onNavigateToHome && (
+                    <div className="pt-1.5">
+                      <button
+                        type="button"
+                        onClick={onNavigateToHome}
+                        className="px-6 py-3 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white font-semibold text-[14px] flex items-center justify-center gap-2.5 mx-auto shadow-[0_8px_20px_rgba(91,60,245,0.28)] transition-all active:scale-[0.98] cursor-pointer"
+                      >
+                        <Sparkles className="w-4 h-4 shrink-0" />
+                        <span>Discover Nests for You</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" />
+                      </button>
                     </div>
                   )}
                 </div>
-              ))}
-            </div>
+              ) : filteredJoinedCommunities.length === 0 ? (
+                /* Empty State when search query has no matches across nests, people, and DMs */
+                <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-2.5 shadow-2xs">
+                  <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-400 dark:text-slate-500">
+                    <Search className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
+                      No matching nests or people
+                    </h3>
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400 max-w-[265px] mx-auto leading-[1.5]">
+                      Nothing matched &ldquo;{searchQuery.trim()}&rdquo;.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-[#633BF5] dark:text-indigo-300 font-semibold text-[13px] transition-colors cursor-pointer"
+                  >
+                    Clear search
+                  </button>
+                </div>
+              ) : (
+                /* Joined Servers List - Aligned to Home margins & corners with compact card height */
+                <div className="space-y-2.5">
+                  {filteredJoinedCommunities.map((community, idx) => (
+                    <div
+                      key={`${community.id}_${idx}`}
+                      onClick={() => onSelectCommunity(community)}
+                      className="w-full px-4 py-4 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/70 shadow-2xs hover:shadow-[0_4px_16px_rgba(99,102,241,0.09)] transition-shadow duration-150 flex flex-col gap-2.5 cursor-pointer group text-left active:scale-[0.99]"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        {/* Left: Server Icon + Name + Active Members */}
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          <ServerAvatar
+                            community={community}
+                            size="lg"
+                            className="group-hover:scale-102 transition-transform shrink-0"
+                          />
+                          <div className="min-w-0 flex-1 flex flex-col justify-center">
+                            <h3
+                              title={community.name}
+                              className="text-[15px] font-bold text-black dark:text-white truncate leading-snug"
+                            >
+                              {community.name}
+                            </h3>
+                            <div className="flex items-center gap-1.5 mt-0.5">
+                              <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
+                              <span className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                                {Math.min(1000, community.activeMembers)} active members
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Right: Clean Chevron Arrow */}
+                        <div className="shrink-0 flex items-center">
+                          <ChevronRight className="w-5 h-5 text-[#633BF5] dark:text-indigo-400 stroke-[2.2] group-hover:translate-x-0.5 transition-transform" />
+                        </div>
+                      </div>
+
+                      {community.tags && community.tags.length > 0 && (
+                        <div className="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar">
+                          {community.tags.slice(0, 3).map((tag, tagIdx) => (
+                            <span
+                              key={`${tag}_${tagIdx}`}
+                              className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
           )}
+
+          {/* People Results After Nests when searching by topic/keyword that also matches nests */}
+          {normalizedSearchQuery &&
+            matchedPeople.length > 0 &&
+            !hasDirectNameMatch &&
+            filteredJoinedCommunities.length > 0 && (
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center justify-between px-[17px]">
+                  <div className="flex items-center gap-2 text-slate-900 dark:text-white">
+                    <span className="w-5 h-5 flex items-center justify-center shrink-0">
+                      <UserPlus className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                    </span>
+                    <h2 className="text-[15px] font-bold tracking-tight font-display">
+                      People
+                    </h2>
+                  </div>
+                  <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                    {matchedPeople.length} {matchedPeople.length === 1 ? 'person' : 'people'}
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {matchedPeople.map((person) => (
+                    <PromptPersonCard
+                      key={person.id}
+                      person={person}
+                      isFollowing={followedIds.has(person.id)}
+                      isSkillsExpanded={Boolean(expandedSkillIds[person.id])}
+                      onToggleExpandSkills={() =>
+                        setExpandedSkillIds((prev) => ({
+                          ...prev,
+                          [person.id]: !prev[person.id],
+                        }))
+                      }
+                      onSelectPerson={(p) => setSelectedPersonProfile(resolvePromptPersonProfile(p))}
+                      onToggleFollow={(p) => {
+                        followService.toggleFollow(p.id, p.name);
+                        setFollowedIds(followService.getFollowingIds());
+                      }}
+                      onMessageClick={(p) =>
+                        handleOpenMessageForPerson({
+                          id: p.id,
+                          name: p.name,
+                          avatar: p.avatar,
+                          role: p.role,
+                        })
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
         </div>
 
         {/* Direct Messages Section - Aligned to Home margins & corners with enlarged bar */}
+        {(!normalizedSearchQuery || filteredDirectChats.length > 0) && (
         <div ref={directMessagesRef} className="space-y-3 text-left pt-1">
           <div className="flex items-center justify-between px-[17px]">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white">
@@ -452,7 +714,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             </div>
           </div>
 
-          {directChats.length === 0 ? (
+          {filteredDirectChats.length === 0 ? (
             <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-2.5 shadow-2xs">
               <MessageSquare className="w-6 h-6 text-slate-300 dark:text-slate-600 mx-auto" />
               <p className="text-[13.5px] text-slate-500 dark:text-slate-400 leading-[1.55] max-w-[295px] mx-auto">
@@ -461,7 +723,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             </div>
           ) : (
             <div className="space-y-2.5">
-              {directChats.map((chat) => (
+              {filteredDirectChats.map((chat) => (
                 <div
                   key={chat.id}
                   onClick={() => onSelectChat(chat.id)}
@@ -530,6 +792,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             </div>
           )}
         </div>
+        )}
       </div>
       )}
       </div>
@@ -593,6 +856,8 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
         onOpenDirectChat={onOpenDirectChat}
         userPlan={userPlan}
         onUnlockPlan={onUnlockPlan}
+        initialEventId={eventsDeepLink?.eventId}
+        initialEventNonce={eventsDeepLink?.nonce}
       />
 
       {/* Member Profile Modal */}
@@ -631,6 +896,22 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               }
             }
           }}
+        />
+      )}
+
+      {/* Full Profile Preview Modal for People Search Results */}
+      {selectedPersonProfile && (
+        <UserProfileModal
+          profile={selectedPersonProfile}
+          isOpen={Boolean(selectedPersonProfile)}
+          onClose={() => setSelectedPersonProfile(null)}
+          onStartDirectMessage={(member) => {
+            setSelectedPersonProfile(null);
+            handleOpenMessageForPerson(member);
+          }}
+          userPlan={userPlan}
+          onUnlockPlan={onUnlockPlan}
+          zIndexClass="z-[150]"
         />
       )}
     </div>

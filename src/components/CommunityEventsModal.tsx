@@ -39,6 +39,8 @@ interface CommunityEventsModalProps {
   onOpenDirectChat?: (user: User) => void;
   userPlan?: UserPlan;
   onUnlockPlan?: (plan: UserPlan) => void;
+  initialEventId?: string;
+  initialEventNonce?: number;
 }
 
 interface ParsedDateTile {
@@ -75,6 +77,8 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   onOpenDirectChat,
   userPlan = 'free',
   onUnlockPlan,
+  initialEventId,
+  initialEventNonce,
 }) => {
   const [events, setEvents] = useState<CommunityEvent[]>(INITIAL_COMMUNITY_EVENTS);
 
@@ -89,6 +93,15 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   const [showCreateEventModal, setShowCreateEventModal] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const listContainerRef = useRef<HTMLDivElement>(null);
+  const lastEventDeepLinkNonceRef = useRef<number>(0);
+
+  React.useEffect(() => {
+    if (!isOpen || !initialEventNonce || initialEventNonce === lastEventDeepLinkNonceRef.current) return;
+    lastEventDeepLinkNonceRef.current = initialEventNonce;
+    if (initialEventId) {
+      setSelectedEventId(initialEventId);
+    }
+  }, [isOpen, initialEventId, initialEventNonce]);
 
   const openHostProfile = (evt: CommunityEvent) => {
     const hostGuest = evt.guests?.find((g) => g.isHost);
@@ -201,6 +214,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               body: `You are attending ${ev.title} (${ev.dateStr}) in ${ev.communityName}. RSVP confirmed!`,
               avatar: ev.coverImage || ev.communityAvatar,
               type: 'event',
+              targetTab: 'servers',
+              targetAction: 'events',
+              eventId: ev.id,
             });
           }, 0);
 
@@ -218,6 +234,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               body: `${randomPeer.name} just registered to attend "${ev.title}" in ${ev.communityName}.`,
               avatar: randomPeer.avatar,
               type: 'event',
+              targetTab: 'servers',
+              targetAction: 'events',
+              eventId: ev.id,
             });
           }, 2600);
         } else {
@@ -227,6 +246,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               body: `Removed attendance for "${ev.title}".`,
               avatar: ev.coverImage || ev.communityAvatar,
               type: 'event',
+              targetTab: 'servers',
+              targetAction: 'events',
+              eventId: ev.id,
             });
           }, 0);
         }
@@ -258,6 +280,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         body: `Copied invite link for "${evt.title}".`,
         avatar: evt.coverImage || evt.communityAvatar,
         type: 'event',
+        targetTab: 'servers',
+        targetAction: 'events',
+        eventId: evt.id,
       });
     } catch {
       // ignore
@@ -277,6 +302,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
       body: `${newEvent.dateStr} · ${newEvent.venueOrPlatform}`,
       avatar: newEvent.coverImage || newEvent.hostAvatar,
       type: 'event',
+      targetTab: 'servers',
+      targetAction: 'events',
+      eventId: newEvent.id,
     });
     listContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -315,9 +343,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             >
               <ArrowLeft className="w-5 h-5 stroke-[2]" />
             </button>
-            <div className="w-10 h-10 rounded-[13px] bg-[#DDD0FF]/85 dark:bg-indigo-950/90 text-[#633BF5] dark:text-indigo-300 flex items-center justify-center shrink-0">
-              <CalendarCheck className="w-5 h-5 stroke-[2.2]" />
-            </div>
+            <CalendarCheck className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
             <h2 className="text-[20px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">
               Events
             </h2>
@@ -477,8 +503,8 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                 onClick={() => setShowFilters((prev) => !prev)}
                 className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all cursor-pointer relative ${
                   showFilters || hasActiveFilters
-                    ? 'bg-[#633BF5] text-white shadow-xs'
-                    : 'bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-300 hover:bg-[#ECE5FF] dark:hover:bg-violet-900/70'
+                    ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white shadow-xs'
+                    : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
                 }`}
                 title="Filter events"
                 aria-label="Filter events"

@@ -743,19 +743,23 @@ export const ChatView: React.FC<ChatViewProps> = ({
     if (isServerChannel) {
       const unlockedDiscussions = gamificationService.recordPeerReply(chatId, newMsg.text);
       if (unlockedDiscussions) {
-        notificationService.notify(
-          'Mission Ready to Claim!',
-          'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!'
-        );
+        notificationService.notify({
+          title: 'Mission Ready to Claim!',
+          body: 'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!',
+          targetTab: 'profile',
+          targetAction: 'earn-nests',
+        });
       }
     } else if (contactUser || chatId) {
       const targetId = contactUser?.id || chatId;
       const unlockedConnections = gamificationService.recordMemberMessaged(targetId, newMsg.text);
       if (unlockedConnections) {
-        notificationService.notify(
-          'Mission Ready to Claim!',
-          'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!'
-        );
+        notificationService.notify({
+          title: 'Mission Ready to Claim!',
+          body: 'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!',
+          targetTab: 'profile',
+          targetAction: 'earn-nests',
+        });
       }
     }
 
@@ -809,6 +813,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
               body: chosen,
               avatar: safeChatAvatar,
               chatId: targetChatId,
+              type: 'message',
+              targetTab: 'servers',
             });
           }, 2200);
           registerTypingTimer(finishTimer);
@@ -865,7 +871,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
               title: `${responder.name} in #${selectedChannel.name}`,
               body: text,
               avatar: responder.avatar,
-              chatId: targetChatId,
+              communityId: serverCommunity.id,
+              channelId: selectedChannel.id,
+              type: 'message',
+              targetTab: 'servers',
             });
           }, 1900);
           registerTypingTimer(finishTimer);
@@ -1036,19 +1045,23 @@ export const ChatView: React.FC<ChatViewProps> = ({
       if (isServerChannel) {
         const unlockedDiscussions = gamificationService.recordPeerReply(chatId, activityPayload);
         if (unlockedDiscussions) {
-          notificationService.notify(
-            'Mission Ready to Claim!',
-            'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!'
-          );
+          notificationService.notify({
+            title: 'Mission Ready to Claim!',
+            body: 'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!',
+            targetTab: 'profile',
+            targetAction: 'earn-nests',
+          });
         }
       } else {
         const targetId = contactUser?.id || chatId;
         const unlockedConnections = gamificationService.recordMemberMessaged(targetId, activityPayload);
         if (unlockedConnections) {
-          notificationService.notify(
-            'Mission Ready to Claim!',
-            'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!'
-          );
+          notificationService.notify({
+            title: 'Mission Ready to Claim!',
+            body: 'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!',
+            targetTab: 'profile',
+            targetAction: 'earn-nests',
+          });
         }
       }
     }
@@ -1128,6 +1141,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
               body: chosenReply,
               avatar: safeChatAvatar,
               chatId: targetChatId,
+              type: 'message',
+              targetTab: 'servers',
             });
           }, typingDurationMs);
           registerTypingTimer(finishTimer);
@@ -1193,7 +1208,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
               title: `${responder.name} in #${selectedChannel.name}`,
               body: text,
               avatar: responder.avatar,
-              chatId: targetChatId,
+              communityId: serverCommunity.id,
+              channelId: selectedChannel.id,
+              type: 'message',
+              targetTab: 'servers',
             });
           }, typingDurationMs);
           registerTypingTimer(finishTimer);
@@ -1549,6 +1567,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                               body: `You left the conversation with ${chatTitle}.`,
                               avatar: chatAvatar,
                               type: 'system',
+                              targetTab: 'servers',
                             });
                           }}
                           className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"

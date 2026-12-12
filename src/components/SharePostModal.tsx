@@ -91,13 +91,12 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
 
   const activeAudience =
     AUDIENCE_OPTIONS.find((opt) => opt.id === audience) || AUDIENCE_OPTIONS[0];
-  const primaryTag = post.tags?.[0]
-    ? post.tags[0].startsWith('#')
-      ? post.tags[0]
-      : `#${post.tags[0]}`
-    : post.communityName
-    ? `#${post.communityName.replace(/\s+/g, '')}`
-    : null;
+  const postHashtags =
+    post.tags && post.tags.length > 0
+      ? post.tags.map((tag) => (tag.startsWith('#') ? tag : `#${tag}`))
+      : post.communityName
+      ? [`#${post.communityName.replace(/\s+/g, '')}`]
+      : [];
 
   const handleCopy = () => {
     try {
@@ -275,9 +274,6 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                 <span className="font-bold text-slate-950 dark:text-white shrink-0">
                   {post.authorName}
                 </span>
-                <span className="w-4 h-4 rounded-full bg-[#633BF5] text-white inline-flex items-center justify-center shrink-0">
-                  <Check className="w-2.5 h-2.5 stroke-[3]" />
-                </span>
                 <span className="text-slate-500 dark:text-slate-400 truncate">
                   · {getShortHeadline(post.authorHeadline)} · {getShortTimestamp(post.timestamp)}
                 </span>
@@ -288,11 +284,16 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
               {post.content}
             </p>
 
-            {primaryTag && (
-              <div className="pt-0.5">
-                <span className="inline-block px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-300 text-[11.5px] font-semibold leading-none">
-                  {primaryTag}
-                </span>
+            {postHashtags.length > 0 && (
+              <div className="pt-0.5 flex items-center gap-1.5 flex-wrap">
+                {postHashtags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[12.5px] font-semibold text-[#633BF5] dark:text-[#9D78FF] leading-snug"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             )}
           </div>

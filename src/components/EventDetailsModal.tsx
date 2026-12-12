@@ -466,7 +466,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOverviewExpanded((prev) => !prev)}
-                  className="ml-1.5 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:underline cursor-pointer inline"
+                  className="ml-1.5 text-[13px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer inline transition-colors"
                 >
                   {isOverviewExpanded ? 'See less' : 'Read more'}
                 </button>

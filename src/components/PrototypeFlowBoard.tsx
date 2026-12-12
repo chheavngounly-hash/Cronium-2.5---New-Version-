@@ -729,7 +729,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
               <span className="text-[8px] font-bold text-slate-900 dark:text-white">Edit Profile & Links</span>
               <span className="text-[6.5px] font-bold text-[#633BF5]">Save</span>
             </div>
-            {['Display Name', 'Headline & Bio', 'LinkedIn & GitHub', 'Talent Showcase'].map((f) => (
+            {['Display Name', 'Headline & Bio', 'LinkedIn & GitHub', 'Highlights'].map((f) => (
               <div key={f} className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-[6.5px] text-slate-600 dark:text-slate-300">
                 {f}
               </div>
@@ -780,7 +780,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
                 Verified Links · Verified
               </div>
               <div className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-[6px] text-slate-500">
-                Talent Showcase · Top 0.5%
+                Highlights · Top 0.5%
               </div>
             </div>
           </div>

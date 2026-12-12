@@ -13,7 +13,6 @@ import {
   Handshake,
   Trophy,
   CalendarCheck,
-  Users,
   Lock,
   Sparkles,
   Send,
@@ -306,6 +305,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
   );
   const [showRewardsDrawer, setShowRewardsDrawer] = useState(false);
   const [infoNotice, setInfoNotice] = useState<string | null>(null);
+  const [showReadyBanner, setShowReadyBanner] = useState(false);
 
   // Weekly Architecture Challenge real submission composer (Servers mode)
   const [showChallengeComposer, setShowChallengeComposer] = useState(false);
@@ -391,6 +391,39 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
 
   const progressPercent = totalTasks > 0 ? Math.round((completedCount / totalTasks) * 100) : 0;
 
+  const readyBannerKey =
+    mode === 'feed'
+      ? FEED_MILESTONE_TASKS.filter(
+          (t) =>
+            !completedFeedTaskIds.includes(t.id) &&
+            gamificationService.isFeedMilestoneReady(t.id)
+        )
+          .map((t) => t.id)
+          .join(',')
+      : !hasReachedFreeSlotCap
+      ? INITIAL_GAMIFICATION_TASKS.filter(
+          (t) =>
+            !activeCompletedIds.includes(t.id) &&
+            !(t.tier === 'advanced' && !areAdvancedUnlocked) &&
+            gamificationService.isMissionReady(t.id) &&
+            gamificationService.canClaimServerSlots(t.rewardSlots, userPlan)
+        )
+          .map((t) => t.id)
+          .join(',')
+      : '';
+
+  useEffect(() => {
+    if (!showExpanded || !readyBannerKey) {
+      setShowReadyBanner(false);
+      return;
+    }
+    setShowReadyBanner(true);
+    const timer = window.setTimeout(() => {
+      setShowReadyBanner(false);
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [showExpanded, readyBannerKey]);
+
   /**
    * Clicking Start or Continue NEVER grants a reward directly.
    * Instead it sends the user to perform the real activity in the app.
@@ -416,10 +449,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
             })
           );
         }, 120);
-        notificationService.notify(
-          'Mission: Complete Your Profile',
-          `Add a bio, Title, organization, 1 email, 2 social media links, and 1 achievement (${status.progressText}).`
-        );
+        notificationService.notify({
+          title: 'Mission: Complete Your Profile',
+          body: `Add a bio, Title, organization, 1 email, 2 social media links, and 1 achievement (${status.progressText}).`,
+          targetTab: 'profile',
+        });
         break;
       }
 
@@ -433,10 +467,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
             })
           );
         }, 120);
-        notificationService.notify(
-          'Mission: Publish a Technical Insight',
-          'Share an original post with an explanation and reference in Seeds.'
-        );
+        notificationService.notify({
+          title: 'Mission: Publish a Technical Insight',
+          body: 'Share an original post with an explanation and reference in Seeds.',
+          targetTab: 'feed',
+        });
         break;
       }
 
@@ -450,10 +485,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
             })
           );
         }, 120);
-        notificationService.notify(
-          'Mission: Contribute to Peer Discussions',
-          `Write 10 comments and replies across 5 discussions (${status.progressText}).`
-        );
+        notificationService.notify({
+          title: 'Mission: Contribute to Peer Discussions',
+          body: `Write 10 comments and replies across 5 discussions (${status.progressText}).`,
+          targetTab: 'feed',
+        });
         break;
       }
 
@@ -467,10 +503,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
             })
           );
         }, 120);
-        notificationService.notify(
-          'Mission: Build Meaningful Connections',
-          `Message 5 members who share your interests (${status.progressText}).`
-        );
+        notificationService.notify({
+          title: 'Mission: Build Meaningful Connections',
+          body: `Message 5 members who share your interests (${status.progressText}).`,
+          targetTab: 'servers',
+        });
         break;
       }
 
@@ -483,10 +520,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       case 'feed-engage': {
         onClose?.();
         onNavigateToFeed?.();
-        notificationService.notify(
-          'Mission: Maintain Community Engagement',
-          `Make meaningful contributions on 3 separate days this week (${status.progressText}).`
-        );
+        notificationService.notify({
+          title: 'Mission: Maintain Community Engagement',
+          body: `Make meaningful contributions on 3 separate days this week (${status.progressText}).`,
+          targetTab: 'feed',
+        });
         break;
       }
     }
@@ -508,37 +546,41 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       case 'feed-react': {
         onClose?.();
         onNavigateToFeed?.();
-        notificationService.notify(
-          'Milestone: React to 3 Seeds Posts',
-          'Like or react to any 3 posts in your Seeds to unlock +5 extra minutes.'
-        );
+        notificationService.notify({
+          title: 'Milestone: React to 3 Seeds Posts',
+          body: 'Like or react to any 3 posts in your Seeds to unlock +5 extra minutes.',
+          targetTab: 'feed',
+        });
         break;
       }
       case 'servers-chat': {
         onClose?.();
         onNavigateToServers?.();
-        notificationService.notify(
-          'Milestone: Chat for 15 Minutes',
-          'Have conversations in any nest channel or direct chat for 15 minutes to unlock +15 mins.'
-        );
+        notificationService.notify({
+          title: 'Milestone: Chat for 15 Minutes',
+          body: 'Have conversations in any nest channel or direct chat for 15 minutes to unlock +15 mins.',
+          targetTab: 'servers',
+        });
         break;
       }
       case 'feed-save': {
         onClose?.();
         onNavigateToFeed?.();
-        notificationService.notify(
-          'Milestone: Save or Share 2 Posts',
-          'Bookmark or share any 2 helpful posts in your Seeds to unlock +10 extra minutes.'
-        );
+        notificationService.notify({
+          title: 'Milestone: Save or Share 2 Posts',
+          body: 'Bookmark or share any 2 helpful posts in your Seeds to unlock +10 extra minutes.',
+          targetTab: 'feed',
+        });
         break;
       }
       case 'feed-follow': {
         onClose?.();
         onNavigateToFeed?.();
-        notificationService.notify(
-          'Milestone: Follow or Say Hi to 2 Peers',
-          'Follow 2 members or drop a quick hello in any chat to unlock +5 extra minutes.'
-        );
+        notificationService.notify({
+          title: 'Milestone: Follow or Say Hi to 2 Peers',
+          body: 'Follow 2 members or drop a quick hello in any chat to unlock +5 extra minutes.',
+          targetTab: 'feed',
+        });
         break;
       }
     }
@@ -554,10 +596,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
     const res = gamificationService.completeFeedTask(task.id);
     if (res.success) {
       notificationService.playSentChime();
-      notificationService.notify(
-        `+${res.earnedMinutes} Seeds Minutes Unlocked!`,
-        `You completed "${task.title}" and unlocked +${res.earnedMinutes} extra minutes of Seeds time!`
-      );
+      notificationService.notify({
+        title: `+${res.earnedMinutes} Seeds Minutes Unlocked!`,
+        body: `You completed "${task.title}" and unlocked +${res.earnedMinutes} extra minutes of Seeds time!`,
+        targetTab: 'feed',
+      });
     }
   };
 
@@ -582,12 +625,14 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
     if (res.success) {
       const baseSlots = userPlan === 'pro' ? 10 : userPlan === 'plus' ? 5 : 2;
       notificationService.playSentChime();
-      notificationService.notify(
-        `Nest Slot Unlocked!`,
-        `You completed "${task.title}" and earned +${task.rewardSlots} extra nest ${
+      notificationService.notify({
+        title: `Nest Slot Unlocked!`,
+        body: `You completed "${task.title}" and earned +${task.rewardSlots} extra nest ${
           task.rewardSlots > 1 ? 'slots' : 'slot'
-        }! Total capacity: ${baseSlots + res.totalSlots} nests.`
-      );
+        }! Total capacity: ${baseSlots + res.totalSlots} nests.`,
+        targetTab: 'profile',
+        targetAction: 'earn-nests',
+      });
     }
   };
 
@@ -618,21 +663,21 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
     <div id="gamification-dashboard" className={`w-full @container ${className}`}>
       {/* Pure White Outer Container — matched to Profile layout corners & left/right margins */}
       <div
-        className={`rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 shadow-[0_8px_30px_rgba(15,23,42,0.06)] overflow-hidden transition-all ${
+        className={`rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden transition-all ${
           isModal ? 'flex flex-col max-h-[92vh]' : ''
         }`}
       >
         {/* Header Bar */}
         <div
           onClick={!isModal ? () => setShowExpanded((prev) => !prev) : undefined}
-          className={`px-[11px] py-3.5 bg-white dark:bg-slate-900 flex items-center justify-between gap-2.5 select-none group shrink-0 ${
+          className={`px-4 py-4 bg-white dark:bg-slate-900 flex items-center justify-between gap-2.5 select-none group shrink-0 ${
             !isModal
               ? 'cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors'
               : ''
           }`}
           title={!isModal ? (showExpanded ? 'Collapse missions' : 'Expand missions') : undefined}
         >
-          <div className="flex items-center gap-2.5 min-w-0 flex-1 text-left">
+          <div className="flex items-center gap-3 min-w-0 flex-1 text-left">
             {isModal && onClose && (
               <button
                 type="button"
@@ -649,22 +694,22 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
             )}
             <div className="w-6 h-6 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               {mode === 'feed' ? (
-                <Clock className="w-5 h-5 stroke-[1.9]" />
+                <Clock className="w-5 h-5 stroke-[1.85]" />
               ) : (
-                <Gift className="w-5 h-5 stroke-[1.9]" />
+                <Gift className="w-5 h-5 stroke-[1.85]" />
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">
+              <h3 className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] leading-snug truncate">
                 {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Nests'}
               </h3>
-              <p className="text-[11.5px] @[440px]:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1 truncate">
+              <p className="text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 truncate">
                 <span className="truncate">
                   {mode === 'feed'
                     ? 'Simple activities, instant extra minutes'
                     : 'Complete missions, unlock rewards'}
                 </span>
-                <Sparkles className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5]/20 shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-violet-400 fill-[#633BF5]/15 shrink-0" />
               </p>
             </div>
           </div>
@@ -731,7 +776,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 {mode === 'feed' ? (
                   <Clock className="w-4 h-4 text-[#633BF5] dark:text-violet-400 stroke-[1.8]" />
                 ) : (
-                  <Users className="w-4 h-4 text-[#633BF5] dark:text-violet-400 stroke-[1.8]" />
+                  <Gift className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                 )}
                 <div className="text-[15px] @[440px]:text-[17px] font-extrabold text-slate-900 dark:text-white tabular-nums leading-none mt-1">
                   {mode === 'feed' ? `+${bonusFeedMinutes}m` : `+${displayedBonusSlots}`}
@@ -775,35 +820,17 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
               </div>
             )}
 
-            {/* Ready-to-Claim Highlight Banner when user finishes an activity */}
-            {mode === 'feed'
-              ? FEED_MILESTONE_TASKS.some(
-                  (t) =>
-                    !completedFeedTaskIds.includes(t.id) &&
-                    gamificationService.isFeedMilestoneReady(t.id)
-                ) && (
-                  <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[11.5px] font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2 animate-in fade-in duration-150 text-left">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span>
-                      Activity completed! Tap the green Claim button below to add extra Seeds minutes.
-                    </span>
-                  </div>
-                )
-              : !hasReachedFreeSlotCap &&
-                INITIAL_GAMIFICATION_TASKS.some(
-                  (t) =>
-                    !activeCompletedIds.includes(t.id) &&
-                    !(t.tier === 'advanced' && !areAdvancedUnlocked) &&
-                    gamificationService.isMissionReady(t.id) &&
-                    gamificationService.canClaimServerSlots(t.rewardSlots, userPlan)
-                ) && (
-                  <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[11.5px] font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2 animate-in fade-in duration-150 text-left">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span>
-                      Mission activity completed! Tap the green Claim button below to unlock your nest slots.
-                    </span>
-                  </div>
-                )}
+            {/* Ready-to-Claim Highlight Banner (auto-dismisses after 1 second) */}
+            {showReadyBanner && (
+              <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[11.5px] font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2 animate-in fade-in duration-150 text-left">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>
+                  {mode === 'feed'
+                    ? 'Activity completed! Tap the green Claim button below to add extra Seeds minutes.'
+                    : 'Mission activity completed! Tap the green Claim button below to unlock your nest slots.'}
+                </span>
+              </div>
+            )}
 
             {/* Subtle Info / Locked Feedback Banner */}
             {infoNotice && (
@@ -1324,10 +1351,10 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 });
               }, 40);
             }}
-            className="w-full py-3.5 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#F5F2FF]/70 dark:hover:bg-violet-950/30 text-xs font-semibold text-[#633BF5] dark:text-violet-400 flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
+            className="w-full py-3.5 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
           >
             <span>See less</span>
-            <ChevronUp className="w-4 h-4" />
+            <ChevronUp className="w-4 h-4 stroke-[2]" />
           </button>
           </>
         )}

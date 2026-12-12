@@ -299,10 +299,12 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
                 text
               );
               if (unlockedDiscussions) {
-                notificationService.notify(
-                  'Mission Ready to Claim!',
-                  'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!'
-                );
+                notificationService.notify({
+                  title: 'Mission Ready to Claim!',
+                  body: 'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!',
+                  targetTab: 'profile',
+                  targetAction: 'earn-nests',
+                });
               }
             }
             setSelectedCommentsPost((curr) =>

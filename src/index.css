@@ -129,6 +129,12 @@
     font-size: 16px !important;
   }
 
+  input[data-nest-modal-field="12.5"],
+  textarea[data-nest-modal-field="12.5"],
+  select[data-nest-modal-field="12.5"] {
+    font-size: 12.5px !important;
+  }
+
   input[data-nest-modal-field="13"],
   textarea[data-nest-modal-field="13"],
   select[data-nest-modal-field="13"] {

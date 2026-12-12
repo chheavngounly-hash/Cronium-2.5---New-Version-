@@ -39,7 +39,12 @@ import {
   resolveGenderMatchedAvatar,
   earthSpaceAvatar,
 } from './data/mockData';
-import { notificationService } from './services/notifications';
+import {
+  InAppNotificationPayload,
+  NotificationTargetAction,
+  NotificationTargetTab,
+  notificationService,
+} from './services/notifications';
 import { syncService } from './services/sync';
 import { getDeterministicChatTimestamps } from './utils/chatTimestamps';
 import { gamificationService } from './utils/gamificationService';
@@ -128,6 +133,25 @@ export function App() {
   });
   const subviewScrollPositionsRef = useRef<Record<string, number>>({});
 
+  // Deep-link focus states triggered when clicking a notification
+  const [serverChannelTarget, setServerChannelTarget] = useState<{
+    nonce: number;
+    channelId?: string;
+  } | null>(null);
+  const [eventsDeepLink, setEventsDeepLink] = useState<{
+    nonce: number;
+    eventId?: string;
+  } | null>(null);
+  const [feedNotificationFocus, setFeedNotificationFocus] = useState<{
+    nonce: number;
+    postId?: string;
+    openComments?: boolean;
+  } | null>(null);
+  const [profileNotificationFocus, setProfileNotificationFocus] = useState<{
+    nonce: number;
+    action?: 'earn-nests' | 'subscription' | 'addons' | 'profile-insights';
+  } | null>(null);
+
   // Dynamic In-App Notifications subscribed to notificationService
   // Starts empty on initialization; populated dynamically via unlock triggers, incoming messages, subscriptions, and events
   const [notifications, setNotifications] = useState<{
@@ -137,6 +161,12 @@ export function App() {
     time: string;
     avatar?: string;
     chatId?: string;
+    communityId?: string;
+    channelId?: string;
+    postId?: string;
+    eventId?: string;
+    targetTab?: NotificationTargetTab;
+    targetAction?: NotificationTargetAction;
     type?: 'comment' | 'event' | 'message' | 'system';
     isRead?: boolean;
   }[]>([]);
@@ -172,6 +202,13 @@ export function App() {
             text: item.body,
             time: timeStr,
             avatar: item.avatar,
+            chatId: item.chatId,
+            communityId: item.communityId,
+            channelId: item.channelId,
+            postId: item.postId,
+            eventId: item.eventId,
+            targetTab: item.targetTab,
+            targetAction: item.targetAction,
             type: item.type || 'system',
             isRead: false,
           },
@@ -665,6 +702,8 @@ export function App() {
           body: `You are now a member of ${existingCommunity.name}! Check channels and start messaging.`,
           avatar: existingCommunity.avatar,
           type: 'system',
+          communityId,
+          targetTab: 'servers',
         });
       }, 0);
     }
@@ -832,6 +871,8 @@ export function App() {
             : 'Your new AI nest is ready. Start chatting in #general!',
         avatar: newCommunity.avatar,
         type: 'system',
+        communityId: newCommunity.id,
+        targetTab: 'servers',
       });
     }, 0);
 
@@ -1064,10 +1105,12 @@ export function App() {
         trimmedGreeting
       );
       if (unlockedConnections) {
-        notificationService.notify(
-          'Mission Ready to Claim!',
-          'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!'
-        );
+        notificationService.notify({
+          title: 'Mission Ready to Claim!',
+          body: 'You completed "Build Meaningful Connections". Open Earn Nests to claim +1 slot!',
+          targetTab: 'profile',
+          targetAction: 'earn-nests',
+        });
       }
       targetChat = {
         ...targetChat,
@@ -1162,6 +1205,7 @@ export function App() {
         title: 'New Features Unlocked',
         body: 'Nests and Executive Profile are now unlocked!',
         type: 'system',
+        targetTab: 'servers',
       });
     }
   };
@@ -1174,6 +1218,8 @@ export function App() {
       title: 'Subscription Unlocked',
       body: `You are now subscribed to ${planName}. Enjoy expanded access!`,
       type: 'system',
+      targetTab: 'profile',
+      targetAction: 'subscription',
     });
   };
 
@@ -1185,14 +1231,168 @@ export function App() {
         body: "Hey Jennies! The new voice translator demo is ready whenever you want to try it.",
         avatar: friend.user.avatar,
         chatId: friend.id,
+        type: 'message',
+        targetTab: 'servers',
       });
     } else {
       notificationService.notify({
         title: 'Beyond Earth Explorers',
         body: 'Fresh night-sky photos and stargazing notes are up in the community!',
         avatar: earthSpaceAvatar,
+        targetTab: 'servers',
       });
     }
+  };
+
+  const handleOpenNotification = (
+    notif: Partial<InAppNotificationPayload> & { title?: string; text?: string; body?: string }
+  ) => {
+    const titleLower = (notif.title || '').trim().toLowerCase();
+    const bodyLower = (notif.body || notif.text || '').trim().toLowerCase();
+    const nonce = Date.now();
+
+    if (viewMode !== 'interactive') {
+      setViewMode('interactive');
+    }
+
+    // 1. Direct message notification -> open exact direct chat
+    if (notif.chatId) {
+      handleOpenChat(notif.chatId);
+      return;
+    }
+
+    // 2. Nest / Community notification -> open exact nest (and channel if provided)
+    if (notif.communityId) {
+      const targetCommunity = communities.find((c) => c.id === notif.communityId);
+      if (targetCommunity) {
+        if (notif.channelId) {
+          setServerChannelTarget({ nonce, channelId: notif.channelId });
+        }
+        handleOpenCommunity(targetCommunity);
+        return;
+      }
+    }
+
+    // 3. Event notification -> switch to Nests and open Events modal (and exact event detail if provided)
+    if (notif.targetAction === 'events' || notif.type === 'event') {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('servers');
+      setEventsDeepLink({ nonce, eventId: notif.eventId });
+      return;
+    }
+
+    // 4. Feed / Seeds comment or post notification -> switch to Seeds and focus exact post/comments
+    if (notif.targetAction === 'post-comments' || notif.type === 'comment' || notif.postId) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('feed');
+      setFeedNotificationFocus({
+        nonce,
+        postId: notif.postId,
+        openComments: notif.targetAction === 'post-comments' || notif.type === 'comment',
+      });
+      return;
+    }
+
+    // 5. Profile deep-link actions (Earn Nests, Subscription, Mini-Dashboards, Profile Insights)
+    if (
+      notif.targetAction === 'earn-nests' ||
+      notif.targetAction === 'subscription' ||
+      notif.targetAction === 'addons' ||
+      notif.targetAction === 'profile-insights'
+    ) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('profile');
+      setProfileNotificationFocus({ nonce, action: notif.targetAction });
+      return;
+    }
+
+    // 6. Explicit target tab bar
+    if (notif.targetTab) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab(notif.targetTab);
+      return;
+    }
+
+    // 7. Intelligent fallback matching by notification content
+    const matchedCommunity = communities.find(
+      (c) =>
+        titleLower.includes(c.name.toLowerCase()) ||
+        bodyLower.includes(c.name.toLowerCase())
+    );
+    if (matchedCommunity && !titleLower.startsWith('left ')) {
+      handleOpenCommunity(matchedCommunity);
+      return;
+    }
+
+    if (
+      titleLower.includes('mission ready') ||
+      titleLower.includes('nest slot') ||
+      bodyLower.includes('earn nests')
+    ) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('profile');
+      setProfileNotificationFocus({ nonce, action: 'earn-nests' });
+      return;
+    }
+
+    if (titleLower.includes('mini-dashboard')) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('profile');
+      setProfileNotificationFocus({ nonce, action: 'addons' });
+      return;
+    }
+
+    if (titleLower.includes('subscription') || titleLower.includes('custom plan')) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('profile');
+      setProfileNotificationFocus({ nonce, action: 'subscription' });
+      return;
+    }
+
+    if (titleLower.includes('event') || bodyLower.includes('rsvp')) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('servers');
+      setEventsDeepLink({ nonce });
+      return;
+    }
+
+    if (titleLower.includes('seeds') || titleLower.includes('post') || bodyLower.includes('seeds')) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('feed');
+      return;
+    }
+
+    if (titleLower.includes('profile')) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('profile');
+      return;
+    }
+
+    if (
+      titleLower.includes('nest') ||
+      titleLower.includes('message') ||
+      titleLower.includes('chat') ||
+      titleLower.includes('features unlocked')
+    ) {
+      setActiveChatId(null);
+      setActiveCommunityId(null);
+      navigateToTab('servers');
+      return;
+    }
+
+    setActiveChatId(null);
+    setActiveCommunityId(null);
+    navigateToTab('home');
   };
 
   // Find active chat details - check both chat.id and user.id as fallback, plus INITIAL_DIRECT_CHATS fallback
@@ -1203,7 +1403,11 @@ export function App() {
   return (
     <div className="h-full w-full max-w-full min-h-0 bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200 overflow-hidden overflow-x-hidden">
       {/* Interactive Push Notification Toast */}
-      <NotificationToast key={`toast-${sessionResetKey}`} onSelectChat={handleOpenChat} />
+      <NotificationToast
+        key={`toast-${sessionResetKey}`}
+        onSelectChat={handleOpenChat}
+        onSelectNotification={handleOpenNotification}
+      />
 
       {/* Top Application Utility Bar (shown only on spacious desktop/tablet viewports) */}
       <header className="cronium-desktop-header bg-white/98 dark:bg-slate-900/98 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2 items-center justify-between gap-2 sticky top-0 z-30 shadow-xs shrink-0">
@@ -1395,6 +1599,7 @@ export function App() {
                             onUnlockPlan={handleUnlockPlan}
                             onNavigateToHome={() => navigateToTab('home')}
                             resetTrigger={tabResetCounters.servers}
+                            eventsDeepLink={eventsDeepLink}
                           />
                         </div>
 
@@ -1454,6 +1659,8 @@ export function App() {
                               onToggleConnect={handleToggleConnectMember}
                               userPlan={userPlan}
                               onUnlockPlan={handleUnlockPlan}
+                              targetChannelId={serverChannelTarget?.channelId}
+                              targetChannelNonce={serverChannelTarget?.nonce}
                             />
                           </div>
                         ) : null}
@@ -1494,6 +1701,7 @@ export function App() {
                           onSubViewChange={(inSubView) => {
                             feedInSubViewRef.current = inSubView;
                           }}
+                          notificationFocus={feedNotificationFocus}
                         />
                       </div>
                     )}
@@ -1537,6 +1745,7 @@ export function App() {
                           onOpenCommunity={handleOpenCommunity}
                           onBack={() => navigateToTab(previousTabRef.current)}
                           resetTrigger={tabResetCounters.profile}
+                          notificationFocus={profileNotificationFocus}
                         />
                       </div>
                     )}
@@ -1656,8 +1865,8 @@ export function App() {
                       setNotifications((prev) =>
                         prev.map((item) => (item.id === n.id ? { ...item, isRead: true } : item))
                       );
-                      if (n.chatId) handleOpenChat(n.chatId);
                       setShowNotificationsModal(false);
+                      handleOpenNotification(n);
                     }}
                     className={`px-4 py-4 rounded-[20px] transition-all cursor-pointer relative ${
                       !n.isRead

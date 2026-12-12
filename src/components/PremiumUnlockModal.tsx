@@ -38,6 +38,7 @@ interface PremiumUnlockModalProps {
   joinedCount?: number;
   currentPlan?: UserPlan;
   initialPlanTab?: 'free' | 'plus' | 'pro';
+  initialExpandAddons?: boolean;
   zIndexClassName?: string;
   bannerNotice?: {
     title: string;
@@ -52,6 +53,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
   onClose,
   onUnlock,
   currentPlan = 'free',
+  initialExpandAddons = false,
   zIndexClassName = 'z-50',
   bannerNotice = null,
 }) => {
@@ -78,7 +80,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
       setActiveAddons(saved);
       setDraftAddons(saved);
       setLastAddonPurchaseSummary(null);
-      if (bannerNotice?.focusAddon) {
+      if (bannerNotice?.focusAddon || initialExpandAddons) {
         setIsCustomAddonsExpanded(true);
         setAddonScrollTrigger((n) => n + 1);
       } else {
@@ -91,7 +93,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
         }
       }
     }
-  }, [isOpen, currentPlan, bannerNotice]);
+  }, [isOpen, currentPlan, bannerNotice, initialExpandAddons]);
 
   const [isRegeneratingAi, setIsRegeneratingAi] = useState(false);
   const [aiSummary, setAiSummary] = useState(
@@ -146,6 +148,8 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
       title: 'Custom Plan Unlocked',
       body: summary,
       type: 'system',
+      targetTab: 'profile',
+      targetAction: 'subscription',
     });
     setUnlockedPlan(resolvedPlan);
     onUnlock(resolvedPlan);
@@ -462,8 +466,8 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   <Crown className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50/95 dark:bg-rose-950/70 border border-rose-200/80 dark:border-rose-800/70 text-[11.5px] font-bold text-rose-700 dark:text-rose-300 mb-1 shadow-2xs">
-                    <Snowflake className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50/95 dark:bg-rose-950/70 border border-rose-200/80 dark:border-rose-800/70 text-[13.5px] font-bold text-rose-700 dark:text-rose-300 mb-1 shadow-2xs">
+                    <Snowflake className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     <span>Merry Christmas</span>
                   </div>
                   <h2 className="text-[18.5px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">

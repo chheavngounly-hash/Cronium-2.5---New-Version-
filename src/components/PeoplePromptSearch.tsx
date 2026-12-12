@@ -437,194 +437,24 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
         </div>
       ) : (
         <div className="space-y-3 pb-2">
-          {displayedRows.map(({ person, matchSummary }) => {
-            const isFollowing = followedIds.has(person.id);
-            const allSkills = getNormalizedInterestTags(
-              person.id,
-              person.name,
-              person.skills,
-              [person.role, person.company].filter(Boolean)
-            );
-            const isSkillsExpanded = Boolean(expandedSkillIds[person.id]);
-            const displayedSkills = isSkillsExpanded ? allSkills : allSkills.slice(0, 3);
-            const remainingSkills = Math.max(0, allSkills.length - 3);
-            const badge = getProfileBadgeStyle(person.name);
-            const sharedCount =
-              person.sourceMember?.sharedInterestsCount ??
-              Math.max(2, Math.min(6, allSkills.length));
-
-            return (
-              <div
-                key={person.id}
-                className="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:border-indigo-200/90 dark:hover:border-indigo-800/70 transition-all text-left"
-              >
-                {/* Top Profile Row */}
-                <div
-                  onClick={() => handlePersonClick(person)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handlePersonClick(person);
-                    }
-                  }}
-                  className="flex items-start gap-3.5 cursor-pointer group"
-                >
-                  {/* Circular Avatar with Purple-Indigo Ring + Status Dot */}
-                  <div className="relative shrink-0">
-                    <div className="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#633BF5] via-[#633BF5] to-[#9D78FF] shadow-xs">
-                      <img
-                        src={getHighResPortraitUrl(person.avatar, person.name, 'avatar')}
-                        alt={person.name}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full rounded-full object-cover bg-white dark:bg-slate-900 group-hover:scale-[1.03] transition-transform"
-                      />
-                    </div>
-                    <span
-                      className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full ring-2 ring-white dark:ring-slate-900 ${
-                        person.status === 'online'
-                          ? 'bg-emerald-500'
-                          : person.status === 'away'
-                          ? 'bg-orange-500'
-                          : 'bg-slate-400'
-                      }`}
-                    />
-                  </div>
-
-                  {/* Name, Badge, Role • Company, Location • Match/Interests */}
-                  <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <h4 className="text-[15px] font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                          {person.name}
-                        </h4>
-                        {person.verified && (
-                          <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
-                        )}
-                      </div>
-                    </div>
-
-                    <p className="text-[12.5px] text-slate-600 dark:text-slate-300 truncate">
-                      <span>{person.role}</span>
-                      {person.company && (
-                        <>
-                          <span className="text-slate-300 dark:text-slate-600 mx-1">•</span>
-                          <span className="font-bold text-slate-900 dark:text-white">
-                            {person.company}
-                          </span>
-                        </>
-                      )}
-                    </p>
-
-                    <div className="flex items-center gap-1.5 text-[11.5px] flex-wrap pt-0.5">
-                      {person.location && (
-                        <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 truncate">
-                          <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
-                          <span className="truncate">{person.location}</span>
-                        </span>
-                      )}
-                      {person.location && (
-                        <span className="text-slate-300 dark:text-slate-600">•</span>
-                      )}
-                      <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 truncate">
-                        <Star className="w-3 h-3 fill-indigo-500 text-indigo-500 shrink-0" />
-                        <span className="truncate">
-                          {matchSummary || `${sharedCount} shared interests`}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Friendly Bio / Headline Summary */}
-                {(person.headline || person.bio) && (
-                  <p className="mt-3.5 text-[13.5px] text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-2">
-                    {person.headline || person.bio}
-                  </p>
-                )}
-
-                {/* Friendly Interests & Hobbies Tag Pills + Interactive Overflow Toggle */}
-                {allSkills.length > 0 && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    {displayedSkills.map((skill, sIdx) => (
-                      <span
-                        key={`${person.id}_skill_${sIdx}`}
-                        className="px-3 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-[12px] font-medium"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                    {remainingSkills > 0 && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setExpandedSkillIds((prev) => ({
-                            ...prev,
-                            [person.id]: !prev[person.id],
-                          }))
-                        }
-                        aria-expanded={isSkillsExpanded}
-                        className={
-                          isSkillsExpanded
-                            ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-transparent hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-slate-500 dark:text-slate-400 text-[12px] font-semibold transition-colors cursor-pointer active:scale-95'
-                            : 'px-3 py-1 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-[12px] font-semibold transition-colors cursor-pointer active:scale-95'
-                        }
-                      >
-                        {isSkillsExpanded ? (
-                          <>
-                            <span>Show less</span>
-                            <ChevronUp className="w-3.5 h-3.5 stroke-[2.2]" />
-                          </>
-                        ) : (
-                          `+${remainingSkills} more`
-                        )}
-                      </button>
-                    )}
-                  </div>
-                )}
-
-                {/* Hairline Divider */}
-                <div className="border-t border-slate-100 dark:border-slate-800 my-3.5" />
-
-                {/* Dual Pill Action Row: Follow/Following + Message */}
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleToggleFollow(person)}
-                    className={`py-2.5 px-3 rounded-full text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
-                      isFollowing
-                        ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200'
-                        : 'bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
-                    }`}
-                  >
-                    {isFollowing ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#334155] dark:text-slate-200" />
-                        <span>Following</span>
-                      </>
-                    ) : (
-                      <>
-                        <UserPlus className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        <span>Follow</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleMessageClick(person)}
-                    className="py-2.5 px-3 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:brightness-105 text-white text-[12.5px] font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all active:scale-[0.98] cursor-pointer"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>Message</span>
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+          {displayedRows.map(({ person, matchSummary }) => (
+            <PromptPersonCard
+              key={person.id}
+              person={person}
+              matchSummary={matchSummary}
+              isFollowing={followedIds.has(person.id)}
+              isSkillsExpanded={Boolean(expandedSkillIds[person.id])}
+              onToggleExpandSkills={() =>
+                setExpandedSkillIds((prev) => ({
+                  ...prev,
+                  [person.id]: !prev[person.id],
+                }))
+              }
+              onSelectPerson={handlePersonClick}
+              onToggleFollow={handleToggleFollow}
+              onMessageClick={handleMessageClick}
+            />
+          ))}
         </div>
       )}
 
@@ -640,6 +470,205 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
           zIndexClass="z-[150]"
         />
       )}
+    </div>
+  );
+};
+
+export interface PromptPersonCardProps {
+  person: PromptSearchPerson;
+  matchSummary?: string;
+  isFollowing: boolean;
+  isSkillsExpanded: boolean;
+  onToggleExpandSkills: () => void;
+  onSelectPerson: (person: PromptSearchPerson) => void;
+  onToggleFollow: (person: PromptSearchPerson) => void;
+  onMessageClick: (person: PromptSearchPerson) => void;
+}
+
+export const PromptPersonCard: React.FC<PromptPersonCardProps> = ({
+  person,
+  matchSummary,
+  isFollowing,
+  isSkillsExpanded,
+  onToggleExpandSkills,
+  onSelectPerson,
+  onToggleFollow,
+  onMessageClick,
+}) => {
+  const allSkills = getNormalizedInterestTags(
+    person.id,
+    person.name,
+    person.skills,
+    [person.role, person.company].filter(Boolean)
+  );
+  const displayedSkills = isSkillsExpanded ? allSkills : allSkills.slice(0, 3);
+  const remainingSkills = Math.max(0, allSkills.length - 3);
+  const badge = getProfileBadgeStyle(person.name);
+  const sharedCount =
+    person.sourceMember?.sharedInterestsCount ??
+    Math.max(2, Math.min(6, allSkills.length));
+
+  return (
+    <div className="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:border-indigo-200/90 dark:hover:border-indigo-800/70 transition-all text-left">
+      {/* Top Profile Row */}
+      <div
+        onClick={() => onSelectPerson(person)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectPerson(person);
+          }
+        }}
+        className="flex items-start gap-3.5 cursor-pointer group"
+      >
+        {/* Circular Avatar with Purple-Indigo Ring + Status Dot */}
+        <div className="relative shrink-0">
+          <div className="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#633BF5] via-[#633BF5] to-[#9D78FF] shadow-xs">
+            <img
+              src={getHighResPortraitUrl(person.avatar, person.name, 'avatar')}
+              alt={person.name}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="w-full h-full rounded-full object-cover bg-white dark:bg-slate-900 group-hover:scale-[1.03] transition-transform"
+            />
+          </div>
+          <span
+            className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full ring-2 ring-white dark:ring-slate-900 ${
+              person.status === 'online'
+                ? 'bg-emerald-500'
+                : person.status === 'away'
+                ? 'bg-orange-500'
+                : 'bg-slate-400'
+            }`}
+          />
+        </div>
+
+        {/* Name, Badge, Role • Company, Location • Match/Interests */}
+        <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <h4 className="text-[15px] font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                {person.name}
+              </h4>
+              {person.verified && (
+                <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
+              )}
+            </div>
+          </div>
+
+          <p className="text-[12.5px] text-slate-600 dark:text-slate-300 truncate">
+            <span>{person.role}</span>
+            {person.company && (
+              <>
+                <span className="text-slate-300 dark:text-slate-600 mx-1">•</span>
+                <span className="font-bold text-slate-900 dark:text-white">
+                  {person.company}
+                </span>
+              </>
+            )}
+          </p>
+
+          <div className="flex items-center gap-1.5 text-[11.5px] flex-wrap pt-0.5">
+            {person.location && (
+              <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 truncate">
+                <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                <span className="truncate">{person.location}</span>
+              </span>
+            )}
+            {person.location && (
+              <span className="text-slate-300 dark:text-slate-600">•</span>
+            )}
+            <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 truncate">
+              <Star className="w-3 h-3 fill-indigo-500 text-indigo-500 shrink-0" />
+              <span className="truncate">
+                {matchSummary || `${sharedCount} shared interests`}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Friendly Bio / Headline Summary */}
+      {(person.headline || person.bio) && (
+        <p className="mt-3.5 text-[13.5px] text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-2">
+          {person.headline || person.bio}
+        </p>
+      )}
+
+      {/* Friendly Interests & Hobbies Tag Pills + Interactive Overflow Toggle */}
+      {allSkills.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {displayedSkills.map((skill, sIdx) => (
+            <span
+              key={`${person.id}_skill_${sIdx}`}
+              className="px-3 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-[12px] font-medium"
+            >
+              {skill}
+            </span>
+          ))}
+          {remainingSkills > 0 && (
+            <button
+              type="button"
+              onClick={onToggleExpandSkills}
+              aria-expanded={isSkillsExpanded}
+              className={
+                isSkillsExpanded
+                  ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-transparent hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-slate-500 dark:text-slate-400 text-[12px] font-semibold transition-colors cursor-pointer active:scale-95'
+                  : 'px-3 py-1 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-[12px] font-semibold transition-colors cursor-pointer active:scale-95'
+              }
+            >
+              {isSkillsExpanded ? (
+                <>
+                  <span>Show less</span>
+                  <ChevronUp className="w-3.5 h-3.5 stroke-[2.2]" />
+                </>
+              ) : (
+                `+${remainingSkills} more`
+              )}
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Hairline Divider */}
+      <div className="border-t border-slate-100 dark:border-slate-800 my-3.5" />
+
+      {/* Dual Pill Action Row: Follow/Following + Message */}
+      <div className="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onClick={() => onToggleFollow(person)}
+          className={`py-2.5 px-3 rounded-full text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
+            isFollowing
+              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200'
+              : 'bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+          }`}
+        >
+          {isFollowing ? (
+            <>
+              <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#334155] dark:text-slate-200" />
+              <span>Following</span>
+            </>
+          ) : (
+            <>
+              <UserPlus className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <span>Follow</span>
+            </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onMessageClick(person)}
+          className="py-2.5 px-3 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:brightness-105 text-white text-[12.5px] font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all active:scale-[0.98] cursor-pointer"
+        >
+          <MessageCircle className="w-3.5 h-3.5" />
+          <span>Message</span>
+        </button>
+      </div>
     </div>
   );
 };

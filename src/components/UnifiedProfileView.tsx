@@ -533,23 +533,23 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   return (
                     <>
                       {displayTitle && (
-                        <p className="text-[14.5px] min-[410px]:text-[15px] font-semibold text-slate-900 dark:text-white leading-snug mt-3 min-[410px]:mt-4">
+                        <p className="text-[15px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-3 min-[410px]:mt-4">
                           {displayTitle}
                         </p>
                       )}
                       {profile.bio && (
-                        <p className="text-[14px] min-[410px]:text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.52] min-[410px]:leading-[1.55] mt-1.5 font-normal">
+                        <p className="text-[14.5px] min-[410px]:text-[15px] text-[#475569] dark:text-slate-300 leading-[1.55] tracking-[-0.005em] mt-1.5 font-normal">
                           {profile.bio}
                         </p>
                       )}
                       {(displayedOrg || displayLocation) && (
-                        <div className="flex items-center flex-nowrap gap-2 mt-3 min-[410px]:mt-3.5 text-[12.5px] min-[410px]:text-[13px] text-[#5A6577] dark:text-slate-400 font-normal min-w-0">
+                        <div className="flex items-center flex-nowrap gap-2.5 mt-3.5 text-[13.5px] text-[#475569] dark:text-slate-400 font-normal min-w-0">
                           {displayedOrg && (
                             <span className="inline-flex items-center gap-1.5 min-w-0">
                               {useGraduationCap ? (
-                                <GraduationCap className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0 stroke-[1.9]" />
+                                <GraduationCap className="w-4 h-4 text-[#64748B] dark:text-slate-400 shrink-0 stroke-[1.8]" />
                               ) : (
-                                <Landmark className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0 stroke-[1.9]" />
+                                <Landmark className="w-4 h-4 text-[#64748B] dark:text-slate-400 shrink-0 stroke-[1.8]" />
                               )}
                               <span className="truncate">{displayedOrg}</span>
                             </span>
@@ -564,7 +564,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                           )}
                           {displayLocation && (
                             <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                              <MapPin className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0 stroke-[1.9]" />
+                              <MapPin className="w-4 h-4 text-[#64748B] dark:text-slate-400 shrink-0 stroke-[1.8]" />
                               <span>{displayLocation}</span>
                             </span>
                           )}
@@ -576,7 +576,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               </div>
 
               {/* Monochrome 3-Column Metrics Summary Card */}
-              <div className="mt-3.5 min-[410px]:mt-4 -mx-2 sm:-mx-3 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 py-2.5 min-[410px]:py-3 px-1">
+              <div className="mt-4 -mx-2 sm:-mx-3 rounded-[20px] bg-[#FAFBFD] dark:bg-slate-800/60 border border-slate-200/75 dark:border-slate-800 py-3.5 px-1">
                 <div className="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-700/80 text-center">
                   <button
                     type="button"
@@ -584,10 +584,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s communities`}
                   >
-                    <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                       {profile.communitiesCount}
                     </span>
-                    <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                    <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                       Communities
                     </span>
                   </button>
@@ -597,10 +597,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s connections`}
                   >
-                    <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                       {(profile.connectionsCount ?? 0).toLocaleString()}
                     </span>
-                    <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                    <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                       Connections
                     </span>
                   </button>
@@ -617,10 +617,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`Jump to ${profile.name}'s achievements below`}
                   >
-                    <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                    <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                       {displayedAchievementsCount}
                     </span>
-                    <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                    <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                       Achievements
                     </span>
                   </button>
@@ -633,10 +633,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
           <div className="px-2 pt-2 pb-6 space-y-4 text-left bg-white dark:bg-slate-950">
             {/* Section 1: Verified Links */}
             <div className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
-              <div className="px-3.5 py-[18px] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
+              <div className="px-4 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                  <span className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight truncate leading-tight">
+                  <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+                  <span className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] truncate leading-tight">
                     Verified Links
                   </span>
                 </div>
@@ -644,77 +644,81 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
 
               <div className="divide-y divide-slate-100 dark:divide-slate-800/90">
                 {/* Work Email */}
-                <div className="flex items-center justify-between gap-3 px-3.5 py-5">
-                  <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center justify-between gap-3 px-4 py-4.5">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <RealisticBrandIcon kind="email" size="md" />
                     <div className="min-w-0">
-                      <span className="text-[12px] text-slate-400 block">Work Email</span>
-                      <span className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 truncate block">
+                      <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                        Work Email
+                      </span>
+                      <span className="text-[15px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
                         {profile.email}
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => handleCopy(profile.email, 'email')}
-                      className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer"
+                      className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                       title="Copy Work Email"
                     >
                       {copiedField === 'email' ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-4 h-4 text-emerald-600" />
                       ) : (
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-4 h-4 stroke-[1.8]" />
                       )}
                     </button>
                     <a
                       href={`mailto:${profile.email}`}
-                      className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0"
+                      className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                       title="Send email"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-4 h-4 stroke-[1.8]" />
                     </a>
                   </div>
                 </div>
 
                 {/* LinkedIn Profile */}
                 {linkedinDisplay && (
-                  <div className="flex items-center justify-between gap-3 px-3.5 py-5">
-                    <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center justify-between gap-3 px-4 py-4.5">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <RealisticBrandIcon kind="linkedin" size="md" />
                       <div className="min-w-0">
-                        <span className="text-[12px] text-slate-400 block">LinkedIn Profile</span>
+                        <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                          LinkedIn Profile
+                        </span>
                         <a
                           href={normalizeExternalUrl(linkedinDisplay)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
+                          className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                         >
                           {linkedinDisplay}
                         </a>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
                         onClick={() => handleCopy(normalizeExternalUrl(linkedinDisplay), 'linkedin')}
-                        className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer"
+                        className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                         title="Copy LinkedIn URL"
                       >
                         {copiedField === 'linkedin' ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <Check className="w-4 h-4 text-emerald-600" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5" />
+                          <Copy className="w-4 h-4 stroke-[1.8]" />
                         )}
                       </button>
                       <a
                         href={normalizeExternalUrl(linkedinDisplay)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0"
+                        className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                         title="Open LinkedIn in new tab"
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-4 h-4 stroke-[1.8]" />
                       </a>
                     </div>
                   </div>
@@ -722,42 +726,44 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
 
                 {/* GitHub Profile */}
                 {githubDisplay && (
-                  <div className="flex items-center justify-between gap-3 px-3.5 py-5">
-                    <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center justify-between gap-3 px-4 py-4.5">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <RealisticBrandIcon kind="github" size="md" />
                       <div className="min-w-0">
-                        <span className="text-[12px] text-slate-400 block">GitHub Profile</span>
+                        <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                          GitHub Profile
+                        </span>
                         <a
                           href={normalizeExternalUrl(githubDisplay)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
+                          className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                         >
                           {githubDisplay}
                         </a>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
                         onClick={() => handleCopy(normalizeExternalUrl(githubDisplay), 'github')}
-                        className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer"
+                        className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                         title="Copy GitHub URL"
                       >
                         {copiedField === 'github' ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <Check className="w-4 h-4 text-emerald-600" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5" />
+                          <Copy className="w-4 h-4 stroke-[1.8]" />
                         )}
                       </button>
                       <a
                         href={normalizeExternalUrl(githubDisplay)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0"
+                        className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                         title="Open GitHub in new tab"
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-4 h-4 stroke-[1.8]" />
                       </a>
                     </div>
                   </div>
@@ -765,18 +771,18 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               </div>
             </div>
 
-            {/* Section 2: Talent Showcase */}
+            {/* Section 2: Highlights */}
             {profile.achievements.length > 0 && (
               <div
                 ref={achievementsSectionRef}
                 className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden scroll-mt-4"
               >
                 {/* Card Header */}
-                <div className="px-3.5 py-[18px] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
+                <div className="px-4 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                    <h3 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
-                      Talent Showcase
+                    <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+                    <h3 className="text-[16.5px] font-bold tracking-[-0.015em] text-slate-950 dark:text-white truncate leading-tight">
+                      Highlights
                     </h3>
                   </div>
                 </div>
@@ -784,26 +790,26 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 {/* Inline 3-Column Metrics Strip */}
                 <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
                   <div className="px-2">
-                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
+                    <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.honors}
                     </span>
-                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                    <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Honor
                     </span>
                   </div>
                   <div className="px-2">
-                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums whitespace-nowrap">
+                    <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                       {profile.metrics.patentsCount}
                     </span>
-                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                    <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Projects &amp; Works
                     </span>
                   </div>
                   <div className="px-2">
-                    <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
+                    <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.contributorRank}
                     </span>
-                    <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                    <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                       Contributor
                     </span>
                   </div>
@@ -829,25 +835,25 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       key={item.id || idx}
                       type="button"
                       onClick={() => setSelectedAchievement(item)}
-                      className="w-full py-5 px-3.5 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
+                      className="w-full py-5 px-4 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
                     >
-                      <div className="flex items-start gap-2.5">
+                      <div className="flex items-start gap-3">
                         <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <h4 className="text-[14px] font-bold text-slate-900 dark:text-white leading-[1.35] truncate group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
+                            <h4 className="text-[15.5px] font-bold text-slate-950 dark:text-white leading-snug tracking-[-0.015em] truncate">
                               {item.title}
                             </h4>
-                            <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-[1.35]">
+                            <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
                               {String(item.year || '').replace(/\s*–\s*/g, '–')}
                             </span>
                           </div>
-                          <p className="text-[12.5px] font-medium text-[#5B35F8] dark:text-[#9D78FF] leading-[1.35] mt-0.5 truncate">
+                          <p className="text-[13.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
                             {item.organization}
                           </p>
                         </div>
                       </div>
-                      <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.5] mt-2 line-clamp-2">
+                      <p className="text-[14px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2.5">
                         {item.description ||
                           `Recognized by ${item.organization} (${item.year}) for ${item.title}.`}
                       </p>
@@ -860,17 +866,17 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAllAchievements((prev) => !prev)}
-                    className="w-full py-3 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[12.5px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] hover:text-[#334155] dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="w-full py-3.5 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {showAllAchievements ? (
                       <>
-                        <span>See Less</span>
-                        <ChevronUp className="w-4 h-4 stroke-[2.2]" />
+                        <span>See less</span>
+                        <ChevronUp className="w-4 h-4 stroke-[2]" />
                       </>
                     ) : (
                       <>
-                        <span>See More</span>
-                        <ChevronDown className="w-4 h-4 stroke-[2.2]" />
+                        <span>See more</span>
+                        <ChevronDown className="w-4 h-4 stroke-[2]" />
                       </>
                     )}
                   </button>

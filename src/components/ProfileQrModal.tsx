@@ -264,7 +264,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('connect')}
-              className={`py-2 px-3 rounded-full text-[12.5px] transition-all cursor-pointer ${
+              className={`py-2.5 px-2.5 rounded-full text-[14px] whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === 'connect'
                   ? maxBrightness
                     ? 'bg-white text-slate-950 font-semibold shadow-2xs'
@@ -279,7 +279,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('handshake')}
-              className={`py-2 px-3 rounded-full text-[12.5px] transition-all cursor-pointer ${
+              className={`py-2.5 px-2.5 rounded-full text-[14px] whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === 'handshake'
                   ? maxBrightness
                     ? 'bg-white text-slate-950 font-semibold shadow-2xs'

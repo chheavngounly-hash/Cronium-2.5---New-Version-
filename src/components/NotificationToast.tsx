@@ -1,30 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { Bell, X, Shield, MessageSquare, Calendar } from 'lucide-react';
-import { notificationService } from '../services/notifications';
+import { InAppNotificationPayload, notificationService } from '../services/notifications';
 
-interface ToastData {
+interface ToastData extends InAppNotificationPayload {
   id: string;
-  title: string;
-  body: string;
-  avatar?: string;
-  chatId?: string;
-  type?: 'comment' | 'event' | 'message' | 'system';
 }
 
 interface NotificationToastProps {
   onSelectChat?: (chatId: string) => void;
+  onSelectNotification?: (notification: InAppNotificationPayload) => void;
 }
 
-export const NotificationToast: React.FC<NotificationToastProps> = ({ onSelectChat }) => {
+export const NotificationToast: React.FC<NotificationToastProps> = ({
+  onSelectChat,
+  onSelectNotification,
+}) => {
   const [toast, setToast] = useState<ToastData | null>(null);
 
   useEffect(() => {
     let dismissTimer: ReturnType<typeof setTimeout> | null = null;
 
     const unsubscribe = notificationService.subscribe((data) => {
-      const newToast = {
-        id: Math.random().toString(),
+      const newToast: ToastData = {
         ...data,
+        id: data.id || Math.random().toString(),
       };
       setToast(newToast);
 
@@ -49,7 +48,9 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({ onSelectCh
     <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[120] w-full max-w-sm px-3 pointer-events-none animate-in slide-in-from-top-6 duration-200">
       <div
         onClick={() => {
-          if (toast.chatId && onSelectChat) {
+          if (onSelectNotification) {
+            onSelectNotification(toast);
+          } else if (toast.chatId && onSelectChat) {
             onSelectChat(toast.chatId);
           }
           setToast(null);

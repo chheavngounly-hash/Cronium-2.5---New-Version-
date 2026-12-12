@@ -326,37 +326,16 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setActiveReactionReplyId(null);
-                                  if (activeCommentEmoji) {
-                                    // Clicking an already-selected emoji cancels it immediately
-                                    onToggleCommentReaction(
-                                      sanitizedPost.id,
-                                      comment.id,
-                                      activeCommentEmoji
-                                    );
-                                    setActiveReactionCommentId(null);
-                                  } else {
-                                    setActiveReactionCommentId(
-                                      activeReactionCommentId === comment.id ? null : comment.id
-                                    );
-                                  }
+                                  setExpandedEmojiPickerFor(null);
+                                  setActiveReactionCommentId(
+                                    activeReactionCommentId === comment.id ? null : comment.id
+                                  );
                                 }}
-                                className={`flex items-center gap-1.5 py-0.5 px-2.5 rounded-full transition-colors cursor-pointer border ${
-                                  activeCommentEmoji
-                                    ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 font-bold'
-                                    : 'hover:bg-slate-100 dark:hover:bg-slate-800 border-transparent text-slate-600 dark:text-slate-300'
-                                }`}
-                                title={
-                                  activeCommentEmoji
-                                    ? `Click to remove ${activeCommentEmoji} reaction`
-                                    : 'React with an emoji'
-                                }
+                                className="flex items-center gap-1.5 py-0.5 px-2.5 rounded-full transition-colors cursor-pointer border border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                title="React with an emoji"
                               >
-                                {activeCommentEmoji ? (
-                                  <span className="text-xs leading-none">{activeCommentEmoji}</span>
-                                ) : (
-                                  <Smile className="w-3.5 h-3.5" />
-                                )}
-                                <span>{activeCommentEmoji ? 'Reacted' : 'React'}</span>
+                                <Smile className="w-3.5 h-3.5" />
+                                <span>React</span>
                               </button>
 
                               {activeReactionCommentId === comment.id && (
@@ -622,39 +601,16 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                             onClick={(e) => {
                                               e.stopPropagation();
                                               setActiveReactionCommentId(null);
-                                              if (activeReplyEmoji) {
-                                                // Clicking an already-selected emoji cancels it immediately
-                                                onToggleReplyReaction(
-                                                  sanitizedPost.id,
-                                                  comment.id,
-                                                  reply.id,
-                                                  activeReplyEmoji
-                                                );
-                                                setActiveReactionReplyId(null);
-                                              } else {
-                                                setActiveReactionReplyId(
-                                                  activeReactionReplyId === reply.id ? null : reply.id
-                                                );
-                                              }
+                                              setExpandedEmojiPickerFor(null);
+                                              setActiveReactionReplyId(
+                                                activeReactionReplyId === reply.id ? null : reply.id
+                                              );
                                             }}
-                                            className={`px-1.5 py-0.5 rounded-full cursor-pointer flex items-center gap-1 border transition-colors ${
-                                              activeReplyEmoji
-                                                ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 font-bold'
-                                                : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600'
-                                            }`}
-                                            title={
-                                              activeReplyEmoji
-                                                ? `Click to remove ${activeReplyEmoji} reaction`
-                                                : 'React with an emoji'
-                                            }
+                                            className="px-1.5 py-0.5 rounded-full cursor-pointer flex items-center gap-1 border border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+                                            title="React with an emoji"
+                                            aria-label="React with an emoji"
                                           >
-                                            {activeReplyEmoji ? (
-                                              <span className="text-[11px] leading-none">
-                                                {activeReplyEmoji}
-                                              </span>
-                                            ) : (
-                                              <Smile className="w-3 h-3 text-slate-400" />
-                                            )}
+                                            <Smile className="w-3.5 h-3.5" />
                                           </button>
 
                                           {activeReactionReplyId === reply.id && (

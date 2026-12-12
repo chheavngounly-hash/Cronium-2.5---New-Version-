@@ -112,6 +112,11 @@ interface SocialFeedScreenProps {
   isActiveView?: boolean;
   resetTrigger?: number;
   onSubViewChange?: (inSubView: boolean) => void;
+  notificationFocus?: {
+    nonce: number;
+    postId?: string;
+    openComments?: boolean;
+  } | null;
 }
 
 export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
@@ -126,6 +131,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   onUnlockPlan,
   resetTrigger,
   onSubViewChange,
+  notificationFocus,
 }) => {
   const canViewFeed = hasJoinedServer;
   const feedContainerRef = useRef<HTMLDivElement>(null);
@@ -238,6 +244,33 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   const [commentsModalPost, setCommentsModalPost] = useState<Post | null>(null);
   const [selectedMediaPost, setSelectedMediaPost] = useState<Post | null>(null);
   const [createModalMode, setCreateModalMode] = useState<CreatePostMode | null>(null);
+
+  const lastFeedNotifNonceRef = useRef<number>(0);
+  useEffect(() => {
+    if (!notificationFocus || notificationFocus.nonce === lastFeedNotifNonceRef.current) return;
+    lastFeedNotifNonceRef.current = notificationFocus.nonce;
+    setSelectedProfile(null);
+    setActiveHashtag(null);
+    setShowMilestonesModal(false);
+    setShowUpgradeModal(false);
+    setShowSavedOnly(false);
+    setActiveFilter('all');
+    setSearchQuery('');
+    if (notificationFocus.postId) {
+      const target = posts.find((p) => p.id === notificationFocus.postId);
+      window.setTimeout(() => {
+        const el = feedContainerRef.current?.querySelector<HTMLElement>(
+          `[data-feed-post-id="${notificationFocus.postId}"]`
+        );
+        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (notificationFocus.openComments && target) {
+          setCommentsModalPost(target);
+        }
+      }, 90);
+    } else {
+      feedContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [notificationFocus, posts]);
 
   const handleToggleSavePost = (postId: string) => {
     setSavedPostIds((prev) => {
@@ -508,10 +541,12 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     const unlockedDiscussions = gamificationService.recordPeerReply(postId, text);
     if (unlockedDiscussions) {
       showToast('Mission Ready to Claim: Contribute to Peer Discussions!');
-      notificationService.notify(
-        'Mission Ready to Claim!',
-        'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!'
-      );
+      notificationService.notify({
+        title: 'Mission Ready to Claim!',
+        body: 'You completed "Contribute to Peer Discussions". Open Earn Nests to claim +1 slot!',
+        targetTab: 'profile',
+        targetAction: 'earn-nests',
+      });
     } else {
       showToast(replyToCommentId ? 'Reply published!' : 'Comment published!');
     }
@@ -590,6 +625,9 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
           body: `"${chosen.text}"`,
           avatar: chosen.avatar,
           type: 'comment',
+          targetTab: 'feed',
+          postId,
+          targetAction: 'post-comments',
         });
       }
     }, 3600);
@@ -750,10 +788,12 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     );
     if (unlockedPost) {
       showToast('Post published · Mission Ready to Claim in Earn Nests!');
-      notificationService.notify(
-        'Mission Ready to Claim!',
-        'You completed "Publish a Technical Insight". Open Earn Nests to claim +1 slot!'
-      );
+      notificationService.notify({
+        title: 'Mission Ready to Claim!',
+        body: 'You completed "Publish a Technical Insight". Open Earn Nests to claim +1 slot!',
+        targetTab: 'profile',
+        targetAction: 'earn-nests',
+      });
     } else {
       showToast('Post published to network!');
     }
@@ -815,6 +855,9 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
         body: `"${chosen.text}"`,
         avatar: chosen.authorAvatar,
         type: 'comment',
+        targetTab: 'feed',
+        postId: newPost.id,
+        targetAction: 'post-comments',
       });
     }, 4000);
   };
@@ -1422,6 +1465,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             return (
               <article
                 key={post.id}
+                data-feed-post-id={post.id}
                 className="relative isolate feed-card-opt bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-visible transition-shadow duration-150 hover:shadow-sm"
               >
                 {/* Author & Community Header */}

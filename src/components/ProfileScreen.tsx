@@ -429,6 +429,10 @@ interface ProfileScreenProps {
   onBack?: () => void;
   bottomNav?: React.ReactNode;
   resetTrigger?: number;
+  notificationFocus?: {
+    nonce: number;
+    action?: 'earn-nests' | 'subscription' | 'addons' | 'profile-insights';
+  } | null;
 }
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
@@ -452,6 +456,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onBack: _onBack,
   bottomNav,
   resetTrigger,
+  notificationFocus,
 }) => {
   const {
     profile: syncedProfile,
@@ -472,6 +477,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [showQrModal, setShowQrModal] = useState(false);
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [planModalTargetTab, setPlanModalTargetTab] = useState<'free' | 'plus' | 'pro'>('plus');
+  const [planModalExpandAddons, setPlanModalExpandAddons] = useState(false);
   const [showImpressionsModal, setShowImpressionsModal] = useState(false);
   const [visibilityRange, setVisibilityRange] = useState<'7d' | '30d'>('30d');
   const [visibilityMultiplier, setVisibilityMultiplier] = useState<'1x' | '3.4x' | '5x'>(() =>
@@ -503,6 +509,30 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [networkSheetTab, setNetworkSheetTab] = useState<'communities' | 'connections' | null>(null);
   const [selectedConnectionProfile, setSelectedConnectionProfile] = useState<MemberProfileDetail | null>(null);
   const achievementsSectionRef = useRef<HTMLDivElement>(null);
+  const gamificationSectionRef = useRef<HTMLDivElement>(null);
+  const lastHandledNotifNonceRef = useRef<number>(0);
+
+  useEffect(() => {
+    if (!notificationFocus || notificationFocus.nonce === lastHandledNotifNonceRef.current) return;
+    lastHandledNotifNonceRef.current = notificationFocus.nonce;
+    if (notificationFocus.action === 'earn-nests') {
+      setShowPlanModal(false);
+      setShowImpressionsModal(false);
+      window.setTimeout(() => {
+        gamificationSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 90);
+    } else if (notificationFocus.action === 'subscription') {
+      setPlanModalExpandAddons(false);
+      setPlanModalTargetTab(userPlan === 'pro' ? 'pro' : userPlan === 'plus' ? 'plus' : 'free');
+      setShowPlanModal(true);
+    } else if (notificationFocus.action === 'addons') {
+      setPlanModalExpandAddons(true);
+      setPlanModalTargetTab('plus');
+      setShowPlanModal(true);
+    } else if (notificationFocus.action === 'profile-insights') {
+      setShowImpressionsModal(true);
+    }
+  }, [notificationFocus, userPlan]);
   const [showAllPostsScreen, setShowAllPostsScreen] = useState(false);
   const [targetPostId, setTargetPostId] = useState<string | null>(null);
   const [showSettingsMenu, setShowSettingsMenu] = useState(false);
@@ -886,10 +916,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       );
       notificationService.playSentChime();
       if (unlockedProfileMission) {
-        notificationService.notify(
-          'Mission Ready to Claim!',
-          'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!'
-        );
+        notificationService.notify({
+          title: 'Mission Ready to Claim!',
+          body: 'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!',
+          targetTab: 'profile',
+          targetAction: 'earn-nests',
+        });
       }
     } else {
       setMetricToast(
@@ -1133,10 +1165,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     if (unlockedProfileMission) {
       setMetricToast('Profile mission completed · Tap Claim +1 Slot in Earn Nests!');
       notificationService.playSentChime();
-      notificationService.notify(
-        'Mission Ready to Claim!',
-        'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!'
-      );
+      notificationService.notify({
+        title: 'Mission Ready to Claim!',
+        body: 'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!',
+        targetTab: 'profile',
+        targetAction: 'earn-nests',
+      });
     } else if (!options?.silent) {
       setMetricToast(
         result.syncedToCloud
@@ -1279,7 +1313,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <button
                 type="button"
                 onClick={handleOpenEditProfileSheet}
-                className="px-3.5 min-[410px]:px-4 py-[7px] min-[410px]:py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white text-[12.5px] min-[410px]:text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 touch-manipulation"
+                className="px-3.5 min-[410px]:px-4 py-[7px] min-[410px]:py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white text-[13px] font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 touch-manipulation"
               >
                 <PencilLine className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 stroke-[2] shrink-0" />
                 <span>Edit Profile</span>
@@ -1347,10 +1381,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
 
             {/* Role Title & Description */}
-            <p className="text-[14.5px] min-[410px]:text-[15px] font-semibold text-slate-900 dark:text-white leading-snug mt-3 min-[410px]:mt-4">
+            <p className="text-[15px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-3 min-[410px]:mt-4">
               {userTitle}
             </p>
-            <p className="text-[14px] min-[410px]:text-[14.5px] text-[#5B6472] dark:text-slate-300 leading-[1.52] min-[410px]:leading-[1.55] mt-1.5 font-normal">
+            <p className="text-[14.5px] min-[410px]:text-[15px] text-[#475569] dark:text-slate-300 leading-[1.55] tracking-[-0.005em] mt-1.5 font-normal">
               {userBio}
             </p>
 
@@ -1369,16 +1403,16 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   ? rawSecondary
                   : 'Austin, TX';
               return (
-                <div className="flex items-center flex-nowrap gap-2 mt-3 min-[410px]:mt-3.5 text-[12.5px] min-[410px]:text-[13px] text-[#5A6577] dark:text-slate-400 font-normal min-w-0">
+                <div className="flex items-center flex-nowrap gap-2.5 mt-3.5 text-[13.5px] text-[#475569] dark:text-slate-400 font-normal min-w-0">
                   <span className="inline-flex items-center gap-1.5 min-w-0">
-                    <Landmark className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0 stroke-[1.9]" />
+                    <Landmark className="w-4 h-4 text-[#64748B] dark:text-slate-400 shrink-0 stroke-[1.8]" />
                     <span className="truncate">{primaryOrg}</span>
                   </span>
                   <span className="text-slate-300 dark:text-slate-700 select-none shrink-0" aria-hidden="true">
                     |
                   </span>
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                    <MapPin className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0 stroke-[1.9]" />
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                    <MapPin className="w-4 h-4 text-[#64748B] dark:text-slate-400 shrink-0 stroke-[1.8]" />
                     <span>{displayLocation}</span>
                   </span>
                 </div>
@@ -1387,7 +1421,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
 
           {/* Monochrome 3-Column Metrics Summary Card */}
-          <div className="mt-3.5 min-[410px]:mt-4 -mx-2 sm:-mx-3 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 py-2.5 min-[410px]:py-3 px-1">
+          <div className="mt-4 -mx-2 sm:-mx-3 rounded-[20px] bg-[#FAFBFD] dark:bg-slate-800/60 border border-slate-200/75 dark:border-slate-800 py-3.5 px-1">
             <div className="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-700/80 text-center">
               <button
                 type="button"
@@ -1395,10 +1429,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`View ${displayedCommunitiesCount} joined communities`}
               >
-                <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedCommunitiesCount}
                 </span>
-                <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                   Communities
                 </span>
               </button>
@@ -1408,10 +1442,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`View ${displayedConnectionsCount.toLocaleString()} verified connections`}
               >
-                <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedConnectionsCount.toLocaleString()}
                 </span>
-                <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                   Connections
                 </span>
               </button>
@@ -1428,10 +1462,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`Jump to ${displayedAchievementsCount} achievements below`}
               >
-                <span className="block text-[18px] min-[410px]:text-[19px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums">
+                <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedAchievementsCount}
                 </span>
-                <span className="block text-[11.5px] min-[410px]:text-[12px] text-slate-500 dark:text-slate-400 font-normal mt-1">
+                <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
                   Achievements
                 </span>
               </button>
@@ -1596,14 +1630,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   setShowImpressionsModal(true);
                 }
               }}
-              className="w-full px-[11px] py-4 rounded-[22px] bg-white dark:bg-slate-900 border border-[#E0D9FF] dark:border-slate-800 shadow-[0_6px_24px_rgba(91,53,248,0.08)] hover:border-[#C4B5FD] dark:hover:border-indigo-700/70 transition-all cursor-pointer text-left"
+              className="w-full px-4 py-4 rounded-[22px] bg-white dark:bg-slate-900 border border-[#E0D9FF] dark:border-slate-800 shadow-[0_6px_24px_rgba(91,53,248,0.08)] hover:border-[#C4B5FD] dark:hover:border-indigo-700/70 transition-all cursor-pointer text-left"
               title="Open Profile Insights"
             >
               {/* Top Row: Icon + Title + 7d/30d Toggle */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Eye className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                  <span className="text-[16px] font-bold text-slate-950 dark:text-white tracking-tight truncate">
+                  <Eye className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+                  <span className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] truncate">
                     Profile Insights
                   </span>
                 </div>
@@ -1615,10 +1649,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibilityRange('7d')}
-                    className={`px-2.5 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-full text-[13px] transition-all cursor-pointer ${
                       visibilityRange === '7d'
-                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
-                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                        ? 'bg-white dark:bg-slate-900 text-slate-950 dark:text-white font-semibold shadow-2xs'
+                        : 'text-slate-500 dark:text-slate-400 font-normal hover:text-slate-700 dark:hover:text-slate-200'
                     }`}
                   >
                     7d
@@ -1626,10 +1660,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibilityRange('30d')}
-                    className={`px-2.5 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-full text-[13px] transition-all cursor-pointer ${
                       visibilityRange === '30d'
-                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
-                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                        ? 'bg-white dark:bg-slate-900 text-slate-950 dark:text-white font-semibold shadow-2xs'
+                        : 'text-slate-500 dark:text-slate-400 font-normal hover:text-slate-700 dark:hover:text-slate-200'
                     }`}
                   >
                     30d
@@ -1639,22 +1673,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
               {/* Middle Row: Big Count + Growth + Multiplier Pill & Violet Area Sparkline */}
               <div className="mt-3.5 flex items-end justify-between gap-3">
-                <div className="space-y-2 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[24px] font-extrabold text-slate-950 dark:text-white tracking-tight leading-none tabular-nums">
+                <div className="space-y-2.5 min-w-0">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-[26px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-none tabular-nums">
                       {displayedViews.toLocaleString()}
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBFBF3] dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 text-[12px] font-bold">
-                      <TrendingUp className="w-3.5 h-3.5 stroke-[2.2]" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBFBF3] dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 text-[13px] font-medium">
+                      <TrendingUp className="w-3.5 h-3.5 stroke-[2]" />
                       <span>{growthPct}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#6C2CF6] dark:text-violet-400 text-[13px] font-semibold whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[13.5px] font-medium whitespace-nowrap">
                       <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
                       <span>{tierLabel}</span>
                     </span>
-                    <span className="text-[12.5px] text-slate-500 dark:text-slate-400 font-normal">
+                    <span className="text-[13.5px] text-slate-500 dark:text-slate-400 font-normal">
                       profile views
                     </span>
                   </div>
@@ -1711,8 +1745,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
 
               {/* Bottom Divider + Viewers Row */}
-              <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
+              <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <div className="flex items-center -space-x-2 shrink-0">
                     {[portraitMarcusVance, portraitAnnaSan, portraitAlexanderPatrick].map(
                       (avatarSrc, idx) => (
@@ -1720,17 +1754,17 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           key={idx}
                           src={avatarSrc}
                           alt="Profile viewer"
-                          className="w-6 h-6 rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-2xs"
+                          className="w-6.5 h-6.5 rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-2xs"
                         />
                       )
                     )}
                   </div>
-                  <span className="text-[12px] font-medium text-slate-700 dark:text-slate-300 truncate">
+                  <span className="text-[13.5px] font-normal text-slate-800 dark:text-slate-200 truncate">
                     +{peerViewerCount} peers viewed
                   </span>
                 </div>
 
-                <span className="text-[13px] font-semibold text-[#5B35F8] dark:text-[#818CF8] shrink-0 whitespace-nowrap">
+                <span className="text-[14px] font-medium text-[#5B35F8] dark:text-[#9D78FF] shrink-0 whitespace-nowrap">
                   Insights &amp; Boost →
                 </span>
               </div>
@@ -1740,98 +1774,102 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
         {/* Section 1: Verified Links */}
         <div className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
-          <div className="px-3.5 py-[18px] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
+          <div className="px-4 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
-              <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-              <span className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight truncate leading-tight">
+              <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+              <span className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] truncate leading-tight">
                 Verified Links
               </span>
             </div>
             <button
               type="button"
               onClick={() => setShowEditIdentityModal(true)}
-              className="px-2.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[12px] font-semibold flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors cursor-pointer active:scale-95 shrink-0"
+              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-medium flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors cursor-pointer active:scale-95 shrink-0"
               title="Edit Verified Links"
               aria-label="Edit Verified Links"
             >
-              <PencilLine className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 stroke-[2]" />
+              <PencilLine className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 stroke-[1.9]" />
               <span>Edit</span>
             </button>
           </div>
 
           <div className="divide-y divide-slate-100 dark:divide-slate-800/90">
             {/* Work Email */}
-            <div className="flex items-center justify-between gap-3 px-3.5 py-5">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center justify-between gap-3 px-4 py-4.5">
+              <div className="flex items-center gap-3.5 min-w-0">
                 <RealisticBrandIcon kind="email" size="md" />
                 <div className="min-w-0">
-                  <span className="text-[12px] text-slate-400 block">Work Email</span>
-                  <span className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 truncate block">
+                  <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                    Work Email
+                  </span>
+                  <span className="text-[15px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
                     {workEmail}
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-1 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => handleCopy(workEmail, 'email')}
-                  className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer"
+                  className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                   title="Copy Work Email"
                 >
                   {copiedField === 'email' ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <Check className="w-4 h-4 text-emerald-600" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="w-4 h-4 stroke-[1.8]" />
                   )}
                 </button>
                 <a
                   href={`mailto:${workEmail}`}
-                  className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0"
+                  className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                   title="Send email"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-4 h-4 stroke-[1.8]" />
                 </a>
               </div>
             </div>
 
             {/* LinkedIn Profile */}
             {linkedinUrl && (
-              <div className="flex items-center justify-between gap-3 px-3.5 py-5">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center justify-between gap-3 px-4 py-4.5">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <RealisticBrandIcon kind="linkedin" size="md" />
                   <div className="min-w-0">
-                    <span className="text-[12px] text-slate-400 block">LinkedIn Profile</span>
+                    <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                      LinkedIn Profile
+                    </span>
                     <a
                       href={normalizeExternalHref(linkedinUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
+                      className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                     >
                       {formatDisplayUrl(linkedinUrl)}
                     </a>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => handleCopy(normalizeExternalHref(linkedinUrl), 'linkedin')}
-                    className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer"
+                    className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                     title="Copy LinkedIn URL"
                   >
                     {copiedField === 'linkedin' ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="w-4 h-4 text-emerald-600" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy className="w-4 h-4 stroke-[1.8]" />
                     )}
                   </button>
                   <a
                     href={normalizeExternalHref(linkedinUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0"
+                    className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                     title="Open LinkedIn in new tab"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-4 h-4 stroke-[1.8]" />
                   </a>
                 </div>
               </div>
@@ -1839,42 +1877,44 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* GitHub Profile */}
             {githubUrl && (
-              <div className="flex items-center justify-between gap-3 px-3.5 py-5">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center justify-between gap-3 px-4 py-4.5">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <RealisticBrandIcon kind="github" size="md" />
                   <div className="min-w-0">
-                    <span className="text-[12px] text-slate-400 block">GitHub Profile</span>
+                    <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
+                      GitHub Profile
+                    </span>
                     <a
                       href={normalizeExternalHref(githubUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
+                      className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                     >
                       {formatDisplayUrl(githubUrl)}
                     </a>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => handleCopy(normalizeExternalHref(githubUrl), 'github')}
-                    className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer"
+                    className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                     title="Copy GitHub URL"
                   >
                     {copiedField === 'github' ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="w-4 h-4 text-emerald-600" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy className="w-4 h-4 stroke-[1.8]" />
                     )}
                   </button>
                   <a
                     href={normalizeExternalHref(githubUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0"
+                    className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                     title="Open GitHub in new tab"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-4 h-4 stroke-[1.8]" />
                   </a>
                 </div>
               </div>
@@ -1886,45 +1926,45 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               return (
                 <div
                   key={link.id}
-                  className="flex items-center justify-between gap-3 px-3.5 py-5"
+                  className="flex items-center justify-between gap-3 px-4 py-4.5"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <RealisticBrandIcon kind={link.platform} size="md" />
                     <div className="min-w-0">
-                      <span className="text-[12px] text-slate-400 block truncate">
+                      <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 leading-snug block truncate">
                         {link.label}
                       </span>
                       <a
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate block transition-colors"
+                        className="text-[15px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                       >
                         {formatDisplayUrl(link.url)}
                       </a>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => handleCopy(href, link.id)}
-                      className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0 cursor-pointer"
+                      className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                       title={`Copy ${link.label} URL`}
                     >
                       {copiedField === link.id ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-4 h-4 text-emerald-600" />
                       ) : (
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-4 h-4 stroke-[1.8]" />
                       )}
                     </button>
                     <a
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0"
+                      className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                       title={`Open ${link.label} in new tab`}
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-4 h-4 stroke-[1.8]" />
                     </a>
                   </div>
                 </div>
@@ -1934,30 +1974,33 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </div>
 
         {/* Gamification Dashboard (Located below Identity & Credentials to complete tasks and earn server slots) */}
-        <GamificationDashboard
-          userPlan={userPlan}
-          onOpenSubscription={() => {
-            setPlanModalTargetTab('plus');
-            setShowPlanModal(true);
-          }}
-          onNavigateToProfile={() => {}}
-          onNavigateToFeed={onNavigateToFeed}
-          onNavigateToServers={onNavigateToServers}
-        />
+        <div ref={gamificationSectionRef} id="earn-nests-section" className="scroll-mt-4">
+          <GamificationDashboard
+            userPlan={userPlan}
+            onOpenSubscription={() => {
+              setPlanModalExpandAddons(false);
+              setPlanModalTargetTab('plus');
+              setShowPlanModal(true);
+            }}
+            onNavigateToProfile={() => {}}
+            onNavigateToFeed={onNavigateToFeed}
+            onNavigateToServers={onNavigateToServers}
+          />
+        </div>
 
 
-        {/* Section: Talent Showcase */}
+        {/* Section: Highlights */}
         <div
           ref={achievementsSectionRef}
           id="achievements-section"
           className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden scroll-mt-4"
         >
           {/* Card Header */}
-          <div className="px-3.5 py-[18px] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
+          <div className="px-4 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
-              <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-              <h3 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">
-                Talent Showcase
+              <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+              <h3 className="text-[16.5px] font-bold tracking-[-0.015em] text-slate-950 dark:text-white truncate leading-tight">
+                Highlights
               </h3>
             </div>
             <button
@@ -1966,11 +2009,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 setEditingAchievementId(null);
                 setShowEditAchievementsModal(true);
               }}
-              className="px-2.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[12px] font-semibold flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors cursor-pointer active:scale-95 shrink-0"
-              title="Edit Talent Showcase"
-              aria-label="Edit Talent Showcase"
+              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-medium flex items-center gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors cursor-pointer active:scale-95 shrink-0"
+              title="Edit Highlights"
+              aria-label="Edit Highlights"
             >
-              <PencilLine className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 stroke-[2]" />
+              <PencilLine className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 stroke-[1.9]" />
               <span>Edit</span>
             </button>
           </div>
@@ -1978,26 +2021,26 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           {/* Inline 3-Column Metrics Strip */}
           <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
             <div className="px-2">
-              <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
+              <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.honors}
               </span>
-              <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                 Honor
               </span>
             </div>
             <div className="px-2">
-              <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight tabular-nums whitespace-nowrap">
+              <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                 {achievementMetrics.patents}
               </span>
-              <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                 Projects &amp; Works
               </span>
             </div>
             <div className="px-2">
-              <span className="block text-[16px] font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
+              <span className="block text-[18px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.contributor}
               </span>
-              <span className="block text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                 Contributor
               </span>
             </div>
@@ -2010,25 +2053,25 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 key={item.id || index}
                 type="button"
                 onClick={() => setSelectedAchievement(item)}
-                className="w-full py-5 px-3.5 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
+                className="w-full py-5 px-4 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
               >
-                <div className="flex items-start gap-2.5">
+                <div className="flex items-start gap-3">
                   <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-[14px] font-bold text-slate-900 dark:text-white leading-[1.35] truncate group-hover:text-[#5B35F8] dark:group-hover:text-[#9D78FF] transition-colors">
+                      <h4 className="text-[15.5px] font-bold text-slate-950 dark:text-white leading-snug tracking-[-0.015em] truncate">
                         {item.title}
                       </h4>
-                      <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-[1.35]">
+                      <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
                         {item.year.replace(/\s*–\s*/g, '–')}
                       </span>
                     </div>
-                    <p className="text-[12.5px] font-medium text-[#5B35F8] dark:text-[#9D78FF] leading-[1.35] mt-0.5 truncate">
+                    <p className="text-[13.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
                       {item.organization}
                     </p>
                   </div>
                 </div>
-                <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-[1.5] mt-2 line-clamp-2">
+                <p className="text-[14px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2.5">
                   {item.description.length > 96 && CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     ? CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     : item.description}
@@ -2042,17 +2085,17 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowAllAchievements((prev) => !prev)}
-              className="w-full py-3 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[12.5px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] hover:text-[#334155] dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-3.5 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               {showAllAchievements ? (
                 <>
-                  <span>See Less</span>
-                  <ChevronUp className="w-4 h-4 stroke-[2.2]" />
+                  <span>See less</span>
+                  <ChevronUp className="w-4 h-4 stroke-[2]" />
                 </>
               ) : (
                 <>
-                  <span>See More</span>
-                  <ChevronDown className="w-4 h-4 stroke-[2.2]" />
+                  <span>See more</span>
+                  <ChevronDown className="w-4 h-4 stroke-[2]" />
                 </>
               )}
             </button>
@@ -2907,13 +2950,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* Premium & Quota Tier Modal */}
       <PremiumUnlockModal
         isOpen={showPlanModal}
-        onClose={() => setShowPlanModal(false)}
+        onClose={() => {
+          setShowPlanModal(false);
+          setPlanModalExpandAddons(false);
+        }}
         onUnlock={(plan) => {
           onUnlockPlan?.(plan || 'pro');
           setShowPlanModal(false);
+          setPlanModalExpandAddons(false);
         }}
         currentPlan={userPlan}
         initialPlanTab={planModalTargetTab}
+        initialExpandAddons={planModalExpandAddons}
         zIndexClassName="z-[70]"
       />
 
@@ -3377,22 +3425,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   aria-label="Back from Edit Profile"
                 >
-                  <ArrowLeft className="w-5 h-5 stroke-[2]" />
+                  <ArrowLeft className="w-4 h-4" />
                 </TapButton>
                 <div className="min-w-0">
-                  <h3 className="text-[19px] font-bold text-[#14112C] dark:text-white tracking-tight font-display leading-tight truncate">
+                  <h3 className="text-[18px] font-bold text-slate-950 dark:text-white tracking-tight leading-tight truncate">
                     Edit Profile
                   </h3>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                  <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-1 leading-snug truncate">
                     Updates apply immediately to your card
                   </p>
                 </div>
               </div>
 
               {/* Form Body */}
-              <div className="px-5 py-4 space-y-4 flex-1 min-h-0 overflow-y-auto overscroll-contain">
-                <div className="space-y-1.5">
-                  <label className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+              <div className="p-5 space-y-3.5 flex-1 min-h-0 overflow-y-auto overscroll-contain">
+                <div>
+                  <label className="block text-[12px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     Display Name
                   </label>
                   <input
@@ -3401,13 +3449,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditDisplayName(e.target.value)}
                     placeholder="Jennies Vance"
                     maxLength={100}
-                    data-nest-modal-field="14"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    data-nest-modal-field="13.5"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+                <div>
+                  <label className="block text-[12px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     Role &amp; Focus
                   </label>
                   <input
@@ -3416,13 +3464,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditRoleTitle(e.target.value)}
                     placeholder="Head of AI Product & Systems Architecture"
                     maxLength={160}
-                    data-nest-modal-field="14"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    data-nest-modal-field="13.5"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+                <div>
+                  <label className="block text-[12px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     Bio
                   </label>
                   <textarea
@@ -3431,39 +3479,39 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onChange={(e) => setEditBioText(e.target.value)}
                     placeholder="Write a short bio..."
                     maxLength={600}
-                    data-nest-modal-field="14"
-                    className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 leading-relaxed focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors resize-none"
+                    data-nest-modal-field="13.5"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 leading-relaxed focus:outline-none focus:border-indigo-500 transition-colors resize-none"
                   />
                 </div>
 
                 {/* Organization & Location */}
-                <div className="space-y-1.5">
-                  <label className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
+                <div>
+                  <label className="block text-[12px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     Organization &amp; Location
                   </label>
                   <div className="space-y-2">
                     <div className="relative flex items-center">
-                      <Landmark className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                      <Landmark className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
                       <input
                         type="text"
                         value={editInstitutionPrimary}
                         onChange={(e) => setEditInstitutionPrimary(e.target.value)}
                         placeholder="Cronium Infrastructure Core"
                         maxLength={95}
-                        data-nest-modal-field="14"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                        data-nest-modal-field="13.5"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
                       />
                     </div>
                     <div className="relative flex items-center">
-                      <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                      <MapPin className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
                       <input
                         type="text"
                         value={editInstitutionSecondary}
                         onChange={(e) => setEditInstitutionSecondary(e.target.value)}
                         placeholder="Austin, TX"
                         maxLength={95}
-                        data-nest-modal-field="14"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-[14px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                        data-nest-modal-field="13.5"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
                       />
                     </div>
                   </div>
@@ -3474,14 +3522,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="px-5 pt-3 pb-[max(1.1rem,env(safe-area-inset-bottom))] border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-end gap-2.5 shrink-0">
                 <TapButton
                   onAction={() => setIsEditing(false)}
-                  className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[15px] font-bold transition-colors cursor-pointer touch-manipulation"
+                  className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[13px] font-bold transition-colors cursor-pointer touch-manipulation"
                 >
                   Cancel
                 </TapButton>
                 <TapButton
                   onAction={() => void handleSaveInlineProfile()}
                   disabled={isSavingProfile}
-                  className="px-6 py-2.5 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] disabled:opacity-60 active:scale-[0.98] text-white text-[15px] font-bold shadow-sm transition-all cursor-pointer touch-manipulation"
+                  className="px-6 py-2.5 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] disabled:opacity-60 active:scale-[0.98] text-white text-[13px] font-bold shadow-sm transition-all cursor-pointer touch-manipulation"
                 >
                   {isSavingProfile ? 'Saving...' : 'Save'}
                 </TapButton>
@@ -3960,10 +4008,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           if (unlockedProfileMission) {
             setMetricToast('Profile completed · Tap Claim +1 Slot in Earn Nests!');
             notificationService.playSentChime();
-            notificationService.notify(
-              'Mission Ready to Claim!',
-              'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!'
-            );
+            notificationService.notify({
+              title: 'Mission Ready to Claim!',
+              body: 'You completed "Complete Your Profile". Tap Claim +1 Slot in Earn Nests!',
+              targetTab: 'profile',
+              targetAction: 'earn-nests',
+            });
           } else if (!options?.silent) {
             setMetricToast(
               result.syncedToCloud

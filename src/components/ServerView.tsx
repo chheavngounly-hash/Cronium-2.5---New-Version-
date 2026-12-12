@@ -101,6 +101,8 @@ interface ServerViewProps {
   isActiveView?: boolean;
   onUpdateCommunity?: (communityId: string, updates: Partial<Community>) => void;
   onCloneCommunity?: (clonedCommunity: Community) => void;
+  targetChannelId?: string;
+  targetChannelNonce?: number;
 }
 
 type MemberFilter = 'all' | 'online' | 'verified' | 'open';
@@ -798,6 +800,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
   isActiveView = true,
   onUpdateCommunity,
   onCloneCommunity,
+  targetChannelId,
+  targetChannelNonce,
 }) => {
   // Ensure local-conversation channel is present unless the server was explicitly cloned with custom sections
   const allChannels: CommunityChannel[] = useMemo(() => {
@@ -927,11 +931,21 @@ export const ServerView: React.FC<ServerViewProps> = ({
         : `Automatic invitations for new matched peers are paused for ${community.name}.`,
       avatar: community.avatar,
       type: 'system',
+      communityId: community.id,
+      targetTab: 'servers',
     });
   };
 
-  // Keep selectedChannel synced when switching to a different community
+  // Keep selectedChannel synced when switching to a different community or clicking a channel notification
   useEffect(() => {
+    if (targetChannelId) {
+      const deepMatched = allChannels.find((c) => c.id === targetChannelId);
+      if (deepMatched) {
+        setSelectedChannel(deepMatched);
+        setActiveTab('chat');
+        return;
+      }
+    }
     const lastId = sessionLastSelectedChannelByServer[community.id];
     const matched = lastId ? allChannels.find((c) => c.id === lastId) : undefined;
     if (matched) {
@@ -941,7 +955,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
     setSelectedChannel(
       orderedTextChannels[0] || allChannels[0] || { id: 'default', name: 'general', type: 'text' }
     );
-  }, [community.id, allChannels]);
+  }, [community.id, allChannels, targetChannelId, targetChannelNonce]);
 
   // Persist active channel per server across navigation within the session
   useEffect(() => {
@@ -1233,6 +1247,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
         body: `Invite link for ${community.name} copied to clipboard.`,
         avatar: community.avatar,
         type: 'system',
+        communityId: community.id,
+        targetTab: 'servers',
       });
       window.setTimeout(() => setCopiedServerLink(false), 1000);
     };
@@ -1421,6 +1437,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
           : `Invited ${addedNames.slice(0, 2).join(', ')}${addedNames.length > 2 ? ` +${addedNames.length - 2} more` : ''} to ${community.name}.`,
       avatar: toAdd[0].avatar,
       type: 'system',
+      communityId: community.id,
+      targetTab: 'servers',
     });
   };
 
@@ -1514,6 +1532,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
         body: `Saved changes for ${trimmedName}.`,
         avatar: nextAvatar,
         type: 'system',
+        communityId: community.id,
+        targetTab: 'servers',
       });
     }
     setShowServerInfoModal(false);
@@ -1616,6 +1636,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
       } into a new nest.`,
       avatar: clonedCommunity.avatar,
       type: 'system',
+      communityId: newServerId,
+      targetTab: 'servers',
     });
   };
 
@@ -1803,6 +1825,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           body: `You have left ${community.name}.`,
                           avatar: community.avatar,
                           type: 'system',
+                          targetTab: 'servers',
                         });
                         onBack();
                       }}
