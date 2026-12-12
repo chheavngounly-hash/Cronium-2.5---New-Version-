@@ -502,7 +502,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <ArrowLeft className="w-4.5 h-4.5" />
             </button>
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0">
                 <Film className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
@@ -632,7 +632,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             ) : (
               <div className="space-y-3">
                 <div className="rounded-2xl border-2 border-dashed border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/40 dark:bg-indigo-950/15 px-4 py-5 text-center space-y-2.5">
-                  <div className="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                  <div className="w-11 h-11 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center mx-auto">
                     <Video className="w-5 h-5" />
                   </div>
                   <p className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-100 leading-snug">
@@ -702,7 +702,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAllVideoClips((prev) => !prev)}
-                  className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 cursor-pointer"
+                  className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-slate-800 dark:text-slate-100 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer transition-colors"
                 >
                   <span>{showAllVideoClips ? 'Show less' : 'See all'}</span>
                   <ChevronRight
