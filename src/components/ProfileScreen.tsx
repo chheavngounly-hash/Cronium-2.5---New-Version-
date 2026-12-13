@@ -61,10 +61,11 @@ import { useProfileSync } from '../contexts/ProfileSyncContext';
 import { sortAchievementsByYearDesc } from '../services/profileSyncService';
 import { compressImageFileToDataUrl } from '../utils/imageCompressor';
 import { TapButton } from '../utils/mobileTap';
-import coverKyotoBamboo from '../assets/images/cover_kyoto_bamboo_1796327296269.jpg';
-import coverAmalfiDusk from '../assets/images/cover_amalfi_dusk_1796327296484.jpg';
-import coverDesertCanyon from '../assets/images/cover_desert_canyon_1796327296161.jpg';
-import coverRainforestFalls from '../assets/images/cover_rainforest_falls_1796327298288.jpg';
+import coverSantoriniSunrise from '../assets/images/cover_santorini_sunrise_1797153920514.jpg';
+import coverIcelandAurora from '../assets/images/cover_iceland_aurora_1797153922199.jpg';
+import coverSakuraCanal from '../assets/images/cover_sakura_canal_1797153919993.jpg';
+import coverSwissLake from '../assets/images/cover_swiss_lake_1797153919930.jpg';
+import coverRiadCourtyard from '../assets/images/cover_riad_courtyard_1797153923557.jpg';
 import {
   CURRENT_USER,
   PLAN_CONFIGS,
@@ -150,34 +151,34 @@ const CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS: Record<string, string> = {
 
 export const CURATED_COVER_BACKGROUNDS = [
   {
-    id: 'kyoto_bamboo',
-    name: 'Kyoto Bamboo Grove',
+    id: 'sakura_canal',
+    name: 'Sakura Canal Twilight',
     tag: 'Default Scene',
-    url: coverKyotoBamboo,
+    url: coverSakuraCanal,
   },
   {
-    id: 'architectural',
-    name: 'Nordic Valley Overlook',
-    tag: 'Alpine Vista',
-    url: 'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=1200&auto=format&fit=crop&q=80',
+    id: 'iceland_aurora',
+    name: 'Icelandic Aurora Fjord',
+    tag: 'Northern Lights',
+    url: coverIcelandAurora,
   },
   {
-    id: 'amalfi_dusk',
-    name: 'Amalfi Coastal Dusk',
-    tag: 'Blue Hour',
-    url: coverAmalfiDusk,
+    id: 'santorini_sunrise',
+    name: 'Santorini Caldera Sunrise',
+    tag: 'Golden Sunrise',
+    url: coverSantoriniSunrise,
   },
   {
-    id: 'desert_canyon',
-    name: 'Red-Rock Canyon Sunset',
-    tag: 'Golden Hour',
-    url: coverDesertCanyon,
+    id: 'swiss_lake',
+    name: 'Swiss Alpine Lake',
+    tag: 'Morning Mist',
+    url: coverSwissLake,
   },
   {
-    id: 'rainforest_falls',
-    name: 'Emerald Rainforest Falls',
-    tag: 'Forest Canopy',
-    url: coverRainforestFalls,
+    id: 'riad_courtyard',
+    name: 'Marrakech Riad Courtyard',
+    tag: 'Warm Oasis',
+    url: coverRiadCourtyard,
   },
 ];
 

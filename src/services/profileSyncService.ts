@@ -15,10 +15,11 @@ import {
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { CURRENT_USER } from '../data/mockData';
 import profileCoverSkyscrapers from '../assets/images/profile_cover_skyscrapers_1795793589966.jpg';
-import coverKyotoBamboo from '../assets/images/cover_kyoto_bamboo_1796327296269.jpg';
-import coverAmalfiDusk from '../assets/images/cover_amalfi_dusk_1796327296484.jpg';
-import coverDesertCanyon from '../assets/images/cover_desert_canyon_1796327296161.jpg';
-import coverRainforestFalls from '../assets/images/cover_rainforest_falls_1796327298288.jpg';
+import coverSantoriniSunrise from '../assets/images/cover_santorini_sunrise_1797153920514.jpg';
+import coverIcelandAurora from '../assets/images/cover_iceland_aurora_1797153922199.jpg';
+import coverSakuraCanal from '../assets/images/cover_sakura_canal_1797153919993.jpg';
+import coverSwissLake from '../assets/images/cover_swiss_lake_1797153919930.jpg';
+import coverRiadCourtyard from '../assets/images/cover_riad_courtyard_1797153923557.jpg';
 import type {
   SocialProfileLink,
   AchievementItem,
@@ -53,10 +54,16 @@ const PRESET_AMALFI_DUSK_TOKEN = 'preset:amalfi_dusk';
 const PRESET_DESERT_CANYON_TOKEN = 'preset:desert_canyon';
 const PRESET_RAINFOREST_FALLS_TOKEN = 'preset:rainforest_falls';
 
+const PRESET_SANTORINI_SUNRISE_TOKEN = 'preset:santorini_sunrise';
+const PRESET_ICELAND_AURORA_TOKEN = 'preset:iceland_aurora';
+const PRESET_SAKURA_CANAL_TOKEN = 'preset:sakura_canal';
+const PRESET_SWISS_LAKE_TOKEN = 'preset:swiss_lake';
+const PRESET_RIAD_COURTYARD_TOKEN = 'preset:riad_courtyard';
+
 const LEGACY_NORDIC_VALLEY_URL =
   'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=1200&auto=format&fit=crop&q=80';
 
-export const DEFAULT_COVER_URL = coverKyotoBamboo;
+export const DEFAULT_COVER_URL = coverSakuraCanal;
 export const DEFAULT_WORK_EMAIL = 'jennies.vance@cronium.network';
 export const DEFAULT_LINKEDIN_URL = 'linkedin.com/in/jennies-vance';
 export const DEFAULT_GITHUB_URL = 'github.com/jennies-vance';
@@ -265,11 +272,11 @@ function encodeAssetForStorage(url: string, kind: 'avatar' | 'cover'): string {
   }
   if (kind === 'cover') {
     if (url === profileCoverSkyscrapers) return PRESET_GLASS_TOWER_COVER_TOKEN;
-    if (url === coverKyotoBamboo) return PRESET_KYOTO_BAMBOO_TOKEN;
-    if (url === LEGACY_NORDIC_VALLEY_URL) return PRESET_NORDIC_VALLEY_TOKEN;
-    if (url === coverAmalfiDusk) return PRESET_AMALFI_DUSK_TOKEN;
-    if (url === coverDesertCanyon) return PRESET_DESERT_CANYON_TOKEN;
-    if (url === coverRainforestFalls) return PRESET_RAINFOREST_FALLS_TOKEN;
+    if (url === coverSantoriniSunrise) return PRESET_SANTORINI_SUNRISE_TOKEN;
+    if (url === coverIcelandAurora) return PRESET_ICELAND_AURORA_TOKEN;
+    if (url === coverSakuraCanal) return PRESET_SAKURA_CANAL_TOKEN;
+    if (url === coverSwissLake) return PRESET_SWISS_LAKE_TOKEN;
+    if (url === coverRiadCourtyard) return PRESET_RIAD_COURTYARD_TOKEN;
   }
   return url;
 }
@@ -284,39 +291,54 @@ function decodeAssetFromStorage(url: string, kind: 'avatar' | 'cover'): string {
   if (url === PRESET_GLASS_TOWER_COVER_TOKEN) {
     return profileCoverSkyscrapers;
   }
-  if (url === PRESET_KYOTO_BAMBOO_TOKEN) {
-    return coverKyotoBamboo;
+  if (url === PRESET_SAKURA_CANAL_TOKEN || url === PRESET_KYOTO_BAMBOO_TOKEN) {
+    return coverSakuraCanal;
   }
-  if (url === PRESET_NORDIC_VALLEY_TOKEN) {
-    return LEGACY_NORDIC_VALLEY_URL;
+  if (url === PRESET_ICELAND_AURORA_TOKEN || url === PRESET_AMALFI_DUSK_TOKEN) {
+    return coverIcelandAurora;
+  }
+  if (url === PRESET_SANTORINI_SUNRISE_TOKEN || url === PRESET_RAINFOREST_FALLS_TOKEN) {
+    return coverSantoriniSunrise;
+  }
+  if (url === PRESET_SWISS_LAKE_TOKEN || url === PRESET_NORDIC_VALLEY_TOKEN) {
+    return coverSwissLake;
+  }
+  if (url === PRESET_RIAD_COURTYARD_TOKEN || url === PRESET_DESERT_CANYON_TOKEN) {
+    return coverRiadCourtyard;
   }
   if (kind === 'cover' && url === LEGACY_NORDIC_VALLEY_URL) {
-    return coverKyotoBamboo;
-  }
-  if (url === PRESET_AMALFI_DUSK_TOKEN) {
-    return coverAmalfiDusk;
-  }
-  if (url === PRESET_DESERT_CANYON_TOKEN) {
-    return coverDesertCanyon;
-  }
-  if (url === PRESET_RAINFOREST_FALLS_TOKEN) {
-    return coverRainforestFalls;
+    return coverSakuraCanal;
   }
   // Guard against stale cross-environment dev asset paths (e.g. /src/assets/...)
   if (url.startsWith('/src/assets/images/profile_cover_skyscrapers')) {
     return profileCoverSkyscrapers;
   }
-  if (url.startsWith('/src/assets/images/cover_kyoto_bamboo')) {
-    return coverKyotoBamboo;
+  if (
+    url.startsWith('/src/assets/images/cover_sakura_canal') ||
+    url.startsWith('/src/assets/images/cover_kyoto_bamboo')
+  ) {
+    return coverSakuraCanal;
   }
-  if (url.startsWith('/src/assets/images/cover_amalfi_dusk')) {
-    return coverAmalfiDusk;
+  if (
+    url.startsWith('/src/assets/images/cover_iceland_aurora') ||
+    url.startsWith('/src/assets/images/cover_amalfi_dusk')
+  ) {
+    return coverIcelandAurora;
   }
-  if (url.startsWith('/src/assets/images/cover_desert_canyon')) {
-    return coverDesertCanyon;
+  if (
+    url.startsWith('/src/assets/images/cover_santorini_sunrise') ||
+    url.startsWith('/src/assets/images/cover_rainforest_falls')
+  ) {
+    return coverSantoriniSunrise;
   }
-  if (url.startsWith('/src/assets/images/cover_rainforest_falls')) {
-    return coverRainforestFalls;
+  if (url.startsWith('/src/assets/images/cover_swiss_lake')) {
+    return coverSwissLake;
+  }
+  if (
+    url.startsWith('/src/assets/images/cover_riad_courtyard') ||
+    url.startsWith('/src/assets/images/cover_desert_canyon')
+  ) {
+    return coverRiadCourtyard;
   }
   if (url.startsWith('/src/assets/images/jennies_vance_avatar')) {
     return CURRENT_USER.avatar;

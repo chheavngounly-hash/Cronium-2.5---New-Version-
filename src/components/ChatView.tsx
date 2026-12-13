@@ -307,6 +307,15 @@ export const ChatView: React.FC<ChatViewProps> = ({
     };
   }, [chatId]);
 
+  useEffect(() => {
+    return () => {
+      if (messageLongPressTimerRef.current !== null) {
+        window.clearTimeout(messageLongPressTimerRef.current);
+        messageLongPressTimerRef.current = null;
+      }
+    };
+  }, [chatId]);
+
   const registerTypingTimer = (timerId: number) => {
     typingTimersRef.current.push(timerId);
   };
