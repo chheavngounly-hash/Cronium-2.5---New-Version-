@@ -885,7 +885,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const [isPreviewVideoPlaying, setIsPreviewVideoPlaying] = useState<boolean>(true);
   const [nestInfoSectionTab, setNestInfoSectionTab] = useState<'media' | 'links'>('media');
   const [visibleLinksCount, setVisibleLinksCount] = useState<number>(4);
-  const [copiedSharedLinkId, setCopiedSharedLinkId] = useState<string | null>(null);
 
   useEffect(() => {
     setContinuousAutoInvite(community.continuousAutoInvite ?? true);
@@ -916,7 +915,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
     setActiveNestMediaIndex(null);
     setNestInfoSectionTab('media');
     setVisibleLinksCount(4);
-    setCopiedSharedLinkId(null);
   }, [community.id, community.name, community.description]);
 
   const handleToggleContinuousAutoInvite = () => {
@@ -1224,7 +1222,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
     setActiveNestMediaIndex(null);
     setNestInfoSectionTab('media');
     setVisibleLinksCount(4);
-    setCopiedSharedLinkId(null);
     setIsInvitePromptMode(false);
     setShowServerInfoModal(true);
   };
@@ -2642,72 +2639,38 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   ) : (
                     <>
                       {/* Shared Links List */}
-                      <div className="space-y-2">
-                        {nestSharedLinks.slice(0, visibleLinksCount).map((linkItem) => {
-                          const isCopied = copiedSharedLinkId === linkItem.id;
-                          return (
-                            <div
-                              key={linkItem.id}
-                              className="rounded-xl bg-[#F8FAFC] hover:bg-[#F5F2FF]/70 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 p-3 transition-colors flex items-start gap-2.5"
-                            >
-                              <div className="w-9 h-9 rounded-lg bg-[#F5F2FF] dark:bg-violet-950/60 border border-[#633BF5]/15 dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0 mt-0.5">
-                                <Link2 className="w-4 h-4" />
-                              </div>
-                              <a
-                                href={linkItem.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 min-w-0 text-left group"
-                              >
-                                <div className="flex items-center gap-1.5">
-                                  <p className="text-[14.5px] font-semibold text-slate-900 dark:text-white group-hover:text-[#633BF5] dark:group-hover:text-violet-300 truncate transition-colors">
-                                    {linkItem.title}
-                                  </p>
-                                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#633BF5] dark:group-hover:text-violet-300 shrink-0 transition-colors" />
-                                </div>
-                                <p className="text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                                  {linkItem.description}
-                                </p>
-                                <div className="flex items-center gap-1.5 mt-1 text-[12px] text-slate-400 dark:text-slate-500 truncate">
-                                  <span className="font-medium text-[#633BF5] dark:text-violet-400 truncate">
-                                    {linkItem.domain}
-                                  </span>
-                                  <span>•</span>
-                                  <span className="truncate">{linkItem.senderName}</span>
-                                  <span>•</span>
-                                  <span className="shrink-0">#{linkItem.channelName}</span>
-                                </div>
-                              </a>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  if (navigator.clipboard?.writeText) {
-                                    navigator.clipboard.writeText(linkItem.url).catch(() => {});
-                                  }
-                                  setCopiedSharedLinkId(linkItem.id);
-                                  setTimeout(() => {
-                                    setCopiedSharedLinkId((curr) =>
-                                      curr === linkItem.id ? null : curr
-                                    );
-                                  }, 2000);
-                                }}
-                                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                                  isCopied
-                                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400'
-                                    : 'text-slate-400 hover:text-[#633BF5] hover:bg-white dark:hover:bg-slate-700/70'
-                                }`}
-                                aria-label={`Copy link ${linkItem.title}`}
-                                title={isCopied ? 'Copied!' : 'Copy link'}
-                              >
-                                {isCopied ? (
-                                  <Check className="w-3.5 h-3.5" />
-                                ) : (
-                                  <Copy className="w-3.5 h-3.5" />
-                                )}
-                              </button>
+                      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_4px_rgba(15,23,42,0.03)] px-4 divide-y divide-slate-100 dark:divide-slate-800/80">
+                        {nestSharedLinks.slice(0, visibleLinksCount).map((linkItem) => (
+                          <a
+                            key={linkItem.id}
+                            href={linkItem.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-4 flex items-start gap-3.5 transition-colors group"
+                          >
+                            <div className="w-11 h-11 rounded-2xl bg-[#F5F2FF] dark:bg-violet-950/60 border border-[#E6DFFF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0 mt-0.5">
+                              <Link2 className="w-5 h-5 stroke-[2]" />
                             </div>
-                          );
-                        })}
+                            <div className="flex-1 min-w-0 text-left">
+                              <p className="text-[15px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-white group-hover:text-[#633BF5] dark:group-hover:text-violet-300 truncate transition-colors leading-snug">
+                                {linkItem.title}
+                              </p>
+                              <p className="text-[13.5px] font-normal text-slate-700 dark:text-slate-300 truncate mt-1 leading-snug">
+                                {linkItem.description}
+                              </p>
+                              <div className="flex items-center gap-2 mt-1.5 text-[12.5px] text-slate-500 dark:text-slate-400 truncate">
+                                <span className="font-medium text-[#633BF5] dark:text-violet-400 shrink-0">
+                                  {linkItem.domain}
+                                </span>
+                                <span className="text-slate-300 dark:text-slate-600 text-[10px]">•</span>
+                                <span className="truncate">{linkItem.senderName}</span>
+                                <span className="text-slate-300 dark:text-slate-600 text-[10px]">•</span>
+                                <span className="truncate">#{linkItem.channelName}</span>
+                              </div>
+                            </div>
+                            <ExternalLink className="w-[18px] h-[18px] text-slate-400 group-hover:text-[#633BF5] dark:group-hover:text-violet-300 shrink-0 mt-1 transition-colors" />
+                          </a>
+                        ))}
                       </div>
 
                       {nestSharedLinks.length > 4 && (
@@ -2722,7 +2685,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               setVisibleLinksCount(4);
                             }
                           }}
-                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                          className="w-full py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800/80 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_3px_rgba(15,23,42,0.03)] text-[14px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
                         >
                           {visibleLinksCount < nestSharedLinks.length ? (
                             <>
@@ -2755,20 +2718,20 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyServerLink}
-                    className={`px-3.5 py-2 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap transition-colors cursor-pointer ${
                       copiedServerLink
                         ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400'
-                        : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
+                        : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
                     }`}
                   >
                     {copiedServerLink ? (
                       <>
-                        <Check className="w-4 h-4 stroke-[2.5]" />
+                        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-4 h-4" />
+                        <Copy className="w-3.5 h-3.5" />
                         <span>Copy Link</span>
                       </>
                     )}
@@ -2874,7 +2837,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       <button
                         type="button"
                         onClick={handleStageCustomInput}
-                        className="min-w-[92px] px-3.5 py-2 rounded-full bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300 text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap transition-colors cursor-pointer"
                       >
                         <UserPlus className="w-3.5 h-3.5" />
                         <span>Add</span>
@@ -2962,10 +2925,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleToggleStageProfile(person)}
-                            className={`min-w-[92px] px-3.5 py-2 rounded-full text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                            className={`px-3.5 py-1.5 rounded-full text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap transition-colors cursor-pointer ${
                               isAdded
                                 ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                                : 'bg-[#F5F2FF] hover:bg-[#ECE5FF] dark:bg-violet-950/70 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300'
+                                : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
                             }`}
                           >
                             {isAdded ? (

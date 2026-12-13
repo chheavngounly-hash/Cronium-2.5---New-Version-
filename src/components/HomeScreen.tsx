@@ -2771,7 +2771,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     }}
                     placeholder="Write your feedback or comments..."
                     disabled={isSendingFeedback}
-                    className="flex-1 min-w-0 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5 text-[14.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all disabled:opacity-60"
+                    className="flex-1 min-w-0 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5 text-[13px] placeholder:text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all disabled:opacity-60"
                   />
                   <button
                     type="submit"

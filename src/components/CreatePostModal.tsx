@@ -506,10 +506,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 <Film className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
-                <h2 className="font-bold text-slate-900 dark:text-white text-[19px] tracking-tight font-display leading-tight">
+                <h2 className="font-bold text-slate-900 dark:text-white text-[18.5px] tracking-[-0.015em] font-display leading-tight">
                   Share a Video
                 </h2>
-                <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                <p className="text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                   Upload a clip, add a caption, and share with your community
                 </p>
               </div>
@@ -635,14 +635,14 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   <div className="w-11 h-11 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center mx-auto">
                     <Video className="w-5 h-5" />
                   </div>
-                  <p className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+                  <p className="text-[15.5px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-100 leading-snug">
                     Add a video from your device
                   </p>
                   <div className="flex items-center justify-center gap-2.5 pt-1">
                     <button
                       type="button"
                       onClick={() => videoFileInputRef.current?.click()}
-                      className="px-4.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-[13.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm shadow-indigo-600/20 active:scale-95"
+                      className="px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-[14px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm shadow-indigo-600/20 active:scale-95"
                     >
                       <Upload className="w-4 h-4" />
                       <span>Upload Video</span>
@@ -650,7 +650,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowVideoUrlInput((prev) => !prev)}
-                      className="px-4.5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[13.5px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                      className="px-5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
                     >
                       <Link2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                       <span>Video URL</span>
@@ -696,13 +696,13 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             {/* Quick Studio Clips Strip */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-100">
+                <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
                   Quick studio clips
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowAllVideoClips((prev) => !prev)}
-                  className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-slate-800 dark:text-slate-100 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-0.5 text-[13.5px] font-semibold text-slate-900 dark:text-white hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer transition-colors"
                 >
                   <span>{showAllVideoClips ? 'Show less' : 'See all'}</span>
                   <ChevronRight
@@ -756,7 +756,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             {/* Caption Box with Pencil Icon & Character Counter */}
-            <div className="relative rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
+            <div className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
               <div className="flex items-start gap-2.5">
                 <Pencil className="w-4.5 h-4.5 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
                 <textarea
@@ -767,35 +767,35 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   placeholder="Write a caption for your video..."
                   maxLength={500}
                   rows={2}
-                  className="w-full min-h-[68px] resize-none bg-transparent text-[14px] text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none pb-3.5 leading-relaxed"
+                  className="w-full min-h-[72px] resize-none bg-transparent text-[14.5px] font-normal text-slate-900 dark:text-slate-100 placeholder:text-[14.5px] placeholder:text-slate-400 focus:outline-none pb-4 leading-relaxed"
                 />
               </div>
-              <span className="absolute bottom-2.5 right-3.5 text-[12px] font-medium text-slate-400 dark:text-slate-500 tabular-nums pointer-events-none">
+              <span className="absolute bottom-2.5 right-3.5 text-[12.5px] font-medium text-slate-400 dark:text-slate-500 tabular-nums pointer-events-none">
                 {videoDescription.length}/500
               </span>
             </div>
 
             {/* Location + Who can see this? */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500">
-                <MapPin className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <div className="min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
+                <MapPin className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 shrink-0" />
                 <input
                   type="text"
                   value={videoLocation}
                   onChange={(e) => setVideoLocation(e.target.value)}
                   data-nest-modal-field="14"
                   data-create-nest-placeholder="14"
-                  placeholder="Add location (optional)"
-                  className="flex-1 min-w-0 w-full text-[14px] bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none"
+                  placeholder="Add location"
+                  className="flex-1 min-w-0 w-full text-[14px] font-medium bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:font-medium placeholder:text-slate-700 dark:placeholder:text-slate-300 focus:outline-none"
                 />
               </div>
-              <div className="relative min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500">
-                <Users className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <div className="relative min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
+                <Users className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[12px] leading-tight text-slate-400 dark:text-slate-500">
+                  <span className="block text-[11.5px] font-medium leading-tight text-slate-500 dark:text-slate-400 truncate">
                     Who can see this?
                   </span>
-                  <span className="block text-[14px] font-medium leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
+                  <span className="block text-[14px] font-semibold leading-tight text-slate-900 dark:text-white truncate mt-0.5">
                     {videoAudience}
                   </span>
                 </div>
@@ -816,15 +816,15 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             <div className="flex items-center gap-2.5 px-1.5 py-1.5">
-              <Hash className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <Hash className="w-4 h-4 text-[#633BF5] dark:text-indigo-400 shrink-0" />
               <input
                 type="text"
                 value={videoTags}
                 onChange={(e) => setVideoTags(e.target.value)}
                 data-nest-modal-field="14"
                 data-create-nest-placeholder="14"
-                placeholder="Tags (Video, Demo, Engineering)"
-                className="flex-1 text-[14px] bg-transparent text-slate-700 dark:text-slate-300 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none"
+                placeholder="Video, Demo, Engineering"
+                className="flex-1 text-[14px] font-medium bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder:font-medium placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:outline-none"
               />
             </div>
 
@@ -833,14 +833,14 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-full text-[14px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+                className="px-4 py-2.5 rounded-full text-[14.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!canPublishVideo}
-                className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-[14px] font-bold shadow-md shadow-indigo-600/20 transition-all active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold shadow-md shadow-indigo-600/20 transition-all active:scale-95 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Post Video</span>
@@ -885,10 +885,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 <Camera className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
-                <h2 className="font-bold text-slate-900 dark:text-white text-[19px] tracking-tight font-display leading-tight">
+                <h2 className="font-bold text-slate-900 dark:text-white text-[18.5px] tracking-[-0.015em] font-display leading-tight">
                   Share a Photo
                 </h2>
-                <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                <p className="text-[13px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                   Upload a snapshot, add a caption, and share with your community
                 </p>
               </div>
@@ -952,14 +952,14 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   <div className="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
                     <ImageIcon className="w-5 h-5" />
                   </div>
-                  <p className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+                  <p className="text-[15.5px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-100 leading-snug">
                     Add a photo from your device
                   </p>
                   <div className="flex items-center justify-center gap-2.5 pt-1">
                     <button
                       type="button"
                       onClick={() => photoFileInputRef.current?.click()}
-                      className="px-4.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-[13.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm shadow-indigo-600/20 active:scale-95"
+                      className="px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-[14px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm shadow-indigo-600/20 active:scale-95"
                     >
                       <Upload className="w-4 h-4" />
                       <span>Upload Photo</span>
@@ -967,7 +967,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowPhotoUrlInput((prev) => !prev)}
-                      className="px-4.5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[13.5px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                      className="px-5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
                     >
                       <Link2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                       <span>Image URL</span>
@@ -1013,13 +1013,13 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             {/* Quick Gallery Picks */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-100">
+                <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
                   Quick gallery picks
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowAllPhotoPicks((prev) => !prev)}
-                  className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 cursor-pointer"
+                  className="inline-flex items-center gap-0.5 text-[13.5px] font-semibold text-slate-900 dark:text-white hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer transition-colors"
                 >
                   <span>{showAllPhotoPicks ? 'Show less' : 'See all'}</span>
                   <ChevronRight
@@ -1062,7 +1062,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             {/* Caption Box with Pencil Icon & Character Counter */}
-            <div className="relative rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
+            <div className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
               <div className="flex items-start gap-2.5">
                 <Pencil className="w-4.5 h-4.5 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
                 <textarea
@@ -1073,35 +1073,35 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   placeholder="Write a caption for your photo..."
                   maxLength={500}
                   rows={2}
-                  className="w-full min-h-[68px] resize-none bg-transparent text-[14px] text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none pb-3.5 leading-relaxed"
+                  className="w-full min-h-[72px] resize-none bg-transparent text-[14.5px] font-normal text-slate-900 dark:text-slate-100 placeholder:text-[14.5px] placeholder:text-slate-400 focus:outline-none pb-4 leading-relaxed"
                 />
               </div>
-              <span className="absolute bottom-2.5 right-3.5 text-[12px] font-medium text-slate-400 dark:text-slate-500 tabular-nums pointer-events-none">
+              <span className="absolute bottom-2.5 right-3.5 text-[12.5px] font-medium text-slate-400 dark:text-slate-500 tabular-nums pointer-events-none">
                 {photoCaption.length}/500
               </span>
             </div>
 
             {/* Location + Who can see this? */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500">
-                <MapPin className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <div className="min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
+                <MapPin className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 shrink-0" />
                 <input
                   type="text"
                   value={photoLocation}
                   onChange={(e) => setPhotoLocation(e.target.value)}
                   data-nest-modal-field="14"
                   data-create-nest-placeholder="14"
-                  placeholder="Add location (optional)"
-                  className="flex-1 min-w-0 w-full text-[14px] bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none"
+                  placeholder="Add location"
+                  className="flex-1 min-w-0 w-full text-[14px] font-medium bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:font-medium placeholder:text-slate-700 dark:placeholder:text-slate-300 focus:outline-none"
                 />
               </div>
-              <div className="relative min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500">
-                <Users className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <div className="relative min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
+                <Users className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[12px] leading-tight text-slate-400 dark:text-slate-500">
+                  <span className="block text-[11.5px] font-medium leading-tight text-slate-500 dark:text-slate-400 truncate">
                     Who can see this?
                   </span>
-                  <span className="block text-[14px] font-medium leading-tight text-slate-800 dark:text-slate-100 truncate mt-0.5">
+                  <span className="block text-[14px] font-semibold leading-tight text-slate-900 dark:text-white truncate mt-0.5">
                     {photoAudience}
                   </span>
                 </div>
@@ -1122,15 +1122,15 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             <div className="flex items-center gap-2.5 px-1.5 py-1.5">
-              <Hash className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <Hash className="w-4 h-4 text-[#633BF5] dark:text-indigo-400 shrink-0" />
               <input
                 type="text"
                 value={photoTags}
                 onChange={(e) => setPhotoTags(e.target.value)}
                 data-nest-modal-field="14"
                 data-create-nest-placeholder="14"
-                placeholder="Tags (Photography, Lab, Hardware)"
-                className="flex-1 text-[14px] bg-transparent text-slate-700 dark:text-slate-300 placeholder:text-[14px] placeholder:text-slate-400 focus:outline-none"
+                placeholder="Photography, Lab, BuildInPublic"
+                className="flex-1 text-[14px] font-medium bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder:font-medium placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:outline-none"
               />
             </div>
 
@@ -1139,14 +1139,14 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-full text-[14px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+                className="px-4 py-2.5 rounded-full text-[14.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!canPublishPhoto}
-                className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-[14px] font-bold shadow-md shadow-indigo-600/20 transition-all active:scale-95 cursor-pointer"
+                className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold shadow-md shadow-indigo-600/20 transition-all active:scale-95 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Post Photo</span>

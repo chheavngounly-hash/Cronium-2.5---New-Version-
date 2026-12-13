@@ -1106,7 +1106,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                       <div className="px-3.5 @[440px]:px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900">
                         <div className="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
                           <span className="w-2 h-2 rounded-full bg-[#633BF5] shrink-0" />
-                          <span className="text-[12.5px] @[440px]:text-[13.5px] font-bold text-[#633BF5] dark:text-violet-400 whitespace-nowrap">
+                          <span className="text-[13.5px] @[440px]:text-[14px] font-semibold text-[#633BF5] dark:text-violet-400 whitespace-nowrap">
                             {section.title}
                           </span>
                         </div>
@@ -1138,10 +1138,10 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                 </div>
 
                                 <div className="min-w-0 flex-1">
-                                  <h4 className="text-[13.5px] @[440px]:text-[14px] font-bold text-slate-900 dark:text-white leading-snug">
+                                  <h4 className="text-[14.5px] @[440px]:text-[15px] font-semibold text-slate-900 dark:text-white leading-snug">
                                     {task.title}
                                   </h4>
-                                  <p className="text-[11.5px] @[440px]:text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                                  <p className="text-[12.5px] @[440px]:text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                                     {task.description}
                                   </p>
                                   {/* Real activity progress readout once started or ready */}
@@ -1238,17 +1238,17 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
             )}
 
             {/* Bottom Rewards CTA Banner — Clean White Surface */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#ECE5FF] dark:border-violet-900/50 shadow-[0_4px_18px_rgba(99,59,245,0.05)] overflow-hidden">
-              <div className="p-3.5 @[440px]:p-4 flex flex-col @[420px]:flex-row @[420px]:items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0 flex-1 text-left">
+            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#E6DCFF] dark:border-violet-900/50 shadow-[0_4px_18px_rgba(99,59,245,0.05)] overflow-hidden">
+              <div className="p-4 flex flex-col @[420px]:flex-row @[420px]:items-center justify-between gap-3.5">
+                <div className="flex items-start gap-3.5 min-w-0 flex-1 text-left">
                   <RewardsGiftIllustration />
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-[13.5px] @[440px]:text-[14.5px] font-extrabold text-slate-900 dark:text-white leading-snug">
+                    <h4 className="text-[16.5px] @[440px]:text-[17px] font-bold tracking-[-0.015em] text-slate-900 dark:text-white leading-[1.3]">
                       {mode === 'feed'
                         ? 'Simple tasks. More Seeds time.'
                         : 'Complete missions. Unlock more possibilities.'}
                     </h4>
-                    <p className="text-[11.5px] @[440px]:text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    <p className="text-[13px] @[440px]:text-[13.5px] font-normal text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                       {mode === 'feed'
                         ? 'Earn extra daily minutes anytime without upgrading!'
                         : 'Grow your presence and access more communities!'}
@@ -1259,11 +1259,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowRewardsDrawer((prev) => !prev)}
-                  className="h-9 min-w-[112px] px-4 rounded-full bg-white dark:bg-slate-800 hover:bg-[#F5F2FF] dark:hover:bg-slate-700 text-[#633BF5] dark:text-violet-300 border border-[#ECE5FF] dark:border-violet-800 shadow-[0_2px_8px_rgba(99,59,245,0.08)] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 self-end @[420px]:self-auto cursor-pointer active:scale-95 transition-all"
+                  className="h-10 min-w-[128px] px-4.5 rounded-full bg-white dark:bg-slate-800 hover:bg-[#F5F2FF] dark:hover:bg-slate-700 text-[#633BF5] dark:text-violet-300 border border-[#E6DCFF] dark:border-violet-800 shadow-[0_2px_10px_rgba(99,59,245,0.08)] text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 self-end @[420px]:self-auto cursor-pointer active:scale-95 transition-all"
                 >
                   <span>{showRewardsDrawer ? 'Hide Rewards' : 'View Rewards'}</span>
                   <ArrowRight
-                    className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                       showRewardsDrawer ? 'rotate-90' : ''
                     }`}
                   />
@@ -1272,13 +1272,13 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
 
               {/* Expandable Rewards Breakdown Panel */}
               {showRewardsDrawer && (
-                <div className="px-4 pb-4 pt-3 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 animate-in fade-in duration-150 text-left">
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
-                      <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400">
+                <div className="px-4 pb-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 animate-in fade-in duration-150 text-left">
+                  <div className="grid grid-cols-3 gap-2.5">
+                    <div className="px-3 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+                      <div className="text-[12px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate">
                         {mode === 'feed' ? 'Unlocked' : isFreePlan ? 'Base Free' : userPlan === 'pro' ? 'Cronium Pro' : 'Cronium Plus'}
                       </div>
-                      <div className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5">
+                      <div className="text-[16px] @[440px]:text-[17px] font-bold tracking-tight text-slate-900 dark:text-white tabular-nums mt-1.5 leading-tight">
                         {mode === 'feed'
                           ? `+${bonusFeedMinutes} mins`
                           : userPlan === 'pro'
@@ -1288,11 +1288,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                           : '2 slots'}
                       </div>
                     </div>
-                    <div className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
-                      <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400">
+                    <div className="px-3 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+                      <div className="text-[12px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate">
                         Earned
                       </div>
-                      <div className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5">
+                      <div className="text-[16px] @[440px]:text-[17px] font-bold tracking-tight text-slate-900 dark:text-white tabular-nums mt-1.5 leading-tight">
                         {mode === 'feed'
                           ? `${completedCount}/${totalTasks} done`
                           : isFreePlan
@@ -1300,11 +1300,11 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                           : `+${displayedBonusSlots} / ${totalPossibleSlots}`}
                       </div>
                     </div>
-                    <div className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
-                      <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400">
+                    <div className="px-3 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+                      <div className="text-[12px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate">
                         {mode === 'feed' ? 'Max Bonus' : 'Total Capacity'}
                       </div>
-                      <div className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5">
+                      <div className="text-[16px] @[440px]:text-[17px] font-bold tracking-tight text-slate-900 dark:text-white tabular-nums mt-1.5 leading-tight">
                         {mode === 'feed'
                           ? `+${totalPossibleMinutes} mins`
                           : `${
@@ -1323,10 +1323,10 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                           onClose?.();
                           onNavigateToServers();
                         }}
-                        className="h-9 min-w-[112px] px-4 rounded-full bg-[#633BF5] hover:bg-[#552EE8] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap transition-all active:scale-95 cursor-pointer"
+                        className="h-10 px-6 rounded-full bg-gradient-to-r from-[#6B3DF5] to-[#633BF5] hover:from-[#5D2FE8] hover:to-[#562EE6] text-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(99,59,245,0.28)] whitespace-nowrap transition-all active:scale-95 cursor-pointer"
                       >
                         <span>Go to Nests</span>
-                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                        <ArrowRight className="w-4 h-4 shrink-0" />
                       </button>
                     </div>
                   )}

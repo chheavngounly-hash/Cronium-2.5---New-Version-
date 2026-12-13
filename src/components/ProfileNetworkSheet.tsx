@@ -326,6 +326,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
   const [pendingPrivacyToggle, setPendingPrivacyToggle] = useState<'communities' | 'connections' | null>(null);
   const [privacyPickerTab, setPrivacyPickerTab] = useState<'communities' | 'connections' | null>(null);
   const [pickerNotice, setPickerNotice] = useState<string | null>(null);
+  const [listPrivacyNotice, setListPrivacyNotice] = useState<string | null>(null);
   const [privacySettings, setPrivacySettings] = useState<{
     hideCommunitiesEnabled: boolean;
     hideConnectionsEnabled: boolean;
@@ -365,6 +366,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
       setPendingPrivacyToggle(null);
       setPrivacyPickerTab(null);
       setPickerNotice(null);
+      setListPrivacyNotice(null);
     }
   }, [isOpen, initialTab, profileId]);
 
@@ -468,6 +470,63 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
     });
   };
 
+  const isCommunitiesHideMode =
+    isOwnProfile && !isFreePlan && privacySettings.hideCommunitiesEnabled;
+  const isConnectionsHideMode =
+    isOwnProfile && !isFreePlan && privacySettings.hideConnectionsEnabled;
+
+  const toggleInlineCommunityHide = (communityId: string) => {
+    const currentHidden = privacySettings.hiddenCommunityIds.filter((id) =>
+      communitiesList.some((c) => c.id === id)
+    );
+    const isAlreadyHidden = currentHidden.includes(communityId);
+    const maxHidden = Math.max(0, communitiesList.length - 1);
+
+    if (isAlreadyHidden) {
+      setListPrivacyNotice(null);
+      updatePrivacySettings({
+        ...privacySettings,
+        hiddenCommunityIds: currentHidden.filter((id) => id !== communityId),
+      });
+    } else if (currentHidden.length >= maxHidden) {
+      setListPrivacyNotice(
+        'At least 1 community must stay visible — you cannot hide all of them.'
+      );
+    } else {
+      setListPrivacyNotice(null);
+      updatePrivacySettings({
+        ...privacySettings,
+        hiddenCommunityIds: [...currentHidden, communityId],
+      });
+    }
+  };
+
+  const toggleInlineConnectionHide = (connectionId: string) => {
+    const currentHidden = privacySettings.hiddenConnectionIds.filter((id) =>
+      connectionsList.some((p) => p.id === id)
+    );
+    const isAlreadyHidden = currentHidden.includes(connectionId);
+    const maxHidden = Math.max(0, connectionsList.length - 1);
+
+    if (isAlreadyHidden) {
+      setListPrivacyNotice(null);
+      updatePrivacySettings({
+        ...privacySettings,
+        hiddenConnectionIds: currentHidden.filter((id) => id !== connectionId),
+      });
+    } else if (currentHidden.length >= maxHidden) {
+      setListPrivacyNotice(
+        'At least 1 connection must stay visible — you cannot hide all of them.'
+      );
+    } else {
+      setListPrivacyNotice(null);
+      updatePrivacySettings({
+        ...privacySettings,
+        hiddenConnectionIds: [...currentHidden, connectionId],
+      });
+    }
+  };
+
   return (
     <>
       <div
@@ -511,7 +570,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
             <div className="grid grid-cols-2 border-t border-slate-100 dark:border-slate-800/80">
               <button
                 type="button"
-                onClick={() => setActiveTab('communities')}
+                onClick={() => {
+                  setListPrivacyNotice(null);
+                  setActiveTab('communities');
+                }}
                 className={`py-3.5 px-3 text-[15px] font-bold transition-colors relative cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeTab === 'communities'
                     ? 'text-indigo-600 dark:text-indigo-400'
@@ -529,7 +591,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
 
               <button
                 type="button"
-                onClick={() => setActiveTab('connections')}
+                onClick={() => {
+                  setListPrivacyNotice(null);
+                  setActiveTab('connections');
+                }}
                 className={`py-3.5 px-3 text-[15px] font-bold transition-colors relative cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeTab === 'connections'
                     ? 'text-emerald-600 dark:text-emerald-400'
@@ -549,6 +614,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
 
           {/* Scrollable LinkedIn-style List */}
           <div className="flex-1 overflow-y-auto no-scrollbar px-2.5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col">
+            {listPrivacyNotice && (
+              <div className="mb-2.5 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/80 text-[12px] font-semibold text-amber-800 dark:text-amber-300 leading-snug shrink-0">
+                {listPrivacyNotice}
+              </div>
+            )}
             <div className="space-y-2.5 shrink-0 w-full">
             {activeTab === 'communities' ? (
               communitiesList.length === 0 ? (
@@ -579,7 +649,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         )
                       : undefined;
                   const canOpenOwnNest = Boolean(
-                    isOwnProfile && !isBlurred && matchedOwnCommunity && onOpenCommunity
+                    isOwnProfile &&
+                      !isBlurred &&
+                      !isCommunitiesHideMode &&
+                      matchedOwnCommunity &&
+                      onOpenCommunity
                   );
 
                   const handleOpenOwnNest = () => {
@@ -588,6 +662,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                       onOpenCommunity(matchedOwnCommunity);
                     }
                   };
+
+                  const isCardInteractive = isBlurred || isCommunitiesHideMode || canOpenOwnNest;
 
                   return (
                     <div
@@ -598,17 +674,18 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           openUnlockSubscriptions('community');
                           return;
                         }
+                        if (isCommunitiesHideMode) {
+                          e.stopPropagation();
+                          toggleInlineCommunityHide(community.id);
+                          return;
+                        }
                         if (canOpenOwnNest) {
                           handleOpenOwnNest();
                         }
                       }}
-                      className={`py-2.5 px-3 rounded-2xl border flex items-center justify-between gap-3 transition-colors ${
-                        isHiddenFromOthers
-                          ? 'bg-slate-50/90 dark:bg-slate-900/70 border-slate-200/90 dark:border-slate-800/90'
-                          : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800'
-                      } ${
-                        isBlurred || canOpenOwnNest
-                          ? 'cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/25 dark:hover:bg-slate-800/60 active:scale-[0.99]'
+                      className={`py-2.5 px-3 rounded-2xl border flex items-center justify-between gap-3 transition-colors bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 ${
+                        isCardInteractive
+                          ? 'cursor-pointer hover:border-slate-300 dark:hover:border-slate-700 active:scale-[0.99]'
                           : ''
                       }`}
                     >
@@ -622,17 +699,26 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                               openUnlockSubscriptions('community');
                               return;
                             }
+                            if (isCommunitiesHideMode) {
+                              e.stopPropagation();
+                              toggleInlineCommunityHide(community.id);
+                              return;
+                            }
                             if (canOpenOwnNest) {
                               e.stopPropagation();
                               handleOpenOwnNest();
                             }
                           }}
                           className={`relative w-12 h-12 rounded-[10px] overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 ${
-                            isBlurred || canOpenOwnNest ? 'cursor-pointer group' : 'cursor-default'
+                            isCardInteractive ? 'cursor-pointer group' : 'cursor-default'
                           }`}
                           aria-label={
                             isBlurred
                               ? `Unlock ${community.name} details`
+                              : isCommunitiesHideMode
+                              ? isHiddenFromOthers
+                                ? `Show ${community.name} on profile`
+                                : `Hide ${community.name} from profile`
                               : canOpenOwnNest
                               ? `Open ${community.name} nest`
                               : community.name
@@ -674,12 +760,6 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                                 <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
                               );
                             })()}
-                            {isHiddenFromOthers && (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold shrink-0">
-                                <EyeOff className="w-2.5 h-2.5" />
-                                Hidden
-                              </span>
-                            )}
                           </div>
 
                           {/* Status — ALWAYS visible and crisp */}
@@ -715,6 +795,26 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           <Lock className="w-3.5 h-3.5" />
                           <span>Unlock</span>
                         </button>
+                      ) : isCommunitiesHideMode ? (
+                        <div
+                          className={`px-2.5 py-1 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 ${
+                            isHiddenFromOthers
+                              ? 'bg-indigo-600 text-white'
+                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          }`}
+                        >
+                          {isHiddenFromOthers ? (
+                            <>
+                              <EyeOff className="w-3.5 h-3.5" />
+                              <span>Hidden</span>
+                            </>
+                          ) : (
+                            <>
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>Visible</span>
+                            </>
+                          )}
+                        </div>
                       ) : isOwnProfile ? null : (
                         <button
                           type="button"
@@ -749,6 +849,12 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                   privacySettings.hideConnectionsEnabled &&
                   privacySettings.hiddenConnectionIds.includes(person.id);
 
+                const canOpenConnectionProfile = Boolean(
+                  !isBlurred && !isConnectionsHideMode && onOpenProfile
+                );
+                const isConnectionCardInteractive =
+                  isBlurred || isConnectionsHideMode || canOpenConnectionProfile;
+
                 return (
                   <div
                     key={person.id}
@@ -756,7 +862,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                       if (isBlurred) {
                         e.stopPropagation();
                         openUnlockSubscriptions('connection');
-                      } else if (onOpenProfile) {
+                      } else if (isConnectionsHideMode) {
+                        e.stopPropagation();
+                        toggleInlineConnectionHide(person.id);
+                      } else if (canOpenConnectionProfile && onOpenProfile) {
                         onOpenProfile({
                           id: person.id,
                           name: person.name,
@@ -766,13 +875,9 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         });
                       }
                     }}
-                    className={`py-2.5 px-3 rounded-2xl border flex items-center justify-between gap-3 transition-all ${
-                      isHiddenFromOthers
-                        ? 'bg-slate-50/90 dark:bg-slate-900/70 border-slate-200/90 dark:border-slate-800/90'
-                        : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800'
-                    } ${
-                      isBlurred || onOpenProfile
-                        ? 'cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-xs'
+                    className={`py-2.5 px-3 rounded-2xl border flex items-center justify-between gap-3 transition-all bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 ${
+                      isConnectionCardInteractive
+                        ? 'cursor-pointer hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-xs'
                         : ''
                     }`}
                   >
@@ -784,7 +889,9 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           e.stopPropagation();
                           if (isBlurred) {
                             openUnlockSubscriptions('connection');
-                          } else if (onOpenProfile) {
+                          } else if (isConnectionsHideMode) {
+                            toggleInlineConnectionHide(person.id);
+                          } else if (canOpenConnectionProfile && onOpenProfile) {
                             onOpenProfile({
                               id: person.id,
                               name: person.name,
@@ -795,15 +902,19 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           }
                         }}
                         className={`relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 transition-shadow ${
-                          isBlurred
+                          isBlurred || isConnectionsHideMode
                             ? 'cursor-pointer'
-                            : onOpenProfile
+                            : canOpenConnectionProfile
                             ? 'cursor-pointer hover:ring-2 hover:ring-indigo-400'
                             : 'cursor-default'
                         }`}
                         aria-label={
                           isBlurred
                             ? `Unlock ${person.name}'s profile`
+                            : isConnectionsHideMode
+                            ? isHiddenFromOthers
+                              ? `Show ${person.name} on profile`
+                              : `Hide ${person.name} from profile`
                             : `View ${person.name}'s profile`
                         }
                       >
@@ -846,12 +957,6 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           <span className="text-[11.5px] font-medium text-slate-400 shrink-0">
                             · {person.degree}
                           </span>
-                          {isHiddenFromOthers && (
-                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold shrink-0">
-                              <EyeOff className="w-2.5 h-2.5" />
-                              Hidden
-                            </span>
-                          )}
                         </div>
 
                         {/* Status — ALWAYS visible and crisp */}
@@ -885,6 +990,26 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         <Lock className="w-3.5 h-3.5" />
                         <span>Unlock</span>
                       </button>
+                    ) : isConnectionsHideMode ? (
+                      <div
+                        className={`px-2.5 py-1 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 ${
+                          isHiddenFromOthers
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {isHiddenFromOthers ? (
+                          <>
+                            <EyeOff className="w-3.5 h-3.5" />
+                            <span>Hidden</span>
+                          </>
+                        ) : (
+                          <>
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>Visible</span>
+                          </>
+                        )}
+                      </div>
                     ) : isOwnProfile ? (
                       <button
                         type="button"
@@ -960,8 +1085,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                   const isPrivacyActive =
                     !isFreePlan &&
                     (isCommTab
-                      ? privacySettings.hideCommunitiesEnabled && validHiddenCommIds.length > 0
-                      : privacySettings.hideConnectionsEnabled && validHiddenConnIds.length > 0);
+                      ? privacySettings.hideCommunitiesEnabled
+                      : privacySettings.hideConnectionsEnabled);
 
                   const handleOpenSelectivePicker = () => {
                     if (isFreePlan) {
@@ -974,6 +1099,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                       }
                       return;
                     }
+                    setListPrivacyNotice(null);
                     setPickerNotice(null);
                     setPrivacyPickerTab(isCommTab ? 'communities' : 'connections');
                   };
@@ -990,36 +1116,17 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                       }
                       return;
                     }
+                    setListPrivacyNotice(null);
                     if (isCommTab) {
-                      if (privacySettings.hideCommunitiesEnabled && validHiddenCommIds.length > 0) {
-                        updatePrivacySettings({
-                          ...privacySettings,
-                          hideCommunitiesEnabled: false,
-                        });
-                      } else if (validHiddenCommIds.length > 0) {
-                        updatePrivacySettings({
-                          ...privacySettings,
-                          hideCommunitiesEnabled: true,
-                        });
-                      } else {
-                        setPickerNotice(null);
-                        setPrivacyPickerTab('communities');
-                      }
+                      updatePrivacySettings({
+                        ...privacySettings,
+                        hideCommunitiesEnabled: !privacySettings.hideCommunitiesEnabled,
+                      });
                     } else {
-                      if (privacySettings.hideConnectionsEnabled && validHiddenConnIds.length > 0) {
-                        updatePrivacySettings({
-                          ...privacySettings,
-                          hideConnectionsEnabled: false,
-                        });
-                      } else if (validHiddenConnIds.length > 0) {
-                        updatePrivacySettings({
-                          ...privacySettings,
-                          hideConnectionsEnabled: true,
-                        });
-                      } else {
-                        setPickerNotice(null);
-                        setPrivacyPickerTab('connections');
-                      }
+                      updatePrivacySettings({
+                        ...privacySettings,
+                        hideConnectionsEnabled: !privacySettings.hideConnectionsEnabled,
+                      });
                     }
                   };
 
@@ -1038,14 +1145,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         className="w-full min-h-[72px] px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 flex items-center justify-between gap-3 cursor-pointer transition-colors"
                       >
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <div
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                              isPrivacyActive
-                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400'
-                                : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400'
-                            }`}
-                          >
-                            <EyeOff className="w-4 h-4" />
+                          <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                            <EyeOff className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
@@ -1054,7 +1155,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                               </span>
                               {isFreePlan ? (
                                 <Lock className="w-3 h-3 text-amber-500 shrink-0" />
-                              ) : isPrivacyActive ? (
+                              ) : isPrivacyActive && activeHiddenCount > 0 ? (
                                 <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
                                   · {activeHiddenCount} hidden
                                 </span>
@@ -1063,14 +1164,18 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                             <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
                               {isFreePlan
                                 ? isCommTab
-                                  ? 'Hide selected nests from others with a subscription'
-                                  : 'Subscribe to hide connections · At least 1 cannot be hidden'
+                                  ? 'Subscribe to hide communities · At least 1 stays visible'
+                                  : 'Subscribe to hide connections · At least 1 stays visible'
                                 : isPrivacyActive
                                 ? isCommTab
-                                  ? `${activeHiddenCount} selected nest${activeHiddenCount === 1 ? '' : 's'} hidden · Tap to edit`
-                                  : `${activeHiddenCount} selected connection${activeHiddenCount === 1 ? '' : 's'} hidden · At least 1 stays visible`
+                                  ? activeHiddenCount > 0
+                                    ? `${activeHiddenCount} selected ${activeHiddenCount === 1 ? 'community' : 'communities'} hidden · At least 1 stays visible`
+                                    : 'Tap communities above to hide · At least 1 stays visible'
+                                  : activeHiddenCount > 0
+                                  ? `${activeHiddenCount} selected ${activeHiddenCount === 1 ? 'connection' : 'connections'} hidden · At least 1 stays visible`
+                                  : 'Tap connections above to hide · At least 1 stays visible'
                                 : isCommTab
-                                ? 'Tap to choose specific communities to hide'
+                                ? 'Tap to choose communities to hide · At least 1 stays visible'
                                 : 'Tap to choose connections to hide · At least 1 stays visible'}
                             </p>
                           </div>
@@ -1248,7 +1353,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           }}
         >
           <div
-            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[86dvh] flex flex-col overflow-hidden text-left"
+            className="w-full max-w-[436px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[86dvh] flex flex-col overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Picker Header */}
@@ -1261,8 +1366,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <EyeOff className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                <EyeOff className="w-[18px] h-[18px] stroke-[2]" />
               </div>
               <div className="min-w-0">
                 <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
@@ -1325,16 +1430,16 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                   {pickerNotice}
                 </div>
               ) : (
-                <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-[13px] font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
                   {privacyPickerTab === 'communities'
-                    ? `Choose specific nests to hide from other profiles (max ${Math.max(0, communitiesList.length - 1)} of ${communitiesList.length}).`
-                    : `Choose connections to hide from others — at least 1 connection cannot be hidden (max ${Math.max(0, connectionsList.length - 1)} of ${connectionsList.length}).`}
+                    ? `Select communities to hide (up to ${Math.max(0, communitiesList.length - 1)} / ${communitiesList.length}).`
+                    : `Select connections to hide (up to ${Math.max(0, connectionsList.length - 1)} / ${connectionsList.length}).`}
                 </p>
               )}
             </div>
 
             {/* Scrollable Selectable Items */}
-            <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2.5">
+            <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-2.5">
               {privacyPickerTab === 'communities' ? (
                 communitiesList.length <= 1 ? (
                   <div className="py-8 px-4 text-center space-y-1.5">
@@ -1387,16 +1492,14 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         key={community.id}
                         type="button"
                         onClick={toggleCommunityHide}
-                        className={`w-full p-2.5 rounded-2xl border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
-                          isSelectedHidden
-                            ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700'
-                            : atLimit
-                            ? 'bg-slate-50/70 dark:bg-slate-900/50 border-slate-200/70 dark:border-slate-800 opacity-75'
-                            : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                        className={`w-full py-2.5 px-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 ${
+                          atLimit
+                            ? 'opacity-75'
+                            : 'hover:border-slate-300 dark:hover:border-slate-700'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <div className="w-10 h-10 rounded-[9px] overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          <div className="relative w-12 h-12 rounded-[10px] overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
                             <img
                               src={community.avatar}
                               alt={community.name}
@@ -1406,14 +1509,38 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                                 'rounded'
                               )} ${isSelectedHidden ? 'opacity-65' : ''}`}
                             />
+                            {isSelectedHidden && (
+                              <div className="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
+                                <EyeOff className="w-4 h-4 text-white drop-shadow-xs" />
+                              </div>
+                            )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
-                              {community.name}
+                            <div className="flex items-center gap-1.5">
+                              <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
+                                {community.name}
+                              </p>
+                              {(() => {
+                                const badge = getProfileBadgeStyle(community.name);
+                                return (
+                                  <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
+                                );
+                              })()}
+                            </div>
+                            <p
+                              className={`text-[12px] font-semibold mt-0.5 truncate ${
+                                community.isOnlineStatus
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-slate-500 dark:text-slate-400'
+                              }`}
+                            >
+                              {community.status}
                             </p>
-                            <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                              {community.category} · {community.membersLabel}
-                            </p>
+                            <div className="flex items-center gap-1.5 text-[12px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                              <span className="truncate">{community.category}</span>
+                              <span aria-hidden="true">·</span>
+                              <span className="shrink-0 tabular-nums">{community.membersLabel}</span>
+                            </div>
                           </div>
                         </div>
 
@@ -1491,28 +1618,53 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                       key={person.id}
                       type="button"
                       onClick={toggleConnectionHide}
-                      className={`w-full p-2.5 rounded-2xl border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
-                        isSelectedHidden
-                          ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700'
-                          : atLimit
-                          ? 'bg-slate-50/70 dark:bg-slate-900/50 border-slate-200/70 dark:border-slate-800 opacity-75'
-                          : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                      className={`w-full py-2.5 px-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 ${
+                        atLimit
+                          ? 'opacity-75'
+                          : 'hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                        <img
-                          src={person.avatar}
-                          alt={person.name}
-                          referrerPolicy="no-referrer"
-                          className={`w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0 ${
-                            isSelectedHidden ? 'opacity-65' : ''
-                          }`}
-                        />
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
+                          <img
+                            src={person.avatar}
+                            alt={person.name}
+                            referrerPolicy="no-referrer"
+                            className={`w-full h-full object-cover ${
+                              isSelectedHidden ? 'opacity-65' : ''
+                            }`}
+                          />
+                          {isSelectedHidden && (
+                            <div className="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
+                              <EyeOff className="w-4 h-4 text-white drop-shadow-xs" />
+                            </div>
+                          )}
+                        </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
-                            {person.name}
+                          <div className="flex items-center gap-1.5">
+                            <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
+                              {person.name}
+                            </p>
+                            {(() => {
+                              const badge = getProfileBadgeStyle(person.name);
+                              return (
+                                <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
+                              );
+                            })()}
+                            <span className="text-[11.5px] font-medium text-slate-400 shrink-0">
+                              · {person.degree}
+                            </span>
+                          </div>
+                          <p
+                            className={`text-[12px] font-semibold mt-0.5 truncate ${
+                              person.isOnline
+                                ? 'text-emerald-600 dark:text-emerald-400'
+                                : 'text-slate-500 dark:text-slate-400'
+                            }`}
+                          >
+                            {person.status}
                           </p>
-                          <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                             {person.headline}
                           </p>
                         </div>

@@ -68,6 +68,7 @@ interface ChatViewProps {
   onUnlockPlan?: (plan: UserPlan) => void;
 }
 
+const QUICK_REACTION_EMOJIS = ['🔥', '🚀', '⚡', '❤️', '👍'];
 const EMOJI_PALETTE = ['🔥', '🚀', '⚡', '❤️', '👍', '😂', '✨', '💯', '👏'];
 const CHAT_INPUT_EMOJIS = [
   '😊', '😂', '🔥', '🚀', '❤️', '👍', '✨', '🎉',
@@ -239,8 +240,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const [activeReference, setActiveReference] = useState<MessageReference | null>(null);
   const [typingPeer, setTypingPeer] = useState<{ name: string; avatar: string } | null>(null);
   const isPeerTyping = typingPeer !== null;
-  const [showEmojiPickerFor, setShowEmojiPickerFor] = useState<string | null>(null);
+  const [showEmojiPickerFor, setShowEmojiPickerFor] = useState<{ msgId: string; mode: 'quick' | 'more' } | null>(null);
   const [activeMobileActionsMsgId, setActiveMobileActionsMsgId] = useState<string | null>(null);
+  const [pressingMsgId, setPressingMsgId] = useState<string | null>(null);
   const [showInputEmojiPicker, setShowInputEmojiPicker] = useState(false);
   const [showE2EEModal, setShowE2EEModal] = useState(false);
   const [selectedCipher, setSelectedCipher] = useState<{ ciphertext: string; iv: string; algorithm: string } | undefined>(undefined);
@@ -255,6 +257,55 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const typingTimersRef = useRef<number[]>([]);
   const remoteTypingClearRef = useRef<number | null>(null);
   const typingSessionRef = useRef<number>(0);
+  const messageLongPressTimerRef = useRef<number | null>(null);
+  const messageLongPressStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const cancelMessageLongPress = () => {
+    if (messageLongPressTimerRef.current !== null) {
+      window.clearTimeout(messageLongPressTimerRef.current);
+      messageLongPressTimerRef.current = null;
+    }
+    messageLongPressStartRef.current = null;
+    setPressingMsgId(null);
+  };
+
+  const handleMessagePointerDown = (
+    e: React.PointerEvent<HTMLDivElement>,
+    msgId: string
+  ) => {
+    if (editingMessageId === msgId) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button, a, input, textarea, audio, video')) return;
+
+    cancelMessageLongPress();
+    messageLongPressStartRef.current = { x: e.clientX, y: e.clientY };
+    setPressingMsgId(msgId);
+    messageLongPressTimerRef.current = window.setTimeout(() => {
+      messageLongPressTimerRef.current = null;
+      messageLongPressStartRef.current = null;
+      setPressingMsgId(null);
+      setShowEmojiPickerFor(null);
+      setActiveMobileActionsMsgId(msgId);
+    }, 450);
+  };
+
+  const handleMessagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const start = messageLongPressStartRef.current;
+    if (!start) return;
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) {
+      cancelMessageLongPress();
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (messageLongPressTimerRef.current !== null) {
+        window.clearTimeout(messageLongPressTimerRef.current);
+        messageLongPressTimerRef.current = null;
+      }
+    };
+  }, [chatId]);
 
   const registerTypingTimer = (timerId: number) => {
     typingTimersRef.current.push(timerId);
@@ -1707,12 +1758,26 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     </button>
                   )}
 
-                  {/* Actual Message Text Bubble */}
+                  {/* Actual Message Text Bubble — brief press-and-hold (< 1s) opens reactions on top like Messenger / Telegram */}
                   <div
-                    onClick={() => setActiveMobileActionsMsgId(activeMobileActionsMsgId === msg.id ? null : msg.id)}
-                    className={`relative ${
+                    onPointerDown={(e) => handleMessagePointerDown(e, msg.id)}
+                    onPointerMove={handleMessagePointerMove}
+                    onPointerUp={cancelMessageLongPress}
+                    onPointerLeave={cancelMessageLongPress}
+                    onPointerCancel={cancelMessageLongPress}
+                    onContextMenu={(e) => {
+                      e.preventDefault();
+                      cancelMessageLongPress();
+                      if (editingMessageId !== msg.id) {
+                        setShowEmojiPickerFor(null);
+                        setActiveMobileActionsMsgId(msg.id);
+                      }
+                    }}
+                    className={`relative select-none ${
                       msg.isVoiceNote ? 'px-3 py-1.5' : 'px-4 py-2.5'
-                    } rounded-2xl text-[13.5px] leading-[1.5] transition-all cursor-pointer text-left ${
+                    } rounded-2xl text-[13.5px] leading-[1.5] transition-transform duration-150 cursor-pointer text-left ${
+                      pressingMsgId === msg.id ? 'scale-[0.985]' : ''
+                    } ${
                       isMe
                         ? 'bg-[#633BF5] text-white rounded-tr-md shadow-xs'
                         : isServerChannel
@@ -1937,10 +2002,15 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setShowEmojiPickerFor(showEmojiPickerFor === msg.id ? null : msg.id);
+                        setActiveMobileActionsMsgId(null);
+                        setShowEmojiPickerFor(
+                          showEmojiPickerFor?.msgId === msg.id && showEmojiPickerFor.mode === 'quick'
+                            ? null
+                            : { msgId: msg.id, mode: 'quick' }
+                        );
                       }}
                       className={`inline-flex items-center justify-center w-6 h-6 rounded-full border text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 transition-all cursor-pointer ${
-                        showEmojiPickerFor === msg.id
+                        showEmojiPickerFor?.msgId === msg.id
                           ? 'bg-indigo-50 dark:bg-indigo-950 text-indigo-600 border-indigo-300 opacity-100'
                           : 'bg-white/90 dark:bg-slate-800/90 border-slate-200/80 dark:border-slate-700 opacity-80 hover:opacity-100'
                       }`}
@@ -1950,110 +2020,123 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     </button>
                   </div>
 
-                  {/* Quick Actions Bar (Responsive on hover or tap) */}
-                  {editingMessageId !== msg.id && (
-                    <div
-                      className={`absolute -top-7 ${
-                        isMe ? 'right-0' : 'left-0'
-                      } ${
-                        activeMobileActionsMsgId === msg.id ? 'flex' : 'hidden group-hover:flex'
-                      } items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-2 py-1 shadow-md z-20 animate-in fade-in duration-150`}
-                    >
-                      {/* Emoji Reaction Triggers (max 1 per user per message) */}
-                      {['🔥', '🚀', '⚡', '❤️', '👍'].map((em) => {
-                        const isSelected = Boolean(
-                          msg.reactions?.some(
-                            (r) =>
-                              r.emoji === em &&
-                              Array.isArray(r.users) &&
-                              r.users.includes(CURRENT_USER.id)
-                          )
-                        );
-                        return (
+                  {/* Quick Actions Bar on top of message (Revealed via brief press-and-hold < 1s like Messenger / Telegram, never on hover) */}
+                  {editingMessageId !== msg.id && activeMobileActionsMsgId === msg.id && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-20"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveMobileActionsMsgId(null);
+                        }}
+                      />
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className={`absolute -top-9 ${
+                          isMe ? 'right-0' : 'left-0'
+                        } flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-2.5 py-1 shadow-lg z-30 animate-in zoom-in-95 fade-in duration-150`}
+                      >
+                        {/* Emoji Reaction Triggers (max 1 per user per message) */}
+                        {QUICK_REACTION_EMOJIS.map((em) => {
+                          const isSelected = Boolean(
+                            msg.reactions?.some(
+                              (r) =>
+                                r.emoji === em &&
+                                Array.isArray(r.users) &&
+                                r.users.includes(CURRENT_USER.id)
+                            )
+                          );
+                          return (
+                            <button
+                              key={em}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleToggleReaction(msg.id, em);
+                                setActiveMobileActionsMsgId(null);
+                              }}
+                              className={`hover:scale-125 transition-transform text-sm p-0.5 rounded-full cursor-pointer ${
+                                isSelected
+                                  ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400 scale-110'
+                                  : ''
+                              }`}
+                              title={isSelected ? `Remove ${em} reaction` : `React with ${em}`}
+                            >
+                              {em}
+                            </button>
+                          );
+                        })}
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveMobileActionsMsgId(null);
+                            setShowEmojiPickerFor(
+                              showEmojiPickerFor?.msgId === msg.id && showEmojiPickerFor.mode === 'more'
+                                ? null
+                                : { msgId: msg.id, mode: 'more' }
+                            );
+                          }}
+                          className="p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                          title="More reactions"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+
+                        {/* Reply / Quote Trigger */}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveReference({
+                              id: msg.id,
+                              senderName: msg.senderName,
+                              text: msg.text,
+                            });
+                            setActiveMobileActionsMsgId(null);
+                          }}
+                          className="p-0.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+                          title="Reply with quote reference"
+                        >
+                          <CornerUpLeft className="w-3.5 h-3.5" />
+                        </button>
+
+                        {/* Edit Message button for user's own text messages */}
+                        {isMe && !msg.isVoiceNote && (
                           <button
-                            key={em}
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              handleToggleReaction(msg.id, em);
-                              setActiveMobileActionsMsgId(null);
+                              handleStartEditMessage(msg);
                             }}
-                            className={`hover:scale-125 transition-transform text-xs p-0.5 rounded-full cursor-pointer ${
-                              isSelected
-                                ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400 scale-110'
-                                : ''
-                            }`}
-                            title={isSelected ? `Remove ${em} reaction` : `React with ${em}`}
+                            className="p-0.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                            title="Edit message"
                           >
-                            {em}
+                            <Pencil className="w-3.5 h-3.5" />
                           </button>
-                        );
-                      })}
+                        )}
 
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setShowEmojiPickerFor(showEmojiPickerFor === msg.id ? null : msg.id);
-                        }}
-                        className="p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
-                        title="More reactions"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                      </button>
-
-                      {/* Reply / Quote Trigger */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveReference({
-                            id: msg.id,
-                            senderName: msg.senderName,
-                            text: msg.text,
-                          });
-                          setActiveMobileActionsMsgId(null);
-                        }}
-                        className="p-0.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
-                        title="Reply with quote reference"
-                      >
-                        <CornerUpLeft className="w-3.5 h-3.5" />
-                      </button>
-
-                      {/* Edit Message button for user's own text messages */}
-                      {isMe && !msg.isVoiceNote && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleStartEditMessage(msg);
-                          }}
-                          className="p-0.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
-                          title="Edit message"
-                        >
-                          <Pencil className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-
-                      {/* Delete Message button inside emoji quick actions bar */}
-                      {isMe && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDeleteMessage(msg.id);
-                          }}
-                          className="p-0.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
-                          title="Delete message"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
+                        {/* Delete Message button inside emoji quick actions bar */}
+                        {isMe && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteMessage(msg.id);
+                            }}
+                            className="p-0.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
+                            title="Delete message"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </>
                   )}
 
-                  {/* Expanded Emoji Picker popup with Dismiss Backdrop */}
-                  {showEmojiPickerFor === msg.id && (
+                  {/* Emoji Picker popup with Dismiss Backdrop (Quick emoji icon matches message-top reactions; + opens full palette) */}
+                  {showEmojiPickerFor?.msgId === msg.id && (
                     <>
                       <div
                         className="fixed inset-0 z-40"
@@ -2066,9 +2149,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
                         onClick={(e) => e.stopPropagation()}
                         className={`absolute top-full mt-1 ${
                           isMe ? 'right-0' : 'left-0'
-                        } z-50 p-2 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 flex flex-wrap max-w-[260px] gap-1 animate-in zoom-in-95 duration-150`}
+                        } z-50 ${
+                          showEmojiPickerFor.mode === 'quick'
+                            ? 'px-2 py-1 rounded-full flex items-center gap-1'
+                            : 'p-2 rounded-2xl flex flex-wrap max-w-[260px] gap-1'
+                        } bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-700 animate-in zoom-in-95 duration-150`}
                       >
-                        {EMOJI_PALETTE.map((em) => {
+                        {(showEmojiPickerFor.mode === 'quick' ? QUICK_REACTION_EMOJIS : EMOJI_PALETTE).map((em) => {
                           const isSelected = Boolean(
                             msg.reactions?.some(
                               (r) =>
@@ -2087,7 +2174,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                                 setShowEmojiPickerFor(null);
                                 setActiveMobileActionsMsgId(null);
                               }}
-                              className={`w-8 h-8 rounded-xl text-base flex items-center justify-center hover:scale-125 transition-transform cursor-pointer ${
+                              className={`w-8 h-8 rounded-full text-base flex items-center justify-center hover:scale-125 transition-transform cursor-pointer ${
                                 isSelected
                                   ? 'bg-indigo-100 dark:bg-indigo-900/80 ring-1 ring-indigo-400'
                                   : 'hover:bg-indigo-50 dark:hover:bg-slate-800'
