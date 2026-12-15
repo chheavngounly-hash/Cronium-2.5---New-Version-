@@ -74,14 +74,42 @@ type PresetCategoryTab = 'interests' | 'hobbies' | 'goals';
 
 const INITIAL_BARS_COUNT = 9;
 const EXPAND_STEP = 10;
-const AUTO_INVITE_POINTS_COST = 250;
+export const AUTO_INVITE_POINTS_COST = 250;
 
 // Session-only prototype state (resets cleanly on every page refresh)
 let sessionHasUsedAutoInviteTrial = false;
 let sessionCroniumPoints = 80;
 let sessionCompletedPointActivityIds: string[] = [];
 
-const FUN_POINTS_ACTIVITIES = [
+export function getAutoInviteSessionState() {
+  return {
+    hasUsedAutoInviteTrial: sessionHasUsedAutoInviteTrial,
+    croniumPoints: sessionCroniumPoints,
+    completedActivityIds: [...sessionCompletedPointActivityIds],
+  };
+}
+
+export function markAutoInviteTrialUsed() {
+  sessionHasUsedAutoInviteTrial = true;
+}
+
+export function completeAutoInvitePointActivity(activityId: string, points: number) {
+  if (!sessionCompletedPointActivityIds.includes(activityId)) {
+    sessionCompletedPointActivityIds = [...sessionCompletedPointActivityIds, activityId];
+    sessionCroniumPoints += points;
+  }
+  return getAutoInviteSessionState();
+}
+
+export function redeemAutoInvitePoints(): { redeemed: boolean; remainingPoints: number } {
+  if (sessionCroniumPoints < AUTO_INVITE_POINTS_COST) {
+    return { redeemed: false, remainingPoints: sessionCroniumPoints };
+  }
+  sessionCroniumPoints -= AUTO_INVITE_POINTS_COST;
+  return { redeemed: true, remainingPoints: sessionCroniumPoints };
+}
+
+export const FUN_POINTS_ACTIVITIES = [
   {
     id: 'streak_5day',
     title: '5-Day Community Streak',
@@ -246,13 +274,25 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
       setViewingMemberProfile(null);
       return;
     }
+    setHasUsedAutoInviteTrial(sessionHasUsedAutoInviteTrial);
+    setCroniumPoints(sessionCroniumPoints);
+    setCompletedActivityIds([...sessionCompletedPointActivityIds]);
+    if (
+      sessionHasUsedAutoInviteTrial &&
+      userPlan === 'free' &&
+      !unlockedAutoInviteWithPoints &&
+      loadActiveCustomAddons().curatedServersQty <= 0
+    ) {
+      setAutoInviteEnabled(false);
+      setContinuousAutoInvite(false);
+    }
     const rafId = requestAnimationFrame(() => {
       if (scrollBodyRef.current) {
         scrollBodyRef.current.scrollTop = savedScrollTopRef.current;
       }
     });
     return () => cancelAnimationFrame(rafId);
-  }, [isOpen]);
+  }, [isOpen, userPlan, unlockedAutoInviteWithPoints]);
 
   const effectiveLocations = useMemo(() => {
     const typedLocations = customLocationInput

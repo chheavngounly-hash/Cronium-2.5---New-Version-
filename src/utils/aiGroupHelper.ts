@@ -428,6 +428,60 @@ function extractSignalKeywords(
   return Array.from(new Set(words.map((w) => w[0].toUpperCase() + w.slice(1)))).slice(0, 5);
 }
 
+export function extractDetailKeywords(details: string): string[] {
+  const stop = new Set([
+    'the', 'and', 'for', 'with', 'who', 'that', 'this', 'want', 'love', 'like', 'into',
+    'about', 'from', 'group', 'server', 'community', 'people', 'friends', 'together',
+    'weekly', 'weekend', 'local', 'looking', 'build', 'share', 'find', 'join', 'make',
+    'nest', 'sub', 'members', 'peers', 'interested',
+  ]);
+  const words = details
+    .replace(/[^a-zA-Z0-9\s-]/g, ' ')
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter((w) => w.length >= 2 && !stop.has(w.toLowerCase()));
+  return Array.from(new Set(words.map((w) => w[0].toUpperCase() + w.slice(1))));
+}
+
+const LOCATION_COUNTRY_ALIASES: Record<string, string[]> = {
+  'united states': ['usa', 'us', ', ca', ', ny', ', wa', ', tx', ', ma', ', il', 'san francisco', 'new york', 'seattle', 'austin', 'boston', 'los angeles', 'chicago'],
+  'united kingdom': ['uk', 'london', 'manchester', 'edinburgh', 'cambridge'],
+  canada: ['toronto', 'vancouver', 'montreal', 'ottawa'],
+  japan: ['tokyo', 'osaka', 'kyoto'],
+  germany: ['berlin', 'munich', 'hamburg'],
+  australia: ['sydney', 'melbourne', 'brisbane'],
+  france: ['paris', 'lyon'],
+  'south korea': ['seoul', 'busan'],
+  india: ['bengaluru', 'bangalore', 'mumbai', 'delhi'],
+  netherlands: ['amsterdam', 'rotterdam'],
+  switzerland: ['zurich', 'geneva'],
+};
+
+export function matchesMemberLocations(memberLoc: string, locations: string[]): boolean {
+  const cleaned = Array.from(new Set(locations.map((loc) => loc.trim()).filter(Boolean)));
+  if (cleaned.length === 0) return true;
+
+  const specificLocations = cleaned.filter(
+    (loc) => !/^(remote|global|anywhere|worldwide|remote\s*\/\s*global)$/i.test(loc)
+  );
+  if (specificLocations.length === 0) return true;
+
+  const normalizedMemberLoc = (memberLoc || '').toLowerCase();
+  if (!normalizedMemberLoc) return false;
+
+  return specificLocations.some((target) => {
+    const normalizedTarget = target.toLowerCase();
+    if (
+      normalizedMemberLoc.includes(normalizedTarget) ||
+      normalizedTarget.includes(normalizedMemberLoc)
+    ) {
+      return true;
+    }
+    const aliases = LOCATION_COUNTRY_ALIASES[normalizedTarget];
+    return aliases ? aliases.some((alias) => normalizedMemberLoc.includes(alias)) : false;
+  });
+}
+
 function applyLocationFilter(pool: ServerMember[], locations: string[]): ServerMember[] {
   const cleaned = Array.from(
     new Set(locations.map((loc) => loc.trim()).filter(Boolean))
@@ -439,40 +493,11 @@ function applyLocationFilter(pool: ServerMember[], locations: string[]): ServerM
   );
   if (specificLocations.length === 0) return pool;
 
-  const COUNTRY_ALIASES: Record<string, string[]> = {
-    'united states': ['usa', 'us', ', ca', ', ny', ', wa', ', tx', ', ma', 'san francisco', 'new york', 'seattle', 'austin', 'boston', 'los angeles'],
-    'united kingdom': ['uk', 'london', 'manchester', 'edinburgh', 'cambridge'],
-    canada: ['toronto', 'vancouver', 'montreal', 'ottawa'],
-    japan: ['tokyo', 'osaka', 'kyoto'],
-    germany: ['berlin', 'munich', 'hamburg'],
-    australia: ['sydney', 'melbourne', 'brisbane'],
-    france: ['paris', 'lyon'],
-    'south korea': ['seoul', 'busan'],
-    india: ['bengaluru', 'bangalore', 'mumbai', 'delhi'],
-    netherlands: ['amsterdam', 'rotterdam'],
-    switzerland: ['zurich', 'geneva'],
-  };
-
-  const matchesRequestedLocation = (memberLoc: string) => {
-    const normalizedMemberLoc = memberLoc.toLowerCase();
-    return specificLocations.some((target) => {
-      const normalizedTarget = target.toLowerCase();
-      if (
-        normalizedMemberLoc.includes(normalizedTarget) ||
-        normalizedTarget.includes(normalizedMemberLoc)
-      ) {
-        return true;
-      }
-      const aliases = COUNTRY_ALIASES[normalizedTarget];
-      return aliases ? aliases.some((alias) => normalizedMemberLoc.includes(alias)) : false;
-    });
-  };
-
   const alreadyMatching: ServerMember[] = [];
   const otherMembers: ServerMember[] = [];
 
   for (const member of pool) {
-    if (matchesRequestedLocation(member.location || '')) {
+    if (matchesMemberLocations(member.location || '', specificLocations)) {
       alreadyMatching.push(member);
     } else {
       otherMembers.push(member);

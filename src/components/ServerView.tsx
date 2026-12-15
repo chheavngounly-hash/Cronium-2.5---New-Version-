@@ -29,6 +29,8 @@ import {
   ExternalLink,
   Pencil,
   Upload,
+  Crown,
+  Gift,
 } from 'lucide-react';
 import { Community, CommunityChannel, Message, ServerMember, User, UserPlan } from '../types';
 import { ChatView } from './ChatView';
@@ -36,6 +38,21 @@ import { VerificationBadge } from './VerificationBadge';
 import { ServerAvatar } from './ServerAvatar';
 import { MemberProfileModal } from './MemberProfileModal';
 import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
+import { PremiumUnlockModal } from './PremiumUnlockModal';
+import { loadActiveCustomAddons } from './CustomAddonsDashboard';
+import {
+  AUTO_INVITE_POINTS_COST,
+  FUN_POINTS_ACTIVITIES,
+  getAutoInviteSessionState,
+  markAutoInviteTrialUsed,
+  completeAutoInvitePointActivity,
+  redeemAutoInvitePoints,
+} from './AIGroupCreatorModal';
+import {
+  PRESET_LOCATIONS,
+  extractDetailKeywords,
+  matchesMemberLocations,
+} from '../utils/aiGroupHelper';
 import { getNormalizedInterestTags } from '../utils/peoplePromptMatcher';
 import { getServerMembers, getChannelInitialMessages } from '../utils/serverDomainData';
 import { MEMBER_PROFILES, MemberProfileDetail } from '../data/mockMemberProfiles';
@@ -877,6 +894,31 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const [selectedCloneMemberIds, setSelectedCloneMemberIds] = useState<string[]>([]);
   const [cloneMemberSearch, setCloneMemberSearch] = useState<string>('');
   const [isClonePromptMode, setIsClonePromptMode] = useState<boolean>(false);
+  const [showCloneFilterMore, setShowCloneFilterMore] = useState<boolean>(false);
+  const [cloneSelectedLocations, setCloneSelectedLocations] = useState<string[]>([]);
+  const [cloneCustomLocationInput, setCloneCustomLocationInput] = useState<string>('');
+  const [showAllCloneLocations, setShowAllCloneLocations] = useState<boolean>(false);
+  const [cloneAdditionalDetails, setCloneAdditionalDetails] = useState<string>('');
+  const [cloneHasUsedAutoInviteTrial, setCloneHasUsedAutoInviteTrial] = useState<boolean>(
+    () => getAutoInviteSessionState().hasUsedAutoInviteTrial
+  );
+  const [cloneUnlockedAutoInviteWithPoints, setCloneUnlockedAutoInviteWithPoints] =
+    useState<boolean>(false);
+  const [cloneCroniumPoints, setCloneCroniumPoints] = useState<number>(
+    () => getAutoInviteSessionState().croniumPoints
+  );
+  const [cloneCompletedActivityIds, setCloneCompletedActivityIds] = useState<string[]>(
+    () => getAutoInviteSessionState().completedActivityIds
+  );
+  const [cloneContinuousAutoInvite, setCloneContinuousAutoInvite] = useState<boolean>(() => {
+    const { hasUsedAutoInviteTrial } = getAutoInviteSessionState();
+    return !hasUsedAutoInviteTrial || userPlan !== 'free' || loadActiveCustomAddons().curatedServersQty > 0;
+  });
+  const [showCloneAutoInviteOptions, setShowCloneAutoInviteOptions] = useState<boolean>(false);
+  const [showClonePointsActivities, setShowClonePointsActivities] = useState<boolean>(false);
+  const [showCloneSubscriptionModal, setShowCloneSubscriptionModal] = useState<boolean>(false);
+  const cloneUnlockOptionsRef = useRef<HTMLDivElement | null>(null);
+  const clonePointsChallengesRef = useRef<HTMLDivElement | null>(null);
   const [continuousAutoInvite, setContinuousAutoInvite] = useState<boolean>(
     community.continuousAutoInvite ?? true
   );
@@ -1440,12 +1482,30 @@ export const ServerView: React.FC<ServerViewProps> = ({
   };
 
   const openGroupSettings = () => {
+    const autoInviteSession = getAutoInviteSessionState();
+    const hasAddon = loadActiveCustomAddons().curatedServersQty > 0;
+    const isLocked =
+      userPlan === 'free' && autoInviteSession.hasUsedAutoInviteTrial && !hasAddon;
+
     setCloneServerName(`${community.name} Copy`);
     setCloneServerDescription(community.description || '');
     setSelectedCloneChannelIds(allChannels.map((c) => c.id));
     setSelectedCloneMemberIds(serverMembers.map((m) => m.id));
     setCloneMemberSearch('');
     setIsClonePromptMode(false);
+    setShowCloneFilterMore(false);
+    setCloneSelectedLocations([]);
+    setCloneCustomLocationInput('');
+    setShowAllCloneLocations(false);
+    setCloneAdditionalDetails('');
+    setCloneHasUsedAutoInviteTrial(autoInviteSession.hasUsedAutoInviteTrial);
+    setCloneCroniumPoints(autoInviteSession.croniumPoints);
+    setCloneCompletedActivityIds(autoInviteSession.completedActivityIds);
+    setCloneUnlockedAutoInviteWithPoints(false);
+    setCloneContinuousAutoInvite(!isLocked);
+    setShowCloneAutoInviteOptions(false);
+    setShowClonePointsActivities(false);
+    setShowCloneSubscriptionModal(false);
     setActiveServerSettingsSection(null);
     setShowGroupSettings(true);
   };
@@ -1548,16 +1608,169 @@ export const ServerView: React.FC<ServerViewProps> = ({
     );
   };
 
+  const effectiveCloneLocations = useMemo(() => {
+    const typedLocations = cloneCustomLocationInput
+      .split(/[,;]+/)
+      .map((loc) => loc.trim())
+      .filter(Boolean);
+    const seen = new Set<string>();
+    const merged: string[] = [];
+    for (const loc of [...cloneSelectedLocations, ...typedLocations]) {
+      const key = loc.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(loc);
+      }
+    }
+    return merged;
+  }, [cloneSelectedLocations, cloneCustomLocationInput]);
+
+  const displayedCloneLocationPills = useMemo(() => {
+    const presetLower = new Set(PRESET_LOCATIONS.map((l) => l.toLowerCase()));
+    const customSelected = cloneSelectedLocations.filter(
+      (loc) => !presetLower.has(loc.toLowerCase())
+    );
+    const visiblePresets = showAllCloneLocations
+      ? PRESET_LOCATIONS
+      : PRESET_LOCATIONS.slice(0, 8);
+    return [...customSelected, ...visiblePresets];
+  }, [cloneSelectedLocations, showAllCloneLocations]);
+
+  const toggleCloneLocationItem = (location: string) => {
+    setCloneSelectedLocations((prev) =>
+      prev.some((x) => x.toLowerCase() === location.toLowerCase())
+        ? prev.filter((x) => x.toLowerCase() !== location.toLowerCase())
+        : [...prev, location]
+    );
+  };
+
+  const commitCloneCustomLocationInput = () => {
+    const entries = cloneCustomLocationInput
+      .split(/[,;]+/)
+      .map((loc) => loc.trim())
+      .filter(Boolean);
+    if (entries.length === 0) return;
+    setCloneSelectedLocations((prev) => {
+      const existingLower = new Set(prev.map((x) => x.toLowerCase()));
+      const additions = entries.filter((entry) => !existingLower.has(entry.toLowerCase()));
+      return [...prev, ...additions];
+    });
+    setCloneCustomLocationInput('');
+  };
+
+  const isCloneAutoInviteLocked =
+    userPlan === 'free' &&
+    cloneHasUsedAutoInviteTrial &&
+    !cloneUnlockedAutoInviteWithPoints &&
+    loadActiveCustomAddons().curatedServersQty <= 0;
+
+  const handleToggleCloneContinuousAutoInvite = () => {
+    if (!cloneContinuousAutoInvite && isCloneAutoInviteLocked) {
+      setShowCloneAutoInviteOptions(true);
+      requestAnimationFrame(() => {
+        cloneUnlockOptionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      return;
+    }
+    setCloneContinuousAutoInvite((prev) => !prev);
+  };
+
+  const handleCompleteCloneFunActivity = (activityId: string, points: number) => {
+    if (cloneCompletedActivityIds.includes(activityId)) return;
+    const updated = completeAutoInvitePointActivity(activityId, points);
+    setCloneCompletedActivityIds(updated.completedActivityIds);
+    setCloneCroniumPoints(updated.croniumPoints);
+  };
+
+  const handleRedeemClonePointsForAutoInvite = () => {
+    if (cloneCroniumPoints < AUTO_INVITE_POINTS_COST) {
+      const willOpen = !showClonePointsActivities;
+      setShowClonePointsActivities(willOpen);
+      if (willOpen) {
+        requestAnimationFrame(() => {
+          clonePointsChallengesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+      return;
+    }
+    const { redeemed, remainingPoints } = redeemAutoInvitePoints();
+    if (!redeemed) return;
+    setCloneCroniumPoints(remainingPoints);
+    setCloneUnlockedAutoInviteWithPoints(true);
+    setCloneContinuousAutoInvite(true);
+    setShowCloneAutoInviteOptions(false);
+    setShowClonePointsActivities(false);
+  };
+
+  const cloneDetailKeywords = useMemo(
+    () => extractDetailKeywords(cloneAdditionalDetails),
+    [cloneAdditionalDetails]
+  );
+
+  const hasSpecificCloneLocationFilter = useMemo(
+    () =>
+      effectiveCloneLocations.some(
+        (loc) => !/^(remote|global|anywhere|worldwide|remote\s*\/\s*global)$/i.test(loc)
+      ),
+    [effectiveCloneLocations]
+  );
+
+  const hasActiveCloneNarrowing =
+    hasSpecificCloneLocationFilter || cloneDetailKeywords.length > 0;
+
+  const activeCloneFilterMoreCount =
+    effectiveCloneLocations.length + (cloneAdditionalDetails.trim() ? 1 : 0);
+
+  const narrowedCloneMembers = useMemo(() => {
+    let list = serverMembers;
+    if (hasSpecificCloneLocationFilter) {
+      list = list.filter((m) =>
+        matchesMemberLocations(m.location || '', effectiveCloneLocations)
+      );
+    }
+    if (cloneDetailKeywords.length > 0) {
+      const lowerKeywords = cloneDetailKeywords.map((kw) => kw.toLowerCase());
+      list = list.filter((m) => {
+        const haystack = [
+          m.name,
+          m.role,
+          m.company,
+          m.headline,
+          m.bio,
+          m.location,
+          ...(m.skills || []),
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return lowerKeywords.some((kw) => haystack.includes(kw));
+      });
+    }
+    return list;
+  }, [
+    serverMembers,
+    hasSpecificCloneLocationFilter,
+    effectiveCloneLocations,
+    cloneDetailKeywords,
+  ]);
+
+  // Automatically narrow selected sub-nest members when Member Location or Additional Details change
+  useEffect(() => {
+    if (!showGroupSettings || activeServerSettingsSection !== 'clone') return;
+    setSelectedCloneMemberIds(narrowedCloneMembers.map((m) => m.id));
+  }, [showGroupSettings, activeServerSettingsSection, narrowedCloneMembers]);
+
   const filteredCloneMembers = useMemo(() => {
     const q = cloneMemberSearch.trim().toLowerCase();
-    if (!q) return serverMembers;
-    return serverMembers.filter(
+    if (!q) return narrowedCloneMembers;
+    return narrowedCloneMembers.filter(
       (m) =>
         m.name.toLowerCase().includes(q) ||
         m.role.toLowerCase().includes(q) ||
-        m.company.toLowerCase().includes(q)
+        m.company.toLowerCase().includes(q) ||
+        (m.location || '').toLowerCase().includes(q)
     );
-  }, [serverMembers, cloneMemberSearch]);
+  }, [narrowedCloneMembers, cloneMemberSearch]);
 
   const isDuplicateCloneName =
     cloneServerName.trim().toLowerCase() === community.name.trim().toLowerCase();
@@ -1595,15 +1808,34 @@ export const ServerView: React.FC<ServerViewProps> = ({
       chosenMembers.filter((m) => m.status === 'online').length + 1
     );
 
+    const mergedTags = Array.from(
+      new Set([
+        ...(community.tags || []),
+        ...cloneDetailKeywords.slice(0, 4),
+        ...effectiveCloneLocations.filter((l) => l.toLowerCase() !== 'global').slice(0, 2),
+      ])
+    ).slice(0, 8);
+
+    const mergedTopics = Array.from(
+      new Set([...(community.topics || []), ...cloneDetailKeywords.slice(0, 4)])
+    ).slice(0, 8);
+
+    const trimmedAbout = cloneServerDescription.trim();
+    const trimmedDetails = cloneAdditionalDetails.trim();
+    const finalDescription =
+      trimmedAbout && trimmedDetails && trimmedAbout !== trimmedDetails
+        ? `${trimmedAbout} · ${trimmedDetails}`.slice(0, 320)
+        : trimmedAbout || trimmedDetails || community.description || '';
+
     const clonedCommunity: Community = {
       id: newServerId,
       name: trimmedName,
       avatar: community.avatar,
       banner: community.banner,
       category: community.category,
-      topics: community.topics ? [...community.topics] : undefined,
-      tags: [...(community.tags || [])],
-      description: cloneServerDescription.trim() || community.description || '',
+      topics: mergedTopics.length > 0 ? mergedTopics : undefined,
+      tags: mergedTags,
+      description: finalDescription,
       activeMembers: memberTotal,
       totalMembers: memberTotal,
       membersCount: memberTotal,
@@ -1616,8 +1848,13 @@ export const ServerView: React.FC<ServerViewProps> = ({
       members: chosenMembers,
       channels: clonedChannels,
       preserveExactChannels: true,
-      continuousAutoInvite,
+      continuousAutoInvite: cloneContinuousAutoInvite,
     };
+
+    if (cloneContinuousAutoInvite) {
+      markAutoInviteTrialUsed();
+      setCloneHasUsedAutoInviteTrial(true);
+    }
 
     setShowGroupSettings(false);
     onCloneCommunity?.(clonedCommunity);
@@ -3161,6 +3398,309 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     />
                   </div>
 
+                  {/* Filter more collapsible trigger (exact interest-bar font & layout) */}
+                  <div className="space-y-3 pt-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowCloneFilterMore((prev) => !prev)}
+                        aria-expanded={showCloneFilterMore}
+                        className={`inline-flex items-center justify-center gap-2 min-w-[144px] px-5 py-2 rounded-full text-[13px] whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+                          showCloneFilterMore || activeCloneFilterMoreCount > 0
+                            ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white font-semibold shadow-xs'
+                            : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 font-medium'
+                        }`}
+                      >
+                        <span>Filter more</span>
+                        {activeCloneFilterMoreCount > 0 && (
+                          <span className="tabular-nums opacity-95">
+                            ({activeCloneFilterMoreCount})
+                          </span>
+                        )}
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 stroke-[2.2] transition-transform duration-200 ${
+                            showCloneFilterMore ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {activeCloneFilterMoreCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCloneSelectedLocations([]);
+                            setCloneCustomLocationInput('');
+                            setCloneAdditionalDetails('');
+                          }}
+                          className="text-[12.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer shrink-0"
+                        >
+                          Clear filters
+                        </button>
+                      )}
+                    </div>
+
+                    {showCloneFilterMore && (
+                      <div className="space-y-4 pt-2 animate-in fade-in duration-150">
+                        {/* Member Location Section (same structure & functionality as Create Nest) */}
+                        <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                          <div className="flex items-center justify-between gap-2 px-0.5">
+                            <label
+                              htmlFor="clone-member-location"
+                              className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5"
+                            >
+                              <MapPin className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                              <span>Member Location</span>
+                              <span className="text-[13px] font-normal text-slate-400 dark:text-slate-500">
+                                (Optional)
+                              </span>
+                            </label>
+                          </div>
+
+                          {/* Multi-select Location Pills */}
+                          <div className="flex flex-wrap gap-2 pt-0.5">
+                            {displayedCloneLocationPills.map((location) => {
+                              const isSelected = cloneSelectedLocations.some(
+                                (x) => x.toLowerCase() === location.toLowerCase()
+                              );
+                              return (
+                                <button
+                                  key={location}
+                                  type="button"
+                                  onClick={() => toggleCloneLocationItem(location)}
+                                  className={`px-3 py-1.5 rounded-full text-[13px] transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 ${
+                                    isSelected
+                                      ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white font-semibold shadow-xs'
+                                      : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 font-medium'
+                                  }`}
+                                >
+                                  {isSelected && (
+                                    <Check className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
+                                  )}
+                                  <span>{location}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {/* Centered Expand/Collapse Toggle for Location Pills */}
+                          <div className="flex justify-center pt-0.5">
+                            <button
+                              type="button"
+                              onClick={() => setShowAllCloneLocations((prev) => !prev)}
+                              aria-label={
+                                showAllCloneLocations
+                                  ? 'Show fewer locations'
+                                  : 'Show more locations'
+                              }
+                              title={
+                                showAllCloneLocations
+                                  ? 'Show fewer locations'
+                                  : 'Show more locations'
+                              }
+                              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-[#F5F2FF] dark:hover:bg-violet-950/70 text-slate-600 dark:text-slate-300 hover:text-[#633BF5] dark:hover:text-violet-300 flex items-center justify-center transition-colors cursor-pointer"
+                            >
+                              <ChevronDown
+                                className={`w-4 h-4 transition-transform duration-200 ${
+                                  showAllCloneLocations ? 'rotate-180' : ''
+                                }`}
+                              />
+                            </button>
+                          </div>
+
+                          {/* Custom Location Typing Bar */}
+                          <input
+                            id="clone-member-location"
+                            type="text"
+                            value={cloneCustomLocationInput}
+                            onChange={(e) => setCloneCustomLocationInput(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                commitCloneCustomLocationInput();
+                              }
+                            }}
+                            placeholder="Or type a city, region, or country (e.g., Chicago, Vancouver)..."
+                            maxLength={100}
+                            data-nest-modal-field="14"
+                            data-create-nest-placeholder="14"
+                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                          />
+                        </div>
+
+                        {/* Additional Details Section (same structure & functionality as Create Nest) */}
+                        <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                          <div className="flex items-center justify-between gap-2 px-0.5">
+                            <label
+                              htmlFor="clone-additional-details"
+                              className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200"
+                            >
+                              Additional Details
+                            </label>
+                          </div>
+
+                          <textarea
+                            id="clone-additional-details"
+                            rows={4}
+                            value={cloneAdditionalDetails}
+                            onChange={(e) => setCloneAdditionalDetails(e.target.value)}
+                            placeholder="e.g., Weekend robotics builders who love bouldering and want to ship an open-source hardware prototype..."
+                            data-nest-modal-field="14"
+                            data-create-nest-placeholder="14"
+                            className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                          />
+                        </div>
+
+                        {/* Continuous Public Auto-Invite Toggle (same structure & functionality as Create Nest) */}
+                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                <Globe className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                                <span>Continuously invite new peers</span>
+                              </div>
+                              <p className="text-[13px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">
+                                {cloneContinuousAutoInvite
+                                  ? 'Auto-invite future matched peers while public. Change in Nest Settings.'
+                                  : isCloneAutoInviteLocked
+                                  ? 'Free trial ended. Invite selected peers normally, or unlock Auto-Invite:'
+                                  : 'Invite selected peers only. Turn on anytime in Nest Settings.'}
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={cloneContinuousAutoInvite}
+                              aria-label="Continuously invite new peers"
+                              onClick={handleToggleCloneContinuousAutoInvite}
+                              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
+                                cloneContinuousAutoInvite
+                                  ? 'bg-[#633BF5]'
+                                  : 'bg-[#CBD5E1] dark:bg-slate-700'
+                              }`}
+                            >
+                              <span
+                                className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                                  cloneContinuousAutoInvite ? 'translate-x-5' : 'translate-x-0'
+                                }`}
+                              />
+                            </button>
+                          </div>
+
+                          {(isCloneAutoInviteLocked || showCloneAutoInviteOptions) &&
+                            isCloneAutoInviteLocked && (
+                              <div
+                                ref={cloneUnlockOptionsRef}
+                                className="space-y-3.5 animate-in fade-in duration-150"
+                              >
+                                <div className="grid grid-cols-2 gap-2.5">
+                                  {/* Left: Subscription Plan Card */}
+                                  <div className="p-3.5 rounded-2xl border border-[#C4ADFF] dark:border-violet-500/45 bg-[#F8F5FF] dark:bg-violet-950/35 flex flex-col justify-between gap-3">
+                                    <div className="space-y-1.5">
+                                      <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#522EE8] dark:text-violet-200 leading-tight">
+                                        <Crown className="w-4 h-4 text-[#633BF5] dark:text-violet-300 shrink-0" />
+                                        <span>Subscription Plan</span>
+                                      </div>
+                                      <p className="text-[13px] text-slate-600 dark:text-slate-300 leading-snug">
+                                        Get Auto-Invite with a plan or single nest ($0.49).
+                                      </p>
+                                    </div>
+                                    <button
+                                      type="button"
+                                      onClick={() => setShowCloneSubscriptionModal(true)}
+                                      className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
+                                    >
+                                      View Plans
+                                    </button>
+                                  </div>
+
+                                  {/* Right: Save Points Card */}
+                                  <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/85 flex flex-col justify-between gap-3">
+                                    <div className="space-y-1.5">
+                                      <div className="flex items-center justify-between gap-1.5">
+                                        <span className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-900 dark:text-white leading-tight">
+                                          <Gift className="w-4 h-4 text-[#633BF5] dark:text-violet-300 shrink-0" />
+                                          <span>Save Points</span>
+                                        </span>
+                                        <span className="text-[12.5px] font-semibold px-2 py-0.5 rounded-full bg-[#F1F5F9] dark:bg-slate-800 text-slate-800 dark:text-slate-200 tabular-nums shrink-0">
+                                          {cloneCroniumPoints}/{AUTO_INVITE_POINTS_COST}
+                                        </span>
+                                      </div>
+                                      <p className="text-[13px] text-slate-600 dark:text-slate-300 leading-snug">
+                                        Complete community challenges to earn points.
+                                      </p>
+                                    </div>
+                                    <button
+                                      type="button"
+                                      onClick={handleRedeemClonePointsForAutoInvite}
+                                      className={`w-full py-2.5 px-3 rounded-xl text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                                        cloneCroniumPoints >= AUTO_INVITE_POINTS_COST
+                                          ? 'bg-[#633BF5] hover:bg-[#552EE8] text-white'
+                                          : 'bg-[#F1F5F9] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100'
+                                      }`}
+                                    >
+                                      {cloneCroniumPoints >= AUTO_INVITE_POINTS_COST
+                                        ? `Use ${AUTO_INVITE_POINTS_COST} pts`
+                                        : 'Earn Points'}
+                                    </button>
+                                  </div>
+                                </div>
+
+                                {showClonePointsActivities && (
+                                  <div
+                                    ref={clonePointsChallengesRef}
+                                    className="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
+                                  >
+                                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                                      <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
+                                        Community Challenges to Save Points
+                                      </span>
+                                      <span className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-300 tabular-nums shrink-0">
+                                        {cloneCroniumPoints} / {AUTO_INVITE_POINTS_COST} pts
+                                      </span>
+                                    </div>
+                                    <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                                      {FUN_POINTS_ACTIVITIES.map((act) => {
+                                        const isDone = cloneCompletedActivityIds.includes(act.id);
+                                        return (
+                                          <div
+                                            key={act.id}
+                                            className="flex items-center justify-between gap-3 py-3.5 first:pt-3 last:pb-0.5"
+                                          >
+                                            <div className="min-w-0 flex-1">
+                                              <div className="text-[14px] font-semibold text-slate-900 dark:text-white leading-snug">
+                                                {act.title}
+                                              </div>
+                                              <div className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                                                {act.description}
+                                              </div>
+                                            </div>
+                                            <button
+                                              type="button"
+                                              disabled={isDone}
+                                              onClick={() =>
+                                                handleCompleteCloneFunActivity(act.id, act.points)
+                                              }
+                                              className={`px-3.5 py-1.5 rounded-full text-[13px] shrink-0 whitespace-nowrap transition-colors ${
+                                                isDone
+                                                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold cursor-default'
+                                                  : 'bg-[#633BF5] hover:bg-[#552EE8] text-white font-semibold cursor-pointer'
+                                              }`}
+                                            >
+                                              {isDone ? 'Done ✓' : `+${act.points} pts`}
+                                            </button>
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
                   {/* Select Sections to Clone */}
                   <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
                     <div className="flex items-center justify-between gap-2 px-0.5">
@@ -3238,21 +3778,23 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           People to Include
                         </span>
                         <span className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-300 tabular-nums">
-                          ({selectedCloneMemberIds.length}/{serverMembers.length})
+                          ({selectedCloneMemberIds.length}/{narrowedCloneMembers.length})
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() =>
                           setSelectedCloneMemberIds(
-                            selectedCloneMemberIds.length === serverMembers.length
+                            selectedCloneMemberIds.length === narrowedCloneMembers.length &&
+                              narrowedCloneMembers.length > 0
                               ? []
-                              : serverMembers.map((m) => m.id)
+                              : narrowedCloneMembers.map((m) => m.id)
                           )
                         }
                         className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer shrink-0"
                       >
-                        {selectedCloneMemberIds.length === serverMembers.length
+                        {selectedCloneMemberIds.length === narrowedCloneMembers.length &&
+                        narrowedCloneMembers.length > 0
                           ? 'Clear all'
                           : 'Select all'}
                       </button>
@@ -3314,9 +3856,25 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     {!isClonePromptMode && (
                     <div className="space-y-2 max-h-[260px] overflow-y-auto pr-0.5 no-scrollbar">
                       {filteredCloneMembers.length === 0 ? (
-                        <p className="text-[13.5px] text-slate-500 dark:text-slate-400 text-center py-4">
-                          No matching members found.
-                        </p>
+                        <div className="text-center py-4 space-y-2">
+                          <p className="text-[13.5px] text-slate-500 dark:text-slate-400">
+                            No matching members found.
+                          </p>
+                          {(hasActiveCloneNarrowing || cloneMemberSearch.trim()) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCloneSelectedLocations([]);
+                                setCloneCustomLocationInput('');
+                                setCloneAdditionalDetails('');
+                                setCloneMemberSearch('');
+                              }}
+                              className="px-3.5 py-1.5 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13px] font-medium transition-colors cursor-pointer"
+                            >
+                              Reset filters
+                            </button>
+                          )}
+                        </div>
                       ) : (
                         filteredCloneMembers.map((member) => {
                           const checked = selectedCloneMemberIds.includes(member.id);
@@ -3585,6 +4143,30 @@ export const ServerView: React.FC<ServerViewProps> = ({
           zIndexClass="z-[70]"
         />
       )}
+
+      {/* Subscription Modal for unlocking Continuous Auto-Invite in Create Sub-Nest */}
+      <PremiumUnlockModal
+        isOpen={showCloneSubscriptionModal}
+        onClose={() => setShowCloneSubscriptionModal(false)}
+        onUnlock={(plan) => {
+          const unlockedAddon = loadActiveCustomAddons().curatedServersQty > 0;
+          if (plan) {
+            onUnlockPlan?.(plan);
+            if (plan !== 'free' || unlockedAddon) {
+              setCloneContinuousAutoInvite(true);
+              setShowCloneAutoInviteOptions(false);
+            }
+          }
+          setShowCloneSubscriptionModal(false);
+        }}
+        currentPlan={userPlan}
+        zIndexClassName="z-[70]"
+        bannerNotice={{
+          title: 'Unlock Auto-Invite & Curated Nests',
+          subtitle:
+            'Choose a plan or get 1 curated nest ($0.49) to turn on Auto-Invite and continuous peer matching.',
+        }}
+      />
     </div>
   );
 };
