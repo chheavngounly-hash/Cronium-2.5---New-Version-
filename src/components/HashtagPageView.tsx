@@ -1100,7 +1100,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       />
 
       {/* iPhone 15 Screen-Sized Container (exact same size as Events modal across devices) */}
-      <div className="relative z-10 w-full max-w-[440px] h-[min(90%,820px)] max-h-full bg-[#F5F8FF] dark:bg-slate-950 rounded-[28px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans isolate animate-in zoom-in-95 duration-200">
+      <div className="relative z-10 w-full max-w-[440px] h-[min(90%,820px)] max-h-full bg-white dark:bg-slate-950 rounded-[28px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans isolate animate-in zoom-in-95 duration-200">
         {/* Minimal Top Navigation Bar — locked to exact laptop pixel proportions across all devices */}
         <header className="shrink-0 h-[49px] bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-[14px] flex items-center justify-between gap-2 rounded-t-[28px]">
           <button

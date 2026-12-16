@@ -361,12 +361,12 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
   };
 
   return (
-    <div className="relative flex flex-col flex-1 h-full min-h-0 overflow-hidden bg-[#F8FAFC] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="relative flex flex-col flex-1 h-full min-h-0 overflow-hidden bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <div
         ref={scrollContainerRef}
         onScroll={handleServersScroll}
         data-tab-scroller="servers"
-        className="flex flex-col flex-1 h-full min-h-0 bg-[#F8FAFC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
+        className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
       >
       {/* Main Content Area */}
       {isSearchPromptMode ? (

@@ -222,7 +222,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
     switch (screen.previewVariant) {
       case 'home-onboarding':
         return (
-          <div className="p-2.5 flex flex-col gap-2 h-full bg-[#F7F9FC] dark:bg-slate-950">
+          <div className="p-2.5 flex flex-col gap-2 h-full bg-white dark:bg-slate-950">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1">
                 <span className="w-3.5 h-3.5 rounded bg-[#633BF5]" />
@@ -270,7 +270,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
 
       case 'home-loop':
         return (
-          <div className="p-2.5 flex flex-col gap-2 h-full bg-[#F7F9FC] dark:bg-slate-950">
+          <div className="p-2.5 flex flex-col gap-2 h-full bg-white dark:bg-slate-950">
             <div className="flex items-center justify-between">
               <span className="text-[8px] font-bold text-slate-800 dark:text-slate-100">Cronium</span>
               <span className="text-[7px] font-semibold text-indigo-600 dark:text-indigo-400">History</span>
@@ -309,7 +309,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
 
       case 'matched-servers':
         return (
-          <div className="p-2.5 flex flex-col gap-1.5 h-full bg-[#F7F9FC] dark:bg-slate-950">
+          <div className="p-2.5 flex flex-col gap-1.5 h-full bg-white dark:bg-slate-950">
             <div className="flex items-center gap-1 text-[8px] font-bold text-slate-800 dark:text-white">
               <ArrowLeft className="w-2.5 h-2.5" /> AI Matched Nests
             </div>
@@ -374,7 +374,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
 
       case 'servers-hub':
         return (
-          <div className="p-2.5 flex flex-col gap-1.5 h-full bg-[#F7F9FC] dark:bg-slate-950">
+          <div className="p-2.5 flex flex-col gap-1.5 h-full bg-white dark:bg-slate-950">
             <div className="text-[9px] font-extrabold text-slate-900 dark:text-white">Nests</div>
             <div className="text-[6.5px] font-bold uppercase text-slate-400">Joined Nests</div>
             {['AI Systems Core', 'Founder Builders'].map((s, idx) => (
@@ -525,7 +525,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
 
       case 'feed-stream':
         return (
-          <div className="p-2 flex flex-col gap-1.5 h-full bg-[#F7F9FC] dark:bg-slate-950">
+          <div className="p-2 flex flex-col gap-1.5 h-full bg-white dark:bg-slate-950">
             <div className="flex items-center justify-between">
               <span className="text-[8.5px] font-extrabold text-slate-900 dark:text-white">Seeds</span>
               <div className="flex items-center gap-1">

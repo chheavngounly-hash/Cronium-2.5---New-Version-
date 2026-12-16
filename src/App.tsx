@@ -1499,7 +1499,7 @@ export function App() {
         ) : (
           /* Live Interactive App View — fluid full-bleed on phones/compact screens, centered frame on desktop/tablet */
           <div className="cronium-device-stage flex-1 w-full max-w-full overflow-x-hidden flex justify-center h-full min-h-0">
-            <div className="cronium-device-shell bg-[#F5F8FF] dark:bg-slate-950 overflow-hidden flex flex-col relative ring-1 ring-slate-400/25 min-h-0">
+            <div className="cronium-device-shell bg-white dark:bg-slate-950 overflow-hidden flex flex-col relative ring-1 ring-slate-400/25 min-h-0">
               {/* View Container */}
               <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
                 {/* Active Feature Screen - all 4 primary tabs stay mounted to preserve exact state & scroll position */}

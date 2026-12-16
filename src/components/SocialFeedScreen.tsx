@@ -1071,9 +1071,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     <div
       ref={feedContainerRef}
       data-tab-scroller="feed"
-      className={`flex flex-col flex-1 h-full min-h-0 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden ${
-        !canViewFeed ? 'bg-[#F8FAFC] dark:bg-slate-950' : 'bg-[#F5F8FF] dark:bg-slate-950'
-      }`}
+      className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
     >
       {/* Top App Header - hidden during AI people prompt mode so there are no dashboards on top */}
       {canViewFeed && !isSearchPromptMode && (

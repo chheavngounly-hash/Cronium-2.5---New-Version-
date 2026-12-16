@@ -1934,11 +1934,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   };
 
   return (
-    <div
-      className={`flex flex-col flex-1 h-full min-h-0 ${
-        activeTab === 'chat' ? 'bg-white dark:bg-slate-950' : 'bg-[#F8FAFC] dark:bg-slate-950'
-      } text-slate-900 dark:text-slate-100 overflow-hidden`}
-    >
+    <div className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden">
       {/* Top Header Bar */}
       <div className="px-4 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 z-20 shrink-0">
         {/* Left: Back Arrow + Circular Server Avatar + Title & Green Online Status */}

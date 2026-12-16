@@ -544,7 +544,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
   };
 
   return (
-    <div className="flex flex-col flex-1 h-full min-h-0 bg-[#F7F9FC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden animate-in fade-in duration-200">
+    <div className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden animate-in fade-in duration-200">
       {/* Top Header */}
       <div className="px-3.5 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">

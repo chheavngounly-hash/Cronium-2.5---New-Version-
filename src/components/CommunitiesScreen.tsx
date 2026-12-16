@@ -76,7 +76,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
   };
 
   return (
-    <div className="flex flex-col flex-1 h-full min-h-0 bg-[#F8FAFC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden">
+    <div className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden">
       {/* Static Header */}
       <div className="px-5 pt-3.5 pb-1.5 shrink-0">
         <div className="flex items-center gap-2">

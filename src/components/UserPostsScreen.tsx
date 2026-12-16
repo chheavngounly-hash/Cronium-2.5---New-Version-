@@ -116,7 +116,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex flex-col bg-slate-100/98 dark:bg-slate-950/98 overflow-hidden animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex flex-col bg-white dark:bg-slate-950 overflow-hidden animate-in fade-in duration-150"
     >
       {/* Top Header Bar */}
       <header className="sticky top-0 z-30 bg-white/98 dark:bg-slate-900/98 border-b border-slate-200/80 dark:border-slate-800 px-4 py-3 flex items-center justify-between shrink-0 shadow-xs">

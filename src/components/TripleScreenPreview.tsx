@@ -87,9 +87,9 @@ export const TripleScreenPreview: React.FC<TripleScreenPreviewProps> = ({
 
           <div
             onClick={() => onFocusScreen('home')}
-            className="w-full max-w-[340px] h-[640px] bg-[#F5F8FF] rounded-[36px] shadow-2xl border-[6px] border-slate-800 overflow-hidden flex flex-col cursor-pointer hover:border-indigo-500/60 transition-all hover:scale-[1.01] group text-slate-900 relative"
+            className="w-full max-w-[340px] h-[640px] bg-white rounded-[36px] shadow-2xl border-[6px] border-slate-800 overflow-hidden flex flex-col cursor-pointer hover:border-indigo-500/60 transition-all hover:scale-[1.01] group text-slate-900 relative"
           >
-            <IPhoneStatusBar bgClassName="bg-[#F5F8FF]" />
+            <IPhoneStatusBar bgClassName="bg-white" />
 
             <div className="p-4 flex-1 overflow-hidden flex flex-col text-left">
               {/* Mascot & Greeting */}

@@ -1309,7 +1309,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     return (
       <div
         data-tab-scroller="home"
-        className="flex flex-col flex-1 h-full min-h-0 bg-[#F7F9FC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
+        className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
       >
         {/* Static Top Header */}
         <div className="px-4 pt-3.5 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
@@ -1627,7 +1627,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     return (
       <div
         data-tab-scroller="home"
-        className="flex flex-col flex-1 h-full min-h-0 bg-[#F7F9FC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
+        className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
       >
         {/* Static Top Header */}
         <div className="px-4 pt-3.5 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
@@ -1944,7 +1944,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     <div
       ref={homeScrollRef}
       data-tab-scroller="home"
-      className="flex flex-col flex-1 h-full min-h-0 bg-[#F7F9FC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
+      className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto overflow-x-hidden"
     >
       {/* Static Top Header */}
       <div className="px-4 pt-3.5 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">

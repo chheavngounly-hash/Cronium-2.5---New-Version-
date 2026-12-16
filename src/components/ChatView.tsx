@@ -1426,11 +1426,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
   };
 
   return (
-    <div
-      className={`flex flex-col flex-1 h-full min-h-0 ${
-        isServerChannel ? 'bg-white dark:bg-slate-950' : 'bg-[#F8FAFC] dark:bg-slate-950'
-      } text-slate-900 dark:text-slate-100 relative`}
-    >
+    <div className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 relative">
       {/* Offline banner */}
       {isOfflineMode && (
         <div className="bg-amber-500 text-amber-950 px-3 py-1.5 text-xs font-semibold flex items-center justify-between shadow-sm">

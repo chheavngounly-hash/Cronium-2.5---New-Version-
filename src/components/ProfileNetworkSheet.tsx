@@ -539,7 +539,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         }}
       >
         <div
-          className="w-full max-w-[436px] bg-[#F8FAFC] dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[min(85dvh,736px)] flex flex-col overflow-hidden text-left"
+          className="w-full max-w-[436px] bg-white dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[min(85dvh,736px)] flex flex-col overflow-hidden text-left"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
