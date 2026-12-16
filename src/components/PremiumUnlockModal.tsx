@@ -39,12 +39,13 @@ interface PremiumUnlockModalProps {
   currentPlan?: UserPlan;
   initialPlanTab?: 'free' | 'plus' | 'pro';
   initialExpandAddons?: boolean;
+  initialFocusAddon?: 'hideCommunitiesConnections' | 'impressionsTier' | null;
   zIndexClassName?: string;
   bannerNotice?: {
     title: string;
     subtitle: string;
     highlightPlan?: 'plus' | 'pro';
-    focusAddon?: 'hideCommunitiesConnections';
+    focusAddon?: 'hideCommunitiesConnections' | 'impressionsTier';
   } | null;
 }
 
@@ -54,6 +55,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
   onUnlock,
   currentPlan = 'free',
   initialExpandAddons = false,
+  initialFocusAddon = null,
   zIndexClassName = 'z-50',
   bannerNotice = null,
 }) => {
@@ -80,7 +82,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
       setActiveAddons(saved);
       setDraftAddons(saved);
       setLastAddonPurchaseSummary(null);
-      if (bannerNotice?.focusAddon || initialExpandAddons) {
+      if (bannerNotice?.focusAddon || initialFocusAddon || initialExpandAddons) {
         setIsCustomAddonsExpanded(true);
         setAddonScrollTrigger((n) => n + 1);
       } else {
@@ -93,7 +95,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
         }
       }
     }
-  }, [isOpen, currentPlan, bannerNotice, initialExpandAddons]);
+  }, [isOpen, currentPlan, bannerNotice, initialExpandAddons, initialFocusAddon]);
 
   const [isRegeneratingAi, setIsRegeneratingAi] = useState(false);
   const [aiSummary, setAiSummary] = useState(
@@ -589,7 +591,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 isExpanded={isCustomAddonsExpanded}
                 onToggleExpanded={() => setIsCustomAddonsExpanded((prev) => !prev)}
                 lastPurchaseSummary={lastAddonPurchaseSummary}
-                highlightedAddonKey={bannerNotice?.focusAddon ?? null}
+                highlightedAddonKey={bannerNotice?.focusAddon ?? initialFocusAddon ?? null}
                 scrollTrigger={addonScrollTrigger}
               />
 

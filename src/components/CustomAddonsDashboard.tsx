@@ -198,7 +198,7 @@ interface CustomAddonsDashboardProps {
   isExpanded: boolean;
   onToggleExpanded: () => void;
   lastPurchaseSummary: string | null;
-  highlightedAddonKey?: 'hideCommunitiesConnections' | null;
+  highlightedAddonKey?: 'hideCommunitiesConnections' | 'impressionsTier' | null;
   scrollTrigger?: number;
 }
 
@@ -214,6 +214,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
   scrollTrigger = 0,
 }) => {
   const catalogRef = useRef<HTMLDivElement | null>(null);
+  const impressionsCardRef = useRef<HTMLDivElement | null>(null);
   const hidePrivacyCardRef = useRef<HTMLDivElement | null>(null);
   const [recentlyBoughtKey, setRecentlyBoughtKey] = useState<string | null>(null);
 
@@ -221,12 +222,18 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
   const draftTotals = useMemo(() => calculateAddonsTotals(draft), [draft]);
 
   React.useEffect(() => {
-    if (isExpanded && highlightedAddonKey === 'hideCommunitiesConnections') {
-      const timer = window.setTimeout(() => {
-        hidePrivacyCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 140);
-      return () => window.clearTimeout(timer);
-    }
+    if (!isExpanded || !highlightedAddonKey) return;
+    const targetRef =
+      highlightedAddonKey === 'impressionsTier'
+        ? impressionsCardRef
+        : highlightedAddonKey === 'hideCommunitiesConnections'
+        ? hidePrivacyCardRef
+        : null;
+    if (!targetRef) return;
+    const timer = window.setTimeout(() => {
+      targetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 140);
+    return () => window.clearTimeout(timer);
   }, [isExpanded, highlightedAddonKey, scrollTrigger]);
 
   const handleBarClick = () => {
@@ -855,8 +862,13 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 5. Boost Impressions & Profile Viewers ($0.99 Medium -> $1.99 Superb) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
-              draft.impressionsTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
+            ref={impressionsCardRef}
+            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 transition-all scroll-mt-6 ${
+              highlightedAddonKey === 'impressionsTier'
+                ? 'border-[#633BF5] dark:border-violet-400 ring-2 ring-[#633BF5]/25 dark:ring-violet-400/30 shadow-md'
+                : `border-[#C6D2FF] dark:border-[#4F39F6]/60 ${
+                    draft.impressionsTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
+                  }`
             }`}
           >
             <RetailCardSnowDecor seed={5} />

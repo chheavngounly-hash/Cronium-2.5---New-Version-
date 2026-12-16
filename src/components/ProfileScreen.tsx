@@ -478,6 +478,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [planModalTargetTab, setPlanModalTargetTab] = useState<'free' | 'plus' | 'pro'>('plus');
   const [planModalExpandAddons, setPlanModalExpandAddons] = useState(false);
+  const [planModalFocusAddon, setPlanModalFocusAddon] = useState<
+    'hideCommunitiesConnections' | 'impressionsTier' | null
+  >(null);
   const [showImpressionsModal, setShowImpressionsModal] = useState(false);
   const [visibilityRange, setVisibilityRange] = useState<'7d' | '30d'>('30d');
   const [visibilityMultiplier, setVisibilityMultiplier] = useState<'1x' | '3.4x' | '5x'>(() =>
@@ -1282,7 +1285,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
       {/* Overlapping Curved White Hero Surface */}
       <div className="relative z-10 -mt-5 rounded-t-[24px] bg-white dark:bg-slate-900 dark:border-b dark:border-slate-800/80 shrink-0">
-        <div className="max-w-lg mx-auto w-full px-4 sm:px-5 pt-0 pb-2 text-left">
+        <div className="max-w-lg mx-auto w-full px-2 pt-0 pb-2 text-left">
+          <div className="px-[17px]">
           {/* Avatar + Right Action Pills (locked to a single horizontal row on every screen width) */}
           <div className="flex items-start justify-between gap-2 min-[410px]:gap-3">
             <div className="relative -mt-[40px] min-[410px]:-mt-[46px] z-20 shrink-0">
@@ -1419,9 +1423,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               );
             })()}
           </div>
+          </div>
 
           {/* Monochrome 3-Column Metrics Summary Card */}
-          <div className="mt-4 -mx-2 sm:-mx-3 rounded-[20px] bg-[#FAFBFD] dark:bg-slate-800/60 border border-slate-200/75 dark:border-slate-800 py-3.5 px-1">
+          <div className="mt-4 rounded-[20px] bg-[#FAFBFD] dark:bg-slate-800/60 border border-slate-200/75 dark:border-slate-800 py-3.5 px-1">
             <div className="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-700/80 text-center">
               <button
                 type="button"
@@ -2949,15 +2954,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         onClose={() => {
           setShowPlanModal(false);
           setPlanModalExpandAddons(false);
+          setPlanModalFocusAddon(null);
         }}
         onUnlock={(plan) => {
           onUnlockPlan?.(plan || 'pro');
           setShowPlanModal(false);
           setPlanModalExpandAddons(false);
+          setPlanModalFocusAddon(null);
         }}
         currentPlan={userPlan}
         initialPlanTab={planModalTargetTab}
         initialExpandAddons={planModalExpandAddons}
+        initialFocusAddon={planModalFocusAddon}
         zIndexClassName="z-[70]"
       />
 
@@ -3746,7 +3754,26 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   {/* Subscribe Bar appears BEFORE blurred viewer profiles for Free users */}
                   {isFreePlan && (
-                    <div className="mb-3.5 p-4 rounded-2xl bg-gradient-to-r from-[#6C2CF6] via-[#7C3AED] to-[#5B21E0] text-white shadow-md shadow-violet-500/20 flex items-center justify-between gap-3.5">
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => {
+                        setPlanModalTargetTab('plus');
+                        setPlanModalExpandAddons(true);
+                        setPlanModalFocusAddon('impressionsTier');
+                        setShowPlanModal(true);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setPlanModalTargetTab('plus');
+                          setPlanModalExpandAddons(true);
+                          setPlanModalFocusAddon('impressionsTier');
+                          setShowPlanModal(true);
+                        }
+                      }}
+                      className="mb-3.5 p-4 rounded-2xl bg-gradient-to-r from-[#6C2CF6] via-[#7C3AED] to-[#5B21E0] text-white shadow-md shadow-violet-500/20 flex items-center justify-between gap-3.5 cursor-pointer transition-transform active:scale-[0.99]"
+                    >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
                           <Crown className="w-5 h-5 text-amber-300" />
@@ -3762,8 +3789,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.stopPropagation();
                           setPlanModalTargetTab('plus');
+                          setPlanModalExpandAddons(true);
+                          setPlanModalFocusAddon('impressionsTier');
                           setShowPlanModal(true);
                         }}
                         className="px-4 py-2 rounded-full bg-white hover:bg-violet-50 text-[#6C2CF6] text-[13px] font-bold shadow-xs transition-colors active:scale-95 cursor-pointer shrink-0"

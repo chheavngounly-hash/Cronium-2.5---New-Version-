@@ -832,7 +832,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                         className={`flex-1 py-2.5 px-3 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer ${
                           isMuted
                             ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
-                            : 'bg-[#F5F2FF] dark:bg-indigo-950 border-[#DDD0FF] dark:border-indigo-700 text-[#633BF5] dark:text-indigo-300'
+                            : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-transparent text-[#334155] dark:text-slate-200'
                         }`}
                       >
                         {isMuted ? (
