@@ -371,7 +371,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
                       name: CURRENT_USER.name,
                       avatar: CURRENT_USER.avatar,
                       headline:
-                        CURRENT_USER.customStatus || 'Head of AI Product & Systems Architecture',
+                        CURRENT_USER.customStatus || '',
                     },
                     text,
                     replyToCommentId,

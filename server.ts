@@ -5,6 +5,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import helmet from 'helmet';
+import { createApiRouter } from './server/api';
+import { config } from './server/config';
+import { pool } from './server/db';
+import { runMigrations } from './server/migrate';
+import { purgeExpiredSessions } from './server/auth';
+import { purgeOldNotifications } from './server/notifications';
+import { closeRealtime } from './server/realtime';
+import { apiErrorHandler } from './server/http';
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -232,9 +241,40 @@ function mountStaticProductionRoutes(app: express.Express, distDir: string, dist
 
 async function startServer() {
   const app = express();
-  app.set('trust proxy', true);
+  // Trust only the hosting provider's proxy hops (default 1), so visitors can't
+  // fake their IP address to get around sign-in rate limits.
+  const proxyHops = Number(process.env.TRUST_PROXY_HOPS ?? 1);
+  app.set('trust proxy', Number.isInteger(proxyHops) && proxyHops >= 0 ? proxyHops : 1);
   app.disable('x-powered-by');
   const port = resolvePort();
+
+  if (config.autoMigrate) {
+    await runMigrations();
+  }
+
+  app.use(
+    helmet({
+      // The app renders images from data: and blob: URLs and from https hosts.
+      contentSecurityPolicy: {
+        useDefaults: true,
+        directives: {
+          'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+          'media-src': ["'self'", 'data:', 'blob:', 'https:'],
+          'connect-src': ["'self'"],
+          'font-src': ["'self'", 'data:', 'https:'],
+          'style-src': ["'self'", "'unsafe-inline'", 'https:'],
+          'script-src': ["'self'"],
+          'frame-src': ["'self'", 'https:'],
+          'upgrade-insecure-requests': config.isProduction ? [] : null,
+        },
+      },
+      crossOriginEmbedderPolicy: false,
+      hsts: config.isProduction,
+    })
+  );
+
+  // Accounts, profiles, follows, feed and messages.
+  app.use('/api', createApiRouter());
 
   app.use(express.json({ limit: '128kb' }));
 
@@ -540,7 +580,7 @@ async function startServer() {
     const candidateMembers: CandidateInput[] = rawCandidates
       .filter((c: unknown): c is Record<string, unknown> => Boolean(c && typeof c === 'object'))
       .slice(0, 28)
-      .map((c) => ({
+      .map((c: Record<string, unknown>) => ({
         id: typeof c.id === 'string' ? c.id.trim().slice(0, 80) : '',
         name: typeof c.name === 'string' ? c.name.trim().slice(0, 80) : '',
         role: typeof c.role === 'string' ? c.role.trim().slice(0, 100) : '',
@@ -549,7 +589,7 @@ async function startServer() {
         bio: typeof c.bio === 'string' ? c.bio.trim().slice(0, 200) : '',
         skills: sanitizeStringList(c.skills, 8),
       }))
-      .filter((c) => c.id && c.name);
+      .filter((c: CandidateInput) => c.id && c.name);
 
     const allowedCandidateIds = new Set(candidateMembers.map((c) => c.id));
 
@@ -1525,6 +1565,14 @@ async function startServer() {
     }
   });
 
+  app.use('/api', apiErrorHandler);
+
+  const sessionSweep = setInterval(() => {
+    purgeExpiredSessions().catch((err) => console.error('[auth] session cleanup failed:', err.message));
+    purgeOldNotifications().catch((err) => console.error('[notifications] cleanup failed:', err.message));
+  }, 60 * 60 * 1000);
+  sessionSweep.unref();
+
   const distDir = path.resolve(__dirname, 'dist');
   const distIndexPath = path.join(distDir, 'index.html');
   let hasDistBuild = false;
@@ -1640,7 +1688,9 @@ async function startServer() {
       process.exit(0);
     }, 1500);
 
+    void closeRealtime();
     httpServer.close(() => {
+      void pool.end().catch(() => undefined);
       if (viteServer) {
         viteServer
           .close()

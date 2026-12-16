@@ -30,6 +30,9 @@ import {
 } from '../utils/peoplePromptMatcher';
 import { MemberProfileDetail } from '../data/mockMemberProfiles';
 import { followService } from '../utils/followService';
+import { searchPeople } from '../api/people';
+import type { ApiUser } from '../api/types';
+import { CURRENT_USER } from '../data/mockData';
 
 interface ServersScreenProps {
   communities: Community[];
@@ -122,9 +125,50 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
 
   const normalizedSearchQuery = searchQuery.trim().toLowerCase();
 
+  // People with real Cronium accounts that match the search (looked up on the server).
+  const [accountPeople, setAccountPeople] = useState<ApiUser[]>([]);
+  useEffect(() => {
+    if (!normalizedSearchQuery) {
+      setAccountPeople([]);
+      return;
+    }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      searchPeople(normalizedSearchQuery)
+        .then((users) => {
+          if (!cancelled) setAccountPeople(users.filter((u) => u.id !== CURRENT_USER.id));
+        })
+        .catch(() => {
+          // The sample directory still answers; a failed lookup only hides account results.
+          if (!cancelled) setAccountPeople([]);
+        });
+    }, 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [normalizedSearchQuery]);
+
   // Full searchable people directory matching the alternative AI-powered prompt + active DM contacts
   const allSearchablePeople = useMemo<PromptSearchPerson[]>(() => {
-    const basePeople = getAllCroniumPeople();
+    const realPeople: PromptSearchPerson[] = accountPeople.map((u) => ({
+      id: u.id,
+      name: u.name,
+      username: `@${u.username}`,
+      avatar: u.avatar,
+      role: u.headline || 'Cronium member',
+      company: u.company || '',
+      headline: u.headline || '',
+      bio: u.bio || '',
+      location: u.location || '',
+      skills: u.skills || [],
+      communities: [],
+      achievements: [],
+      status: u.status === 'away' || u.status === 'offline' ? u.status : 'online',
+      verified: false,
+      openToConnect: true,
+    }));
+    const basePeople = [...realPeople, ...getAllCroniumPeople()];
     const seenIds = new Set(basePeople.map((p) => p.id));
     const seenNames = new Set(basePeople.map((p) => p.name.trim().toLowerCase()));
     const merged = [...basePeople];
@@ -155,7 +199,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
     });
 
     return merged;
-  }, [directChats]);
+  }, [directChats, accountPeople]);
 
   const { matchedPeople, hasDirectNameMatch } = useMemo(() => {
     if (!normalizedSearchQuery) {

@@ -1,18 +1,3 @@
-import {
-  doc,
-  getDoc,
-  getDocFromServer,
-  setDoc,
-  updateDoc,
-  onSnapshot,
-  collection,
-  query,
-  where,
-  serverTimestamp,
-  Timestamp,
-  Unsubscribe,
-} from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../firebase';
 import { CURRENT_USER } from '../data/mockData';
 import profileCoverSkyscrapers from '../assets/images/profile_cover_skyscrapers_1795793589966.jpg';
 import coverSantoriniSunrise from '../assets/images/cover_santorini_sunrise_1797153920514.jpg';
@@ -26,7 +11,7 @@ import type {
   AchievementMetrics,
   ProfileMetricsOverride,
 } from '../components/ProfileEditModals';
-import type { UserPlan, SyncDevice } from '../types';
+import type { UserPlan } from '../types';
 
 export type ProfileAvatarFrameId =
   | 'none'
@@ -478,9 +463,7 @@ export function hydrateProfileState(raw: Record<string, unknown>): SyncedProfile
     : null;
 
   let localUpdatedAt = 0;
-  if (raw.updatedAt instanceof Timestamp) {
-    localUpdatedAt = raw.updatedAt.toMillis();
-  } else if (typeof raw.localUpdatedAt === 'number' && Number.isFinite(raw.localUpdatedAt)) {
+  if (typeof raw.localUpdatedAt === 'number' && Number.isFinite(raw.localUpdatedAt)) {
     localUpdatedAt = raw.localUpdatedAt;
   }
 
@@ -516,7 +499,8 @@ export function hydrateProfileState(raw: Record<string, unknown>): SyncedProfile
   };
 }
 
-function buildFirestoreMutablePayload(profile: SyncedProfileState) {
+/** Compact, sanitized form of the profile that is saved on the server and in this browser. */
+export function serializeProfileForStorage(profile: SyncedProfileState) {
   const encodedCover = encodeAssetForStorage(profile.coverUrl, 'cover');
   const safeCover = encodedCover.length <= 300000 ? encodedCover : DEFAULT_COVER_URL;
 
@@ -576,7 +560,7 @@ export function loadLocalProfileState(): SyncedProfileState | null {
 export function saveLocalProfileState(profile: SyncedProfileState): void {
   if (typeof window === 'undefined') return;
   const payload = {
-    ...buildFirestoreMutablePayload(profile),
+    ...serializeProfileForStorage(profile),
     localUpdatedAt: profile.localUpdatedAt || Date.now(),
   };
   try {
@@ -656,178 +640,4 @@ export function subscribeLocalProfileTabs(
       }
     }
   };
-}
-
-export async function saveUserProfileToCloud(
-  uid: string,
-  profile: SyncedProfileState
-): Promise<void> {
-  const path = `users/${uid}`;
-  const docRef = doc(db, 'users', uid);
-  const mutablePayload = buildFirestoreMutablePayload({
-    ...profile,
-    lastDeviceName: detectCurrentDeviceInfo().name,
-  });
-
-  let exists = false;
-  try {
-    const snap = await getDoc(docRef);
-    exists = snap.exists();
-  } catch (error) {
-    handleFirestoreError(error, OperationType.GET, path);
-  }
-
-  if (!exists) {
-    try {
-      await setDoc(docRef, {
-        uid,
-        ...mutablePayload,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, path);
-    }
-  } else {
-    try {
-      await updateDoc(docRef, {
-        ...mutablePayload,
-        updatedAt: serverTimestamp(),
-      });
-    } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, path);
-    }
-  }
-}
-
-export async function fetchUserProfileFromCloud(
-  uid: string,
-  fromServer = false
-): Promise<SyncedProfileState | null> {
-  const path = `users/${uid}`;
-  const docRef = doc(db, 'users', uid);
-  try {
-    const snap = fromServer ? await getDocFromServer(docRef) : await getDoc(docRef);
-    if (!snap.exists()) return null;
-    return hydrateProfileState(snap.data() as Record<string, unknown>);
-  } catch (error) {
-    handleFirestoreError(error, OperationType.GET, path);
-  }
-}
-
-export function subscribeToUserProfileCloud(
-  uid: string,
-  onProfile: (profile: SyncedProfileState | null) => void,
-  onError?: (err: Error) => void
-): Unsubscribe {
-  const path = `users/${uid}`;
-  const docRef = doc(db, 'users', uid);
-  return onSnapshot(
-    docRef,
-    (snap) => {
-      if (!snap.exists()) {
-        onProfile(null);
-        return;
-      }
-      onProfile(hydrateProfileState(snap.data() as Record<string, unknown>));
-    },
-    (error) => {
-      try {
-        handleFirestoreError(error, OperationType.GET, path);
-      } catch (wrapped) {
-        onError?.(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
-      }
-    }
-  );
-}
-
-export async function upsertCurrentDeviceInCloud(uid: string): Promise<void> {
-  const device = detectCurrentDeviceInfo();
-  const path = `users/${uid}/devices/${device.deviceId}`;
-  const deviceRef = doc(db, 'users', uid, 'devices', device.deviceId);
-
-  let exists = false;
-  try {
-    const snap = await getDoc(deviceRef);
-    exists = snap.exists();
-  } catch (error) {
-    handleFirestoreError(error, OperationType.GET, path);
-  }
-
-  if (!exists) {
-    try {
-      await setDoc(deviceRef, {
-        deviceId: device.deviceId,
-        ownerId: uid,
-        name: device.name.slice(0, 100),
-        type: device.type,
-        os: device.os.slice(0, 100),
-        createdAt: serverTimestamp(),
-        lastSeenAt: serverTimestamp(),
-      });
-    } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, path);
-    }
-  } else {
-    try {
-      await updateDoc(deviceRef, {
-        name: device.name.slice(0, 100),
-        type: device.type,
-        os: device.os.slice(0, 100),
-        lastSeenAt: serverTimestamp(),
-      });
-    } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, path);
-    }
-  }
-}
-
-function formatRelativeSyncTime(ts: unknown): string {
-  if (!(ts instanceof Timestamp)) return 'Just now';
-  const diffSec = Math.max(0, Math.floor((Date.now() - ts.toMillis()) / 1000));
-  if (diffSec < 45) return 'Live sync active';
-  if (diffSec < 3600) return `Synced ${Math.max(1, Math.floor(diffSec / 60))}m ago`;
-  if (diffSec < 86400) return `Synced ${Math.floor(diffSec / 3600)}h ago`;
-  return `Synced ${Math.floor(diffSec / 86400)}d ago`;
-}
-
-export function subscribeToUserDevicesCloud(
-  uid: string,
-  onDevices: (devices: SyncDevice[]) => void,
-  onError?: (err: Error) => void
-): Unsubscribe {
-  const path = `users/${uid}/devices`;
-  const currentDeviceId = getOrCreatePersistentDeviceId();
-  const devicesQuery = query(collection(db, 'users', uid, 'devices'), where('ownerId', '==', uid));
-
-  return onSnapshot(
-    devicesQuery,
-    (snapshot) => {
-      const devices: SyncDevice[] = snapshot.docs.map((docSnap) => {
-        const data = docSnap.data() as Record<string, unknown>;
-        const deviceId = typeof data.deviceId === 'string' ? data.deviceId : docSnap.id;
-        const typeVal = data.type === 'phone' || data.type === 'tablet' ? data.type : 'desktop';
-        const isCurrent = deviceId === currentDeviceId;
-        return {
-          id: deviceId,
-          name: typeof data.name === 'string' ? data.name : 'Synced Device',
-          type: typeVal,
-          os: typeof data.os === 'string' ? data.os : 'Web Client',
-          lastSync: isCurrent ? 'Live sync active' : formatRelativeSyncTime(data.lastSeenAt),
-          isCurrent,
-          status: 'synced',
-        };
-      });
-
-      devices.sort((a, b) => (a.isCurrent === b.isCurrent ? 0 : a.isCurrent ? -1 : 1));
-      onDevices(devices);
-    },
-    (error) => {
-      try {
-        handleFirestoreError(error, OperationType.LIST, path);
-      } catch (wrapped) {
-        onError?.(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
-      }
-    }
-  );
 }

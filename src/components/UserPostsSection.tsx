@@ -316,7 +316,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
                       name: CURRENT_USER.name,
                       avatar: CURRENT_USER.avatar,
                       headline:
-                        CURRENT_USER.customStatus || 'Head of AI Product & Systems Architecture',
+                        CURRENT_USER.customStatus || '',
                     },
                     text,
                     replyToCommentId,

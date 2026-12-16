@@ -1,39 +1,23 @@
 /**
- * Runs as the very first module import in `src/main.tsx` (before any service
- * singletons or components evaluate) so that every page refresh reverts all
- * user edits, plans, add-ons, follows, DMs, privacy toggles, and preferences
- * cleanly back to their default prototype state.
+ * Removes everything this app keeps in the browser for the signed-in person
+ * (cached profile, preferences). Called on sign-out so the next person who
+ * uses this browser never sees the previous person's data.
+ * The anonymous device id is kept so the Synced Devices list stays stable.
  */
-const PRELOAD_RELOAD_KEY = 'cronium_preload_reload_ts';
+const KEEP_KEYS = new Set(['cronium_device_id_v1', 'cronium_preload_reload_ts']);
 
-if (typeof window !== 'undefined') {
-  try {
-    const localKeysToRemove: string[] = [];
-    for (let i = 0; i < window.localStorage.length; i++) {
-      const key = window.localStorage.key(i);
-      if (
-        key &&
-        !key.startsWith('firebase:') &&
-        key !== 'cronium_device_id_v1'
-      ) {
-        localKeysToRemove.push(key);
+export function clearLocalAppState(): void {
+  if (typeof window === 'undefined') return;
+  for (const store of [window.localStorage, window.sessionStorage]) {
+    try {
+      const keys: string[] = [];
+      for (let i = 0; i < store.length; i++) {
+        const key = store.key(i);
+        if (key && !KEEP_KEYS.has(key)) keys.push(key);
       }
+      keys.forEach((key) => store.removeItem(key));
+    } catch {
+      // Storage can be blocked in private or embedded browsers.
     }
-    localKeysToRemove.forEach((key) => window.localStorage.removeItem(key));
-
-    const sessionKeysToRemove: string[] = [];
-    for (let i = 0; i < window.sessionStorage.length; i++) {
-      const sKey = window.sessionStorage.key(i);
-      if (
-        sKey &&
-        !sKey.startsWith('firebase:') &&
-        sKey !== PRELOAD_RELOAD_KEY
-      ) {
-        sessionKeysToRemove.push(sKey);
-      }
-    }
-    sessionKeysToRemove.forEach((sKey) => window.sessionStorage.removeItem(sKey));
-  } catch {
-    // Ignore storage access errors in restricted sandboxed contexts
   }
 }

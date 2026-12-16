@@ -1027,7 +1027,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       authorId: CURRENT_USER.id,
       authorName: CURRENT_USER.name,
       authorAvatar: CURRENT_USER.avatar,
-      authorHeadline: CURRENT_USER.customStatus || 'Head of AI Product & Systems Architecture',
+      authorHeadline: CURRENT_USER.customStatus || '',
       communityId: 'machine-learning',
       communityName: pageTitle,
       communityColor: 'indigo',
@@ -1428,7 +1428,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                       name: CURRENT_USER.name,
                       avatar: CURRENT_USER.avatar,
                       headline:
-                        CURRENT_USER.customStatus || 'Head of AI Product & Systems Architecture',
+                        CURRENT_USER.customStatus || '',
                     },
                     text,
                     replyToCommentId,
