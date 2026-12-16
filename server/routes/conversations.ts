@@ -109,7 +109,7 @@ const CONVERSATION_LIST = `
       SELECT text, created_at, sender_id, deleted_at, attachment FROM messages m
        WHERE m.conversation_id = c.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1
     ) lm ON TRUE
-   WHERE me.user_id = $1`;
+   WHERE me.user_id = $1 AND c.kind = 'direct'`;
 
 function serializeConversation(row: any) {
   const preview = row.last_deleted
@@ -203,8 +203,10 @@ export function conversationsRouter(): Router {
         `${MESSAGE_SELECT} WHERE ${where} ORDER BY m.created_at DESC, m.id DESC LIMIT $${params.length}`,
         params
       );
+      // Read receipts only make sense in one-to-one chats.
       const other = await queryOne<{ last_read_at: Date }>(
-        'SELECT last_read_at FROM conversation_members WHERE conversation_id = $1 AND user_id <> $2 LIMIT 1',
+        `SELECT cm.last_read_at FROM conversation_members cm JOIN conversations c ON c.id = cm.conversation_id
+          WHERE cm.conversation_id = $1 AND cm.user_id <> $2 AND c.kind = 'direct' LIMIT 1`,
         [conversationId, me]
       );
       const page = rows.slice(0, limit);

@@ -4,6 +4,9 @@ import { authRouter, loadSession, verifyOrigin } from './auth';
 import { apiErrorHandler } from './http';
 import { realtimeRouter } from './realtime';
 import { conversationsRouter } from './routes/conversations';
+import { nestsRouter } from './routes/nests';
+import { eventsRouter } from './routes/events';
+import { notificationsRouter } from './routes/notifications';
 import { postsRouter } from './routes/posts';
 import { usersRouter } from './routes/users';
 import { pool } from './db';
@@ -17,7 +20,7 @@ export function createApiRouter(): Router {
   const router = Router();
 
   // Larger bodies only where photos are uploaded; everything else stays small.
-  router.use(/^\/(posts|me|conversations)(\/|$)/, express.json({ limit: '4mb' }));
+  router.use(/^\/(posts|me|conversations|nests|community-events)(\/|$)/, express.json({ limit: '4mb' }));
   router.use(express.json({ limit: '128kb' }));
 
   router.use(
@@ -45,6 +48,9 @@ export function createApiRouter(): Router {
   router.use(usersRouter());
   router.use(postsRouter());
   router.use(conversationsRouter());
+  router.use(nestsRouter());
+  router.use(eventsRouter());
+  router.use(notificationsRouter());
   router.use(realtimeRouter());
 
   router.use(apiErrorHandler);

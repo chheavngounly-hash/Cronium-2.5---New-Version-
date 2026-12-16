@@ -69,6 +69,9 @@ import { getAllCandidateServers, ensureUniqueServers } from './utils/serverMatch
 import { useProfileSync } from './contexts/ProfileSyncContext';
 import { fetchConversations, openDirectConversation, sendMessage as sendServerMessage } from './api/messages';
 import { subscribe as subscribeRealtime } from './api/realtime';
+import { startRewardsSync, stopRewardsSync } from './api/rewards';
+import { fetchNotifications, isServerNotification, markNotificationsRead, toInAppNotification } from './api/notifications';
+import { bootstrapNests, fetchNestMemberships, isStorableNestId, joinNest, leaveNest } from './api/nests';
 import { relativeTime, errorMessage } from './api/client';
 import { isAccountUserId } from './utils/followService';
 import { reportError } from './components/ErrorToast';
@@ -228,6 +231,13 @@ export function App() {
 
   const unreadNotificationsCount = notifications.filter((n) => !n.isRead).length;
 
+  /** Saves read marks for notifications that came from the server. */
+  const saveNotificationsRead = useCallback((ids?: string[]) => {
+    const serverIds = ids?.filter(isServerNotification);
+    if (serverIds && serverIds.length === 0) return;
+    markNotificationsRead(serverIds).catch(() => undefined);
+  }, []);
+
   // Theme & Network states
   // Ensure consistent screen aesthetic across all smartphones and shared links:
   // Default to light mode (false). Do NOT inherit OS prefers-color-scheme automatically.
@@ -371,9 +381,75 @@ export function App() {
     )
   );
   const activeCommunity = communities.find((c) => c.id === activeCommunityId) || null;
+  const communitiesRef = useRef(communities);
+  communitiesRef.current = communities;
+
+  // ---- Joined nests are saved with the account ----
+  useEffect(() => {
+    if (!account?.id) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        let state = await fetchNestMemberships();
+        if (!state.initialized) {
+          // First sign-in: keep the nests the app starts with.
+          state = await bootstrapNests(
+            communitiesRef.current.filter((c) => c.joined && isStorableNestId(c.id))
+          );
+        }
+        if (cancelled) return;
+        const saved = new Map(state.nests.map((n) => [n.key, n]));
+        setCommunities((prev) => {
+          const known = new Set(prev.map((c) => c.id));
+          const updated = prev.map((c) => {
+            if (!isStorableNestId(c.id)) return c;
+            const joined = saved.has(c.id);
+            return c.joined === joined ? c : { ...c, joined, isJoined: joined };
+          });
+          const restored = state.nests
+            .filter((n) => !known.has(n.key) && n.data && typeof n.data.name === 'string')
+            .map(
+              (n) =>
+                ({
+                  activeMembers: 1,
+                  totalMembers: 1,
+                  tags: [],
+                  description: '',
+                  channels: [],
+                  avatar: '',
+                  ...n.data,
+                  id: n.key,
+                  joined: true,
+                  isJoined: true,
+                }) as Community
+            );
+          return ensureUniqueServers([...restored, ...updated]);
+        });
+      } catch (err) {
+        if (!cancelled) reportError(errorMessage(err));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [account?.id]);
+
+  /** Saves a join or leave; puts the nest back the way it was if the save fails. */
+  const saveNestMembership = useCallback((community: Community, join: boolean) => {
+    if (!isStorableNestId(community.id)) return;
+    const request = join ? joinNest(community) : leaveNest(community.id);
+    request.catch((err) => {
+      reportError(`${join ? 'Joining' : 'Leaving'} ${community.name} did not save. ${errorMessage(err)}`);
+      setCommunities((prev) =>
+        prev.map((c) => (c.id === community.id ? { ...c, joined: !join, isJoined: !join } : c))
+      );
+    });
+  }, []);
   // Direct Messages starts empty until the user clicks Message on someone
   const [directChats, setDirectChats] = useState<DirectChat[]>([]);
   const activeChatIdRef = useRef<string | null>(null);
+  const directChatsRef = useRef<DirectChat[]>([]);
+  directChatsRef.current = directChats;
   useEffect(() => {
     activeChatIdRef.current = activeChatId;
   }, [activeChatId]);
@@ -427,6 +503,69 @@ export function App() {
       offReconnect();
     };
   }, [account?.id, refreshConversations]);
+
+  // Notifications about your own account (followers, reactions, comments, RSVPs) and new direct messages.
+  useEffect(() => {
+    if (!account?.id) return;
+    let cancelled = false;
+    const loadSaved = () =>
+      fetchNotifications()
+        .then(({ notifications: saved }) => {
+          if (cancelled) return;
+          setNotifications((prev) => {
+            const seen = new Set(prev.map((n) => n.id));
+            const added = saved
+              .filter((n) => !seen.has(n.id))
+              .map((n) => {
+                const item = toInAppNotification(n);
+                return {
+                  id: n.id,
+                  title: item.title,
+                  text: item.body,
+                  time: relativeTime(n.createdAt),
+                  avatar: item.avatar,
+                  postId: item.postId,
+                  eventId: item.eventId,
+                  targetTab: item.targetTab,
+                  targetAction: item.targetAction,
+                  type: item.type || 'system',
+                  isRead: n.isRead,
+                };
+              });
+            return added.length ? [...prev, ...added] : prev;
+          });
+        })
+        .catch(() => undefined);
+    void loadSaved();
+    startRewardsSync(reportError).catch((err) => reportError(errorMessage(err)));
+    const offNotification = subscribeRealtime('notification', (n: any) => {
+      if (n?.id) notificationService.notify(toInAppNotification(n));
+    });
+    const offMessage = subscribeRealtime('message', (m: any) => {
+      if (!m?.conversationId || m.senderId === account.id || m.isDeleted) return;
+      const active = activeChatIdRef.current;
+      const chat = directChatsRef.current.find((c) => c.id === m.conversationId);
+      if (!chat) return; // channel messages and unknown chats don't raise a toast
+      if (active === chat.id || active === chat.user.id || active === `chat_${chat.user.id}`) return;
+      notificationService.notify({
+        id: `dm_${m.id}`,
+        title: m.senderName,
+        body: m.text || 'Sent you a photo',
+        avatar: m.senderAvatar,
+        chatId: chat.id,
+        type: 'message',
+        targetTab: 'servers',
+      });
+    });
+    const offReconnect = subscribeRealtime('reconnect', () => void loadSaved());
+    return () => {
+      cancelled = true;
+      stopRewardsSync();
+      offNotification();
+      offMessage();
+      offReconnect();
+    };
+  }, [account?.id]);
 
   // Tracks whether the user has submitted their prompts (used for Feed post gating & Home matched results)
   const [hasPrompted, setHasPrompted] = useState<boolean>(false);
@@ -820,6 +959,10 @@ export function App() {
       setActiveTab('servers');
     }
 
+    if (existingCommunity && willJoin !== wasJoined) {
+      saveNestMembership({ ...existingCommunity, joined: willJoin }, willJoin);
+    }
+
     syncService.broadcast(willJoin ? 'COMMUNITY_JOINED' : 'COMMUNITY_LEFT', communityId);
   };
 
@@ -905,6 +1048,7 @@ export function App() {
       ),
     };
     setCommunities((prev) => ensureUniqueServers([safeNewCommunity, ...prev]));
+    saveNestMembership(safeNewCommunity, true);
     setServerInitialCollapsed(false);
     serverReturnTabRef.current = 'servers';
     setActiveChatId(null);
@@ -941,6 +1085,8 @@ export function App() {
     setCommunities((prev) =>
       prev.map((c) => (c.id === communityId ? { ...c, ...updates } : c))
     );
+    const current = communitiesRef.current.find((c) => c.id === communityId);
+    if (current?.joined) saveNestMembership({ ...current, ...updates }, true);
   };
 
   const handleCloneCommunity = (clonedCommunity: Community) => {
@@ -964,6 +1110,7 @@ export function App() {
       const rest = unique.filter((c) => c.id !== safeCloned.id);
       return created ? [created, ...rest] : unique;
     });
+    saveNestMembership(safeCloned, true);
     setActiveChatId(null);
     setActiveCommunityId(safeCloned.id);
     setActiveTab('servers');
@@ -1907,9 +2054,10 @@ export function App() {
               {unreadNotificationsCount > 0 && (
                 <button
                   type="button"
-                  onClick={() =>
-                    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })))
-                  }
+                  onClick={() => {
+                    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+                    saveNotificationsRead();
+                  }}
                   className="text-[13.5px] text-[#633BF5] dark:text-violet-400 font-semibold hover:underline px-2 py-1 rounded-lg cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   Mark all as read
@@ -1952,6 +2100,7 @@ export function App() {
                       setNotifications((prev) =>
                         prev.map((item) => (item.id === n.id ? { ...item, isRead: true } : item))
                       );
+                      if (!n.isRead) saveNotificationsRead([n.id]);
                       setShowNotificationsModal(false);
                       handleOpenNotification(n);
                     }}

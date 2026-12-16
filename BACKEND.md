@@ -29,12 +29,18 @@ Real and saved on the server:
 - Follows between real accounts.
 - Direct messages between real accounts: inbox, unread counts, read receipts, replies, emoji reactions, edit, delete and photo attachments, all live.
 - People search in the inbox includes real accounts.
+- Nests: the nests you join, leave, create or clone follow your account; channel messages in a joined nest are shared live with every member who has an account (the prototype's sample history stays above them).
+- Events: events you create are visible to everyone; going / not going is saved for created and sample events.
+- Notifications: new followers, reactions and comments on your posts, replies to your comments and RSVPs to your events, saved and live; a pop-up for new direct messages.
+- Earn Nests and feed milestone progress follows your account.
 
 Still sample or in-browser only (same as the prototype):
-- Nests (servers and channels), communities, events, notifications, Earn Nests rewards, premium plans, calls and the encryption screen.
-- Sample posts and sample people from the prototype; chats with sample people still get the prototype's automatic replies.
+- The nest and event catalogues themselves, sample people and their automatic replies, AI matching results, premium plans and checkout, calls and huddles, and the encryption screen.
+- Earn Nests rewards are worked out in the browser, so a determined person could change their own progress. Move the rules to the server before rewards carry real value.
 
 Known limits:
 - Photos are stored inside the database as compressed data. For heavy use, move them to object storage (for example S3 or R2).
 - Video uploads, voice notes and non-photo file attachments are not supported yet and show a clear message.
-- The feed loads the newest 50 real posts.
+- The feed loads the newest 50 real posts; the notification list shows the newest 50.
+- Nest pictures that only exist in one browser, or are very large, are not saved with the nest.
+- Nest member lists in the app still show the prototype's sample members; real members are available from `GET /api/nests/:id/members` but are not shown yet.

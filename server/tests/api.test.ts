@@ -29,7 +29,7 @@ beforeAll(async () => {
   }
   await runMigrations(() => undefined);
   await pool.query(
-    'TRUNCATE users, sessions, follows, posts, post_reactions, saved_posts, comments, comment_reactions, conversations, conversation_members, messages, message_reactions CASCADE'
+    'TRUNCATE notifications, events, event_rsvps, nest_members, users, sessions, follows, posts, post_reactions, saved_posts, comments, comment_reactions, conversations, conversation_members, messages, message_reactions CASCADE'
   );
 });
 
@@ -219,6 +219,14 @@ describe('profile settings and devices', () => {
     expect(tooBig.status).toBe(400);
   });
 
+  it('keeps Earn Nests progress with the account', async () => {
+    const { agent } = await signup('Reward Keeper', 'rewards@example.com');
+    expect((await agent.get('/api/me/rewards')).body).toEqual({ state: {} });
+    await agent.put('/api/me/rewards').send({ state: { version: 1, bonusSlots: 2 } }).expect(204);
+    expect((await agent.get('/api/me/rewards')).body.state).toEqual({ version: 1, bonusSlots: 2 });
+    expect((await agent.put('/api/me/rewards').send({ state: 'nope' })).status).toBe(400);
+  });
+
   it('lists signed-in devices and signs out the others', async () => {
     const phone = request.agent(app);
     await phone
@@ -241,5 +249,118 @@ describe('profile settings and devices', () => {
     await laptop.post('/api/auth/sessions/revoke-others').expect(200);
     expect((await phone.get('/api/auth/me')).body.user).toBeNull();
     expect((await laptop.get('/api/auth/me')).body.user.email).toBe('mary@example.com');
+  });
+});
+
+describe('nests and channels', () => {
+  it('saves joined nests and shares channel messages between members', async () => {
+    const a = await signup('Grace Hopper', 'gh@example.com');
+    const b = await signup('Alan Kay', 'ak@example.com');
+
+    const first = await a.agent.get('/api/nests/memberships');
+    expect(first.body).toEqual({ initialized: false, nests: [] });
+    const boot = await a.agent.post('/api/nests/bootstrap').send({
+      nests: [{ key: 'comm_ml', data: { id: 'comm_ml', name: 'Machine Learning' } }],
+    });
+    expect(boot.body.nests.map((n: { key: string }) => n.key)).toEqual(['comm_ml']);
+    // A second bootstrap changes nothing.
+    await a.agent.post('/api/nests/bootstrap').send({ nests: [{ key: 'other', data: {} }] });
+    expect((await a.agent.get('/api/nests/memberships')).body.nests).toHaveLength(1);
+
+    // Only members can open a channel.
+    expect((await b.agent.post('/api/nests/comm_ml/channels/ch_ml_general/open')).status).toBe(403);
+    await b.agent.put('/api/nests/comm_ml/membership').send({ data: { name: 'Machine Learning' } }).expect(200);
+    const members = await a.agent.get('/api/nests/comm_ml/members');
+    expect(members.body.count).toBe(2);
+
+    const openA = await a.agent.post('/api/nests/comm_ml/channels/ch_ml_general/open');
+    const openB = await b.agent.post('/api/nests/comm_ml/channels/ch_ml_general/open');
+    expect(openA.body.conversationId).toBe(openB.body.conversationId);
+    const channelId = openA.body.conversationId;
+    await a.agent.post(`/api/conversations/${channelId}/messages`).send({ text: 'Hello nest' }).expect(201);
+    const seen = await b.agent.get(`/api/conversations/${channelId}/messages`);
+    expect(seen.body.messages.map((m: { text: string }) => m.text)).toEqual(['Hello nest']);
+    // Channels stay out of the direct message inbox.
+    expect((await b.agent.get('/api/conversations')).body.conversations).toEqual([]);
+
+    // Leaving removes access.
+    await b.agent.delete('/api/nests/comm_ml/membership').expect(204);
+    expect((await b.agent.get(`/api/conversations/${channelId}/messages`)).status).toBe(404);
+    expect((await b.agent.get('/api/nests/memberships')).body).toEqual({ initialized: true, nests: [] });
+  });
+});
+
+describe('events', () => {
+  it('creates events, tracks who is going and lets only the host delete', async () => {
+    const host = await signup('Ada Host', 'host@example.com');
+    const guest = await signup('Guest Person', 'guest@example.com');
+
+    expect((await host.agent.post('/api/community-events').send({ title: '', dateStr: 'Fri', locationType: 'virtual' })).status).toBe(400);
+    const created = await host.agent.post('/api/community-events').send({
+      title: 'Demo night',
+      dateStr: 'Fri, Dec 18 · 7 PM',
+      locationType: 'virtual',
+      venueOrPlatform: 'Online',
+      extra: { tags: ['demo'] },
+    });
+    expect(created.status).toBe(201);
+    expect(created.body.event).toMatchObject({ title: 'Demo night', attendeesCount: 1, isRsvpd: true, isMine: true, tags: ['demo'] });
+    const id = created.body.event.id;
+
+    const going = await guest.agent.put(`/api/community-events/${id}/rsvp`);
+    expect(going.body).toEqual({ isRsvpd: true, attendeesCount: 2 });
+    // Sample events from the app can be RSVPed too.
+    await guest.agent.put('/api/community-events/evt-sample-1/rsvp').expect(200);
+    const list = await guest.agent.get('/api/community-events');
+    expect(list.body.rsvps.sort()).toEqual([id, 'evt-sample-1'].sort());
+    expect(list.body.events[0]).toMatchObject({ id, isRsvpd: true, isMine: false, hostName: 'Ada Host' });
+
+    expect((await guest.agent.delete(`/api/community-events/${id}`)).status).toBe(403);
+    await host.agent.delete(`/api/community-events/${id}`).expect(204);
+    expect((await guest.agent.put(`/api/community-events/${id}/rsvp`)).status).toBe(404);
+  });
+});
+
+describe('notifications', () => {
+  it('tells people about follows, reactions, comments and replies, once each', async () => {
+    const author = await signup('Note Author', 'na@example.com');
+    const fan = await signup('Note Fan', 'nf@example.com');
+
+    await fan.agent.put(`/api/follows/${author.user.id}`).expect(200);
+    await fan.agent.put(`/api/follows/${author.user.id}`).expect(200);
+    const post = await author.agent.post('/api/posts').send({ content: 'Shipping notifications today' });
+    const postId = post.body.post.id;
+    await fan.agent.put(`/api/posts/${postId}/reaction`).send({ reaction: 'like' }).expect(200);
+    await fan.agent.put(`/api/posts/${postId}/reaction`).send({ reaction: 'love' }).expect(200);
+    const commented = await fan.agent.post(`/api/posts/${postId}/comments`).send({ text: 'Nice work' });
+    const commentId = commented.body.comments[0].id;
+    await author.agent.post(`/api/posts/${postId}/comments`).send({ text: 'Thank you', parentId: commentId });
+    // Your own activity never notifies you.
+    await author.agent.put(`/api/posts/${postId}/reaction`).send({ reaction: 'like' }).expect(200);
+
+    const forAuthor = await author.agent.get('/api/notifications');
+    expect(forAuthor.body.unreadCount).toBe(3);
+    expect(forAuthor.body.notifications.map((n: { kind: string }) => n.kind).sort()).toEqual(['comment', 'follow', 'reaction']);
+    expect(forAuthor.body.notifications.find((n: { kind: string }) => n.kind === 'comment')).toMatchObject({
+      title: 'Note Fan commented on your post',
+      body: 'Nice work',
+      data: { postId },
+      actor: { id: fan.user.id, name: 'Note Fan' },
+    });
+    const forFan = await fan.agent.get('/api/notifications');
+    expect(forFan.body.notifications).toHaveLength(1);
+    expect(forFan.body.notifications[0]).toMatchObject({ kind: 'reply', title: 'Note Author replied to your comment' });
+
+    await author.agent.post('/api/notifications/read').send({}).expect(204);
+    expect((await author.agent.get('/api/notifications')).body.unreadCount).toBe(0);
+  });
+});
+
+describe('routes', () => {
+  it('keeps the live updates address separate from the events list', async () => {
+    const { agent } = await signup('Route Check', 'routes@example.com');
+    const res = await agent.get('/api/community-events');
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty('events');
   });
 });

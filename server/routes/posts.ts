@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { notify, preview } from '../notifications';
 import { z } from 'zod';
 import { currentUserId, requireAuth } from '../auth';
 import { query, queryOne, withTransaction } from '../db';
@@ -284,6 +285,21 @@ export function postsRouter(): Router {
          ON CONFLICT (post_id, user_id) DO UPDATE SET reaction = EXCLUDED.reaction, created_at = now()`,
         [id, currentUserId(req), reaction]
       );
+      const owner = await queryOne<{ author_id: string; content: string }>(
+        'SELECT author_id, content FROM posts WHERE id = $1',
+        [id]
+      );
+      if (owner) {
+        await notify({
+          userId: owner.author_id,
+          actorId: currentUserId(req),
+          kind: 'reaction',
+          title: (name) => `${name} reacted to your post`,
+          body: preview(owner.content),
+          data: { postId: id },
+          dedupeKey: `reaction:${id}:${currentUserId(req)}`,
+        });
+      }
       res.json({ post: await loadPost(currentUserId(req), id) });
     })
   );
@@ -352,10 +368,15 @@ export function postsRouter(): Router {
       const me = currentUserId(req);
       const postId = parse(idParam, req.params.id);
       const input = parse(commentSchema, req.body);
-      await withTransaction(async (db) => {
-        const post = await queryOne('SELECT 1 FROM posts WHERE id = $1 AND deleted_at IS NULL FOR SHARE', [postId], db);
+      const targets = await withTransaction(async (db) => {
+        const post = await queryOne<{ author_id: string }>(
+          'SELECT author_id FROM posts WHERE id = $1 AND deleted_at IS NULL FOR SHARE',
+          [postId],
+          db
+        );
         if (!post) throw notFound('This post was removed or never existed.');
         let parentId: string | null = null;
+        let parentAuthor: string | null = null;
         if (input.parentId) {
           const parent = await queryOne<{ id: string; parent_id: string | null }>(
             'SELECT id, parent_id FROM comments WHERE id = $1 AND post_id = $2 AND deleted_at IS NULL',
@@ -363,6 +384,9 @@ export function postsRouter(): Router {
             db
           );
           if (!parent) throw notFound('That comment was removed.');
+          parentAuthor =
+            (await queryOne<{ author_id: string }>('SELECT author_id FROM comments WHERE id = $1', [input.parentId], db))
+              ?.author_id ?? null;
           // Replies stay one level deep, like the prototype.
           parentId = parent.parent_id ?? parent.id;
         }
@@ -371,6 +395,26 @@ export function postsRouter(): Router {
           [newId('cmt'), postId, me, parentId, input.replyToName ?? null, input.text],
           db
         );
+        return { postAuthor: post.author_id, parentAuthor };
+      });
+      const body = preview(input.text);
+      if (targets.parentAuthor && targets.parentAuthor !== targets.postAuthor) {
+        await notify({
+          userId: targets.parentAuthor,
+          actorId: me,
+          kind: 'reply',
+          title: (name) => `${name} replied to your comment`,
+          body,
+          data: { postId },
+        });
+      }
+      await notify({
+        userId: targets.postAuthor,
+        actorId: me,
+        kind: targets.parentAuthor ? 'reply' : 'comment',
+        title: (name) => `${name} commented on your post`,
+        body,
+        data: { postId },
       });
       res.status(201).json({ comments: await loadComments(me, postId) });
     })

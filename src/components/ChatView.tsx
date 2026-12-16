@@ -45,6 +45,7 @@ import {
   toggleMessageReaction,
 } from '../api/messages';
 import { subscribe as subscribeRealtime } from '../api/realtime';
+import { isStorableNestId, openChannel } from '../api/nests';
 import { errorMessage } from '../api/client';
 import { toMessage } from '../api/mappers';
 import { toStorableImage } from '../api/media';
@@ -193,32 +194,59 @@ export const ChatView: React.FC<ChatViewProps> = ({
   // Messages are saved on the server and delivered to both people in real time.
   // Sample people from the built-in directory keep the prototype's local replies.
   const liveUserId = !isServerChannel && contactUser && isAccountUserId(contactUser.id) ? contactUser.id : null;
+  // Nest channels you have joined are shared with every member who has an account.
+  // The prototype's sample history stays above the real messages.
+  const liveChannelKey =
+    isServerChannel &&
+    serverCommunity?.joined &&
+    selectedChannel &&
+    isAccountUserId(CURRENT_USER.id) &&
+    isStorableNestId(serverCommunity.id) &&
+    isStorableNestId(selectedChannel.id)
+      ? `${serverCommunity.id}/${selectedChannel.id}`
+      : null;
+  const isLive = !!(liveUserId || liveChannelKey);
   const conversationRef = useRef<Promise<string> | null>(null);
+  const openLiveConversation = useCallback((): Promise<string> => {
+    if (!conversationRef.current) {
+      if (liveUserId) conversationRef.current = openDirectConversation(liveUserId);
+      else if (liveChannelKey) {
+        const [nestId, channelId] = liveChannelKey.split('/');
+        conversationRef.current = openChannel(nestId, channelId);
+      } else return Promise.reject(new Error('This chat is not saved on the server.'));
+    }
+    return conversationRef.current;
+  }, [liveUserId, liveChannelKey]);
   const [liveConversationId, setLiveConversationId] = useState<string | null>(null);
 
   const toLocal = useCallback((m: Message): Message => ({ ...m, chatId }), [chatId]);
 
   const reloadLiveMessages = useCallback(async () => {
-    if (!liveUserId) return;
-    if (!conversationRef.current) conversationRef.current = openDirectConversation(liveUserId);
+    if (!liveUserId && !liveChannelKey) return;
     try {
-      const id = await conversationRef.current;
+      const id = await openLiveConversation();
       setLiveConversationId(id);
       const { messages: list } = await fetchMessages(id);
-      setMessages(list.map(toLocal));
+      const saved = list.map(toLocal);
+      if (liveUserId) setMessages(saved);
+      else setMessages((prev) => [...prev.filter((m) => !isServerMessage(m.id)), ...saved]);
       void markConversationRead(id).catch(() => undefined);
     } catch (err) {
       conversationRef.current = null;
       reportError(errorMessage(err));
     }
-  }, [liveUserId, toLocal]);
+  }, [liveUserId, liveChannelKey, openLiveConversation, toLocal]);
 
   useEffect(() => {
-    if (!liveUserId) return;
+    if (!liveUserId && !liveChannelKey) {
+      setLiveConversationId(null);
+      return;
+    }
     conversationRef.current = null;
-    setMessages([]);
+    setLiveConversationId(null);
+    if (liveUserId) setMessages([]);
     void reloadLiveMessages();
-  }, [liveUserId, reloadLiveMessages]);
+  }, [liveUserId, liveChannelKey, reloadLiveMessages]);
 
   useEffect(() => {
     if (!liveConversationId) return;
@@ -241,7 +269,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
     });
     const offUpdate = subscribeRealtime('message:update', upsert);
     const offRead = subscribeRealtime('read', (evt: { conversationId: string; userId: string; at: string }) => {
-      if (evt?.conversationId !== liveConversationId || evt.userId === CURRENT_USER.id) return;
+      // Read receipts apply to one-to-one chats only.
+      if (!liveUserId || evt?.conversationId !== liveConversationId || evt.userId === CURRENT_USER.id) return;
       const at = Date.parse(evt.at);
       setMessages((prev) =>
         prev.map((m) => (m.senderId === CURRENT_USER.id && m.createdAt <= at ? { ...m, status: 'read' } : m))
@@ -254,7 +283,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       offRead();
       offReconnect();
     };
-  }, [liveConversationId, toLocal, reloadLiveMessages]);
+  }, [liveConversationId, liveUserId, toLocal, reloadLiveMessages]);
 
   /** Prepares an attachment for the server: photos are compressed; other local files are not supported yet. */
   const toServerAttachment = async (a: MessageAttachment): Promise<MessageAttachment> => {
@@ -270,9 +299,11 @@ export const ChatView: React.FC<ChatViewProps> = ({
     if (liveUserId) return;
     const cached = syncService.getCachedMessages(chatId);
     const rawMsgs = cached && cached.length >= initialMessages.length ? cached : initialMessages;
-    setMessages(normalizeMessagesAvatars(rawMsgs));
+    const local = normalizeMessagesAvatars(rawMsgs).filter((m) => !isServerMessage(m.id));
+    // In a live channel, keep the saved messages already loaded below the sample history.
+    setMessages((prev) => (liveChannelKey ? [...local, ...prev.filter((m) => isServerMessage(m.id))] : local));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chatId, initialMessages, isServerChannel, contactUser, safeChatAvatar, liveUserId]);
+  }, [chatId, initialMessages, isServerChannel, contactUser, safeChatAvatar, liveUserId, liveChannelKey]);
 
   // If this DM was just opened via Quick Message / Quick Icebreaker, let the peer reply
   // naturally AFTER the user's message (so the user's message stays first in the chat).
@@ -862,7 +893,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const handleSendVoiceRecording = async () => {
     if (recordingTimerRef.current) clearInterval(recordingTimerRef.current);
     if (waveformAnimRef.current) clearInterval(waveformAnimRef.current);
-    if (liveUserId) {
+    if (isLive) {
       await audioRecorderService.stopRecording();
       setIsRecording(false);
       reportError('Voice notes are not available in this chat yet. Your recording was not sent.');
@@ -1066,7 +1097,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
   useEffect(() => {
     // Cache messages whenever they update (including emoji reactions); live chats live on the server.
-    if (!liveUserId) syncService.saveMessagesToCache(chatId, messages);
+    if (!liveUserId) syncService.saveMessagesToCache(chatId, messages.filter((m) => !isServerMessage(m.id)));
     if (messages.length > prevMsgCountRef.current) {
       scrollToBottom('smooth');
     }
@@ -1226,10 +1257,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
       }
     }
 
-    if (liveUserId) {
+    if (isLive) {
       try {
-        if (!conversationRef.current) conversationRef.current = openDirectConversation(liveUserId);
-        const conversationId = await conversationRef.current;
+        const conversationId = await openLiveConversation();
         const saved = await sendServerMessage(conversationId, {
           text: messageText,
           replyToId: refToAttach && isServerMessage(refToAttach.id) ? refToAttach.id : undefined,
@@ -1469,7 +1499,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       })
     );
 
-    if (liveUserId && isServerMessage(msgId)) {
+    if (isLive && isServerMessage(msgId)) {
       toggleMessageReaction(msgId, emoji)
         .then((saved) => setMessages((prev) => prev.map((m) => (m.id === saved.id ? { ...toLocal(saved), status: m.status } : m))))
         .catch((err) => {
@@ -1507,7 +1537,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       syncService.saveMessagesToCache(chatId, updated);
       return updated;
     });
-    if (liveUserId && isServerMessage(messageId)) {
+    if (isLive && isServerMessage(messageId)) {
       deleteServerMessage(messageId).catch((err) => {
         reportError(errorMessage(err));
         void reloadLiveMessages();
@@ -1546,7 +1576,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       syncService.saveMessagesToCache(chatId, updated);
       return updated;
     });
-    if (liveUserId && isServerMessage(messageId)) {
+    if (isLive && isServerMessage(messageId)) {
       editServerMessage(messageId, trimmed).catch((err) => {
         reportError(errorMessage(err));
         void reloadLiveMessages();

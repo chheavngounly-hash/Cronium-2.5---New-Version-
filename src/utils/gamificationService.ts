@@ -783,6 +783,54 @@ class GamificationService {
     this.notify();
   }
 
+  /** Everything needed to restore progress on another device. */
+  public exportState(): Record<string, unknown> {
+    return {
+      version: 1,
+      savedOn: new Date().toDateString(),
+      activityProgress: this.getActivityProgress(),
+      feedProgress: this.getFeedActivityProgress(),
+      bonusSlots: this.bonusSlots,
+      completedTaskIds: [...this.completedTaskIds],
+      bonusFeedMinutes: this.bonusFeedMinutes,
+      completedFeedTaskIds: [...this.completedFeedTaskIds],
+    };
+  }
+
+  /** Restores saved progress. Unknown or malformed values fall back to the defaults. */
+  public importState(raw: unknown): void {
+    if (!raw || typeof raw !== 'object' || (raw as { version?: unknown }).version !== 1) return;
+    const s = raw as Record<string, any>;
+    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0);
+    const strs = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+    const a = s.activityProgress && typeof s.activityProgress === 'object' ? s.activityProgress : {};
+    const f = s.feedProgress && typeof s.feedProgress === 'object' ? s.feedProgress : {};
+    const sameDay = s.savedOn === new Date().toDateString();
+    this.activityProgress = {
+      ...DEFAULT_ACTIVITY_PROGRESS,
+      ...a,
+      discussionIds: strs(a.discussionIds),
+      messagedMemberIds: strs(a.messagedMemberIds),
+      contributionDates: strs(a.contributionDates),
+    };
+    this.feedProgress = {
+      ...DEFAULT_FEED_PROGRESS,
+      ...f,
+      // The daily check-in starts fresh each day.
+      dailyCheckInDone: sameDay && f.dailyCheckInDone === true,
+      adsWatchedCount: num(f.adsWatchedCount),
+      chatActiveSeconds: num(f.chatActiveSeconds),
+      reactedPostIds: strs(f.reactedPostIds),
+      savedOrSharedPostIds: strs(f.savedOrSharedPostIds),
+      peersGreetedIds: strs(f.peersGreetedIds),
+    };
+    this.bonusSlots = num(s.bonusSlots);
+    this.completedTaskIds = strs(s.completedTaskIds);
+    this.bonusFeedMinutes = num(s.bonusFeedMinutes);
+    this.completedFeedTaskIds = strs(s.completedFeedTaskIds);
+    this.notify();
+  }
+
   public getBonusServerSlots(): number {
     return this.bonusSlots;
   }

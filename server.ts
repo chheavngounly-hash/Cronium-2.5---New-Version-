@@ -11,6 +11,7 @@ import { config } from './server/config';
 import { pool } from './server/db';
 import { runMigrations } from './server/migrate';
 import { purgeExpiredSessions } from './server/auth';
+import { purgeOldNotifications } from './server/notifications';
 import { closeRealtime } from './server/realtime';
 import { apiErrorHandler } from './server/http';
 
@@ -1568,6 +1569,7 @@ async function startServer() {
 
   const sessionSweep = setInterval(() => {
     purgeExpiredSessions().catch((err) => console.error('[auth] session cleanup failed:', err.message));
+    purgeOldNotifications().catch((err) => console.error('[notifications] cleanup failed:', err.message));
   }, 60 * 60 * 1000);
   sessionSweep.unref();
 

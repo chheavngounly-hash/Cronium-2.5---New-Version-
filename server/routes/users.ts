@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { notify } from '../notifications';
 import { z } from 'zod';
 import { currentUserId, loadSelf, requireAuth } from '../auth';
 import { query, queryOne } from '../db';
@@ -6,7 +7,7 @@ import { asyncHandler, badRequest, conflict, notFound, parse } from '../http';
 import { publicUser, type UserRow } from '../serializers';
 import { idParam, imageRef } from '../validation';
 
-const USER_WITH_COUNTS = `
+export const USER_WITH_COUNTS = `
   SELECT u.*,
          (SELECT count(*) FROM follows f WHERE f.followee_id = u.id) AS followers_count,
          (SELECT count(*) FROM follows f WHERE f.follower_id = u.id) AS following_count,
@@ -85,6 +86,36 @@ export function usersRouter(): Router {
       await query('DELETE FROM users WHERE id = $1', [currentUserId(req)]);
       res.clearCookie('cronium_sid', { path: '/' });
       res.json({ ok: true });
+    })
+  );
+
+  // Earn Nests and feed milestone progress for the signed-in person.
+  router.get(
+    '/me/rewards',
+    requireAuth,
+    asyncHandler(async (req, res) => {
+      const row = await queryOne<{ rewards_state: Record<string, unknown> }>(
+        'SELECT rewards_state FROM users WHERE id = $1',
+        [currentUserId(req)]
+      );
+      res.json({ state: row?.rewards_state ?? {} });
+    })
+  );
+
+  router.put(
+    '/me/rewards',
+    requireAuth,
+    asyncHandler(async (req, res) => {
+      const { state } = parse(
+        z.object({
+          state: z
+            .record(z.string(), z.unknown())
+            .refine((d) => JSON.stringify(d).length <= 150_000, { message: 'Rewards progress is too large to save.' }),
+        }),
+        req.body
+      );
+      await query('UPDATE users SET rewards_state = $2 WHERE id = $1', [currentUserId(req), state]);
+      res.status(204).end();
     })
   );
 
@@ -169,10 +200,20 @@ export function usersRouter(): Router {
       if (target === me) throw badRequest('You cannot follow yourself.');
       const exists = await queryOne('SELECT 1 FROM users WHERE id = $1', [target]);
       if (!exists) throw notFound('We could not find that person.');
-      await query(
-        'INSERT INTO follows (follower_id, followee_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
+      const added = await queryOne(
+        'INSERT INTO follows (follower_id, followee_id) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING 1',
         [me, target]
       );
+      if (added) {
+        await notify({
+          userId: target,
+          actorId: me,
+          kind: 'follow',
+          title: (name) => `${name} followed you`,
+          data: { userId: me },
+          dedupeKey: `follow:${me}:${target}`,
+        });
+      }
       res.json({ following: true });
     })
   );
