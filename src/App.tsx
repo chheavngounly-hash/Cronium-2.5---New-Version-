@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import {
   Home,
   LayoutGrid,
@@ -67,6 +67,11 @@ import { NotificationToast } from './components/NotificationToast';
 import { CroniumLogo } from './components/CroniumLogo';
 import { getAllCandidateServers, ensureUniqueServers } from './utils/serverMatcher';
 import { useProfileSync } from './contexts/ProfileSyncContext';
+import { fetchConversations, openDirectConversation, sendMessage as sendServerMessage } from './api/messages';
+import { subscribe as subscribeRealtime } from './api/realtime';
+import { relativeTime, errorMessage } from './api/client';
+import { isAccountUserId } from './utils/followService';
+import { reportError } from './components/ErrorToast';
 
 type NavTab = 'home' | 'communities' | 'servers' | 'feed' | 'profile';
 type ViewMode = 'interactive' | 'triple-mockup' | 'prototype-flow';
@@ -77,6 +82,7 @@ export function App() {
     updateProfile: updateSyncedProfile,
     resetProfileToDefaults,
     signOutAndReset,
+    account,
   } = useProfileSync();
   const [sessionResetKey, setSessionResetKey] = useState<number>(0);
   const [activeTab, setActiveTab] = useState<NavTab>('home');
@@ -367,6 +373,60 @@ export function App() {
   const activeCommunity = communities.find((c) => c.id === activeCommunityId) || null;
   // Direct Messages starts empty until the user clicks Message on someone
   const [directChats, setDirectChats] = useState<DirectChat[]>([]);
+  const activeChatIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    activeChatIdRef.current = activeChatId;
+  }, [activeChatId]);
+
+  // ---- Real conversations with other Cronium accounts ----
+  // Server conversations are listed first; sample people from the prototype stay below them.
+  const refreshConversations = useCallback(async () => {
+    try {
+      const serverChats = await fetchConversations();
+      setDirectChats((prev) => {
+        const serverUserIds = new Set(serverChats.map((c) => c.user.id));
+        const active = activeChatIdRef.current;
+        const merged = serverChats.map((c) =>
+          active === c.id || active === c.user.id || active === `chat_${c.user.id}` ? { ...c, unreadCount: 0 } : c
+        );
+        return [...merged, ...prev.filter((c) => !serverUserIds.has(c.user.id))];
+      });
+    } catch (err) {
+      reportError(errorMessage(err));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!account?.id) return;
+    void refreshConversations();
+    const offMessage = subscribeRealtime('message', (raw: any) => {
+      const conversationId: string | undefined = raw?.conversationId;
+      if (!conversationId) return;
+      let known = false;
+      setDirectChats((prev) => {
+        const idx = prev.findIndex((c) => c.id === conversationId);
+        if (idx < 0) return prev;
+        known = true;
+        const chat = prev[idx];
+        const active = activeChatIdRef.current;
+        const isOpen = active === chat.id || active === chat.user.id || active === `chat_${chat.user.id}`;
+        const fromOther = raw.senderId !== account.id;
+        const updated: DirectChat = {
+          ...chat,
+          lastMessage: raw.isDeleted ? 'Message deleted' : raw.text || (raw.attachment ? 'Sent an attachment' : chat.lastMessage),
+          lastMessageTime: relativeTime(raw.createdAtIso || new Date().toISOString()),
+          unreadCount: fromOther && !isOpen ? (chat.unreadCount || 0) + 1 : chat.unreadCount,
+        };
+        return [updated, ...prev.filter((_, i) => i !== idx)];
+      });
+      if (!known) void refreshConversations();
+    });
+    const offReconnect = subscribeRealtime('reconnect', () => void refreshConversations());
+    return () => {
+      offMessage();
+      offReconnect();
+    };
+  }, [account?.id, refreshConversations]);
 
   // Tracks whether the user has submitted their prompts (used for Feed post gating & Home matched results)
   const [hasPrompted, setHasPrompted] = useState<boolean>(false);
@@ -927,6 +987,33 @@ export function App() {
   const handleStartDirectChatWithUser = (user: User, initialGreeting?: string) => {
     setConnectedUserIds((prev) => (prev.includes(user.id) ? prev : [...prev, user.id]));
 
+    // People with a real Cronium account: open the saved conversation; nothing is made up.
+    if (isAccountUserId(user.id) && user.id !== account?.id) {
+      const existing = directChats.find((c) => c.user.id === user.id);
+      const chat: DirectChat = existing
+        ? { ...existing, unreadCount: 0 }
+        : { id: `chat_${user.id}`, user, lastMessage: '', lastMessageTime: '', unreadCount: 0 };
+      setDirectChats((prev) => [chat, ...prev.filter((c) => c.id !== chat.id && c.user.id !== user.id)]);
+      const greeting = initialGreeting?.trim();
+      if (greeting) {
+        openDirectConversation(user.id)
+          .then((conversationId) =>
+            sendServerMessage(conversationId, { text: greeting, clientId: `quick_${Date.now()}` })
+          )
+          .then(() => refreshConversations())
+          .catch((err) => reportError(`Your message to ${user.name} was not sent. ${errorMessage(err)}`));
+      } else if (!existing) {
+        void refreshConversations();
+      }
+      chatReturnRef.current = { tab: activeTab, communityId: activeCommunityId };
+      captureCurrentScrollPosition(activeTab);
+      setActiveCommunityId(null);
+      setActiveChatId(chat.id);
+      setActiveTab('servers');
+      if (viewMode === 'triple-mockup') setViewMode('interactive');
+      return;
+    }
+
     const normalizedName = user.name.trim().toLowerCase();
 
     // 1. Look for existing conversation in directChats
@@ -1395,7 +1482,9 @@ export function App() {
 
   // Find active chat details - check both chat.id and user.id as fallback, plus INITIAL_DIRECT_CHATS fallback
   const activeChat =
-    directChats.find((c) => c.id === activeChatId || c.user.id === activeChatId) ||
+    directChats.find(
+      (c) => c.id === activeChatId || c.user.id === activeChatId || `chat_${c.user.id}` === activeChatId
+    ) ||
     INITIAL_DIRECT_CHATS.find((c) => c.id === activeChatId || c.user.id === activeChatId);
 
   return (

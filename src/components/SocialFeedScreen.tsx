@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   Sparkles,
   Search,
@@ -36,11 +36,6 @@ import { Post, PostComment, PostCommentReply, PostReactionType } from '../types/
 import { INITIAL_SOCIAL_POSTS } from '../data/mockSocialPosts';
 import {
   CURRENT_USER,
-  portraitAnnaSan,
-  portraitAlexanderPatrick,
-  portraitElenaRostova,
-  portraitHiroshiTanaka,
-  portraitCamilleLaurent,
   resolveGenderMatchedAvatar,
 } from '../data/mockData';
 import { FeedVideoPlayer } from './FeedVideoPlayer';
@@ -57,7 +52,23 @@ import { resolvePromptPersonProfile } from '../utils/peoplePromptMatcher';
 import { User, UserPlan } from '../types';
 import { followService } from '../utils/followService';
 import { notificationService } from '../services/notifications';
-import { COMPREHENSIVE_FRESH_POSTS } from '../data/freshFeedPostsData';
+import {
+  addComment,
+  createPost,
+  deletePost as deleteServerPost,
+  fetchComments,
+  fetchFeed,
+  isServerComment,
+  isServerPost,
+  POST_DELETED_EVENT,
+  recordShare,
+  removeComment,
+  setPostReaction,
+  setPostSaved,
+  toggleCommentReaction,
+} from '../api/feed';
+import { errorMessage } from '../api/client';
+import { reportError } from './ErrorToast';
 import {
   sanitizePostReactionsAndComments,
   toggleCommentReactionInPost,
@@ -72,7 +83,15 @@ import { HashtagText } from './HashtagText';
 import { PostReactionControl } from './PostReactionControl';
 import { resolvePostReaction } from '../utils/postReactions';
 
-const FRESH_COMMUNITY_POSTS = COMPREHENSIVE_FRESH_POSTS;
+/**
+ * The prototype's built-in sample posts are shown after real posts so a new
+ * network does not look empty. Set VITE_SHOW_SAMPLE_POSTS=false to hide them.
+ * Interactions on sample posts stay on this device; real posts are saved.
+ */
+const SHOW_SAMPLE_POSTS = import.meta.env.VITE_SHOW_SAMPLE_POSTS !== 'false';
+
+const countComments = (comments: PostComment[]) =>
+  comments.reduce((n, c) => n + 1 + (c.replies?.length ?? 0), 0);
 
 const FILTER_TAGS = [
   { id: 'all', label: 'For You' },
@@ -136,7 +155,6 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   const canViewFeed = hasJoinedServer;
   const feedContainerRef = useRef<HTMLDivElement>(null);
   const [selectedProfile, setSelectedProfile] = useState<MemberProfileDetail | null>(null);
-  const [freshPostIndex, setFreshPostIndex] = useState(0);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [showMilestonesModal, setShowMilestonesModal] = useState(false);
   const [activeHashtag, setActiveHashtag] = useState<string | null>(null);
@@ -228,8 +246,10 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   };
 
   const [posts, setPosts] = useState<Post[]>(() =>
-    INITIAL_SOCIAL_POSTS.map(sanitizePostAvatars)
+    SHOW_SAMPLE_POSTS ? INITIAL_SOCIAL_POSTS.map(sanitizePostAvatars) : []
   );
+  const postsRef = useRef(posts);
+  postsRef.current = posts;
 
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -238,12 +258,74 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [savedPostIds, setSavedPostIds] = useState<Set<string>>(
-    () => new Set(INITIAL_SOCIAL_POSTS.slice(0, 2).map((p) => p.id))
+    () => new Set(SHOW_SAMPLE_POSTS ? INITIAL_SOCIAL_POSTS.slice(0, 2).map((p) => p.id) : [])
   );
   const [expandedContentPostIds, setExpandedContentPostIds] = useState<Set<string>>(new Set());
   const [commentsModalPost, setCommentsModalPost] = useState<Post | null>(null);
   const [selectedMediaPost, setSelectedMediaPost] = useState<Post | null>(null);
   const [createModalMode, setCreateModalMode] = useState<CreatePostMode | null>(null);
+  const [isFeedLoading, setIsFeedLoading] = useState(true);
+
+  /** Replaces one post everywhere it is shown (feed list and open comments sheet). */
+  const patchPost = useCallback((postId: string, update: (post: Post) => Post) => {
+    setPosts((prev) => prev.map((p) => (p.id === postId ? update(p) : p)));
+    setCommentsModalPost((curr) => (curr?.id === postId ? update(curr) : curr));
+  }, []);
+
+  /** Puts a post back as it was before a change the server refused. */
+  const restorePost = useCallback((snapshot: Post | undefined) => {
+    if (!snapshot) return;
+    patchPost(snapshot.id, () => snapshot);
+  }, [patchPost]);
+
+  const applyServerComments = useCallback(
+    (postId: string, comments: PostComment[]) =>
+      patchPost(postId, (p) => ({ ...p, comments, totalCommentsCount: countComments(comments) })),
+    [patchPost]
+  );
+
+  /** Loads the newest real posts and keeps sample posts after them. */
+  const refreshServerFeed = useCallback(async () => {
+    try {
+      const page = await fetchFeed(null, 50);
+      setPosts((prev) => [...page.posts, ...prev.filter((p) => !isServerPost(p.id))]);
+      setSavedPostIds((prev) => {
+        const next = new Set([...prev].filter((id) => !isServerPost(id)));
+        page.posts.forEach((p) => p.isSaved && next.add(p.id));
+        return next;
+      });
+    } catch (err) {
+      reportError(errorMessage(err));
+    } finally {
+      setIsFeedLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshServerFeed();
+  }, [refreshServerFeed]);
+
+  useEffect(() => {
+    const onDeleted = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      setPosts((prev) => prev.filter((p) => p.id !== id));
+    };
+    window.addEventListener(POST_DELETED_EVENT, onDeleted);
+    return () => window.removeEventListener(POST_DELETED_EVENT, onDeleted);
+  }, []);
+
+  // Opening the comments sheet for a real post loads every comment, not just the preview.
+  const openCommentsPostId = commentsModalPost?.id;
+  useEffect(() => {
+    if (!openCommentsPostId || !isServerPost(openCommentsPostId)) return;
+    let cancelled = false;
+    fetchComments(openCommentsPostId)
+      .then((comments) => !cancelled && applyServerComments(openCommentsPostId, comments))
+      .catch((err) => !cancelled && reportError(errorMessage(err)));
+    return () => {
+      cancelled = true;
+    };
+  }, [openCommentsPostId, applyServerComments]);
 
   const lastFeedNotifNonceRef = useRef<number>(0);
   useEffect(() => {
@@ -273,6 +355,18 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   }, [notificationFocus, posts]);
 
   const handleToggleSavePost = (postId: string) => {
+    if (isServerPost(postId)) {
+      const willSave = !savedPostIds.has(postId);
+      setPostSaved(postId, willSave).catch((err) => {
+        setSavedPostIds((prev) => {
+          const next = new Set(prev);
+          if (willSave) next.delete(postId);
+          else next.add(postId);
+          return next;
+        });
+        reportError(errorMessage(err));
+      });
+    }
     setSavedPostIds((prev) => {
       const next = new Set(prev);
       const isNowSaved = !next.has(postId);
@@ -380,29 +474,10 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
       // Scroll to the very top cleanly
       feedContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // Find an unseen post from COMPREHENSIVE_FRESH_POSTS whose authorName is not currently in the feed
-      const existingAuthorNames = new Set(posts.slice(0, 20).map((p) => p.authorName.trim().toLowerCase()));
-      const availableUnseen = COMPREHENSIVE_FRESH_POSTS.filter(
-        (p) => !existingAuthorNames.has(p.authorName.trim().toLowerCase())
-      );
-
-      const postTemplate =
-        availableUnseen.length > 0
-          ? availableUnseen[freshPostIndex % availableUnseen.length]
-          : COMPREHENSIVE_FRESH_POSTS[freshPostIndex % COMPREHENSIVE_FRESH_POSTS.length];
-
-      const newPostItem: Post = normalizeInitialReactionsBelowComments(
-        sanitizePostReactionsAndComments({
-          ...postTemplate,
-          id: `fresh_post_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-          timestamp: 'Just now',
-        })
-      );
-      setFreshPostIndex((idx) => idx + 1);
-      setPosts((prev) => [newPostItem, ...prev]);
-      showToast(`✨ New post from ${postTemplate.authorName}!`);
+      // Pull in anything new from the network.
+      void refreshServerFeed();
     }
-  }, [feedClickCounter, freshPostIndex, posts]);
+  }, [feedClickCounter, canViewFeed, refreshServerFeed]);
 
   const handleOpenProfile = (
     authorId: string,
@@ -453,6 +528,16 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   };
 
   const handleToggleReaction = (postId: string, reactionType: PostReactionType) => {
+    if (isServerPost(postId)) {
+      const snapshot = postsRef.current.find((p) => p.id === postId);
+      const next = snapshot?.userReaction === reactionType ? null : reactionType;
+      setPostReaction(postId, next)
+        .then((saved) => patchPost(postId, (p) => ({ ...p, reactions: saved.reactions, userReaction: saved.userReaction, likesCount: saved.likesCount })))
+        .catch((err) => {
+          restorePost(snapshot);
+          reportError(errorMessage(err));
+        });
+    }
     setPosts((prev) =>
       prev.map((post) => {
         if (post.id !== postId) return post;
@@ -511,7 +596,16 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   ) => {
     if (!text.trim()) return;
 
-    let createdTopCommentId: string | null = null;
+    if (isServerPost(postId)) {
+      const snapshot = postsRef.current.find((p) => p.id === postId);
+      const parentId = replyToCommentId && isServerComment(replyToCommentId) ? replyToCommentId : undefined;
+      addComment(postId, text.trim(), parentId, parentId ? replyToAuthorName : undefined)
+        .then((comments) => applyServerComments(postId, comments))
+        .catch((err) => {
+          restorePost(snapshot);
+          reportError(errorMessage(err));
+        });
+    }
 
     setPosts((prev) => {
       const updated = prev.map((post) => {
@@ -522,15 +616,12 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             id: CURRENT_USER.id,
             name: CURRENT_USER.name,
             avatar: CURRENT_USER.avatar,
-            headline: CURRENT_USER.customStatus || 'Head of AI Product & Systems Architecture',
+            headline: CURRENT_USER.customStatus || '',
           },
           text,
           replyToCommentId,
           replyToAuthorName
         );
-        if (!replyToCommentId && nextPost.comments.length > 0) {
-          createdTopCommentId = nextPost.comments[0].id;
-        }
         setCommentsModalPost((curr) => (curr?.id === postId ? nextPost : curr));
         return nextPost;
       });
@@ -551,89 +642,22 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
       showToast(replyToCommentId ? 'Reply published!' : 'Comment published!');
     }
 
-    // Simulate active peer reply and trigger notification when someone comments on them
-    const peerReplies = [
-      {
-        name: 'Anna San',
-        avatar: portraitAnnaSan,
-        headline: 'Founding Engineer @ Modal Labs',
-        text: 'Great point @Jennies Vance! Totally aligned with this approach.',
-      },
-      {
-        name: 'Alexander Patrick',
-        avatar: portraitAlexanderPatrick,
-        headline: 'Distributed Systems & WebCrypto Architect',
-        text: 'Strongly agree with your insight @Jennies! The consensus latency confirms it.',
-      },
-      {
-        name: 'Elena Rostova',
-        avatar: portraitElenaRostova,
-        headline: 'VP of AI Infrastructure & Hardware Acceleration',
-        text: 'Spot on @Jennies Vance! We saw identical gains on our testbed.',
-      },
-    ];
-    const chosen = peerReplies[Math.floor(Math.random() * peerReplies.length)];
+  };
 
-    setTimeout(() => {
-      const targetCommentId = replyToCommentId || createdTopCommentId;
-      if (!targetCommentId) return;
-
-      const newSimReply: PostCommentReply = {
-        id: `reply_${Date.now()}_sim`,
-        commentId: targetCommentId,
-        authorId: `user_${chosen.name.toLowerCase().replace(/\s+/g, '_')}`,
-        authorName: chosen.name,
-        authorAvatar: chosen.avatar,
-        authorHeadline: chosen.headline,
-        text: chosen.text,
-        timestamp: 'Just now',
-        likes: 1,
-        hasLiked: false,
-        reactions: { '👍': 1 },
-        userReactions: [],
-        replyToAuthorName: CURRENT_USER.name,
-      };
-
-      let replyAttached = false;
-      setPosts((prev) => {
-        const updated = prev.map((p) => {
-          if (p.id !== postId) return p;
-          if (!p.comments.some((c) => c.id === targetCommentId)) return p;
-          replyAttached = true;
-          const updatedComments = p.comments.map((c) => {
-            if (c.id !== targetCommentId) return c;
-            return {
-              ...c,
-              replies: [...(c.replies || []), newSimReply],
-            };
-          });
-          const postWithReply = {
-            ...p,
-            comments: updatedComments,
-            totalCommentsCount: (p.totalCommentsCount || 100) + 1,
-          };
-          setCommentsModalPost((curr) => (curr?.id === postId ? postWithReply : curr));
-          return postWithReply;
-        });
-
-        return updated;
+  /** Sends a comment change for a real post and shows the server's result, undoing it on failure. */
+  const syncComment = (postId: string, request: () => Promise<PostComment[]>) => {
+    if (!isServerPost(postId)) return;
+    const snapshot = postsRef.current.find((p) => p.id === postId);
+    request()
+      .then((comments) => applyServerComments(postId, comments))
+      .catch((err) => {
+        restorePost(snapshot);
+        reportError(errorMessage(err));
       });
-
-      if (replyAttached) {
-        notificationService.notify({
-          title: `${chosen.name} commented on your discussion`,
-          body: `"${chosen.text}"`,
-          avatar: chosen.avatar,
-          type: 'comment',
-          targetTab: 'feed',
-          postId,
-          targetAction: 'post-comments',
-        });
-      }
-    }, 3600);
   };
 
   const handleDeleteComment = (postId: string, commentId: string) => {
+    syncComment(postId, () => removeComment(commentId));
     setPosts((prev) =>
       prev.map((post) => {
         if (post.id !== postId) return post;
@@ -646,6 +670,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   };
 
   const handleDeleteReply = (postId: string, commentId: string, replyId: string) => {
+    syncComment(postId, () => removeComment(replyId));
     setPosts((prev) =>
       prev.map((post) => {
         if (post.id !== postId) return post;
@@ -658,6 +683,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   };
 
   const handleToggleCommentLike = (postId: string, commentId: string) => {
+    syncComment(postId, () => toggleCommentReaction(commentId, '👍'));
     setPosts((prev) => {
       const updated = prev.map((post) => {
         if (post.id !== postId) return post;
@@ -681,6 +707,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   };
 
   const handleToggleCommentReaction = (postId: string, commentId: string, emoji: string) => {
+    syncComment(postId, () => toggleCommentReaction(commentId, emoji));
     setPosts((prev) => {
       const updated = prev.map((post) => {
         if (post.id !== postId) return post;
@@ -693,6 +720,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   };
 
   const handleToggleReplyLike = (postId: string, commentId: string, replyId: string) => {
+    syncComment(postId, () => toggleCommentReaction(replyId, '👍'));
     setPosts((prev) => {
       const updated = prev.map((post) => {
         if (post.id !== postId) return post;
@@ -727,6 +755,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     replyId: string,
     emoji: string
   ) => {
+    syncComment(postId, () => toggleCommentReaction(replyId, emoji));
     setPosts((prev) => {
       const updated = prev.map((post) => {
         if (post.id !== postId) return post;
@@ -780,86 +809,35 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     setReplyDrafts((prev) => ({ ...prev, [commentId]: '' }));
   };
 
+  /** Shows a new post at once, then swaps in the saved copy (or removes it if saving fails). */
+  const publishToServer = (draft: Post, successMessage: string) => {
+    const pending: Post = { ...draft, isPending: true };
+    setPosts((prev) => [pending, ...prev]);
+    createPost(draft)
+      .then((saved) => {
+        setPosts((prev) => prev.map((p) => (p.id === draft.id ? saved : p)));
+        showToast(successMessage);
+      })
+      .catch((err) => {
+        setPosts((prev) => prev.filter((p) => p.id !== draft.id));
+        reportError(errorMessage(err));
+      });
+  };
+
   const handlePublishNewPost = (newPost: Post) => {
-    setPosts((prev) => [newPost, ...prev]);
+    publishToServer(newPost, 'Post published to network!');
     const unlockedPost = gamificationService.recordTechnicalPostPublished(
       newPost.content,
       Boolean(newPost.mediaUrl)
     );
     if (unlockedPost) {
-      showToast('Post published · Mission Ready to Claim in Earn Nests!');
       notificationService.notify({
         title: 'Mission Ready to Claim!',
         body: 'You completed "Publish a Technical Insight". Open Earn Nests to claim +1 slot!',
         targetTab: 'profile',
         targetAction: 'earn-nests',
       });
-    } else {
-      showToast('Post published to network!');
     }
-
-    // Simulate peer commenting on user's newly published post
-    setTimeout(() => {
-      const peerComments = [
-        {
-          authorName: 'Anna San',
-          authorAvatar: portraitAnnaSan,
-          authorHeadline: 'Founding Engineer @ Modal Labs',
-          text: 'Brilliant update @Jennies Vance! Excited to see this deployed across the cluster.',
-        },
-        {
-          authorName: 'Dr. Hiroshi Tanaka',
-          authorAvatar: portraitHiroshiTanaka,
-          authorHeadline: 'Principal AI Scientist & Quantum ML Researcher',
-          text: 'Fascinating architecture. Our lab is eager to benchmark this formulation.',
-        },
-        {
-          authorName: 'Camille Laurent',
-          authorAvatar: portraitCamilleLaurent,
-          authorHeadline: 'Lead Neural Codec Researcher @ SoundAI',
-          text: 'Very impressive progress! The latency benchmarks look incredible.',
-        },
-      ];
-      const chosen = peerComments[Math.floor(Math.random() * peerComments.length)];
-      const simulatedComment: PostComment = {
-        id: `comm_${Date.now()}_sim`,
-        authorId: `user_${chosen.authorName.toLowerCase().replace(/\s+/g, '_')}`,
-        authorName: chosen.authorName,
-        authorAvatar: chosen.authorAvatar,
-        authorHeadline: chosen.authorHeadline,
-        text: chosen.text,
-        timestamp: 'Just now',
-        likes: 1,
-        hasLiked: false,
-        reactions: { '👏': 1 },
-        userReactions: [],
-        replies: [],
-      };
-
-      setPosts((prev) => {
-        const updated = prev.map((p) => {
-          if (p.id === newPost.id) {
-            return {
-              ...p,
-              comments: [simulatedComment, ...p.comments],
-              totalCommentsCount: (p.totalCommentsCount || 0) + 1,
-            };
-          }
-          return p;
-        });
-        return updated;
-      });
-
-      notificationService.notify({
-        title: `${chosen.authorName} commented on your post`,
-        body: `"${chosen.text}"`,
-        avatar: chosen.authorAvatar,
-        type: 'comment',
-        targetTab: 'feed',
-        postId: newPost.id,
-        targetAction: 'post-comments',
-      });
-    }, 4000);
   };
 
   const handleExecuteRepost = (targetPost?: Post, customThoughts?: string) => {
@@ -872,7 +850,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
       authorId: CURRENT_USER.id,
       authorName: CURRENT_USER.name,
       authorAvatar: CURRENT_USER.avatar,
-      authorHeadline: CURRENT_USER.customStatus || 'Head of AI Product & Systems Architecture',
+      authorHeadline: CURRENT_USER.customStatus || '',
       communityId: postToShare.communityId,
       communityName: postToShare.communityName,
       communityColor: postToShare.communityColor,
@@ -905,17 +883,24 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
       },
     };
 
-    setPosts((prev) => [
-      repostItem,
-      ...prev.map((p) =>
+    publishToServer(
+      { ...repostItem, reactions: {}, userReaction: null, totalCommentsCount: 0 },
+      'Reposted to your network feed!'
+    );
+    setPosts((prev) =>
+      prev.map((p) =>
         p.id === postToShare.id ? { ...p, sharesCount: (p.sharesCount || 0) + 1, hasShared: true } : p
-      ),
-    ]);
+      )
+    );
+    if (isServerPost(postToShare.id)) {
+      recordShare(postToShare.id)
+        .then(({ sharesCount }) => patchPost(postToShare.id, (p) => ({ ...p, sharesCount })))
+        .catch(() => undefined);
+    }
 
     gamificationService.recordFeedSaveOrShare(postToShare.id);
     setShareModalPost(null);
     setRepostThoughts('');
-    showToast('Reposted to your network feed!');
   };
 
   const copyTextReliably = (text: string) => {
@@ -964,8 +949,20 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
   // Delete Post handler
   const handleConfirmDeletePost = () => {
     if (!postToDelete) return;
+    const target = postToDelete;
+    const index = posts.findIndex((p) => p.id === target.id);
 
-    setPosts((prev) => prev.filter((p) => p.id !== postToDelete.id));
+    setPosts((prev) => prev.filter((p) => p.id !== target.id));
+    if (isServerPost(target.id)) {
+      deleteServerPost(target.id).catch((err) => {
+        setPosts((prev) => {
+          const next = [...prev];
+          next.splice(Math.max(0, index), 0, target);
+          return next;
+        });
+        reportError(errorMessage(err));
+      });
+    }
 
     showToast('Post deleted successfully');
     setPostToDelete(null);

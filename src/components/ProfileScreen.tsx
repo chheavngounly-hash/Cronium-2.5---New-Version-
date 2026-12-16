@@ -1,6 +1,15 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { getUserPosts } from '../data/userPostsData';
+import {
+  POST_CREATED_EVENT,
+  POST_DELETED_EVENT,
+  deletePost as deleteServerPost,
+  fetchPostsByAuthor,
+  isServerPost,
+  recordShare,
+} from '../api/feed';
+import { errorMessage } from '../api/client';
+import { reportError } from './ErrorToast';
 import { UserPostsSection } from './UserPostsSection';
 import { UserPostsScreen } from './UserPostsScreen';
 import { GamificationDashboard } from './GamificationDashboard';
@@ -546,48 +555,69 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [communityAlertsEnabled, setCommunityAlertsEnabled] = useState(true);
   const [connectionAlertsEnabled, setConnectionAlertsEnabled] = useState(true);
 
-  const [jenniesPosts, setJenniesPosts] = useState<Post[]>(() => {
-    const basePosts = getUserPosts(
-      CURRENT_USER.id,
-      syncedProfile.userName,
-      syncedProfile.avatarUrl,
-      syncedProfile.userTitle
-    );
-    const deletedSet = new Set(syncedProfile.deletedPostIds);
-    return basePosts.filter((p) => !deletedSet.has(p.id));
-  });
+  // The signed-in person's own posts, loaded from the server.
+  const [jenniesPosts, setJenniesPosts] = useState<Post[]>([]);
 
   useEffect(() => {
-    const deletedSet = new Set(syncedProfile.deletedPostIds);
+    let cancelled = false;
+    fetchPostsByAuthor(CURRENT_USER.id)
+      .then((list) => !cancelled && setJenniesPosts(list))
+      .catch((err) => !cancelled && reportError(errorMessage(err)));
+    const onCreated = (e: Event) => {
+      const post = (e as CustomEvent<Post>).detail;
+      if (post?.authorId === CURRENT_USER.id) setJenniesPosts((prev) => [post, ...prev.filter((p) => p.id !== post.id)]);
+    };
+    const onDeleted = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      setJenniesPosts((prev) => prev.filter((p) => p.id !== id));
+    };
+    window.addEventListener(POST_CREATED_EVENT, onCreated);
+    window.addEventListener(POST_DELETED_EVENT, onDeleted);
+    return () => {
+      cancelled = true;
+      window.removeEventListener(POST_CREATED_EVENT, onCreated);
+      window.removeEventListener(POST_DELETED_EVENT, onDeleted);
+    };
+  }, []);
+
+  // Keep the author details on those posts in step with profile edits.
+  useEffect(() => {
     setJenniesPosts((prev) =>
-      prev
-        .filter((p) => !deletedSet.has(p.id))
-        .map((post) =>
-          post.authorId === CURRENT_USER.id || post.authorId === 'user_jennies'
-            ? {
-                ...post,
-                authorName: syncedProfile.userName,
-                authorAvatar: syncedProfile.avatarUrl,
-                authorHeadline: syncedProfile.userTitle,
-              }
-            : post
-        )
+      prev.map((post) =>
+        post.authorId === CURRENT_USER.id
+          ? {
+              ...post,
+              authorName: syncedProfile.userName,
+              authorAvatar: syncedProfile.avatarUrl,
+              authorHeadline: syncedProfile.userTitle,
+            }
+          : post
+      )
     );
-  }, [syncedProfile.deletedPostIds, syncedProfile.avatarUrl, syncedProfile.userName, syncedProfile.userTitle]);
+  }, [syncedProfile.avatarUrl, syncedProfile.userName, syncedProfile.userTitle]);
 
   const handleDeleteJenniesPost = (postId: string) => {
-    sessionProfileStore.deletedPostIds.add(postId);
+    const index = jenniesPosts.findIndex((p) => p.id === postId);
+    const removed = jenniesPosts[index];
     setJenniesPosts((prev) => prev.filter((p) => p.id !== postId));
-    const nextDeleted = Array.from(new Set([...syncedProfile.deletedPostIds, postId]));
-    void updateProfile({ deletedPostIds: nextDeleted });
+    if (!isServerPost(postId)) return;
+    deleteServerPost(postId).catch((err) => {
+      if (removed) {
+        setJenniesPosts((prev) => {
+          const next = [...prev];
+          next.splice(Math.max(0, index), 0, removed);
+          return next;
+        });
+      }
+      reportError(errorMessage(err));
+    });
   };
 
   const handleRepostJenniesPost = (post: Post, _thoughts: string) => {
     setJenniesPosts((prev) =>
-      prev.map((p) =>
-        p.id === post.id ? { ...p, sharesCount: (p.sharesCount || 78) + 1 } : p
-      )
+      prev.map((p) => (p.id === post.id ? { ...p, sharesCount: (p.sharesCount || 0) + 1 } : p))
     );
+    if (isServerPost(post.id)) void recordShare(post.id).catch(() => undefined);
     notificationService.playSentChime();
   };
 
