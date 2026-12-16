@@ -671,13 +671,15 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
         <div
           onClick={!isModal ? () => setShowExpanded((prev) => !prev) : undefined}
           className={`px-4 py-4 bg-white dark:bg-slate-900 flex items-center justify-between gap-2.5 select-none group shrink-0 ${
+            showExpanded ? 'border-b border-slate-100 dark:border-slate-800' : ''
+          } ${
             !isModal
               ? 'cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors'
               : ''
           }`}
           title={!isModal ? (showExpanded ? 'Collapse missions' : 'Expand missions') : undefined}
         >
-          <div className="flex items-center gap-3 min-w-0 flex-1 text-left">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1 text-left">
             {isModal && onClose && (
               <button
                 type="button"
@@ -692,7 +694,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <div className="w-6 h-6 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
               {mode === 'feed' ? (
                 <Clock className="w-5 h-5 stroke-[1.85]" />
               ) : (
@@ -700,7 +702,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] leading-snug truncate">
+              <h3 className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] leading-tight truncate">
                 {mode === 'feed' ? 'Earn Seeds Time' : 'Earn Nests'}
               </h3>
               <p className="text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 truncate">
@@ -740,12 +742,12 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
         {showExpanded && (
           <>
           <div
-            className={`px-[11px] pb-4 pt-1 bg-white dark:bg-slate-900 space-y-3.5 animate-in fade-in duration-200 ${
+            className={`px-4 py-4 bg-white dark:bg-slate-900 space-y-3.5 animate-in fade-in duration-200 ${
               isModal ? 'flex-1 overflow-y-auto overflow-x-hidden no-scrollbar' : ''
             }`}
           >
             {/* Hero Progress Banner Card */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#ECE5FF] dark:border-violet-900/50 shadow-[0_4px_20px_rgba(99,59,245,0.06)] p-3.5 @[440px]:p-4 flex items-center gap-3 @[440px]:gap-4">
+            <div className="rounded-[18px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] p-3.5 @[440px]:p-4 flex items-center gap-3 @[440px]:gap-4">
               <div className="hidden @[340px]:block">
                 <MissionShieldBadge />
               </div>
@@ -979,7 +981,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                   return (
                     <div
                       key={section.tier}
-                      className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.03)] overflow-hidden"
+                      className="rounded-[18px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden"
                     >
                       {/* Section Header */}
                       <div className="px-3.5 @[440px]:px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900">
@@ -1100,7 +1102,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                   return (
                     <div
                       key={section.tier}
-                      className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 shadow-[0_2px_12px_rgba(15,23,42,0.03)] overflow-hidden"
+                      className="rounded-[18px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden"
                     >
                       {/* Section Header */}
                       <div className="px-3.5 @[440px]:px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900">
@@ -1238,7 +1240,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
             )}
 
             {/* Bottom Rewards CTA Banner — Clean White Surface */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#E6DCFF] dark:border-violet-900/50 shadow-[0_4px_18px_rgba(99,59,245,0.05)] overflow-hidden">
+            <div className="rounded-[18px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
               <div className="p-4 flex flex-col @[420px]:flex-row @[420px]:items-center justify-between gap-3.5">
                 <div className="flex items-start gap-3.5 min-w-0 flex-1 text-left">
                   <RewardsGiftIllustration />
@@ -1259,7 +1261,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowRewardsDrawer((prev) => !prev)}
-                  className="h-10 min-w-[128px] px-4.5 rounded-full bg-white dark:bg-slate-800 hover:bg-[#F5F2FF] dark:hover:bg-slate-700 text-[#633BF5] dark:text-violet-300 border border-[#E6DCFF] dark:border-violet-800 shadow-[0_2px_10px_rgba(99,59,245,0.08)] text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 self-end @[420px]:self-auto cursor-pointer active:scale-95 transition-all"
+                  className="h-10 min-w-[128px] px-4.5 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[#633BF5] dark:text-violet-300 border border-slate-200/90 dark:border-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)] text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 self-end @[420px]:self-auto cursor-pointer active:scale-95 transition-all"
                 >
                   <span>{showRewardsDrawer ? 'Hide Rewards' : 'View Rewards'}</span>
                   <ArrowRight
@@ -1351,7 +1353,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                 });
               }, 40);
             }}
-            className="w-full py-3.5 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
+            className="w-full py-3.5 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
           >
             <span>See less</span>
             <ChevronUp className="w-4 h-4 stroke-[2]" />

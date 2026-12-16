@@ -835,7 +835,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       key={item.id || idx}
                       type="button"
                       onClick={() => setSelectedAchievement(item)}
-                      className="w-full py-4.5 px-4 text-left transition-colors hover:bg-[#FAF9FF] dark:hover:bg-violet-950/20 cursor-pointer group"
+                      className="w-full py-4.5 px-4 bg-white dark:bg-slate-900 text-left transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40 cursor-pointer group"
                     >
                       <div className="flex items-start gap-3">
                         <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />

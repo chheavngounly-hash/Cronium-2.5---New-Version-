@@ -1173,7 +1173,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                       setShowSavedOnly(false);
                       setActiveFilter(filter.id);
                     }}
-                    className="relative pb-2 shrink-0 cursor-pointer group"
+                    className="relative pb-[4px] shrink-0 cursor-pointer group"
                   >
                     <span
                       className={`block px-3.5 py-1.5 rounded-full font-sans text-[13.5px] leading-snug whitespace-nowrap transition-colors bg-[#F1F5F9] group-hover:bg-slate-200/80 dark:bg-slate-800/90 dark:group-hover:bg-slate-700 ${

@@ -778,7 +778,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             {/* Location + Who can see this? */}
             <div className="grid grid-cols-2 gap-2.5">
               <div className="min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
-                <MapPin className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 shrink-0" />
+                <MapPin className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <input
                   type="text"
                   value={videoLocation}
@@ -790,7 +790,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 />
               </div>
               <div className="relative min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
-                <Users className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 shrink-0" />
+                <Users className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <span className="block text-[11.5px] font-medium leading-tight text-slate-500 dark:text-slate-400 truncate">
                     Who can see this?
@@ -816,7 +816,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             <div className="flex items-center gap-2.5 px-1.5 py-1.5">
-              <Hash className="w-4 h-4 text-[#633BF5] dark:text-indigo-400 shrink-0" />
+              <Hash className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
               <input
                 type="text"
                 value={videoTags}
@@ -881,7 +881,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <ArrowLeft className="w-4.5 h-4.5" />
             </button>
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0">
                 <Camera className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
@@ -949,7 +949,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             ) : (
               <div className="space-y-3">
                 <div className="rounded-2xl border-2 border-dashed border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/40 dark:bg-indigo-950/15 px-4 py-5 text-center space-y-2.5">
-                  <div className="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                  <div className="w-11 h-11 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center mx-auto">
                     <ImageIcon className="w-5 h-5" />
                   </div>
                   <p className="text-[15.5px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-100 leading-snug">
@@ -1084,7 +1084,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             {/* Location + Who can see this? */}
             <div className="grid grid-cols-2 gap-2.5">
               <div className="min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
-                <MapPin className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 shrink-0" />
+                <MapPin className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <input
                   type="text"
                   value={photoLocation}
@@ -1096,7 +1096,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 />
               </div>
               <div className="relative min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
-                <Users className="w-[18px] h-[18px] text-[#633BF5] dark:text-indigo-400 shrink-0" />
+                <Users className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <span className="block text-[11.5px] font-medium leading-tight text-slate-500 dark:text-slate-400 truncate">
                     Who can see this?
@@ -1122,7 +1122,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             <div className="flex items-center gap-2.5 px-1.5 py-1.5">
-              <Hash className="w-4 h-4 text-[#633BF5] dark:text-indigo-400 shrink-0" />
+              <Hash className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
               <input
                 type="text"
                 value={photoTags}

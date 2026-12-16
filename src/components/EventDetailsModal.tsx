@@ -275,22 +275,16 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
   };
 
   const getRoomOptions = () => {
-    const primaryTag = event.tags?.[0] || 'Technical';
-    const isPyTorchSprint = event.id === 'evt_pytorch_triton_sprint_2026';
     return [
       {
         id: 'cronium' as const,
         title: 'Join Cronium Live Audio & Screen Room',
-        subtitle: isPyTorchSprint
-          ? 'Primary kernel profiling & live terminal share'
-          : `Primary ${primaryTag} live stage & interactive screen share`,
+        subtitle: 'Main live audio room with screen sharing and group chat',
       },
       {
         id: 'meet' as const,
         title: 'Join Google Meet Live Room',
-        subtitle: isPyTorchSprint
-          ? 'High-bitrate slides & Q&A overflow'
-          : `High-bitrate slides, ${event.hostName.split(' ')[0]}'s deck & Q&A overflow`,
+        subtitle: `Video call room with ${event.hostName.split(' ')[0]}'s slides and live Q&A`,
       },
     ];
   };
@@ -386,7 +380,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           {/* Schedule Date & Main Title (top interest bars removed) */}
           <div className="pt-4 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center justify-between gap-2 flex-wrap mb-1.5">
-              <span className="text-[14px] font-semibold text-[#633BF5] dark:text-indigo-400">
+              <span className="text-[14px] font-medium text-[#5D5876] dark:text-slate-400">
                 {event.dateStr}
               </span>
             </div>
@@ -554,23 +548,25 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                         </h4>
 
                         {matchedSpeaker ? (
-                          <button
-                            type="button"
-                            onClick={() => openPersonProfile(matchedSpeaker)}
-                            className="flex items-center gap-2 flex-wrap text-left rounded-full py-0.5 pr-2 -ml-0.5 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors cursor-pointer group/speaker"
-                            title={`View ${matchedSpeaker.name}'s profile`}
-                          >
-                            <img
-                              src={matchedSpeaker.avatar}
-                              alt={matchedSpeaker.name}
-                              referrerPolicy="no-referrer"
-                              className="w-6 h-6 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 group-hover/speaker:ring-[#633BF5] shrink-0 transition-all"
-                            />
-                            <span className="text-[13px] font-medium text-slate-700 dark:text-slate-300 group-hover/speaker:text-[#633BF5] dark:group-hover/speaker:text-indigo-300 transition-colors">
-                              {matchedSpeaker.name}
-                            </span>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <button
+                              type="button"
+                              onClick={() => openPersonProfile(matchedSpeaker)}
+                              className="inline-flex items-center gap-2 text-left cursor-pointer focus:outline-none"
+                              title={`View ${matchedSpeaker.name}'s profile`}
+                            >
+                              <img
+                                src={matchedSpeaker.avatar}
+                                alt={matchedSpeaker.name}
+                                referrerPolicy="no-referrer"
+                                className="w-6 h-6 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
+                              />
+                              <span className="text-[13px] font-medium text-slate-700 dark:text-slate-300">
+                                {matchedSpeaker.name}
+                              </span>
+                            </button>
                             {matchedSpeaker.isHost ? (
-                              <span className="px-2 py-0.5 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/80 text-[#633BF5] dark:text-indigo-300 text-[10.5px] font-semibold">
+                              <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 text-[10.5px] font-medium">
                                 Host
                               </span>
                             ) : speakerActivityRole ? (
@@ -578,7 +574,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                                 {speakerActivityRole}
                               </span>
                             ) : null}
-                          </button>
+                          </div>
                         ) : item.speaker ? (
                           <button
                             type="button"
@@ -646,42 +642,59 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             </button>
           </div>
 
-          {/* Hosted By Row (fully clickable profile) */}
+          {/* Hosted By Row (only profile avatar & name clickable, no hover layout box) */}
           <div className="pt-4 flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() =>
-                openPersonProfile({
-                  id: hostGuest?.id,
-                  name: event.hostName,
-                  avatar: event.hostAvatar,
-                  role: event.hostRole,
-                  company: hostGuest?.company || event.communityName,
-                  bio: event.hostBio,
-                })
-              }
-              className="flex items-center gap-2.5 min-w-0 text-left rounded-full py-0.5 pr-2 -ml-0.5 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors cursor-pointer group/host"
-              title={`View ${event.hostName}'s profile`}
-            >
-              {event.hostAvatar ? (
-                <img
-                  src={event.hostAvatar}
-                  alt={event.hostName}
-                  referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 group-hover/host:ring-[#633BF5] shrink-0 transition-all"
-                />
-              ) : (
-                <div className="w-9 h-9 rounded-full bg-[#F5F2FF] dark:bg-indigo-950 flex items-center justify-center font-bold text-[#633BF5] text-xs shrink-0">
-                  {event.hostName.slice(0, 2).toUpperCase()}
-                </div>
-              )}
+            <div className="flex items-center gap-2.5 min-w-0">
+              <button
+                type="button"
+                onClick={() =>
+                  openPersonProfile({
+                    id: hostGuest?.id,
+                    name: event.hostName,
+                    avatar: event.hostAvatar,
+                    role: event.hostRole,
+                    company: hostGuest?.company || event.communityName,
+                    bio: event.hostBio,
+                  })
+                }
+                className="shrink-0 cursor-pointer focus:outline-none"
+                title={`View ${event.hostName}'s profile`}
+                aria-label={`View ${event.hostName}'s profile`}
+              >
+                {event.hostAvatar ? (
+                  <img
+                    src={event.hostAvatar}
+                    alt={event.hostName}
+                    referrerPolicy="no-referrer"
+                    className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
+                  />
+                ) : (
+                  <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 flex items-center justify-center font-bold text-[#5A6577] dark:text-slate-300 text-xs shrink-0">
+                    {event.hostName.slice(0, 2).toUpperCase()}
+                  </div>
+                )}
+              </button>
               <span className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate">
                 Hosted by{' '}
-                <strong className="font-bold text-[#14112C] dark:text-white group-hover/host:text-[#633BF5] dark:group-hover/host:text-indigo-300 transition-colors">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openPersonProfile({
+                      id: hostGuest?.id,
+                      name: event.hostName,
+                      avatar: event.hostAvatar,
+                      role: event.hostRole,
+                      company: hostGuest?.company || event.communityName,
+                      bio: event.hostBio,
+                    })
+                  }
+                  className="font-bold text-[#14112C] dark:text-white cursor-pointer focus:outline-none"
+                  title={`View ${event.hostName}'s profile`}
+                >
                   {event.hostName}
-                </strong>
+                </button>
               </span>
-            </button>
+            </div>
           </div>
         </div>
 
@@ -787,8 +800,8 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                   <div className="p-4 rounded-[18px] bg-[#F8F9FC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-[#F5F2FF] dark:bg-indigo-950 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0">
-                          <Radio className="w-4 h-4" />
+                        <div className="w-8 h-8 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                          <Radio className="w-4 h-4 stroke-[1.85]" />
                         </div>
                         <div className="min-w-0">
                           <span className="text-[13.5px] font-bold text-[#14112C] dark:text-white block truncate">
@@ -831,7 +844,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                         onClick={() => setHandRaised((prev) => !prev)}
                         className={`flex-1 py-2.5 px-3 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer ${
                           handRaised
-                            ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300'
+                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-transparent text-[#334155] dark:text-slate-200'
                             : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
                         }`}
                       >

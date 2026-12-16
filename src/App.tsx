@@ -245,11 +245,9 @@ export function App() {
   }, [syncedProfile.darkMode]);
 
   const handleToggleDarkMode = () => {
-    setDarkMode((prev) => {
-      const next = !prev;
-      void updateSyncedProfile({ darkMode: next });
-      return next;
-    });
+    const next = !darkMode;
+    setDarkMode(next);
+    void updateSyncedProfile({ darkMode: next });
   };
 
   const resetAppInteractionState = () => {

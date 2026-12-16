@@ -188,14 +188,14 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
               onClick={() => setMaxBrightness((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[12px] font-medium transition-all cursor-pointer active:scale-95 ${
                 maxBrightness
-                  ? 'bg-amber-50 border-amber-300 text-amber-700 shadow-2xs'
+                  ? 'bg-white border-slate-300 text-slate-700 shadow-2xs'
                   : 'bg-[#F8FAFC] dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
               aria-pressed={maxBrightness}
             >
               <Sun
                 className={`w-3.5 h-3.5 ${
-                  maxBrightness ? 'text-amber-500' : 'text-slate-500 dark:text-slate-400'
+                  maxBrightness ? 'text-slate-500' : 'text-slate-500 dark:text-slate-400'
                 }`}
               />
               <span>Max Brightness</span>
