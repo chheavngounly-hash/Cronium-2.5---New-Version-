@@ -2064,7 +2064,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-[14.5px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
+                      <h4 className="text-[14.5px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
                         {item.title}
                       </h4>
                       <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">

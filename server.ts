@@ -879,33 +879,36 @@ async function startServer() {
     const currentInterests = sanitizeList(rawContext.interests, 10, 80);
     const currentHobbies = sanitizeList(rawContext.hobbies, 10, 80);
 
-    const systemInstruction = [
-      `You are Cronium AI, a real, dynamic, and helpful AI assistant powered by Gemini inside the Cronium app.`,
-      `You seamlessly help the user with BOTH:`,
-      `1. Questions relevant to Cronium — discovering or creating Nests (communities), navigating Home (AI Community Matchmaker), Nests (channels, sub-nests, events, workshops, live rooms), Seeds (social feed posts, photos, videos), Profile (Executive Profile, Profile Insights, Offline Storage, Account Protection, Settings), brainstorming posts, or interpreting their matches and goals.`,
-      `2. Questions completely unrelated to Cronium — general knowledge, science, coding, math, travel, career advice, writing, brainstorming, everyday life, and real-time current events.`,
-      ``,
-      `Behavior guidelines:`,
-      `- Be warm, clear, direct, and genuinely useful. Use clean formatting (short paragraphs, bullet points, or concise code blocks when helpful).`,
-      `- Use Google Search dynamically whenever the user asks about live/recent information, facts you want to verify, current events, weather, places, or external web topics.`,
-      `- Never refuse a general question just because it is unrelated to Cronium, and never force Cronium into unrelated answers.`,
-      `- Keep answers concise and easy to read on mobile, expanding in detail when the user asks for depth.`,
-      ``,
-      `Current Cronium user context (use only when relevant to the user's question):`,
-      `- Display name: ${userName}`,
-      `- Plan tier: ${userPlan}`,
-      joinedNests.length > 0
-        ? `- Joined Nests: ${joinedNests.join(', ')}`
-        : `- Joined Nests: None joined yet`,
-      availableNests.length > 0
-        ? `- Recommended/Available Nests on Home: ${availableNests.join(', ')}`
-        : '',
-      currentGoals.length > 0 ? `- Selected Right Now goals: ${currentGoals.join(', ')}` : '',
-      currentInterests.length > 0 ? `- Selected Topics: ${currentInterests.join(', ')}` : '',
-      currentHobbies.length > 0 ? `- Selected Offline & Fun hobbies: ${currentHobbies.join(', ')}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const buildSystemInstruction = (useSearchTool: boolean) =>
+      [
+        `You are Cronium AI, a real, dynamic, and helpful AI assistant powered by Gemini inside the Cronium app.`,
+        `You seamlessly help the user with BOTH:`,
+        `1. Questions relevant to Cronium — discovering or creating Nests (communities), navigating Home (AI Community Matchmaker), Nests (channels, sub-nests, events, workshops, live rooms), Seeds (social feed posts, photos, videos), Profile (Executive Profile, Profile Insights, Offline Storage, Account Protection, Settings), brainstorming posts, or interpreting their matches and goals.`,
+        `2. Questions completely unrelated to Cronium — general knowledge, science, coding, math, travel, career advice, writing, brainstorming, everyday life, and current topics.`,
+        ``,
+        `Behavior guidelines:`,
+        `- Be warm, clear, direct, and genuinely useful. Use clean formatting (short paragraphs, bullet points, or concise code blocks when helpful).`,
+        useSearchTool
+          ? `- Use Google Search dynamically whenever the user asks about live/recent information, facts you want to verify, current events, weather, places, or external web topics.`
+          : `- Answer directly from your knowledge without invoking external web search tools. If the user asks for up-to-the-minute live news or real-time prices, provide helpful context from your knowledge and briefly note that live web search is not attached on this turn.`,
+        `- Never refuse a general question just because it is unrelated to Cronium, and never force Cronium into unrelated answers.`,
+        `- Keep answers concise and easy to read on mobile, expanding in detail when the user asks for depth.`,
+        ``,
+        `Current Cronium user context (use only when relevant to the user's question):`,
+        `- Display name: ${userName}`,
+        `- Plan tier: ${userPlan}`,
+        joinedNests.length > 0
+          ? `- Joined Nests: ${joinedNests.join(', ')}`
+          : `- Joined Nests: None joined yet`,
+        availableNests.length > 0
+          ? `- Recommended/Available Nests on Home: ${availableNests.join(', ')}`
+          : '',
+        currentGoals.length > 0 ? `- Selected Right Now goals: ${currentGoals.join(', ')}` : '',
+        currentInterests.length > 0 ? `- Selected Topics: ${currentInterests.join(', ')}` : '',
+        currentHobbies.length > 0 ? `- Selected Offline & Fun hobbies: ${currentHobbies.join(', ')}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
 
     const buildStatelessInput = () => {
       if (history.length === 0) return message;
@@ -967,6 +970,67 @@ async function startServer() {
       return { status, message: compactMsg };
     };
 
+    const extractInteractionSteps = (
+      interactionObj: unknown,
+      onText: (text: string) => void,
+      onSource: (url?: string, title?: string) => void
+    ) => {
+      if (!interactionObj || typeof interactionObj !== 'object') return;
+      const interactionRec = interactionObj as {
+        output_text?: unknown;
+        steps?: unknown[];
+        outputs?: unknown[];
+      };
+
+      const stepList = Array.isArray(interactionRec.steps)
+        ? interactionRec.steps
+        : Array.isArray(interactionRec.outputs)
+        ? interactionRec.outputs
+        : [];
+
+      let extractedText = '';
+      for (const stepItem of stepList) {
+        if (!stepItem || typeof stepItem !== 'object') continue;
+        const rec = stepItem as {
+          type?: string;
+          content?: Array<{
+            type?: string;
+            text?: string;
+            annotations?: Array<{ type?: string; url?: string; title?: string }>;
+          }>;
+          result?: Array<{ url?: string; title?: string }>;
+        };
+        if (rec.type === 'model_output' && Array.isArray(rec.content)) {
+          for (const block of rec.content) {
+            if (block?.type === 'text') {
+              if (typeof block.text === 'string' && block.text) {
+                extractedText += block.text;
+              }
+              if (Array.isArray(block.annotations)) {
+                for (const ann of block.annotations) {
+                  if (ann?.type === 'url_citation') {
+                    onSource(ann.url, ann.title);
+                  }
+                }
+              }
+            }
+          }
+        } else if (rec.type === 'google_search_result' && Array.isArray(rec.result)) {
+          for (const item of rec.result) {
+            onSource(item?.url, item?.title);
+          }
+        }
+      }
+
+      if (!extractedText && typeof interactionRec.output_text === 'string' && interactionRec.output_text) {
+        extractedText = interactionRec.output_text;
+      }
+
+      if (extractedText) {
+        onText(extractedText);
+      }
+    };
+
     const runStream = async (
       model: 'gemini-4-hydrogen' | 'gemini-3.5-flash-lite',
       useSearchTool: boolean,
@@ -977,7 +1041,7 @@ async function startServer() {
           model,
           input: previousInteractionId ? message : buildStatelessInput(),
           ...(previousInteractionId ? { previous_interaction_id: previousInteractionId } : {}),
-          system_instruction: systemInstruction,
+          system_instruction: buildSystemInstruction(useSearchTool),
           ...(useSearchTool ? { tools: [{ type: 'google_search' }] } : {}),
           ...(model === 'gemini-4-hydrogen'
             ? { generation_config: { thinking_level: 'low' as const } }
@@ -1104,42 +1168,20 @@ async function startServer() {
           if (event.interaction?.id) {
             latestInteractionId = event.interaction.id;
           }
-          const outputs = (event.interaction as unknown as { outputs?: unknown[] })?.outputs;
-          if (Array.isArray(outputs)) {
-            for (const outputStep of outputs) {
-              if (!outputStep || typeof outputStep !== 'object') continue;
-              const rec = outputStep as {
-                type?: string;
-                content?: Array<{
-                  type?: string;
-                  text?: string;
-                  annotations?: Array<{ type?: string; url?: string; title?: string }>;
-                }>;
-                result?: Array<{ url?: string; title?: string }>;
-              };
-              if (rec.type === 'model_output' && Array.isArray(rec.content)) {
-                for (const block of rec.content) {
-                  if (block?.type === 'text') {
-                    if (!streamedText && typeof block.text === 'string' && block.text) {
-                      streamedText = block.text;
-                      textEmitted = true;
-                      sendSse({ type: 'delta', text: block.text });
-                    }
-                    if (Array.isArray(block.annotations)) {
-                      for (const ann of block.annotations) {
-                        if (ann?.type === 'url_citation') {
-                          addSource(ann.url, ann.title);
-                        }
-                      }
-                    }
-                  }
-                }
-              } else if (rec.type === 'google_search_result' && Array.isArray(rec.result)) {
-                for (const item of rec.result) {
-                  addSource(item?.url, item?.title);
-                }
+          const completedStatus = (event.interaction as unknown as { status?: string })?.status;
+          extractInteractionSteps(
+            event.interaction,
+            (fallbackText) => {
+              if (!streamedText && fallbackText) {
+                streamedText = fallbackText;
+                textEmitted = true;
+                sendSse({ type: 'delta', text: fallbackText });
               }
-            }
+            },
+            addSource
+          );
+          if (completedStatus === 'failed' && !streamedText.trim()) {
+            lastStreamError = 'INTERACTION_FAILED';
           }
           continue;
         }
@@ -1169,6 +1211,70 @@ async function startServer() {
         searchedQueries: Array.from(searchedQueriesSet).slice(0, 4),
       });
     };
+
+    const runNonStreamFallback = async (
+      model: 'gemini-4-hydrogen' | 'gemini-3.5-flash-lite'
+    ) => {
+      const interaction = await ai.interactions.create(
+        {
+          model,
+          input: buildStatelessInput(),
+          system_instruction: buildSystemInstruction(false),
+          ...(model === 'gemini-4-hydrogen'
+            ? { generation_config: { thinking_level: 'low' as const } }
+            : {}),
+        },
+        {
+          retries: { strategy: 'none' },
+          timeout_ms: 25000,
+        }
+      );
+
+      let fullText = '';
+      const sourcesMap = new Map<string, AgentSource>();
+      extractInteractionSteps(
+        interaction,
+        (extracted) => {
+          fullText = extracted;
+        },
+        (rawUrl, rawTitle) => {
+          if (!rawUrl || !/^https?:\/\//i.test(rawUrl.trim())) return;
+          const trimmedUrl = rawUrl.trim();
+          if (!sourcesMap.has(trimmedUrl)) {
+            sourcesMap.set(trimmedUrl, {
+              url: trimmedUrl,
+              title: rawTitle?.trim() || trimmedUrl,
+            });
+          }
+        }
+      );
+
+      if (!fullText.trim()) {
+        throw new Error('EMPTY_STREAM_OUTPUT');
+      }
+
+      if (clientClosed) return;
+      textEmitted = true;
+      sendSse({ type: 'delta', text: fullText });
+
+      if (sessionId && interaction.id) {
+        agentSessions.set(sessionId, {
+          interactionId: interaction.id,
+          model,
+          updatedAt: Date.now(),
+        });
+        pruneAgentSessions();
+      }
+
+      sendSse({
+        type: 'done',
+        sources: Array.from(sourcesMap.values()).slice(0, 6),
+        searchedQueries: [],
+      });
+    };
+
+    const isEmptyOrFailedOutput = (msg: string) =>
+      msg === 'EMPTY_STREAM_OUTPUT' || msg === 'INTERACTION_FAILED';
 
     const now = Date.now();
     const wantsLiveSearch =
@@ -1245,10 +1351,10 @@ async function startServer() {
           break;
         }
 
-        // If Google Search tool returned 429 or empty stream, cool down search and retry cleanly
+        // If Google Search tool returned 429 or empty/failed stream, cool down search and retry cleanly
         if (
           attempt.useSearch &&
-          (info.status === 429 || info.message === 'EMPTY_STREAM_OUTPUT')
+          (info.status === 429 || isEmptyOrFailedOutput(info.message))
         ) {
           searchToolQuotaBlockedUntil = Date.now() + 15 * 60_000;
           continue;
@@ -1257,7 +1363,7 @@ async function startServer() {
         // If a cached previous_interaction_id expired or returned empty, retry same model statelessly
         if (
           attempt.previousInteractionId &&
-          (info.status === 400 || info.status === 404 || info.message === 'EMPTY_STREAM_OUTPUT')
+          (info.status === 400 || info.status === 404 || isEmptyOrFailedOutput(info.message))
         ) {
           if (sessionId) agentSessions.delete(sessionId);
           try {
@@ -1269,21 +1375,27 @@ async function startServer() {
           }
         }
 
-        // Cache brief high-demand cooldown when gemini-4-hydrogen returns 503/429
+        // Cache cooldown when gemini-4-hydrogen returns 503/429 (longer for daily quota)
         if (
           attempt.model === 'gemini-4-hydrogen' &&
           (lastErrorInfo.status === 503 || lastErrorInfo.status === 429)
         ) {
-          hydrogenHighDemandUntil = Date.now() + 60_000;
+          const isDailyQuota =
+            lastErrorInfo.status === 429 &&
+            /per day|quota|limit:/i.test(lastErrorInfo.message);
+          hydrogenHighDemandUntil = Date.now() + (isDailyQuota ? 15 * 60_000 : 60_000);
           continue;
         }
 
-        // On the fallback model, retry once after a short backoff if hit by a transient 503 spike
-        if (attempt.model === 'gemini-3.5-flash-lite' && lastErrorInfo.status === 503) {
-          await new Promise((resolve) => setTimeout(resolve, 700));
+        // On the fallback model, retry once cleanly if hit by a transient 503 or empty/failed stream
+        if (
+          attempt.model === 'gemini-3.5-flash-lite' &&
+          (lastErrorInfo.status === 503 || isEmptyOrFailedOutput(lastErrorInfo.message))
+        ) {
+          await new Promise((resolve) => setTimeout(resolve, 450));
           if (!clientClosed) {
             try {
-              await runStream(attempt.model, false, undefined);
+              await runNonStreamFallback('gemini-3.5-flash-lite');
               succeeded = true;
               break;
             } catch (retryErr: unknown) {
