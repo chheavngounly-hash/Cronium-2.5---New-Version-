@@ -618,7 +618,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 hover:border-[#6366F1]/60 dark:hover:border-[#6366F1]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
+                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#6366F1]/60 dark:hover:border-[#6366F1]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -638,7 +638,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 hover:border-[#0EA5E9]/60 dark:hover:border-[#38BDF8]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
+                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#0EA5E9]/60 dark:hover:border-[#38BDF8]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -666,7 +666,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                   </div>
 
                   <div className="flex-1 min-w-0 space-y-2 text-left">
-                    <div className="px-3.5 py-3 rounded-[20px] rounded-tl-md bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 shadow-2xs space-y-2.5">
+                    <div className="px-3.5 py-3 rounded-[20px] rounded-tl-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-2.5">
                       {/* Dynamic live agent status indicator */}
                       {msg.isStreaming && msg.statusLabel && (
                         <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#4F46E5] dark:text-[#93C5FD]">
@@ -709,7 +709,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
 
                           {/* Grounded web citations from Google Search */}
                           {msg.sources && msg.sources.length > 0 && (
-                            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                            <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-1.5">
                               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1">
                                 <Globe className="w-3 h-3" />
                                 <span>Sources</span>
@@ -768,7 +768,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
       <div className="px-3.5 pt-2.5 pb-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 shrink-0">
         <form
           onSubmit={handleSubmit}
-          className="max-w-lg mx-auto flex items-end gap-2 bg-[#F4F6FA] dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 rounded-[22px] pl-3.5 pr-1.5 py-1.5 focus-within:border-[#6366F1] focus-within:ring-3 focus-within:ring-[#6366F1]/15 transition-all"
+          className="max-w-lg mx-auto flex items-end gap-2 bg-[#F4F6FA] dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-800 rounded-[22px] pl-3.5 pr-1.5 py-1.5 focus-within:border-[#6366F1] focus-within:ring-3 focus-within:ring-[#6366F1]/15 transition-all"
         >
           <textarea
             ref={textareaRef}

@@ -311,7 +311,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 text-xs">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs">
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
                     Recent Profile Visitors (Last 24h):
                   </span>
@@ -324,7 +324,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     ].map((visitor, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0"
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 shrink-0"
                       >
                         <div className="w-5 h-5 rounded-full bg-[#E0E7FF] dark:bg-[#1E1A4D] text-[#432DD7] dark:text-[#A3B3FF] font-bold text-[10px] flex items-center justify-center">
                           {visitor.name[0]}
@@ -458,7 +458,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 -ml-1 rounded-full bg-white/85 dark:bg-slate-800/85 border border-amber-200/60 dark:border-slate-700 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 mt-0.5 shadow-2xs"
+                className="w-8 h-8 -ml-1 rounded-full bg-white/85 dark:bg-slate-800/85 border border-amber-200/60 dark:border-slate-800 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 mt-0.5 shadow-2xs"
                 aria-label="Back from membership plans"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -530,7 +530,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 className={`p-4 rounded-3xl relative overflow-hidden backdrop-blur-md transition-all ${
                   currentPlan === 'free'
                     ? 'bg-white/86 dark:bg-slate-900/84 border-2 border-[#7C86FF] dark:border-[#615FFF] shadow-sm'
-                    : 'bg-white/84 dark:bg-slate-900/78 border border-white/80 dark:border-slate-700/80 shadow-xs'
+                    : 'bg-white/84 dark:bg-slate-900/78 border border-white/80 dark:border-slate-800 shadow-xs'
                 }`}
               >
                 <ChristmasCornerDecor variant="free" />
@@ -762,8 +762,8 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
       {/* AI Job Application Modal (Pro Feature) */}
       {showJobModal && (
         <div className="fixed inset-0 z-60 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 text-left space-y-4">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left space-y-4">
+            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setShowJobModal(false)}
@@ -803,7 +803,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                       selectedJobRole === tab.id
                         ? 'bg-[#9810FA] text-white border-[#9810FA] shadow-xs'
-                        : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                        : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-slate-800'
                     }`}
                   >
                     {tab.label}
@@ -812,7 +812,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-sans min-h-[110px] flex items-center">
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-sans min-h-[110px] flex items-center">
               {isGeneratingJob ? (
                 <div className="flex items-center justify-center gap-2 w-full text-slate-400">
                   <Wand2 className="w-4 h-4 animate-spin text-[#9810FA]" />

@@ -328,7 +328,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[440px] bg-white dark:bg-slate-900 rounded-[24px] px-4 pt-4 pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-[#ECEAF6] dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
+        className="w-full max-w-[440px] bg-white dark:bg-slate-900 rounded-[24px] px-4 pt-4 pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header Row */}
@@ -448,7 +448,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               className={`flex-1 py-2.5 px-5 rounded-full text-sm font-semibold border transition-all cursor-pointer whitespace-nowrap text-center ${
                 activeTab === 'all'
                   ? 'bg-[#633BF5] border-transparent text-white shadow-[0_6px_18px_-6px_rgba(91,53,248,0.55)]'
-                  : 'bg-[#F5F5FA] dark:bg-slate-800/80 border-[#EAE8F4] dark:border-slate-700/80 text-[#524E6B] dark:text-slate-300 hover:bg-[#ECECF5] dark:hover:bg-slate-800'
+                  : 'bg-[#F5F5FA] dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-800 text-[#524E6B] dark:text-slate-300 hover:bg-[#ECECF5] dark:hover:bg-slate-800'
               }`}
             >
               All Events
@@ -460,7 +460,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               className={`flex-1 py-2.5 px-5 rounded-full text-sm font-semibold border transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
                 activeTab === 'joined'
                   ? 'bg-[#633BF5] border-transparent text-white shadow-[0_6px_18px_-6px_rgba(91,53,248,0.55)]'
-                  : 'bg-[#F5F5FA] dark:bg-slate-800/80 border-[#EAE8F4] dark:border-slate-700/80 text-[#524E6B] dark:text-slate-300 hover:bg-[#ECECF5] dark:hover:bg-slate-800'
+                  : 'bg-[#F5F5FA] dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-800 text-[#524E6B] dark:text-slate-300 hover:bg-[#ECECF5] dark:hover:bg-slate-800'
               }`}
             >
               <span>Joined</span>
@@ -487,7 +487,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               data-search-bar-font="13"
               placeholder="Search events..."
-              className="w-full h-11 pl-10 pr-[76px] text-[13px] placeholder:text-[13px] bg-[#F5F5FA] dark:bg-slate-800/80 rounded-full border border-[#EAE8F4] dark:border-slate-700/80 text-[#14112C] dark:text-white placeholder-[#8D89A3] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-all"
+              className="w-full h-11 pl-10 pr-[76px] text-[13px] placeholder:text-[13px] bg-[#F5F5FA] dark:bg-slate-800/80 rounded-full border border-slate-200/80 dark:border-slate-800 text-[#14112C] dark:text-white placeholder-[#8D89A3] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-all"
             />
             <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
               {searchQuery && (
@@ -522,7 +522,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
 
           {/* Expandable Filter Controls */}
           {showFilters && (
-            <div className="p-3.5 rounded-2xl bg-[#F7F6FC] dark:bg-slate-800/70 border border-[#EAE8F4] dark:border-slate-700/80 space-y-3 animate-in fade-in duration-150">
+            <div className="p-3.5 rounded-2xl bg-[#F7F6FC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 space-y-3 animate-in fade-in duration-150">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-[#524E6B] dark:text-slate-300">
                   Format
@@ -550,7 +550,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       locationFilter === mode
                         ? 'bg-[#633BF5] text-white'
-                        : 'bg-white dark:bg-slate-900 text-[#524E6B] dark:text-slate-300 border border-[#E6E3F2] dark:border-slate-700 hover:border-[#DDD0FF]'
+                        : 'bg-white dark:bg-slate-900 text-[#524E6B] dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:border-[#DDD0FF]'
                     }`}
                   >
                     {mode === 'all'
@@ -564,14 +564,14 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                 ))}
               </div>
 
-              <div className="flex items-center flex-wrap gap-1.5 pt-1 border-t border-[#EAE8F4] dark:border-slate-700/70">
+              <div className="flex items-center flex-wrap gap-1.5 pt-1 border-t border-slate-200/80 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setCommunityScope('all')}
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     communityScope === 'all'
                       ? 'bg-[#633BF5] text-white'
-                      : 'bg-white dark:bg-slate-900 text-[#524E6B] dark:text-slate-300 border border-[#E6E3F2] dark:border-slate-700 hover:border-[#DDD0FF]'
+                      : 'bg-white dark:bg-slate-900 text-[#524E6B] dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:border-[#DDD0FF]'
                   }`}
                 >
                   All Communities
@@ -582,7 +582,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     communityScope === 'my-servers'
                       ? 'bg-[#633BF5] text-white'
-                      : 'bg-white dark:bg-slate-900 text-[#524E6B] dark:text-slate-300 border border-[#E6E3F2] dark:border-slate-700 hover:border-[#DDD0FF]'
+                      : 'bg-white dark:bg-slate-900 text-[#524E6B] dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:border-[#DDD0FF]'
                   }`}
                 >
                   My Nests Only
@@ -598,7 +598,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
           className="overflow-y-auto no-scrollbar space-y-3.5 flex-1 min-h-0 pb-1"
         >
           {visibleEvents.length === 0 ? (
-            <div className="py-12 px-4 text-center rounded-[24px] border border-[#ECEAF6] dark:border-slate-800 bg-[#F5F2FF] dark:bg-slate-900/60 space-y-2.5">
+            <div className="py-12 px-4 text-center rounded-[24px] border border-slate-200/80 dark:border-slate-800 bg-[#F5F2FF] dark:bg-slate-900/60 space-y-2.5">
               <div className="w-12 h-12 rounded-2xl bg-[#ECE5FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center mx-auto">
                 <Calendar className="w-6 h-6" />
               </div>
@@ -646,7 +646,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                 <article
                   key={evt.id}
                   onClick={() => setSelectedEventId(evt.id)}
-                  className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#ECEAF6] dark:border-slate-800 shadow-[0_10px_30px_-14px_rgba(30,24,72,0.14)] hover:shadow-[0_14px_34px_-12px_rgba(91,53,248,0.18)] hover:border-[#DDD0FF] dark:hover:border-indigo-700/80 transition-all overflow-hidden cursor-pointer group"
+                  className="rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_10px_30px_-14px_rgba(30,24,72,0.14)] hover:shadow-[0_14px_34px_-12px_rgba(91,53,248,0.18)] hover:border-[#DDD0FF] dark:hover:border-indigo-700/80 transition-all overflow-hidden cursor-pointer group"
                 >
                   {/* Event Hero Cover Photo */}
                   <div className="h-[196px] w-full relative overflow-hidden rounded-[20px] bg-gradient-to-br from-[#ECE5FF] via-[#ECE5FF] to-[#F1F5F9] dark:from-indigo-950 dark:via-slate-900 dark:to-slate-800">

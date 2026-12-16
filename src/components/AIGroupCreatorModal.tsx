@@ -846,7 +846,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left font-sans"
+        className="w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left font-sans"
       >
         {/* Mobile grab handle */}
         <div className="hidden pt-2.5 pb-0.5 justify-center shrink-0">
@@ -854,7 +854,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         </div>
 
         {/* Sticky Modal Header */}
-        <div className="px-4 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 pt-3.5 pb-3 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -992,7 +992,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
               </div>
 
               {/* Additional Details Section */}
-              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <div className="flex items-center justify-between gap-2 px-0.5">
                   <label
                     htmlFor="ai-group-prompt"
@@ -1013,12 +1013,12 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   placeholder="e.g., Weekend robotics builders who love bouldering and want to ship an open-source hardware prototype..."
                   data-nest-modal-field="14"
                   data-create-nest-placeholder="14"
-                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                 />
               </div>
 
               {/* Member Location Section (below Additional Descriptions) */}
-              <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <div className="flex items-center justify-between gap-2 px-0.5">
                   <label
                     htmlFor="ai-member-location"
@@ -1090,12 +1090,12 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   maxLength={100}
                   data-nest-modal-field="14"
                   data-create-nest-placeholder="14"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
               {/* Server Name (Optional) (above Auto-invite matched people, no placeholder) */}
-              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <div className="flex items-center justify-between gap-2 px-0.5">
                   <label
                     htmlFor="ai-server-name"
@@ -1116,12 +1116,12 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   maxLength={60}
                   data-nest-modal-field="14"
                   data-create-nest-placeholder="14"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
               {/* Auto-Invite Toggle */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+              <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
@@ -1182,7 +1182,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       </div>
 
                       {/* Right: Save Points Card */}
-                      <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/85 flex flex-col justify-between gap-3">
+                      <div className="p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/85 flex flex-col justify-between gap-3">
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-900 dark:text-white leading-tight">
@@ -1216,9 +1216,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     {showPointsActivitiesTarget === 'compose' && (
                       <div
                         ref={pointsChallengesRef}
-                        className="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
+                        className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
                       >
-                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800">
                           <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
                             Community Challenges to Save Points
                           </span>
@@ -1226,7 +1226,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                             {croniumPoints} / {AUTO_INVITE_POINTS_COST} pts
                           </span>
                         </div>
-                        <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                        <div className="divide-y divide-slate-200/75 dark:divide-slate-800">
                           {FUN_POINTS_ACTIVITIES.map((act) => {
                             const isDone = completedActivityIds.includes(act.id);
                             return (
@@ -1265,7 +1265,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
               </div>
 
               {/* Access Settings: Public vs Private Dashboards */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+              <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
                 <div className="px-0.5">
                   <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
                     Access settings
@@ -1289,7 +1289,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
                       accessMode === 'public'
                         ? 'border-[#633BF5] bg-[#F5F2FF]/80 dark:bg-violet-950/40 ring-1 ring-[#633BF5]/20 shadow-xs'
-                        : 'border-slate-200 dark:border-slate-700/80 bg-[#F8FAFC] dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-600'
+                        : 'border-slate-200/80 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 w-full">
@@ -1297,7 +1297,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                         className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           accessMode === 'public'
                             ? 'bg-[#633BF5] text-white'
-                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800'
                         }`}
                       >
                         <Globe className="w-4.5 h-4.5" />
@@ -1306,7 +1306,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                         className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
                           accessMode === 'public'
                             ? 'border-[#633BF5] bg-[#633BF5] text-white'
-                            : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                            : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900'
                         }`}
                       >
                         {accessMode === 'public' && <Check className="w-3 h-3 stroke-[3]" />}
@@ -1323,7 +1323,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     </div>
 
                     <div
-                      className={`pt-2 border-t border-slate-200/70 dark:border-slate-700/60 text-[12.5px] font-medium truncate ${
+                      className={`pt-2 border-t border-slate-200/80 dark:border-slate-800 text-[12.5px] font-medium truncate ${
                         accessMode === 'public'
                           ? 'text-[#633BF5] dark:text-violet-300'
                           : 'text-slate-600 dark:text-slate-300'
@@ -1342,7 +1342,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
                       accessMode === 'private'
                         ? 'border-[#633BF5] bg-[#F5F2FF]/80 dark:bg-violet-950/40 ring-1 ring-[#633BF5]/20 shadow-xs'
-                        : 'border-slate-200 dark:border-slate-700/80 bg-[#F8FAFC] dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-600'
+                        : 'border-slate-200/80 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 w-full">
@@ -1350,7 +1350,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                         className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           accessMode === 'private'
                             ? 'bg-[#633BF5] text-white'
-                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800'
                         }`}
                       >
                         <Lock className="w-4.5 h-4.5" />
@@ -1359,7 +1359,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                         className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
                           accessMode === 'private'
                             ? 'border-[#633BF5] bg-[#633BF5] text-white'
-                            : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                            : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900'
                         }`}
                       >
                         {accessMode === 'private' && <Check className="w-3 h-3 stroke-[3]" />}
@@ -1376,7 +1376,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     </div>
 
                     <div
-                      className={`pt-2 border-t border-slate-200/70 dark:border-slate-700/60 text-[12.5px] font-medium truncate ${
+                      className={`pt-2 border-t border-slate-200/80 dark:border-slate-800 text-[12.5px] font-medium truncate ${
                         accessMode === 'private'
                           ? 'text-[#633BF5] dark:text-violet-300'
                           : 'text-slate-600 dark:text-slate-300'
@@ -1402,7 +1402,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     )}
                     size="xl"
                     shape="rounded"
-                    className="!w-[60px] !h-[60px] rounded-[12px] border border-slate-200 dark:border-slate-700 shadow-xs shrink-0"
+                    className="!w-[60px] !h-[60px] rounded-[12px] border border-slate-200/80 dark:border-slate-800 shadow-xs shrink-0"
                   />
                   <div className="flex-1 min-w-0 space-y-1.5">
                     <input
@@ -1413,7 +1413,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       aria-label="Nest Name"
                       data-nest-modal-field="14"
                       data-create-nest-placeholder="14"
-                      className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-[14px] font-semibold text-slate-900 dark:text-white placeholder:text-[14px] focus:outline-none focus:border-[#633BF5]"
+                      className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] font-semibold text-slate-900 dark:text-white placeholder:text-[14px] focus:outline-none focus:border-[#633BF5]"
                     />
                     {(() => {
                       const seen = new Set<string>();
@@ -1448,7 +1448,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     data-nest-modal-field="14"
                     data-create-nest-placeholder="14"
                     data-review-nest-about="true"
-                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-[14px] focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
+                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-800 dark:text-slate-200 placeholder:text-[14px] focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
                   />
                 </div>
               </div>
@@ -1495,7 +1495,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   return (
                     <div className="space-y-3">
                       <div
-                        className={`divide-y divide-slate-200/75 dark:divide-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-xl bg-[#F8FAFC] dark:bg-slate-800 ${
+                        className={`divide-y divide-slate-200/75 dark:divide-slate-800 border border-slate-200/80 dark:border-slate-800 rounded-xl bg-[#F8FAFC] dark:bg-slate-800 ${
                           showAllPeers ? 'max-h-[380px] overflow-y-auto' : 'overflow-hidden'
                         }`}
                       >
@@ -1513,7 +1513,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                                 }}
                                 className="w-full px-4 py-3.5 flex items-center gap-3.5 text-left transition-colors cursor-pointer bg-slate-50/80 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800"
                               >
-                                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
+                                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0">
                                   <img
                                     src={member.avatar}
                                     alt="Locked matched member"
@@ -1559,7 +1559,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                                 className="flex items-center gap-3.5 flex-1 min-w-0 text-left cursor-pointer group"
                                 aria-label={`View ${member.name}'s profile`}
                               >
-                                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 transition-shadow group-hover:ring-2 group-hover:ring-indigo-400">
+                                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 transition-shadow group-hover:ring-2 group-hover:ring-indigo-400">
                                   <img
                                     src={member.avatar}
                                     alt={member.name}
@@ -1595,7 +1595,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                                   className={`w-[26px] h-[26px] rounded-lg flex items-center justify-center transition-colors ${
                                     isChecked
                                       ? 'bg-[#633BF5] text-white'
-                                      : 'border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800'
+                                      : 'border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800'
                                   }`}
                                 >
                                   {isChecked && <Check className="w-4 h-4 stroke-[2.6]" />}
@@ -1611,7 +1611,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                         <button
                           type="button"
                           onClick={() => setShowAllPeers((prev) => !prev)}
-                          className="w-full min-h-[46px] py-3 px-5 rounded-xl bg-slate-100/95 hover:bg-slate-200/85 dark:bg-slate-800/85 dark:hover:bg-slate-800 border border-slate-200/75 dark:border-slate-700/75 text-[14px] font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                          className="w-full min-h-[46px] py-3 px-5 rounded-xl bg-slate-100/95 hover:bg-slate-200/85 dark:bg-slate-800/85 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[14px] font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
                           <span>
                             {showAllPeers
@@ -1631,7 +1631,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
               </div>
 
               {/* Continuous Public Auto-Invite Toggle (below See all matched peers) */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+              <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
@@ -1695,7 +1695,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       </div>
 
                       {/* Right: Save Points Card */}
-                      <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/85 flex flex-col justify-between gap-3">
+                      <div className="p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/85 flex flex-col justify-between gap-3">
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-900 dark:text-white leading-tight">
@@ -1729,9 +1729,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     {showPointsActivitiesTarget === 'review' && (
                       <div
                         ref={pointsChallengesRef}
-                        className="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
+                        className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
                       >
-                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800">
                           <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
                             Community Challenges to Save Points
                           </span>
@@ -1739,7 +1739,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                             {croniumPoints} / {AUTO_INVITE_POINTS_COST} pts
                           </span>
                         </div>
-                        <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                        <div className="divide-y divide-slate-200/75 dark:divide-slate-800">
                           {FUN_POINTS_ACTIVITIES.map((act) => {
                             const isDone = completedActivityIds.includes(act.id);
                             return (
@@ -1816,7 +1816,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     placeholder="Hey! Would love for you to join us here."
                     data-nest-modal-field="14"
                     data-create-nest-placeholder="14"
-                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-[14px] text-slate-700 dark:text-slate-200 placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
+                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-700 dark:text-slate-200 placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] resize-none leading-relaxed"
                   />
                 </div>
               )}
@@ -1825,7 +1825,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         </div>
 
         {/* Sticky Bottom CTA Footer */}
-        <div className="px-4 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+        <div className="px-4 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
           {step === 'compose' ? (
             <button
               type="button"

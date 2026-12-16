@@ -134,7 +134,7 @@ export const TripleScreenPreview: React.FC<TripleScreenPreviewProps> = ({
                 {topCommunities.map((comm) => (
                   <div
                     key={comm.id}
-                    className="p-2.5 rounded-xl bg-white border border-slate-100 shadow-2xs flex items-center justify-between gap-2"
+                    className="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between gap-2"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <ServerAvatar community={comm} size="sm" />
@@ -159,7 +159,7 @@ export const TripleScreenPreview: React.FC<TripleScreenPreviewProps> = ({
               </div>
             </div>
 
-            <div className="p-3 bg-white border-t border-slate-100 text-center">
+            <div className="p-3 bg-white border-t border-slate-200/80 text-center">
               <span className="text-[10px] font-bold text-indigo-600 group-hover:underline flex items-center justify-center gap-1">
                 Tap to enter Interactive Home <ArrowRight className="w-3 h-3" />
               </span>

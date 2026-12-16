@@ -1075,7 +1075,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
     >
       {/* Top App Header - hidden during AI people prompt mode so there are no dashboards on top */}
       {canViewFeed && !isSearchPromptMode && (
-        <div className="bg-white dark:bg-slate-900 border-b border-slate-200/75 dark:border-slate-800 shrink-0 font-sans">
+        <div className="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 shrink-0 font-sans">
           {/* Row 1: Brand Title + Circular Search Control (no notification icon) */}
           <div className="max-w-lg mx-auto px-4 pt-3 pb-2.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -1152,53 +1152,8 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             </div>
           )}
 
-          {/* Row 2: Uniform Category Filter Pill Bars with Pale Slate Underline Below Selected Item */}
-          <div className="max-w-lg mx-auto relative mb-1">
-            <div
-              ref={filterStripRef}
-              className="relative flex items-center gap-2 px-4 pt-0.5 pb-1 overflow-x-auto no-scrollbar"
-            >
-              {FILTER_TAGS.map((filter) => {
-                const isActive = activeFilter === filter.id && !showSavedOnly;
-                return (
-                  <button
-                    key={filter.id}
-                    ref={(el) => {
-                      filterButtonRefs.current[filter.id] = el;
-                    }}
-                    type="button"
-                    onClick={() => {
-                      setShowSavedOnly(false);
-                      setActiveFilter(filter.id);
-                    }}
-                    className="relative pb-[4px] shrink-0 cursor-pointer group"
-                  >
-                    <span
-                      className={`block px-3.5 py-1.5 rounded-full font-sans text-[13.5px] leading-snug whitespace-nowrap transition-colors bg-white group-hover:bg-slate-50 dark:bg-slate-900 dark:group-hover:bg-slate-800 border ${
-                        isActive
-                          ? 'border-slate-400 dark:border-slate-500 text-slate-900 dark:text-white font-semibold'
-                          : 'border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-medium'
-                      }`}
-                    >
-                      {filter.label}
-                    </span>
-                    {isActive && (
-                      <span className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-slate-400/80 dark:bg-slate-400/70" />
-                    )}
-                  </button>
-                );
-              })}
-              <div className="w-4 shrink-0" aria-hidden="true" />
-            </div>
-            {/* Subtle right fade cue for horizontal scroll */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-0 bottom-0 w-8 bg-gradient-to-l from-white dark:from-slate-900 via-white/75 dark:via-slate-900/75 to-transparent"
-            />
-          </div>
-
-          {/* Row 3: Rounded-Pill Inline Composer Strip */}
-          <div className="max-w-lg mx-auto px-4 pt-0.5 pb-3.5 flex items-center gap-2.5">
+          {/* Row 2: Rounded-Pill Inline Composer Strip */}
+          <div className="max-w-lg mx-auto px-4 pt-1 pb-3.5 flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => onNavigateToProfile?.()}
@@ -1208,7 +1163,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               <img
                 src={CURRENT_USER.avatar}
                 alt={CURRENT_USER.name}
-                className="w-10 h-10 rounded-full object-cover ring-1 ring-slate-200/90 dark:ring-slate-700 group-hover:ring-[#633BF5]/50 transition-all"
+                className="w-10 h-10 rounded-full object-cover ring-1 ring-slate-200/85 dark:ring-slate-700 group-hover:ring-[#633BF5]/50 transition-all"
               />
               <span
                 aria-hidden="true"
@@ -1416,7 +1371,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
         <div className="max-w-lg mx-auto w-full px-2 pt-3.5 pb-10 space-y-4">
         {/* Posts List */}
         {filteredPosts.length === 0 ? (
-          <div className="py-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-2">
+          <div className="py-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-2">
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
               {showSavedOnly ? 'No saved posts yet.' : 'No posts found for this filter.'}
             </p>
@@ -1463,7 +1418,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               <article
                 key={post.id}
                 data-feed-post-id={post.id}
-                className="relative isolate feed-card-opt bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-visible transition-shadow duration-150 hover:shadow-sm"
+                className="relative isolate feed-card-opt bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-visible transition-shadow duration-150 hover:shadow-sm"
               >
                 {/* Author & Community Header */}
                 <div className="p-4 pb-2 flex items-start justify-between gap-3">
@@ -1474,7 +1429,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                       loading="lazy"
                       decoding="async"
                       onClick={() => handleOpenProfile(post.authorId, post.authorName, post.authorAvatar, post.authorHeadline)}
-                      className="w-11 h-11 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0 mt-0.5 cursor-pointer hover:ring-2 hover:ring-indigo-400 transition-shadow duration-150"
+                      className="w-11 h-11 rounded-full object-cover border border-slate-200/80 dark:border-slate-800 shrink-0 mt-0.5 cursor-pointer hover:ring-2 hover:ring-indigo-400 transition-shadow duration-150"
                       title={`View ${post.authorName}'s Profile`}
                     />
                     <div className="min-w-0 flex-1">
@@ -1535,7 +1490,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                               }}
                               className={`min-w-0 max-w-full px-2 py-0.5 rounded-md font-medium border text-[11.5px] leading-tight truncate hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer ${
                                 post.communityColor ||
-                                'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                                'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200/80 dark:border-slate-800'
                               }`}
                               title={`Explore #${post.communityName}`}
                             >
@@ -1588,7 +1543,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                           className="fixed inset-0 z-20"
                           onClick={() => setActiveMenuPostId(null)}
                         />
-                        <div className="absolute right-0 top-full mt-1 w-44 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-1 z-30 animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="absolute right-0 top-full mt-1 w-44 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200/80 dark:border-slate-800 py-1 z-30 animate-in fade-in slide-in-from-top-1 duration-150">
                           {/* Delete Post option - ONLY for personal posts */}
                           {isMyPost && (
                             <button
@@ -1657,7 +1612,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                             onClick={() => toggleExpandContent(post.id)}
                             className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                           >
-                            ...See less
+                            See less
                           </button>
                         </>
                       )}
@@ -1723,7 +1678,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 )}
 
                 {/* Reactions Count & Summary */}
-                <div className="px-4 py-2 flex items-center justify-between text-[12.5px] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
+                <div className="px-4 py-2 flex items-center justify-between text-[12.5px] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
                   <div className="flex items-center gap-1.5">
                     <div className="flex -space-x-1">
                       <span className="w-4 h-4 rounded-full bg-indigo-500 text-white text-[9px] flex items-center justify-center shadow-xs">
@@ -1762,7 +1717,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 </div>
 
                 {/* Action Bar (Celebrate/Like, Comment, Share) */}
-                <div className="px-3 py-2 flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="px-3 py-2 flex items-center justify-between gap-2 border-t border-slate-200/80 dark:border-slate-800">
                   {/* Reaction Button with Floating Tray + More Emojis Picker */}
                   <PostReactionControl
                     currentReaction={post.userReaction}
@@ -1774,7 +1729,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     onClick={() => setCommentsModalPost(post)}
                     className="flex-1 py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
-                    <MessageSquare className="w-4 h-4 text-[#633BF5] dark:text-[#9D78FF]" />
+                    <MessageSquare className="w-4 h-4 text-[#334155] dark:text-slate-200" />
                     <span>Comment</span>
                   </button>
 
@@ -1904,7 +1859,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
           aria-modal="true"
           className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
-          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5" />
@@ -1919,7 +1874,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
               "{postToDelete.content}"
             </div>
 

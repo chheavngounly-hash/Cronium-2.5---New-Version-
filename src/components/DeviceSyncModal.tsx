@@ -73,11 +73,11 @@ export const DeviceSyncModal: React.FC<DeviceSyncModalProps> = ({ isOpen, onClos
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[436px] max-h-[min(88dvh,736px)] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 text-left relative overflow-hidden flex flex-col"
+        className="w-full max-w-[436px] max-h-[min(88dvh,736px)] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
+        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onClose}
@@ -177,7 +177,7 @@ export const DeviceSyncModal: React.FC<DeviceSyncModalProps> = ({ isOpen, onClos
                 className={`p-3 rounded-2xl border flex items-center justify-between gap-2 transition-colors ${
                   device.isCurrent
                     ? 'bg-slate-50 dark:bg-slate-800/80 border-indigo-200 dark:border-indigo-800/60'
-                    : 'bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800/80'
+                    : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -219,7 +219,7 @@ export const DeviceSyncModal: React.FC<DeviceSyncModalProps> = ({ isOpen, onClos
         </div>
 
         {/* Footer Actions */}
-        <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
           {authUser ? (
             <>
               <button

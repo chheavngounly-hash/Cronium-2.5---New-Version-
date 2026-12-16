@@ -150,7 +150,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
         <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mt-3 shrink-0" />
 
         {/* Header Row */}
-        <div className="px-5 pt-3.5 pb-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
+        <div className="px-5 pt-3.5 pb-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
           <button
             type="button"
             onClick={onClose}
@@ -163,7 +163,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
             <img
               src={CURRENT_USER.avatar}
               alt={CURRENT_USER.name}
-              className="w-11 h-11 rounded-full object-cover ring-1 ring-slate-200/80 dark:ring-slate-700 shrink-0"
+              className="w-11 h-11 rounded-full object-cover ring-1 ring-slate-200/85 dark:ring-slate-700 shrink-0"
             />
             <div className="min-w-0">
               <h3 className="text-[14.5px] font-bold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
@@ -176,7 +176,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                     e.stopPropagation();
                     setShowAudienceMenu((prev) => !prev);
                   }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200/85 dark:border-slate-700 text-[12px] font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[12px] font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                 >
                   {renderAudienceIcon(audience)}
                   <span>{activeAudience.label}</span>
@@ -186,7 +186,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                 {showAudienceMenu && (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="absolute left-0 top-full mt-1.5 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 shadow-xl py-1.5 z-30 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="absolute left-0 top-full mt-1.5 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xl py-1.5 z-30 animate-in fade-in slide-in-from-top-1 duration-150"
                   >
                     {AUDIENCE_OPTIONS.map((opt) => {
                       const isSelected = opt.id === audience;
@@ -250,7 +250,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                   key={chip}
                   type="button"
                   onClick={() => handleApplySuggestion(chip)}
-                  className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-[11.5px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap transition-colors cursor-pointer active:scale-95 shrink-0"
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[11.5px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap transition-colors cursor-pointer active:scale-95 shrink-0"
                 >
                   {chip}
                 </button>
@@ -262,13 +262,13 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
           </div>
 
           {/* Embedded Post Preview Card */}
-          <div className="p-3.5 rounded-[20px] bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 space-y-2.5">
+          <div className="p-3.5 rounded-[20px] bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
             <div className="flex items-center gap-2 min-w-0">
               <img
                 src={post.authorAvatar}
                 alt={post.authorName}
                 decoding="async"
-                className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200/80 dark:ring-slate-700 shrink-0"
+                className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200/85 dark:ring-slate-700 shrink-0"
               />
               <div className="flex items-center gap-1.5 min-w-0 flex-1 text-[12.5px]">
                 <span className="font-bold text-slate-950 dark:text-white shrink-0">
@@ -303,7 +303,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className="px-4 py-3 rounded-full bg-white dark:bg-slate-900 border border-slate-200/95 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-[13.5px] font-bold inline-flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+              className="px-4 py-3 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-[13.5px] font-bold inline-flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
             >
               {copied ? (
                 <>

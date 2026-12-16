@@ -539,7 +539,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         }}
       >
         <div
-          className="w-full max-w-[436px] bg-white dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[min(85dvh,736px)] flex flex-col overflow-hidden text-left"
+          className="w-full max-w-[436px] bg-white dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 max-h-[min(85dvh,736px)] flex flex-col overflow-hidden text-left"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -567,7 +567,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
             </div>
 
             {/* LinkedIn-style Tab Switcher */}
-            <div className="grid grid-cols-2 border-t border-slate-100 dark:border-slate-800/80">
+            <div className="grid grid-cols-2 border-t border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => {
@@ -709,7 +709,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                               handleOpenOwnNest();
                             }
                           }}
-                          className={`relative w-12 h-12 rounded-[10px] overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 ${
+                          className={`relative w-12 h-12 rounded-[10px] overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 ${
                             isCardInteractive ? 'cursor-pointer group' : 'cursor-default'
                           }`}
                           aria-label={
@@ -821,8 +821,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           onClick={() => toggleRequestCommunity(community.id)}
                           className={`px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer transition-colors ${
                             isRequested
-                              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-slate-200/90 dark:border-slate-700'
-                              : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white border border-slate-200/90 dark:border-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
+                              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-slate-200/80 dark:border-slate-800'
+                              : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
                           }`}
                         >
                           {isRequested ? (
@@ -901,7 +901,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                             });
                           }
                         }}
-                        className={`relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 transition-shadow ${
+                        className={`relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 transition-shadow ${
                           isBlurred || isConnectionsHideMode
                             ? 'cursor-pointer'
                             : canOpenConnectionProfile
@@ -1041,8 +1041,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         }}
                         className={`px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer transition-colors ${
                           isFollowing
-                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-slate-200/90 dark:border-slate-700'
-                            : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white border border-slate-200/90 dark:border-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
+                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-slate-200/80 dark:border-slate-800'
+                            : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
                         }`}
                       >
                         {isFollowing ? (
@@ -1218,11 +1218,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           }}
         >
           <div
-            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden text-left"
+            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
-            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div className="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <button
                   type="button"
@@ -1245,9 +1245,9 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
 
             <div className="p-5 space-y-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
               {/* Locked Preview Context */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
                 <div
-                  className={`relative w-12 h-12 overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 ${
+                  className={`relative w-12 h-12 overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 ${
                     offerPreview.kind === 'community' ? 'rounded-[10px]' : 'rounded-full'
                   }`}
                 >
@@ -1353,11 +1353,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           }}
         >
           <div
-            className="w-full max-w-[436px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 max-h-[86dvh] flex flex-col overflow-hidden text-left"
+            className="w-full max-w-[436px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 max-h-[86dvh] flex flex-col overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Picker Header */}
-            <div className="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
+            <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setPrivacyPickerTab(null)}
@@ -1380,7 +1380,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
             </div>
 
             {/* Tab Switcher inside Selective Picker */}
-            <div className="grid grid-cols-2 border-b border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
+            <div className="grid grid-cols-2 border-b border-slate-200/80 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900">
               <button
                 type="button"
                 onClick={() => {
@@ -1499,7 +1499,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <div className="relative w-12 h-12 rounded-[10px] overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
+                          <div className="relative w-12 h-12 rounded-[10px] overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0">
                             <img
                               src={community.avatar}
                               alt={community.name}
@@ -1625,7 +1625,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0">
                           <img
                             src={person.avatar}
                             alt={person.name}
@@ -1696,7 +1696,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
             </div>
 
             {/* Picker Footer */}
-            <div className="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+            <div className="px-4 py-3 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
               <TapButton
                 onAction={() => {
                   setPickerNotice(null);
@@ -1746,11 +1746,11 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           }}
         >
           <div
-            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden text-left animate-in zoom-in-95 duration-200"
+            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden text-left animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div className="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <button
                   type="button"
@@ -1793,7 +1793,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
               </div>
 
               {/* Key Privacy Benefits */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2.5">
                   <EyeOff className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                   <span>

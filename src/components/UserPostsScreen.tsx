@@ -136,7 +136,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
               src={user.avatar}
               alt={user.name}
               decoding="async"
-              className="w-9 h-9 rounded-full object-cover ring-2 ring-indigo-500/30 border border-slate-200 dark:border-slate-700"
+              className="w-9 h-9 rounded-full object-cover ring-2 ring-indigo-500/30 border border-slate-200/80 dark:border-slate-800"
             />
             <div className="text-left">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white leading-tight flex items-center gap-1.5">
@@ -303,7 +303,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 text-left"
+            className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-4 text-left"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
@@ -319,7 +319,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
               &ldquo;{postToDelete.content}&rdquo;
             </div>
 

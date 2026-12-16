@@ -107,7 +107,7 @@ export const PostReactionControl: React.FC<PostReactionControlProps> = ({
           >
             {/* Expanded Emoji Picker when "+" is toggled */}
             {isMoreOpen && (
-              <div className="w-[288px] max-w-[calc(100vw-2rem)] p-2.5 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 animate-in fade-in slide-in-from-bottom-2 duration-150">
+              <div className="w-[288px] max-w-[calc(100vw-2rem)] p-2.5 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-in fade-in slide-in-from-bottom-2 duration-150">
                 <div className="flex items-center gap-1.5 mb-2">
                   <button
                     type="button"
@@ -157,7 +157,7 @@ export const PostReactionControl: React.FC<PostReactionControlProps> = ({
             )}
 
             {/* Primary Floating Reaction Tray with "+" button after last emoji */}
-            <div className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1 animate-in fade-in slide-in-from-bottom-2 duration-150">
+            <div className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-1 animate-in fade-in slide-in-from-bottom-2 duration-150">
               {CORE_POST_REACTIONS.map((item) => {
                 const isSelected = currentReaction === item.key;
                 return (

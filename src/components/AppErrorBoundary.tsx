@@ -50,7 +50,7 @@ export class AppErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div className="min-h-screen w-full bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-5 font-sans">
-          <div className="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-xl border border-slate-200/90 dark:border-slate-800 text-center space-y-4">
+          <div className="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-xl border border-slate-200/80 dark:border-slate-800 text-center space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-[#ECE5FF] dark:bg-indigo-950 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center mx-auto">
               <RefreshCw className="w-6 h-6" />
             </div>

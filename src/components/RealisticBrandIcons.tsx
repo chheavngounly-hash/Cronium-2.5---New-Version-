@@ -36,7 +36,7 @@ export const RealisticBrandIcon: React.FC<RealisticBrandIconProps> = ({
     case 'email':
       return (
         <span
-          className={`${sizeClass} inline-flex items-center justify-center bg-white dark:bg-slate-100 border border-slate-200/90 shadow-[0_1px_4px_rgba(15,23,42,0.08)] shrink-0 overflow-hidden ${className}`}
+          className={`${sizeClass} inline-flex items-center justify-center bg-white dark:bg-slate-100 border border-slate-200/80 shadow-[0_1px_4px_rgba(15,23,42,0.08)] shrink-0 overflow-hidden ${className}`}
           aria-hidden="true"
         >
           <svg viewBox="0 0 48 48" className="w-[74%] h-[74%]">

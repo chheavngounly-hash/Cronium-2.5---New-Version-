@@ -269,7 +269,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[min(calc(100vw-1rem),428px)] h-[min(92dvh,868px)] max-h-[868px] bg-white dark:bg-slate-950 rounded-[28px] sm:rounded-[30px] shadow-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 flex flex-col text-left animate-in zoom-in-95 duration-200"
+        className="w-full max-w-[min(calc(100vw-1rem),428px)] h-[min(92dvh,868px)] max-h-[868px] bg-white dark:bg-slate-950 rounded-[28px] sm:rounded-[30px] shadow-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 flex flex-col text-left animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Scrollable Profile Container matching Jennies Vance ProfileScreen structure */}
@@ -348,7 +348,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
           </div>
 
           {/* Overlapping Curved White Hero Surface */}
-          <div className="relative z-10 -mt-5 rounded-t-[24px] bg-white dark:bg-slate-900 dark:border-b dark:border-slate-800/80 shrink-0">
+          <div className="relative z-10 -mt-5 rounded-t-[24px] bg-white dark:bg-slate-900 dark:border-b dark:border-slate-800 shrink-0">
             <div className="max-w-lg mx-auto w-full px-4 sm:px-5 pt-0 pb-2 text-left">
               {/* Avatar + Right Action Pills (locked to a single horizontal row on every screen width) */}
               <div className="flex items-start justify-between gap-1.5 min-[410px]:gap-2.5">
@@ -399,8 +399,8 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       onClick={onToggleFollow}
                       className={`px-2.5 min-[380px]:px-3 min-[410px]:px-3.5 py-[7px] min-[410px]:py-2 rounded-full text-[12px] min-[410px]:text-[13px] font-semibold flex items-center gap-1 min-[410px]:gap-1.5 whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 ${
                         isFollowing
-                          ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200'
-                          : 'bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white'
+                          ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-[#334155] dark:text-slate-200'
+                          : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white'
                       }`}
                     >
                       {isFollowing ? (
@@ -432,7 +432,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowQrModal(true)}
-                    className="w-[33px] h-[33px] min-[380px]:w-[35px] min-[380px]:h-[35px] min-[410px]:w-9 min-[410px]:h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 shrink-0"
+                    className="w-[33px] h-[33px] min-[380px]:w-[35px] min-[380px]:h-[35px] min-[410px]:w-9 min-[410px]:h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 shrink-0"
                     title="View Public QR Card"
                     aria-label="View Public QR Card"
                   >
@@ -576,8 +576,8 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               </div>
 
               {/* Monochrome 3-Column Metrics Summary Card */}
-              <div className="mt-4 -mx-2 sm:-mx-3 rounded-[20px] bg-[#FAFBFD] dark:bg-slate-800/60 border border-slate-200/75 dark:border-slate-800 py-3.5 px-1">
-                <div className="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-700/80 text-center">
+              <div className="mt-4 -mx-2 sm:-mx-3 rounded-[20px] bg-[#FAFBFD] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 py-3.5 px-1">
+                <div className="grid grid-cols-3 divide-x divide-slate-200/75 dark:divide-slate-800 text-center">
                   <button
                     type="button"
                     onClick={() => setNetworkSheetTab('communities')}
@@ -633,7 +633,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
           <div className="px-2 pt-2 pb-6 space-y-4 text-left bg-white dark:bg-slate-950">
             {/* Section 1: Verified Links */}
             <div className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden">
-              <div className="px-4 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
+              <div className="px-4 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                   <span className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] truncate leading-tight">
@@ -642,7 +642,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 </div>
               </div>
 
-              <div className="divide-y divide-slate-100 dark:divide-slate-800/90">
+              <div className="divide-y divide-slate-200/75 dark:divide-slate-800">
                 {/* Work Email */}
                 <div className="flex items-center justify-between gap-3 px-4 py-4.5">
                   <div className="flex items-center gap-3.5 min-w-0">
@@ -660,7 +660,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleCopy(profile.email, 'email')}
-                      className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                      className="w-8.5 h-8.5 rounded-full border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                       title="Copy Work Email"
                     >
                       {copiedField === 'email' ? (
@@ -671,7 +671,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     </button>
                     <a
                       href={`mailto:${profile.email}`}
-                      className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
+                      className="w-8.5 h-8.5 rounded-full border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                       title="Send email"
                     >
                       <ExternalLink className="w-4 h-4 stroke-[1.8]" />
@@ -702,7 +702,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleCopy(normalizeExternalUrl(linkedinDisplay), 'linkedin')}
-                        className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                        className="w-8.5 h-8.5 rounded-full border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                         title="Copy LinkedIn URL"
                       >
                         {copiedField === 'linkedin' ? (
@@ -715,7 +715,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                         href={normalizeExternalUrl(linkedinDisplay)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
+                        className="w-8.5 h-8.5 rounded-full border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                         title="Open LinkedIn in new tab"
                       >
                         <ExternalLink className="w-4 h-4 stroke-[1.8]" />
@@ -747,7 +747,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleCopy(normalizeExternalUrl(githubDisplay), 'github')}
-                        className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                        className="w-8.5 h-8.5 rounded-full border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                         title="Copy GitHub URL"
                       >
                         {copiedField === 'github' ? (
@@ -760,7 +760,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                         href={normalizeExternalUrl(githubDisplay)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-8.5 h-8.5 rounded-full border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
+                        className="w-8.5 h-8.5 rounded-full border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0"
                         title="Open GitHub in new tab"
                       >
                         <ExternalLink className="w-4 h-4 stroke-[1.8]" />
@@ -778,7 +778,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 className="rounded-[22px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.03)] overflow-hidden scroll-mt-4"
               >
                 {/* Card Header */}
-                <div className="px-4 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5">
+                <div className="px-4 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     <h3 className="text-[16.5px] font-bold tracking-[-0.015em] text-slate-950 dark:text-white truncate leading-tight">
@@ -788,7 +788,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 </div>
 
                 {/* Inline 3-Column Metrics Strip */}
-                <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
+                <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-200/75 dark:divide-slate-800 border-b border-slate-200/80 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
                   <div className="px-2">
                     <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.honors}
@@ -816,7 +816,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 </div>
 
                 {/* Vertically Aligned Hairline-Divided Showcase List */}
-                <div className="divide-y divide-slate-100 dark:divide-slate-800/90">
+                <div className="divide-y divide-slate-200/75 dark:divide-slate-800">
                   {(() => {
                     const sortedAchievements = [...profile.achievements]
                       .map((item, idx) => {
@@ -841,7 +841,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                         <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <h4 className="text-[14.5px] font-bold text-slate-950 dark:text-white leading-snug tracking-[-0.015em] truncate">
+                            <h4 className="text-[14.5px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
                               {item.title}
                             </h4>
                             <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
@@ -866,7 +866,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAllAchievements((prev) => !prev)}
-                    className="w-full py-3.5 px-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="w-full py-3.5 px-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {showAllAchievements ? (
                       <>
@@ -948,7 +948,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             className="w-full max-w-[min(calc(100vw-2rem),396px)] bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-start gap-2.5 pb-3 border-b border-slate-200/80 dark:border-slate-800">
               <TapButton
                 onAction={() => setSelectedAchievement(null)}
                 className="p-1.5 -ml-1 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer shrink-0 mt-0.5"
@@ -970,7 +970,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             </div>
 
             <div className="space-y-2.5 text-[13.5px]">
-              <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#FAFBFD] dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+              <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#FAFBFD] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800">
                 <span className="text-slate-500 dark:text-slate-400 font-medium">
                   Issuing Organization
                 </span>
@@ -978,7 +978,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   {selectedAchievement.organization}
                 </span>
               </div>
-              <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#FAFBFD] dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+              <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#FAFBFD] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800">
                 <span className="text-slate-500 dark:text-slate-400 font-medium">
                   Year &amp; Verification
                 </span>
@@ -988,7 +988,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 </span>
               </div>
               {selectedAchievement.description && (
-                <div className="p-3.5 rounded-2xl bg-[#FAFBFD] dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div className="p-3.5 rounded-2xl bg-[#FAFBFD] dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
                   {selectedAchievement.description}
                 </div>
               )}

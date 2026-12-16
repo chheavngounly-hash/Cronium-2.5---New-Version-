@@ -1442,7 +1442,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
       {/* Header (shown for DMs or standalone ChatView; ServerView renders unified header + channel pills) */}
       {!hideHeader && (
-        <div className="sticky top-0 z-20 px-4 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div className="sticky top-0 z-20 px-4 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={onBack}
@@ -1470,7 +1470,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
               <img
                 src={safeChatAvatar}
                 alt={chatTitle}
-                className={`w-[43px] h-[43px] rounded-full object-cover border border-slate-200 dark:border-slate-700 ${
+                className={`w-[43px] h-[43px] rounded-full object-cover border border-slate-200/80 dark:border-slate-800 ${
                   !isServerChannel ? 'group-hover:ring-2 group-hover:ring-indigo-500 transition-all' : ''
                 }`}
               />
@@ -1605,7 +1605,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                         onClick={() => setShowDmMenu(false)}
                       />
                       <div
-                        className="absolute right-0 top-full mt-1.5 w-44 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100 text-left"
+                        className="absolute right-0 top-full mt-1.5 w-44 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-800 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100 text-left"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
@@ -1653,13 +1653,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
         {/* AI Context Synced & End-to-End Encrypted outline bar (shown in DMs, non-clickable) */}
         {!isServerChannel && (
           <div className="pt-0.5 pb-1">
-            <div className="w-full px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex items-center justify-between gap-2 select-none">
+            <div className="w-full px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex items-center justify-between gap-2 select-none">
               <span className="inline-flex items-center gap-1.5 min-w-0 text-[12.5px] font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                 <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#633BF5] shrink-0 stroke-[2]" />
                 <span>AI Context Synced</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-700/90 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0 stroke-[2.2]" />
                 <span>Private &amp; Encrypted</span>
               </span>
@@ -1685,7 +1685,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 }}
                 className={`flex ${isMe ? 'justify-end' : 'justify-start'} py-0.5`}
               >
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-[12px] italic text-slate-500 dark:text-slate-400 select-none">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800/70 border border-dashed border-slate-200/80 dark:border-slate-800 text-[12px] italic text-slate-500 dark:text-slate-400 select-none">
                   <Trash2 className="w-3 h-3 text-slate-400 shrink-0" />
                   <span>This message was deleted</span>
                   <span className="text-[11px] not-italic text-slate-400 dark:text-slate-500 ml-1">
@@ -1724,7 +1724,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       src={peerAvatar}
                       alt={peerName}
                       decoding="async"
-                      className="w-9 h-9 rounded-full object-cover border border-slate-200/80 dark:border-slate-700 shadow-2xs"
+                      className="w-9 h-9 rounded-full object-cover border border-slate-200/80 dark:border-slate-800 shadow-2xs"
                     />
                   </button>
                 )}
@@ -1750,7 +1750,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       className={`text-left p-2 mb-1.5 rounded-xl text-[12px] border transition-all opacity-90 hover:opacity-100 ${
                         isMe
                           ? 'bg-indigo-700/40 text-indigo-100 border-indigo-300/60'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-slate-800'
                       }`}
                     >
                       <div className="flex items-center gap-1 text-[11px] font-bold text-indigo-500 dark:text-indigo-400">
@@ -1786,8 +1786,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       isMe
                         ? 'bg-[#633BF5] text-white rounded-tr-md shadow-xs'
                         : isServerChannel
-                        ? 'bg-[#F8FAFC] dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200/75 dark:border-slate-800 rounded-tl-md'
-                        : 'bg-white dark:bg-slate-800/95 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700/80 rounded-tl-sm shadow-2xs'
+                        ? 'bg-[#F8FAFC] dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800 rounded-tl-md'
+                        : 'bg-white dark:bg-slate-800/95 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800 rounded-tl-sm shadow-2xs'
                     }`}
                   >
                     {/* Attached Item (Image, Document File, or Code Gist) */}
@@ -1824,7 +1824,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                             className={`flex items-center gap-2.5 p-2.5 rounded-xl border ${
                               isMe
                                 ? 'bg-indigo-700/50 border-indigo-400/40 text-white'
-                                : 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100'
+                                : 'bg-slate-100 dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-100'
                             } max-w-xs shadow-2xs`}
                           >
                             <div
@@ -1992,7 +1992,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-all active:scale-90 cursor-pointer shadow-2xs ${
                               hasReacted
                                 ? 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700 font-semibold'
-                                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 hover:border-indigo-300'
+                                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300'
                             }`}
                             title={hasReacted ? `Click to remove ${r.emoji} reaction` : `React with ${r.emoji}`}
                           >
@@ -2017,7 +2017,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                       className={`inline-flex items-center justify-center w-6 h-6 rounded-full border text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 transition-all cursor-pointer ${
                         showEmojiPickerFor?.msgId === msg.id
                           ? 'bg-indigo-50 dark:bg-indigo-950 text-indigo-600 border-indigo-300 opacity-100'
-                          : 'bg-white/90 dark:bg-slate-800/90 border-slate-200/80 dark:border-slate-700 opacity-80 hover:opacity-100'
+                          : 'bg-white/90 dark:bg-slate-800/90 border-slate-200/80 dark:border-slate-800 opacity-80 hover:opacity-100'
                       }`}
                       title="Add emoji reaction"
                     >
@@ -2039,7 +2039,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                         onClick={(e) => e.stopPropagation()}
                         className={`absolute -top-9 ${
                           isMe ? 'right-0' : 'left-0'
-                        } flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-2.5 py-1 shadow-lg z-30 animate-in zoom-in-95 fade-in duration-150`}
+                        } flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-full px-2.5 py-1 shadow-lg z-30 animate-in zoom-in-95 fade-in duration-150`}
                       >
                         {/* Emoji Reaction Triggers (max 1 per user per message) */}
                         {QUICK_REACTION_EMOJIS.map((em) => {
@@ -2158,7 +2158,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                           showEmojiPickerFor.mode === 'quick'
                             ? 'px-2 py-1 rounded-full flex items-center gap-1'
                             : 'p-2 rounded-2xl flex flex-wrap max-w-[260px] gap-1'
-                        } bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-700 animate-in zoom-in-95 duration-150`}
+                        } bg-white dark:bg-slate-900 shadow-xl border border-slate-200/80 dark:border-slate-800 animate-in zoom-in-95 duration-150`}
                       >
                         {(showEmojiPickerFor.mode === 'quick' ? QUICK_REACTION_EMOJIS : EMOJI_PALETTE).map((em) => {
                           const isSelected = Boolean(
@@ -2211,7 +2211,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
               <img
                 src={typingPeer.avatar}
                 alt={typingPeer.name}
-                className="w-9 h-9 rounded-full object-cover border border-slate-200/80 dark:border-slate-700 shadow-2xs"
+                className="w-9 h-9 rounded-full object-cover border border-slate-200/80 dark:border-slate-800 shadow-2xs"
               />
               <span
                 aria-hidden="true"
@@ -2229,7 +2229,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 </span>
               </div>
 
-              <div className="px-4 py-3 bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-2xl rounded-tl-xs inline-flex items-center gap-1.5 shadow-xs">
+              <div className="px-4 py-3 bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 rounded-2xl rounded-tl-xs inline-flex items-center gap-1.5 shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 typing-dot" />
                 <span className="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 typing-dot typing-dot-delay-1" />
                 <span className="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 typing-dot typing-dot-delay-2" />
@@ -2251,7 +2251,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
         }}
         aria-hidden={!showScrollToBottom}
         tabIndex={showScrollToBottom ? 0 : -1}
-        className={`absolute bottom-[108px] left-1/2 -translate-x-1/2 z-30 w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 shadow-lg text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer touch-manipulation ${
+        className={`absolute bottom-[108px] left-1/2 -translate-x-1/2 z-30 w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 shadow-lg text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer touch-manipulation ${
           showScrollToBottom
             ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 scale-90 translate-y-1 pointer-events-none'
@@ -2290,13 +2290,17 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
       {/* Active Reference / Quote Bar */}
       {activeReference && (
-        <div className="px-4 py-2 bg-indigo-50 dark:bg-slate-900 border-t border-indigo-100 dark:border-slate-800 flex items-center justify-between animate-in slide-in-from-bottom-2 duration-150">
+        <div className="px-4 py-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between animate-in slide-in-from-bottom-2 duration-150">
           <div className="flex items-center gap-2 overflow-hidden">
-            <CornerUpLeft className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <CornerUpLeft className="w-4 h-4 text-slate-800 dark:text-slate-200 shrink-0" />
             <div className="text-left text-xs truncate">
-              <span className="font-bold text-indigo-700 dark:text-indigo-300">
-                Replying to {activeReference.senderName}:{' '}
+              <span className="font-medium text-slate-800 dark:text-slate-200">
+                Replying to{' '}
               </span>
+              <span className="font-bold text-indigo-600 dark:text-indigo-400">
+                {activeReference.senderName}
+              </span>
+              <span className="text-slate-800 dark:text-slate-200">: </span>
               <span className="text-slate-600 dark:text-slate-400 truncate">
                 {activeReference.text}
               </span>
@@ -2304,7 +2308,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
           </div>
           <button
             onClick={() => setActiveReference(null)}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg shrink-0"
+            className="p-1 text-slate-800 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded-lg shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -2312,7 +2316,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
       )}
 
       {/* Input Bar (Quick Reply Chips + Circular Plus / Message Pill with inline Emoji / Mic-or-Send) */}
-      <div className="sticky bottom-0 z-20 px-3 pt-2.5 pb-2.5 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+      <div className="sticky bottom-0 z-20 px-3 pt-2.5 pb-2.5 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800">
         {isServerChannel &&
           supportsServerIcebreakers &&
           !isRecording &&
@@ -2324,7 +2328,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => handleUseServerIcebreaker(prompt)}
-                  className="shrink-0 px-3.5 py-1.5 rounded-full bg-white hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 border border-slate-200/90 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all active:scale-95 cursor-pointer"
+                  className="shrink-0 px-3.5 py-1.5 rounded-full bg-white hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all active:scale-95 cursor-pointer"
                   title={`Send "${prompt}"`}
                 >
                   {prompt}
@@ -2340,7 +2344,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 key={idx}
                 type="button"
                 onClick={() => handleSendMessage(undefined, prompt)}
-                className="shrink-0 px-3.5 py-1.5 rounded-full bg-white hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 border border-slate-200/90 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all active:scale-95 cursor-pointer"
+                className="shrink-0 px-3.5 py-1.5 rounded-full bg-white hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all active:scale-95 cursor-pointer"
                 title={`Send "${prompt}"`}
               >
                 {prompt}
@@ -2351,8 +2355,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
 
         {/* Interactive Emoji Drawer / Picker */}
         {showInputEmojiPicker && !isRecording && (
-          <div className="mb-2 p-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-lg animate-in slide-in-from-bottom-2 duration-150">
-            <div className="flex items-center gap-2 pb-1.5 mb-1.5 border-b border-slate-100 dark:border-slate-800">
+          <div className="mb-2 p-2.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-lg animate-in slide-in-from-bottom-2 duration-150">
+            <div className="flex items-center gap-2 pb-1.5 mb-1.5 border-b border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setShowInputEmojiPicker(false)}
@@ -2390,7 +2394,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 <img
                   src={pendingAttachment.url}
                   alt="preview"
-                  className="w-9 h-9 object-cover rounded-lg border border-indigo-200 dark:border-slate-700 shrink-0"
+                  className="w-9 h-9 object-cover rounded-lg border border-indigo-200 dark:border-slate-800 shrink-0"
                 />
               )}
               {pendingAttachment.type === 'file' && (
@@ -2498,7 +2502,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     key={img.id}
                     type="button"
                     onClick={() => handleSelectPresetAttachment(img)}
-                    className="group relative aspect-square rounded-[18px] overflow-hidden border border-slate-200/70 dark:border-slate-700/80 hover:ring-2 hover:ring-[#633BF5] transition-all cursor-pointer active:scale-95"
+                    className="group relative aspect-square rounded-[18px] overflow-hidden border border-slate-200/80 dark:border-slate-800 hover:ring-2 hover:ring-[#633BF5] transition-all cursor-pointer active:scale-95"
                     title={`${img.name} (${img.size})`}
                   >
                     <img
@@ -2534,7 +2538,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     key={file.id}
                     type="button"
                     onClick={() => handleSelectPresetAttachment(file)}
-                    className="aspect-square rounded-[18px] p-2 bg-white dark:bg-slate-800/80 hover:bg-[#F5F2FF] dark:hover:bg-violet-950/40 border border-slate-200/80 dark:border-slate-700 hover:border-[#633BF5]/50 flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer active:scale-95"
+                    className="aspect-square rounded-[18px] p-2 bg-white dark:bg-slate-800/80 hover:bg-[#F5F2FF] dark:hover:bg-violet-950/40 border border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/50 flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer active:scale-95"
                     title={`${file.name} (${file.size})`}
                   >
                     <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F5F2FF] dark:bg-violet-950/80 text-[#633BF5] dark:text-violet-300 uppercase">
@@ -2564,7 +2568,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
             </button>
 
             {/* Recording Audio Waveform Bar */}
-            <div className="flex-1 flex items-center justify-between px-3 py-1.5 bg-indigo-50/80 dark:bg-slate-800 rounded-full border border-indigo-200/90 dark:border-slate-700 min-w-0 shadow-xs">
+            <div className="flex-1 flex items-center justify-between px-3 py-1.5 bg-indigo-50/80 dark:bg-slate-800 rounded-full border border-indigo-200/90 dark:border-slate-800 min-w-0 shadow-xs">
               {/* Blinking Live Recording Dot & Time */}
               <div className="flex items-center gap-2 shrink-0">
                 <span className="relative flex h-2 w-2">
@@ -2618,7 +2622,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   ? 'bg-[#633BF5] hover:bg-[#633BF5] border-transparent text-white shadow-[0_4px_14px_rgba(124,45,248,0.38)]'
                   : pendingAttachment
                   ? 'bg-indigo-50 dark:bg-indigo-950/80 border-indigo-300 dark:border-indigo-700 text-indigo-600 dark:text-indigo-400'
-                  : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+                  : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
               }`}
               title={showAttachmentMenu ? 'Close attachments' : 'Attach photos or files'}
               aria-label={showAttachmentMenu ? 'Close attachments' : 'Attach photos or files'}
@@ -2631,7 +2635,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
             </button>
 
             {/* Rounded Pill Text Input with Inline Emoji Trigger */}
-            <div className="flex-1 relative flex items-center bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 focus-within:border-indigo-500 focus-within:bg-white dark:focus-within:bg-slate-900 rounded-full transition-all">
+            <div className="flex-1 relative flex items-center bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500 focus-within:bg-white dark:focus-within:bg-slate-900 rounded-full transition-all">
               <input
                 ref={inputFieldRef}
                 type="text"

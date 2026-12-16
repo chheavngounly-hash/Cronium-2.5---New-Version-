@@ -634,7 +634,7 @@ export const PromptPersonCard: React.FC<PromptPersonCardProps> = ({
       )}
 
       {/* Hairline Divider */}
-      <div className="border-t border-slate-100 dark:border-slate-800 my-3.5" />
+      <div className="border-t border-slate-200/80 dark:border-slate-800 my-3.5" />
 
       {/* Dual Pill Action Row: Follow/Following + Message */}
       <div className="grid grid-cols-2 gap-2.5">
@@ -643,8 +643,8 @@ export const PromptPersonCard: React.FC<PromptPersonCardProps> = ({
           onClick={() => onToggleFollow(person)}
           className={`py-2.5 px-3 rounded-full text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
             isFollowing
-              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200'
-              : 'bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-[#334155] dark:text-slate-200'
+              : 'bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
           }`}
         >
           {isFollowing ? (

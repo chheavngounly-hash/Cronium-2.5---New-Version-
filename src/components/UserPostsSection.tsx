@@ -185,7 +185,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
           <button
             type="button"
             onClick={() => onOpenAllPosts()}
-            className="w-full py-3 px-4 rounded-2xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700 text-[13px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-[0.98] group"
+            className="w-full py-3 px-4 rounded-2xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 text-[13px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-[0.98] group"
           >
             <span>View all posts</span>
             <span className="px-2 py-0.5 rounded-full bg-[#DCE4EE] dark:bg-slate-700 text-[11.5px] font-bold text-[#334155] dark:text-slate-100">
@@ -237,7 +237,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 text-left"
+            className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-4 text-left"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
@@ -253,7 +253,7 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[13px] text-slate-600 dark:text-slate-300 line-clamp-2">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-[13px] text-slate-600 dark:text-slate-300 line-clamp-2">
               &ldquo;{postToDelete.content}&rdquo;
             </div>
 

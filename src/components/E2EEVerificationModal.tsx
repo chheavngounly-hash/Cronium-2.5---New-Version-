@@ -35,9 +35,9 @@ export const E2EEVerificationModal: React.FC<E2EEVerificationModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-800 text-left relative overflow-hidden">
+      <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden">
         {/* Header */}
-        <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center gap-2.5 pb-4 border-b border-slate-200/80 dark:border-slate-800">
           <button
             type="button"
             onClick={onClose}
@@ -88,9 +88,9 @@ export const E2EEVerificationModal: React.FC<E2EEVerificationModalProps> = ({
         {tab === 'fingerprint' ? (
           <div>
             {/* QR Code and Safety Number */}
-            <div className="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800 mb-4">
+            <div className="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200/80 dark:border-slate-800 mb-4">
               {/* Simulated QR Code SVG */}
-              <div className="w-36 h-36 bg-white p-3 rounded-2xl shadow-inner border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center mb-3">
+              <div className="w-36 h-36 bg-white p-3 rounded-2xl shadow-inner border border-slate-200/80 dark:border-slate-800 flex flex-col items-center justify-center mb-3">
                 <div className="w-full h-full grid grid-cols-6 grid-rows-6 gap-1 p-1">
                   {[...Array(36)].map((_, i) => (
                     <div
@@ -112,7 +112,7 @@ export const E2EEVerificationModal: React.FC<E2EEVerificationModalProps> = ({
               </span>
 
               {/* Safety Number Display */}
-              <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 w-full flex items-center justify-between">
+              <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 w-full flex items-center justify-between">
                 <span className="font-mono text-xs text-slate-800 dark:text-slate-200 tracking-wider">
                   {safetyNumber}
                 </span>

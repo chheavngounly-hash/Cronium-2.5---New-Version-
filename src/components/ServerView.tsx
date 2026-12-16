@@ -1936,7 +1936,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   return (
     <div className="flex flex-col flex-1 h-full min-h-0 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden">
       {/* Top Header Bar */}
-      <div className="px-4 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 z-20 shrink-0">
+      <div className="px-4 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 z-20 shrink-0">
         {/* Left: Back Arrow + Circular Server Avatar + Title & Green Online Status */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <button
@@ -2028,7 +2028,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   onClick={() => setShowServerMenu(false)}
                 />
                 <div
-                  className="absolute right-0 top-full mt-1.5 w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100 text-left"
+                  className="absolute right-0 top-full mt-1.5 w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-800 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100 text-left"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
@@ -2042,7 +2042,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     <Settings className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
                     <span>Nest Settings</span>
                   </button>
-                  <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
+                  <div className="my-1 border-t border-slate-200/80 dark:border-slate-800" />
                   {community.joined ? (
                     <button
                       type="button"
@@ -2088,7 +2088,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
       {activeTab === 'chat' && (
         <div
           ref={channelStripRef}
-          className="relative px-3.5 pt-2 pb-1.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0"
+          className="relative px-3.5 pt-2 pb-1.5 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0"
         >
           {orderedTextChannels.map((channel) => {
             const isSelected = selectedChannel.id === channel.id;
@@ -2192,7 +2192,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 onChange={(e) => setMemberSearchQuery(e.target.value)}
                 data-search-bar-font="13"
                 placeholder="Search by name, role, company, or skill..."
-                className="w-full h-11 pl-10 pr-[76px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-full text-[13px] placeholder:text-[13px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
+                className="w-full h-11 pl-10 pr-[76px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-full text-[13px] placeholder:text-[13px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#6C3BF5] focus:ring-2 focus:ring-indigo-500/15 transition-all shadow-2xs"
               />
               <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 {memberSearchQuery && (
@@ -2404,7 +2404,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       </div>
 
                       {/* Hairline Divider */}
-                      <div className="border-t border-slate-100 dark:border-slate-800 my-3.5" />
+                      <div className="border-t border-slate-200/80 dark:border-slate-800 my-3.5" />
 
                       {/* Dual Pill Action Row: Follow/Following + Message */}
                       <div className="grid grid-cols-2 gap-2.5">
@@ -2413,8 +2413,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           onClick={() => onToggleConnect?.(member)}
                           className={`py-2.5 px-3 rounded-full text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
                             isRequested
-                              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200'
-                              : 'bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+                              ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-[#334155] dark:text-slate-200'
+                              : 'bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
                           }`}
                           title={isRequested ? `Following ${member.name}` : `Follow ${member.name}`}
                         >
@@ -2479,7 +2479,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 src={quickMessageMember.avatar}
                 alt={quickMessageMember.name}
                 referrerPolicy="no-referrer"
-                className="w-12 h-12 rounded-full object-cover border border-slate-200/80 dark:border-slate-700 shrink-0 shadow-2xs group-hover:ring-2 group-hover:ring-indigo-500 transition-all"
+                className="w-12 h-12 rounded-full object-cover border border-slate-200/80 dark:border-slate-800 shrink-0 shadow-2xs group-hover:ring-2 group-hover:ring-indigo-500 transition-all"
               />
               <div className="min-w-0 flex-1">
                 <h3 className="text-[17px] font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate leading-snug transition-colors">
@@ -2561,10 +2561,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left font-sans"
+            className="w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left font-sans"
           >
             {/* Header */}
-            <div className="px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+            <div className="px-3.5 pt-3.5 pb-3 border-b border-slate-200/80 dark:border-slate-800 shrink-0">
               <div className="flex items-center justify-between gap-3 px-0.5">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
@@ -2581,7 +2581,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       shape="circle"
                       className="!w-12 !h-12 shrink-0 shadow-2xs"
                     />
-                    <span className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white group-hover:bg-slate-50 dark:bg-white dark:group-hover:bg-slate-100 text-slate-900 border border-slate-200/90 shadow-sm flex items-center justify-center transition-colors">
+                    <span className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white group-hover:bg-slate-50 dark:bg-white dark:group-hover:bg-slate-100 text-slate-900 border border-slate-200/80 shadow-sm flex items-center justify-center transition-colors">
                       <Pencil className="w-3 h-3 stroke-[2.5]" />
                     </span>
                   </button>
@@ -2623,7 +2623,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             <div className="flex-1 overflow-y-auto overflow-x-hidden px-3.5 py-4 space-y-4 no-scrollbar">
               {/* Inline Nest Image Picker (toggled via edit icon) */}
               {showNestAvatarPicker && (
-                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 p-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-150">
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 p-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-150">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 truncate">
@@ -2698,12 +2698,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   data-nest-modal-field="14"
                   data-create-nest-placeholder="14"
                   placeholder="Enter nest name..."
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
               {/* About */}
-              <div className="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <div className="space-y-1.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <div className="flex items-center justify-between gap-2 px-0.5">
                   <label
                     htmlFor="edit-server-description"
@@ -2723,18 +2723,18 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   rows={3}
                   data-nest-modal-field="14"
                   placeholder="Add details about this nest's focus, goals, or community guidelines..."
-                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                  className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                 />
               </div>
 
               {/* Member Media & Links Switcher with Separating Bar */}
               {(nestMediaItems.length > 0 || nestSharedLinks.length > 0) && (
-                <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                   {/* Separating bar between Media and Links */}
                   <div
                     role="tablist"
                     aria-label="Nest shared content"
-                    className="flex items-center rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-1"
+                    className="flex items-center rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 p-1"
                   >
                     <button
                       type="button"
@@ -2743,7 +2743,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       onClick={() => setNestInfoSectionTab('media')}
                       className={`flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         nestInfoSectionTab === 'media'
-                          ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-violet-300 shadow-2xs border border-slate-200/70 dark:border-slate-700/80'
+                          ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-violet-300 shadow-2xs border border-slate-200/80 dark:border-slate-800'
                           : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-transparent'
                       }`}
                     >
@@ -2773,7 +2773,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       onClick={() => setNestInfoSectionTab('links')}
                       className={`flex-1 py-2 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         nestInfoSectionTab === 'links'
-                          ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-violet-300 shadow-2xs border border-slate-200/70 dark:border-slate-700/80'
+                          ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-violet-300 shadow-2xs border border-slate-200/80 dark:border-slate-800'
                           : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-transparent'
                       }`}
                     >
@@ -2803,7 +2803,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               setActiveNestMediaIndex(idx);
                               setIsPreviewVideoPlaying(true);
                             }}
-                            className="relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#633BF5]/60 active:scale-[0.98] transition-transform"
+                            className="relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#633BF5]/60 active:scale-[0.98] transition-transform"
                             aria-label={`View ${item.type} shared by ${item.senderName}`}
                           >
                             {item.type === 'video' && item.isRealVideoUrl ? (
@@ -2853,7 +2853,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               setVisibleMediaCount(6);
                             }
                           }}
-                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-[13.5px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                          className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[13.5px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
                         >
                           {visibleMediaCount < nestMediaItems.length ? (
                             <>
@@ -2872,7 +2872,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   ) : (
                     <>
                       {/* Shared Links List */}
-                      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_4px_rgba(15,23,42,0.03)] px-4 divide-y divide-slate-100 dark:divide-slate-800/80">
+                      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_4px_rgba(15,23,42,0.03)] px-4 divide-y divide-slate-200/75 dark:divide-slate-800">
                         {nestSharedLinks.slice(0, visibleLinksCount).map((linkItem) => (
                           <a
                             key={linkItem.id}
@@ -2918,7 +2918,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               setVisibleLinksCount(4);
                             }
                           }}
-                          className="w-full py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800/80 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_3px_rgba(15,23,42,0.03)] text-[14px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
+                          className="w-full py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_rgba(15,23,42,0.03)] text-[14px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.99]"
                         >
                           {visibleLinksCount < nestSharedLinks.length ? (
                             <>
@@ -2939,12 +2939,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
               )}
 
               {/* Copy Link (located directly above Invite People) */}
-              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
                   <Link2 className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
                   <span>Copy Link</span>
                 </div>
-                <div className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 pl-3.5 pr-2 py-2 flex items-center justify-between gap-2.5">
+                <div className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 pl-3.5 pr-2 py-2 flex items-center justify-between gap-2.5">
                   <span className="text-[14px] font-medium text-slate-600 dark:text-slate-300 truncate select-all">
                     {serverInviteUrl}
                   </span>
@@ -2973,7 +2973,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
               </div>
 
               {/* Invite People (Cross-interest invitations, parallel to Add Event) */}
-              <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <div className="px-0.5">
                   <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
                     <UserPlus className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
@@ -3023,7 +3023,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       }}
                       data-search-bar-font="13"
                       placeholder="Name, @handle, or email..."
-                      className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                      className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
                     />
                     <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                       {serverInviteQuery && (
@@ -3138,7 +3138,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             onClick={() => setSelectedMemberForProfile(profileToServerMember(person))}
                             className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer group"
                           >
-                            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 group-hover:ring-2 group-hover:ring-indigo-400 transition-shadow">
+                            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 group-hover:ring-2 group-hover:ring-indigo-400 transition-shadow">
                               <img
                                 src={person.avatar}
                                 alt={person.name}
@@ -3200,7 +3200,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="px-3.5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+            <div className="px-3.5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
               <button
                 type="button"
                 onClick={handleSaveServerInfo}
@@ -3229,10 +3229,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
               activeServerSettingsSection === 'clone'
                 ? 'max-h-[90vh]'
                 : 'max-h-[86vh]'
-            } flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left font-sans`}
+            } flex flex-col rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_24px_64px_rgba(15,23,42,0.28)] overflow-hidden text-left font-sans`}
           >
             {/* Header */}
-            <div className="px-3.5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+            <div className="px-3.5 pt-3.5 pb-3 border-b border-slate-200/80 dark:border-slate-800 shrink-0">
               <div className="flex items-center justify-between gap-3 px-0.5">
                 {activeServerSettingsSection === null ? (
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -3291,7 +3291,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveServerSettingsSection('clone')}
-                    className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800 px-3.5 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                    className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
@@ -3310,7 +3310,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   </button>
 
                   {/* Public Continuous Auto-Invite Control Card */}
-                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 px-3.5 py-3.5 flex items-center justify-between gap-3">
+                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3.5 flex items-center justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
                         {continuousAutoInvite ? (
@@ -3368,12 +3368,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       data-nest-modal-field="14"
                       data-create-nest-placeholder="14"
                       placeholder="Enter a name for the cloned nest..."
-                      className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                      className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                     />
                   </div>
 
                   {/* About */}
-                  <div className="space-y-1.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                  <div className="space-y-1.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                     <label
                       htmlFor="clone-server-description"
                       className="block text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5"
@@ -3390,7 +3390,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       data-nest-modal-field="14"
                       data-create-nest-placeholder="14"
                       placeholder="Optional details about the new nest..."
-                      className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                      className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                     />
                   </div>
 
@@ -3438,7 +3438,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     {showCloneFilterMore && (
                       <div className="space-y-4 pt-2 animate-in fade-in duration-150">
                         {/* Member Location Section (same structure & functionality as Create Nest) */}
-                        <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                        <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                           <div className="flex items-center justify-between gap-2 px-0.5">
                             <label
                               htmlFor="clone-member-location"
@@ -3519,12 +3519,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             maxLength={100}
                             data-nest-modal-field="14"
                             data-create-nest-placeholder="14"
-                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                           />
                         </div>
 
                         {/* Additional Details Section (same structure & functionality as Create Nest) */}
-                        <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                        <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                           <div className="flex items-center justify-between gap-2 px-0.5">
                             <label
                               htmlFor="clone-additional-details"
@@ -3542,12 +3542,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             placeholder="e.g., Weekend robotics builders who love bouldering and want to ship an open-source hardware prototype..."
                             data-nest-modal-field="14"
                             data-create-nest-placeholder="14"
-                            className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                            className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                           />
                         </div>
 
                         {/* Continuous Public Auto-Invite Toggle (same structure & functionality as Create Nest) */}
-                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+                        <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
                           <div className="flex items-center justify-between gap-3">
                             <div className="min-w-0">
                               <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
@@ -3610,7 +3610,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                   </div>
 
                                   {/* Right: Save Points Card */}
-                                  <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/85 flex flex-col justify-between gap-3">
+                                  <div className="p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/85 flex flex-col justify-between gap-3">
                                     <div className="space-y-1.5">
                                       <div className="flex items-center justify-between gap-1.5">
                                         <span className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-900 dark:text-white leading-tight">
@@ -3644,9 +3644,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                 {showClonePointsActivities && (
                                   <div
                                     ref={clonePointsChallengesRef}
-                                    className="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
+                                    className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] animate-in fade-in duration-150"
                                   >
-                                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800">
                                       <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
                                         Community Challenges to Save Points
                                       </span>
@@ -3654,7 +3654,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                         {cloneCroniumPoints} / {AUTO_INVITE_POINTS_COST} pts
                                       </span>
                                     </div>
-                                    <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                                    <div className="divide-y divide-slate-200/75 dark:divide-slate-800">
                                       {FUN_POINTS_ACTIVITIES.map((act) => {
                                         const isDone = cloneCompletedActivityIds.includes(act.id);
                                         return (
@@ -3698,7 +3698,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   </div>
 
                   {/* Select Sections to Clone */}
-                  <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                  <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center justify-between gap-2 px-0.5">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <Hash className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
@@ -3737,7 +3737,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             className={`w-full px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
                               checked
                                 ? 'bg-[#F5F2FF]/60 dark:bg-violet-950/30 border-[#633BF5]/45 shadow-2xs'
-                                : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/70 hover:bg-slate-50 dark:hover:bg-slate-800'
+                                : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
                             }`}
                           >
                             <div className="min-w-0 flex-1">
@@ -3754,7 +3754,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               className={`w-5.5 h-5.5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                                 checked
                                   ? 'bg-[#633BF5] border-[#633BF5] text-white'
-                                  : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                                  : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900'
                               }`}
                             >
                               {checked && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
@@ -3766,7 +3766,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   </div>
 
                   {/* Choose People to Include */}
-                  <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                  <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center justify-between gap-2 px-0.5">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <Users className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
@@ -3828,7 +3828,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           onChange={(e) => setCloneMemberSearch(e.target.value)}
                           data-search-bar-font="13"
                           placeholder="Filter members by name, role, or company..."
-                          className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-700/80 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+                          className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-[#F4F6F9] dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#6C3BF5] focus:bg-white dark:focus:bg-slate-900 transition-colors"
                         />
                         <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                           {cloneMemberSearch && (
@@ -3880,7 +3880,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               className={`w-full px-3 py-2.5 rounded-xl border flex items-center justify-between gap-3 transition-all ${
                                 checked
                                   ? 'bg-[#F5F2FF]/60 dark:bg-violet-950/30 border-[#633BF5]/45 shadow-2xs'
-                                  : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/70 hover:bg-slate-50 dark:hover:bg-slate-800'
+                                  : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
                               }`}
                             >
                               <button
@@ -3894,7 +3894,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                     src={member.avatar}
                                     alt={member.name}
                                     referrerPolicy="no-referrer"
-                                    className="w-12 h-12 rounded-full object-cover object-top bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group-hover:ring-2 group-hover:ring-[#633BF5]/50 transition-all"
+                                    className="w-12 h-12 rounded-full object-cover object-top bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 group-hover:ring-2 group-hover:ring-[#633BF5]/50 transition-all"
                                   />
                                   <span
                                     className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white dark:border-slate-900 ${
@@ -3926,7 +3926,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                   className={`w-5.5 h-5.5 rounded-md border flex items-center justify-center transition-colors ${
                                     checked
                                       ? 'bg-[#633BF5] border-[#633BF5] text-white'
-                                      : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                                      : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900'
                                   }`}
                                 >
                                   {checked && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
@@ -3944,7 +3944,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="px-3.5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+            <div className="px-3.5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
               {activeServerSettingsSection === null ? (
                 <button
                   type="button"
@@ -3994,13 +3994,13 @@ export const ServerView: React.FC<ServerViewProps> = ({
               className="w-full max-w-[420px] rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl overflow-hidden text-left"
             >
               {/* Top Sender Bar */}
-              <div className="px-4 py-3 flex items-center justify-between gap-2.5 border-b border-slate-100 dark:border-slate-800">
+              <div className="px-4 py-3 flex items-center justify-between gap-2.5 border-b border-slate-200/80 dark:border-slate-800">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <img
                     src={activeItem.senderAvatar}
                     alt={activeItem.senderName}
                     referrerPolicy="no-referrer"
-                    className="w-9 h-9 rounded-full object-cover border border-slate-200/80 dark:border-slate-700 shrink-0"
+                    className="w-9 h-9 rounded-full object-cover border border-slate-200/80 dark:border-slate-800 shrink-0"
                   />
                   <div className="min-w-0">
                     <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate leading-tight">

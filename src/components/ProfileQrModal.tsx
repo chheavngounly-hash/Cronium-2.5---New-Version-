@@ -188,8 +188,8 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
               onClick={() => setMaxBrightness((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[12px] font-medium transition-all cursor-pointer active:scale-95 ${
                 maxBrightness
-                  ? 'bg-white border-slate-300 text-slate-700 shadow-2xs'
-                  : 'bg-[#F8FAFC] dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-white border-slate-200/80 text-slate-700 shadow-2xs'
+                  : 'bg-[#F8FAFC] dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
               aria-pressed={maxBrightness}
             >
@@ -251,8 +251,8 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
         <div
           className={`my-5 px-4.5 pt-5 pb-7 rounded-[28px] border flex flex-col items-center ${
             maxBrightness
-              ? 'bg-[#F8FAFD] border-slate-200/75'
-              : 'bg-[#F8FAFD] dark:bg-slate-800/45 border-slate-200/75 dark:border-slate-800'
+              ? 'bg-[#F8FAFD] border-slate-200/80'
+              : 'bg-[#F8FAFD] dark:bg-slate-800/45 border-slate-200/80 dark:border-slate-800'
           }`}
         >
           {/* Segmented Pill Tab Switcher */}
@@ -294,7 +294,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
           </div>
 
           {/* Elevated Pure White Square QR Card */}
-          <div className="mt-6 w-[280px] h-[280px] rounded-[26px] bg-white p-5 shadow-[0_10px_32px_rgba(15,23,42,0.06)] border border-slate-100/80 flex items-center justify-center relative">
+          <div className="mt-6 w-[280px] h-[280px] rounded-[26px] bg-white p-5 shadow-[0_10px_32px_rgba(15,23,42,0.06)] border border-slate-200/80 flex items-center justify-center relative">
             <svg
               viewBox={`0 0 ${QR_SIZE * 10} ${QR_SIZE * 10}`}
               className="w-full h-full"
@@ -374,8 +374,8 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
             onClick={() => handleCopyValue(passUrl, 'link')}
             className={`py-3.5 px-4 rounded-full border text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98] ${
               maxBrightness
-                ? 'bg-[#FAFBFD] hover:bg-slate-50 border-slate-200/90 text-slate-950'
-                : 'bg-[#FAFBFD] dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border-slate-200/85 dark:border-slate-700 text-slate-950 dark:text-white'
+                ? 'bg-[#FAFBFD] hover:bg-slate-50 border-slate-200/80 text-slate-950'
+                : 'bg-[#FAFBFD] dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border-slate-200/80 dark:border-slate-800 text-slate-950 dark:text-white'
             }`}
           >
             {copiedTarget === 'link' ? (

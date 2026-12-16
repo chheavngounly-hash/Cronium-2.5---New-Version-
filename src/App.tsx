@@ -1408,7 +1408,7 @@ export function App() {
       />
 
       {/* Top Application Utility Bar (shown only on spacious desktop/tablet viewports) */}
-      <header className="cronium-desktop-header bg-white/98 dark:bg-slate-900/98 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2 items-center justify-between gap-2 sticky top-0 z-30 shadow-xs shrink-0">
+      <header className="cronium-desktop-header bg-white/98 dark:bg-slate-900/98 border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-4 py-2 items-center justify-between gap-2 sticky top-0 z-30 shadow-xs shrink-0">
         {/* Brand Lockup */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="flex items-center gap-2 shrink-0">
@@ -1791,9 +1791,9 @@ export function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[460px] bg-white dark:bg-slate-900 rounded-[28px] p-6 shadow-2xl border border-slate-100 dark:border-slate-800 text-left flex flex-col max-h-[88vh] min-h-[380px]"
+            className="w-full max-w-[460px] bg-white dark:bg-slate-900 rounded-[28px] p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left flex flex-col max-h-[88vh] min-h-[380px]"
           >
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 shrink-0 gap-2">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-slate-800 shrink-0 gap-2">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"

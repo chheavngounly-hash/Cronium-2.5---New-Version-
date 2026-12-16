@@ -492,7 +492,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
         <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
           {/* Header */}
-          <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
+          <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-800 shrink-0">
             <button
               type="button"
               onClick={onClose}
@@ -529,7 +529,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             {hasCustomVideo ? (
               <div className="space-y-2.5">
                 <div
-                  className={`relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center ${
+                  className={`relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center ${
                     videoAspect === '9:16'
                       ? 'aspect-[9/12] max-w-[210px] mx-auto'
                       : videoAspect === '1:1'
@@ -650,7 +650,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowVideoUrlInput((prev) => !prev)}
-                      className="px-5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                      className="px-5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
                     >
                       <Link2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                       <span>Video URL</span>
@@ -674,7 +674,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       data-nest-modal-field="14"
                       data-create-nest-placeholder="14"
                       placeholder="https://example.com/demo-clip.mp4"
-                      className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                      className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
@@ -730,7 +730,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       className={`group relative rounded-[13px] aspect-square transition-all cursor-pointer ${
                         isSelected
                           ? 'p-[2px] border-2 border-indigo-600 dark:border-indigo-400 shadow-xs'
-                          : 'border border-slate-200/80 dark:border-slate-700 hover:border-indigo-400'
+                          : 'border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400'
                       }`}
                     >
                       <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -756,7 +756,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             {/* Caption Box with Pencil Icon & Character Counter */}
-            <div className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
+            <div className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
               <div className="flex items-start gap-2.5">
                 <Pencil className="w-4.5 h-4.5 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
                 <textarea
@@ -777,7 +777,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
             {/* Location + Who can see this? */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
+              <div className="min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500 transition-colors">
                 <MapPin className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <input
                   type="text"
@@ -789,7 +789,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   className="flex-1 min-w-0 w-full text-[14px] font-medium bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:font-medium placeholder:text-slate-700 dark:placeholder:text-slate-300 focus:outline-none"
                 />
               </div>
-              <div className="relative min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
+              <div className="relative min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500 transition-colors">
                 <Users className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <span className="block text-[11.5px] font-medium leading-tight text-slate-500 dark:text-slate-400 truncate">
@@ -829,7 +829,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={onClose}
@@ -871,7 +871,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
         <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
           {/* Header */}
-          <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
+          <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-800 shrink-0">
             <button
               type="button"
               onClick={onClose}
@@ -907,7 +907,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             {/* Custom Uploaded Photo Preview OR Dropzone */}
             {hasCustomPhoto ? (
               <div className="space-y-2.5">
-                <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 aspect-[16/10] flex items-center justify-center">
+                <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 aspect-[16/10] flex items-center justify-center">
                   <img
                     src={photoUrl}
                     alt="Selected photo preview"
@@ -967,7 +967,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowPhotoUrlInput((prev) => !prev)}
-                      className="px-5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                      className="px-5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
                     >
                       <Link2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                       <span>Image URL</span>
@@ -991,7 +991,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       data-nest-modal-field="14"
                       data-create-nest-placeholder="14"
                       placeholder="https://example.com/photo.jpg"
-                      className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                      className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
@@ -1039,7 +1039,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       className={`group relative rounded-[13px] aspect-square transition-all cursor-pointer ${
                         isSelected
                           ? 'p-[2px] border-2 border-indigo-600 dark:border-indigo-400 shadow-xs'
-                          : 'border border-slate-200/80 dark:border-slate-700 hover:border-indigo-400'
+                          : 'border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400'
                       }`}
                     >
                       <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -1062,7 +1062,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             {/* Caption Box with Pencil Icon & Character Counter */}
-            <div className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
+            <div className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
               <div className="flex items-start gap-2.5">
                 <Pencil className="w-4.5 h-4.5 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
                 <textarea
@@ -1083,7 +1083,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
             {/* Location + Who can see this? */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
+              <div className="min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500 transition-colors">
                 <MapPin className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <input
                   type="text"
@@ -1095,7 +1095,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   className="flex-1 min-w-0 w-full text-[14px] font-medium bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:font-medium placeholder:text-slate-700 dark:placeholder:text-slate-300 focus:outline-none"
                 />
               </div>
-              <div className="relative min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors">
+              <div className="relative min-w-0 min-h-[58px] flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500 transition-colors">
                 <Users className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <span className="block text-[11.5px] font-medium leading-tight text-slate-500 dark:text-slate-400 truncate">
@@ -1135,7 +1135,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={onClose}
@@ -1180,7 +1180,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
         <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
           {/* Header parallel to Photo & Video */}
-          <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 shrink-0">
+          <div className="flex items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-indigo-50/90 via-violet-50/40 to-white dark:from-indigo-950/35 dark:via-slate-900 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-800 shrink-0">
             <button
               type="button"
               onClick={onClose}
@@ -1216,7 +1216,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             {/* Custom Story Cover Preview OR Dropzone */}
             {hasCustomStoryCover ? (
               <div className="space-y-2.5">
-                <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 aspect-[16/10] flex items-center justify-center">
+                <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 aspect-[16/10] flex items-center justify-center">
                   <img
                     src={storyCoverUrl}
                     alt="Story cover preview"
@@ -1258,7 +1258,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowStoryUrlInput((prev) => !prev)}
-                      className="px-4.5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[13px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                      className="px-4.5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-[13px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
                     >
                       <Link2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                       <span>Cover URL</span>
@@ -1282,7 +1282,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       data-nest-modal-field="14"
                       data-create-nest-placeholder="14"
                       placeholder="https://example.com/story-cover.jpg"
-                      className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                      className="flex-1 min-w-0 text-[14px] placeholder:text-[14px] bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
@@ -1330,7 +1330,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       className={`group relative rounded-[13px] aspect-square transition-all cursor-pointer ${
                         isSelected
                           ? 'p-[2px] border-2 border-indigo-600 dark:border-indigo-400 shadow-xs'
-                          : 'border border-slate-200/80 dark:border-slate-700 hover:border-indigo-400'
+                          : 'border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400'
                       }`}
                     >
                       <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -1390,11 +1390,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               data-nest-modal-field="14"
               data-create-nest-placeholder="14"
               placeholder={activeCat.headlinePlaceholder}
-              className="w-full min-h-[48px] bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3.5 py-3 text-[14px] font-semibold text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:font-normal placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500"
+              className="w-full min-h-[48px] bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3.5 py-3 text-[14px] font-semibold text-slate-900 dark:text-slate-100 placeholder:text-[14px] placeholder:font-normal placeholder-slate-400 border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-indigo-500"
             />
 
             {/* Story Narrative Box parallel to Photo & Video Caption Box */}
-            <div className="relative rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
+            <div className="relative rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500 transition-colors px-3.5 py-3">
               <div className="flex items-start gap-2.5">
                 <Pencil className="w-4.5 h-4.5 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
                 <textarea
@@ -1415,7 +1415,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
             {/* Parallel 2-Column Row: Milestone + Who can see this? */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500">
+              <div className="min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500">
                 <Trophy className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <input
                   type="text"
@@ -1427,7 +1427,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   className="flex-1 min-w-0 w-full text-[14px] bg-transparent text-slate-800 dark:text-slate-200 placeholder:text-[14px] placeholder-slate-400 focus:outline-none"
                 />
               </div>
-              <div className="relative min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500">
+              <div className="relative min-w-0 min-h-[52px] flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500">
                 <Users className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <span className="block text-[12px] leading-tight text-slate-400 dark:text-slate-500">
@@ -1454,7 +1454,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             {/* Enlarged Demo / Repo Link Bar */}
-            <div className="min-w-0 min-h-[48px] flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500">
+            <div className="min-w-0 min-h-[48px] flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 focus-within:border-indigo-500">
               <Link2 className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <input
                 type="url"
@@ -1482,7 +1482,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             </div>
 
             {/* Footer parallel to Photo & Video */}
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={onClose}
@@ -1512,9 +1512,9 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 animate-in fade-in duration-150">
       <div className="absolute inset-0" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col font-sans">
+      <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col font-sans">
         {/* Modal Header */}
-        <div className="flex items-center gap-2.5 px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center gap-2.5 px-5 py-4 border-b border-slate-200/80 dark:border-slate-800">
           <button
             type="button"
             onClick={onClose}
@@ -1552,7 +1552,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   value={selectedCommunity}
                   onChange={(e) => setSelectedCommunity(e.target.value)}
                   data-nest-modal-field="13"
-                  className="text-[13px] text-slate-900 dark:text-white bg-slate-100/90 dark:bg-slate-800/80 font-medium px-2.5 py-0.5 rounded-md border border-slate-200/90 dark:border-slate-700/80 focus:outline-none cursor-pointer"
+                  className="text-[13px] text-slate-900 dark:text-white bg-slate-100/90 dark:bg-slate-800/80 font-medium px-2.5 py-0.5 rounded-md border border-slate-200/80 dark:border-slate-800 focus:outline-none cursor-pointer"
                 >
                   {COMMUNITIES.map((c) => (
                     <option key={c} value={c} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
@@ -1572,7 +1572,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             data-create-nest-placeholder="14"
             placeholder="What's happening in your engineering orbit? Share insights, architecture patterns, or quick updates..."
             rows={4}
-            className="w-full resize-none bg-[#F8FAFC] dark:bg-slate-800/70 rounded-2xl px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 leading-relaxed transition-colors"
+            className="w-full resize-none bg-[#F8FAFC] dark:bg-slate-800/70 rounded-2xl px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 leading-relaxed transition-colors"
             autoFocus
           />
 
@@ -1591,7 +1591,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
           </div>
 
           {/* Action Row with Direct Switchers to Dedicated Photo / Video Interfaces */}
-          <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 flex-wrap">
+          <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex-wrap">
             <div className="flex items-center gap-1">
               <button
                 type="button"

@@ -131,7 +131,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
 
   return (
     <article
-      className={`feed-card-opt bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-visible transition-shadow duration-150 hover:shadow-sm text-left ${className}`}
+      className={`feed-card-opt bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-visible transition-shadow duration-150 hover:shadow-sm text-left ${className}`}
     >
       {/* Author & Community Header (Exact match to image_4ac67c5e.png) */}
       <div className="p-4 pb-2 flex items-start justify-between gap-3">
@@ -149,7 +149,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                 post.authorHeadline
               )
             }
-            className="w-11 h-11 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0 mt-0.5 cursor-pointer hover:ring-2 hover:ring-indigo-400 transition-all"
+            className="w-11 h-11 rounded-full object-cover border border-slate-200/80 dark:border-slate-800 shrink-0 mt-0.5 cursor-pointer hover:ring-2 hover:ring-indigo-400 transition-all"
             title={`View ${post.authorName}'s Profile`}
           />
           <div className="min-w-0 flex-1">
@@ -218,7 +218,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                     }}
                     className={`min-w-0 max-w-full px-2 py-0.5 rounded-md font-medium border text-[11.5px] leading-tight truncate hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer ${
                       post.communityColor ||
-                      'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                      'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200/80 dark:border-slate-800'
                     }`}
                     title={`Explore #${post.communityName}`}
                   >
@@ -253,7 +253,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                   setIsMenuOpen(false);
                 }}
               />
-              <div className="absolute right-0 top-full mt-1 w-44 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-1 z-30 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div className="absolute right-0 top-full mt-1 w-44 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200/80 dark:border-slate-800 py-1 z-30 animate-in fade-in slide-in-from-top-1 duration-150">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -293,7 +293,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                       setIsMenuOpen(false);
                       onDelete(post);
                     }}
-                    className="w-full px-3 py-2 text-left text-[13px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2 cursor-pointer transition-colors border-t border-slate-100 dark:border-slate-700/80"
+                    className="w-full px-3 py-2 text-left text-[13px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2 cursor-pointer transition-colors border-t border-slate-200/80 dark:border-slate-800"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>Delete Post</span>
@@ -332,7 +332,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                   onClick={() => setIsContentExpanded(false)}
                   className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                 >
-                  ...See less
+                  See less
                 </button>
               </>
             )}
@@ -397,7 +397,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
       )}
 
       {/* Reactions Count & Summary Bar (Exact match to image_4ac67c5e.png) */}
-      <div className="px-4 py-2 flex items-center justify-between text-[12.5px] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
+      <div className="px-4 py-2 flex items-center justify-between text-[12.5px] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
         <div className="flex items-center gap-1.5">
           <div className="flex -space-x-1">
             <span className="w-4 h-4 rounded-full bg-indigo-500 text-white text-[9px] flex items-center justify-center shadow-xs">
@@ -437,7 +437,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
       </div>
 
       {/* Action Bar (Celebrate, Comment, Share) matching image_4ac67c5e.png */}
-      <div className="px-3 py-2 flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800/80">
+      <div className="px-3 py-2 flex items-center justify-between gap-2 border-t border-slate-200/80 dark:border-slate-800">
         {/* Reaction Button with Floating Tray + More Emojis Picker */}
         <PostReactionControl
           currentReaction={currentReaction}
@@ -450,7 +450,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
           onClick={() => onOpenComments?.(post)}
           className="flex-1 py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
         >
-          <MessageSquare className="w-4 h-4 text-[#633BF5] dark:text-[#9D78FF]" />
+          <MessageSquare className="w-4 h-4 text-[#334155] dark:text-slate-200" />
           <span>Comment</span>
         </button>
 

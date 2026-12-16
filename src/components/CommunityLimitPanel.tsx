@@ -36,7 +36,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
 }) => {
   if (plan === 'plus') {
     return (
-      <div className="mt-2.5 p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs text-left space-y-3 animate-in fade-in duration-200">
+      <div className="mt-2.5 p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs text-left space-y-3 animate-in fade-in duration-200">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#9810FA] via-[#4F39F6] to-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm shadow-[#4F39F6]/25">
             <Crown className="w-5 h-5" />
@@ -56,7 +56,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
           </div>
         </div>
 
-        <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
           <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
             Unlimited connections · No ads
           </span>
@@ -76,7 +76,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
 
   // Cronium Pro Limitations Interface (inline)
   return (
-    <div className="mt-2.5 p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs text-left space-y-3 animate-in fade-in duration-200">
+    <div className="mt-2.5 p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs text-left space-y-3 animate-in fade-in duration-200">
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-2">
           <h4 className="text-[15px] font-extrabold text-slate-950 dark:text-white font-display tracking-tight">
@@ -110,7 +110,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
           <button
             type="button"
             onClick={onRefinePrompt}
-            className="h-9 px-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
+            className="h-9 px-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>New Prompt</span>
@@ -179,12 +179,12 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 relative overflow-hidden max-h-[90vh] flex flex-col text-left">
+      <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 relative overflow-hidden max-h-[90vh] flex flex-col text-left">
         {/* Decorative top glow */}
         <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-64 bg-gradient-to-b from-amber-400/15 via-[#AD46FF]/15 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         {/* Header */}
-        <div className="px-5 pt-5 pb-3.5 flex items-start gap-3 border-b border-slate-100 dark:border-slate-800/80 relative z-10">
+        <div className="px-5 pt-5 pb-3.5 flex items-start gap-3 border-b border-slate-200/80 dark:border-slate-800 relative z-10">
           <button
             type="button"
             onClick={onClose}
@@ -227,7 +227,7 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
                 {Math.min(shownCount, 15)} / 15 Nests
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-white/90 dark:bg-slate-800 overflow-hidden border border-[#E9D4FF]/60 dark:border-slate-700">
+            <div className="w-full h-2 rounded-full bg-white/90 dark:bg-slate-800 overflow-hidden border border-[#E9D4FF]/60 dark:border-slate-800">
               <div className="h-full w-full rounded-full bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-amber-500" />
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
@@ -261,7 +261,7 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
           </div>
 
           {/* Plan summary footer note */}
-          <div className="px-3 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px]">
+          <div className="px-3 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-[11px]">
             <span className="text-slate-500 dark:text-slate-400 font-medium">
               {PLAN_CONFIGS.pro.name} · {PLAN_CONFIGS.pro.tagline}
             </span>

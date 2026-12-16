@@ -159,7 +159,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
                   {community.tags.slice(0, 3).map((tag, tagIdx) => (
                     <span
                       key={`${tag}_${tagIdx}`}
-                      className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
+                      className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
                     >
                       {tag}
                     </span>
@@ -208,7 +208,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
                 setPremiumBannerNotice(null);
                 setShowPremiumModal(true);
               }}
-              className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
               title="Unlock more communities with a subscription"
             >
               <span>— More communities for you —</span>
@@ -219,7 +219,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
               onClick={() =>
                 setVisibleCount((prev) => Math.min(prev + 5, maxDiscoverableServers))
               }
-              className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
               title="Load 5 more relevant communities"
             >
               <span>— More communities for you —</span>
@@ -229,7 +229,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
               <button
                 type="button"
                 onClick={openUnlockProForLimit}
-                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
+                className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
               >
                 <span>— More communities for you —</span>
               </button>
@@ -245,7 +245,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setShowProLimitsModal(true)}
-                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
+                className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
               >
                 <span>— More communities for you —</span>
               </button>

@@ -82,7 +82,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-40 bg-gradient-to-b from-amber-400/20 via-purple-500/10 to-transparent blur-2xl pointer-events-none" />
 
         {/* Header */}
-        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0 relative z-10">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-200/80 dark:border-slate-800 shrink-0 relative z-10">
           <button
             type="button"
             onClick={onClose}
@@ -262,7 +262,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
           </div>
 
           {/* Dynamic Quest Simulation Actions */}
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-2.5 text-left">
+          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-left">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
                 <Zap className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-400 fill-[#633BF5] dark:fill-violet-400 shrink-0" />
@@ -285,7 +285,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
             <div className="grid grid-cols-2 gap-1.5">
               <button
                 onClick={() => handleApplyQuest('extraImages', 1)}
-                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
+                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
               >
                 <span>+ Post Image</span>
                 <span className="text-[10px] text-sky-600 font-bold">+120 XP</span>
@@ -293,7 +293,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
 
               <button
                 onClick={() => handleApplyQuest('extraVideos', 1)}
-                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
+                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
               >
                 <span>+ Post Video</span>
                 <span className="text-[10px] text-purple-600 font-bold">+220 XP</span>
@@ -301,7 +301,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
 
               <button
                 onClick={() => handleApplyQuest('extraConnections', 50)}
-                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
+                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
               >
                 <span>+50 Connections</span>
                 <span className="text-[10px] text-emerald-600 font-bold">+60 XP</span>
@@ -309,7 +309,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
 
               <button
                 onClick={() => handleApplyQuest('extraCommunities', 1)}
-                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
+                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors cursor-pointer shadow-2xs"
               >
                 <span>+ Join Hub</span>
                 <span className="text-[10px] text-indigo-600 font-bold">+100 XP</span>
@@ -319,7 +319,7 @@ export const BrandLevelModal: React.FC<BrandLevelModalProps> = ({
         </div>
 
         {/* Modal Bottom CTA */}
-        <div className="pt-2 shrink-0 border-t border-slate-100 dark:border-slate-800 relative z-10">
+        <div className="pt-2 shrink-0 border-t border-slate-200/80 dark:border-slate-800 relative z-10">
           <button
             onClick={onClose}
             className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-600 hover:to-indigo-700 text-white font-bold text-xs shadow-md transition-all active:scale-98 cursor-pointer"

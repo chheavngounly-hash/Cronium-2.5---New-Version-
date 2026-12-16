@@ -83,7 +83,7 @@ export const BiometricModal: React.FC<BiometricModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-800 text-center relative overflow-hidden">
+      <div className="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 text-center relative overflow-hidden">
         {/* Glow decoration */}
         <div className="absolute -top-24 -left-24 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -169,7 +169,7 @@ export const BiometricModal: React.FC<BiometricModalProps> = ({
                   className={`w-3.5 h-3.5 rounded-full border transition-all duration-200 ${
                     idx < pinDigits.length
                       ? 'bg-indigo-600 border-indigo-600 scale-110'
-                      : 'border-slate-300 dark:border-slate-600'
+                      : 'border-slate-200/80 dark:border-slate-800'
                   }`}
                 />
               ))}

@@ -1100,7 +1100,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       />
 
       {/* iPhone 15 Screen-Sized Container (exact same size as Events modal across devices) */}
-      <div className="relative z-10 w-full max-w-[440px] h-[min(90%,820px)] max-h-full bg-white dark:bg-slate-950 rounded-[28px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans isolate animate-in zoom-in-95 duration-200">
+      <div className="relative z-10 w-full max-w-[440px] h-[min(90%,820px)] max-h-full bg-white dark:bg-slate-950 rounded-[28px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col font-sans isolate animate-in zoom-in-95 duration-200">
         {/* Minimal Top Navigation Bar — locked to exact laptop pixel proportions across all devices */}
         <header className="shrink-0 h-[49px] bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-[14px] flex items-center justify-between gap-2 rounded-t-[28px]">
           <button
@@ -1152,7 +1152,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                         </h2>
                       </div>
 
-                      <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                      <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                         {meta.brand.pillText}
                       </span>
                     </div>
@@ -1177,7 +1177,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                       <h2 className="text-[18px] font-extrabold text-slate-900 dark:text-white tracking-tight font-display leading-snug truncate">
                         {meta.displayTag}
                       </h2>
-                      <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                      <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                         {meta.category}
                       </span>
                     </div>
@@ -1221,7 +1221,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                 <button
                   type="button"
                   onClick={handleStartPostClick}
-                  className="w-full py-2.5 px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]"
+                  className="w-full py-2.5 px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200/80 dark:border-slate-800 flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]"
                 >
                   <PenSquare className="w-4 h-4 text-[#633BF5] dark:text-indigo-400 stroke-[2.2]" />
                   <span>Start a post</span>
@@ -1232,7 +1232,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
               {showInlineComposer && (
                 <form
                   onSubmit={handlePublishInlinePost}
-                  className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2 animate-in fade-in duration-150"
+                  className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-2 animate-in fade-in duration-150"
                 >
                   <textarea
                     rows={2}
@@ -1240,7 +1240,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                     onChange={(e) => setInlinePostText(e.target.value)}
                     data-search-bar-font="13"
                     placeholder={`Share an update with ${pageTitle}...`}
-                    className="w-full text-[13px] placeholder:text-[13px] p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
+                    className="w-full text-[13px] placeholder:text-[13px] p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
                   />
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
@@ -1269,7 +1269,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
 
               {/* Related Hashtags */}
               {meta.relatedTags.length > 0 && (
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+                <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
                   <div className="flex items-center gap-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     <Sparkles className="w-3 h-3 text-indigo-500" />
                     <span>Related topics</span>
@@ -1280,7 +1280,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                         key={rel}
                         type="button"
                         onClick={() => handleNavigateToTag(rel)}
-                        className="px-2.5 py-1 rounded-full text-[12px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 border border-slate-200/60 dark:border-slate-700 transition-colors cursor-pointer active:scale-95"
+                        className="px-2.5 py-1 rounded-full text-[12px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-800 transition-colors cursor-pointer active:scale-95"
                       >
                         #{rel}
                       </button>
@@ -1312,7 +1312,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                     key={page.tag}
                     type="button"
                     onClick={() => handleNavigateToTag(page.tag)}
-                    className="w-full p-2.5 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/60 dark:bg-slate-800/60 dark:hover:bg-indigo-950/40 border border-slate-200/70 dark:border-slate-700/70 flex items-center gap-3 text-left transition-all cursor-pointer active:scale-[0.99] group"
+                    className="w-full p-2.5 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/60 dark:bg-slate-800/60 dark:hover:bg-indigo-950/40 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3 text-left transition-all cursor-pointer active:scale-[0.99] group"
                   >
                     <BrandLogoBadge variant={page.logoVariant} size="md" />
                     <div className="flex-1 min-w-0">

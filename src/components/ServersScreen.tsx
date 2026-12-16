@@ -412,7 +412,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowEventsModal(true)}
-              className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] flex items-center justify-center gap-2 transition-all cursor-pointer group active:scale-[0.98] whitespace-nowrap shrink-0"
+              className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] flex items-center justify-center gap-2 transition-all cursor-pointer group active:scale-[0.98] whitespace-nowrap shrink-0"
               title="Explore community events and meetups"
             >
               <div className="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0">
@@ -426,7 +426,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowCreateGroupModal(true)}
-              className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] transition-all active:scale-[0.98] cursor-pointer group flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+              className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] transition-all active:scale-[0.98] cursor-pointer group flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
               title="Create an AI-powered nest and auto-invite matched people"
             >
               <div className="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0">
@@ -449,7 +449,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 data-search-bar-font="13"
                 placeholder="Search nests, people, or topics..."
                 aria-label="Search nests or people by name"
-                className="w-full h-[44px] pl-10 pr-[76px] rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs text-[13px] placeholder:text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] dark:focus:border-indigo-500 focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                className="w-full h-[44px] pl-10 pr-[76px] rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs text-[13px] placeholder:text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] dark:focus:border-indigo-500 focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
               />
               <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 {searchQuery && (
@@ -634,7 +634,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                           {community.tags.slice(0, 3).map((tag, tagIdx) => (
                             <span
                               key={`${tag}_${tagIdx}`}
-                              className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
+                              className="px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[11.5px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0"
                             >
                               {tag}
                             </span>
@@ -756,7 +756,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                         src={chat.user.avatar}
                         alt={chat.user.name}
                         decoding="async"
-                        className="w-11 h-11 rounded-full object-cover border border-slate-100 dark:border-slate-800"
+                        className="w-11 h-11 rounded-full object-cover border border-slate-200/80 dark:border-slate-800"
                       />
                       <span
                         className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-slate-900 ${

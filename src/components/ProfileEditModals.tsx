@@ -472,7 +472,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
+        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
           <TapButton
             onAction={onClose}
             className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
@@ -518,7 +518,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                 onChange={(e) => setDraftEmail(e.target.value)}
                 placeholder="name@organization.com"
                 data-nest-modal-field="13.5"
-                className="w-full text-[13.5px] placeholder:text-[12.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
+                className="w-full text-[13.5px] placeholder:text-[12.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
               />
             </div>
 
@@ -533,7 +533,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                 onChange={(e) => setDraftLinkedin(e.target.value)}
                 placeholder="linkedin.com/in/your-handle"
                 data-nest-modal-field="13.5"
-                className="w-full text-[13.5px] placeholder:text-[12.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
+                className="w-full text-[13.5px] placeholder:text-[12.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
               />
             </div>
 
@@ -548,14 +548,14 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                 onChange={(e) => setDraftGithub(e.target.value)}
                 placeholder="github.com/your-handle"
                 data-nest-modal-field="13.5"
-                className="w-full text-[13.5px] placeholder:text-[12.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
+                className="w-full text-[13.5px] placeholder:text-[12.5px] px-3 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
               />
             </div>
           </div>
 
           {/* Existing Social & Custom Links (Synced live with Identity & Credentials) */}
           {draftLinks.length > 0 && (
-            <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="space-y-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[13px] font-bold text-slate-900 dark:text-white tracking-tight">
                   Active social &amp; other links ({draftLinks.length})
@@ -572,7 +572,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                       className={`p-2.5 rounded-2xl border space-y-2 ${
                         isDup
                           ? 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800'
-                          : 'bg-slate-50/90 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/80'
+                          : 'bg-slate-50/90 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -608,7 +608,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                         className={`w-full text-[13.5px] placeholder:text-[12.5px] px-2.5 py-2 bg-white dark:bg-slate-900 rounded-xl border focus:outline-none text-slate-700 dark:text-slate-200 ${
                           isDup
                             ? 'border-rose-400 dark:border-rose-700 focus:border-rose-500'
-                            : 'border-slate-200 dark:border-slate-700 focus:border-indigo-500'
+                            : 'border-slate-200/80 dark:border-slate-800 focus:border-indigo-500'
                         }`}
                       />
                       {isDup && (
@@ -625,7 +625,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
 
           {/* Add Multiple Social Media or Other Links — each platform bar disappears after being added */}
           {availablePlatforms.length > 0 ? (
-            <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="space-y-3 pt-3 border-t border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[13px] font-bold text-slate-900 dark:text-white tracking-tight">
                   Add social media or other links
@@ -649,7 +649,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                       className={`px-3 py-1.5 rounded-xl text-[12px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border active:scale-95 ${
                         isSelected
                           ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700'
+                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
                       }`}
                     >
                       {isSelected ? (
@@ -703,7 +703,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                             }
                             placeholder="Display label"
                             data-nest-modal-field="13.5"
-                            className="w-full text-[13.5px] placeholder:text-[12.5px] px-2.5 py-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
+                            className="w-full text-[13.5px] placeholder:text-[12.5px] px-2.5 py-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white"
                           />
                           <input
                             type="text"
@@ -722,7 +722,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
                             className={`w-full text-[13.5px] placeholder:text-[12.5px] px-2.5 py-2 bg-white dark:bg-slate-900 rounded-xl border focus:outline-none text-slate-900 dark:text-white ${
                               isDup
                                 ? 'border-rose-400 dark:border-rose-700 focus:border-rose-500'
-                                : 'border-slate-200 dark:border-slate-700 focus:border-indigo-500'
+                                : 'border-slate-200/80 dark:border-slate-800 focus:border-indigo-500'
                             }`}
                           />
                         </div>
@@ -756,7 +756,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
               )}
             </div>
           ) : (
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800">
               <p className="text-[12px] font-medium text-slate-400 dark:text-slate-500 text-center py-1">
                 All available social media &amp; link platforms have been added.
               </p>
@@ -765,7 +765,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
         </div>
 
         {/* Sticky Bottom CTA */}
-        <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+        <div className="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
           <TapButton
             onAction={onClose}
             className="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[13px] font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer touch-manipulation"
@@ -947,7 +947,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
+        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
           <TapButton
             onAction={onClose}
             className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
@@ -1021,7 +1021,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="e.g. Self-Watering Balcony Herb Box"
                   data-nest-modal-field="12.5"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
@@ -1035,7 +1035,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   onChange={(e) => setFormOrg(e.target.value)}
                   placeholder="e.g. Weekend Home Project"
                   data-nest-modal-field="12.5"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
@@ -1050,7 +1050,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                     onChange={(e) => setFormYear(e.target.value)}
                     placeholder="2025"
                     data-nest-modal-field="12.5"
-                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
                 <div>
@@ -1063,7 +1063,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                     onChange={(e) => setFormBadge(e.target.value)}
                     placeholder="Featured Project"
                     data-nest-modal-field="12.5"
-                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
               </div>
@@ -1078,7 +1078,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   onChange={(e) => setFormDesc(e.target.value)}
                   placeholder="Share what you built or why this moment stood out..."
                   data-nest-modal-field="12.5"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3 py-2.5 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-snug transition-colors"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-snug transition-colors"
                 />
               </div>
 
@@ -1108,7 +1108,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       value={draftMetrics.honors}
                       onChange={(e) => handleMetricChange('honors', e.target.value)}
                       data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
+                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
                     />
                   </div>
                   <div>
@@ -1120,7 +1120,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       value={draftMetrics.patents}
                       onChange={(e) => handleMetricChange('patents', e.target.value)}
                       data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
+                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
                     />
                   </div>
                   <div>
@@ -1132,7 +1132,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       value={draftMetrics.contributor}
                       onChange={(e) => handleMetricChange('contributor', e.target.value)}
                       data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
+                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
                     />
                   </div>
                 </div>
@@ -1158,7 +1158,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   draftList.map((item) => (
                     <div
                       key={item.id}
-                      className="p-3 rounded-[16px] bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 shadow-[0_1px_6px_rgba(15,23,42,0.03)] flex items-start justify-between gap-2.5"
+                      className="p-3 rounded-[16px] bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_6px_rgba(15,23,42,0.03)] flex items-start justify-between gap-2.5"
                     >
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
                         <TalentShowcaseIcon icon={item.icon} size="sm" />
@@ -1203,7 +1203,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
         </div>
 
         {/* Sticky Bottom CTA */}
-        <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+        <div className="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
           <TapButton
             onAction={onClose}
             className="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[13px] font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer touch-manipulation"
@@ -1296,7 +1296,7 @@ export const EditProfileMetricsModal: React.FC<EditProfileMetricsModalProps> = (
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2.5">
+        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5">
           <TapButton
             onAction={onClose}
             className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
@@ -1329,7 +1329,7 @@ export const EditProfileMetricsModal: React.FC<EditProfileMetricsModalProps> = (
                 min={0}
                 value={communitiesInput}
                 onChange={(e) => setCommunitiesInput(e.target.value)}
-                className="w-full text-sm font-extrabold text-center px-2 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white tabular-nums"
+                className="w-full text-sm font-extrabold text-center px-2 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-slate-900 dark:text-white tabular-nums"
               />
             </div>
 
@@ -1342,7 +1342,7 @@ export const EditProfileMetricsModal: React.FC<EditProfileMetricsModalProps> = (
                 min={0}
                 value={connectionsInput}
                 onChange={(e) => setConnectionsInput(e.target.value)}
-                className="w-full text-sm font-extrabold text-center px-2 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white tabular-nums"
+                className="w-full text-sm font-extrabold text-center px-2 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-emerald-500 text-slate-900 dark:text-white tabular-nums"
               />
             </div>
 
@@ -1355,7 +1355,7 @@ export const EditProfileMetricsModal: React.FC<EditProfileMetricsModalProps> = (
                 min={0}
                 value={achievementsInput}
                 onChange={(e) => setAchievementsInput(e.target.value)}
-                className="w-full text-sm font-extrabold text-center px-2 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-amber-500 text-slate-900 dark:text-white tabular-nums"
+                className="w-full text-sm font-extrabold text-center px-2 py-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-amber-500 text-slate-900 dark:text-white tabular-nums"
               />
             </div>
           </div>
@@ -1367,7 +1367,7 @@ export const EditProfileMetricsModal: React.FC<EditProfileMetricsModalProps> = (
                 onResetToAuto();
                 onClose();
               }}
-              className="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset to Automatic Counts</span>
@@ -1376,7 +1376,7 @@ export const EditProfileMetricsModal: React.FC<EditProfileMetricsModalProps> = (
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+        <div className="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
           <TapButton
             onAction={onClose}
             className="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer touch-manipulation"

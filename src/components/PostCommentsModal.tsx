@@ -217,10 +217,10 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
       {/* Dedicated Comments View matched to iPhone 15 / Events screen dimensions */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative z-10 w-full max-w-[440px] h-[90vh] max-h-[820px] rounded-[28px] bg-white dark:bg-slate-900 shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col font-sans animate-in zoom-in-95 duration-200"
+        className="relative z-10 w-full max-w-[440px] h-[90vh] max-h-[820px] rounded-[28px] bg-white dark:bg-slate-900 shadow-[0_24px_64px_-16px_rgba(15,23,42,0.4)] border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col font-sans animate-in zoom-in-95 duration-200"
       >
         {/* Top Sticky Header */}
-        <div className="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between shrink-0">
+        <div className="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
@@ -275,10 +275,10 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                           comment.authorHeadline
                         )
                       }
-                      className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 cursor-pointer shrink-0 mt-0.5"
+                      className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200/85 dark:ring-slate-700 cursor-pointer shrink-0 mt-0.5"
                     />
                     <div className="flex-1 min-w-0">
-                      <div className="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-3.5 border border-slate-200/90 dark:border-slate-750 shadow-2xs">
+                      <div className="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-2xs">
                         <div className="flex items-center justify-between gap-1.5 flex-wrap">
                           <div className="flex items-center gap-2">
                             <span
@@ -353,7 +353,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                     className="absolute left-0 bottom-full mb-1.5 z-30 flex flex-col items-start gap-1.5"
                                   >
                                     {expandedEmojiPickerFor === `comment_${comment.id}` && (
-                                      <div className="p-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 grid grid-cols-6 gap-1 w-[228px] animate-in fade-in zoom-in-95 duration-150">
+                                      <div className="p-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800 grid grid-cols-6 gap-1 w-[228px] animate-in fade-in zoom-in-95 duration-150">
                                         {MORE_REACTION_EMOJIS.map((emoji) => {
                                           const isSelected = activeCommentEmoji === emoji;
                                           return (
@@ -379,7 +379,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                         })}
                                       </div>
                                     )}
-                                    <div className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1 animate-in fade-in slide-in-from-bottom-2 duration-150">
+                                    <div className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-1 animate-in fade-in slide-in-from-bottom-2 duration-150">
                                       {REACTION_EMOJIS.map((emoji) => {
                                         const isSelected = activeCommentEmoji === emoji;
                                         return (
@@ -441,7 +441,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                     className={`px-2 py-0.5 rounded-full text-xs flex items-center gap-1 border transition-all active:scale-95 cursor-pointer ${
                                       activeCommentEmoji === emoji
                                         ? 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 font-bold shadow-2xs'
-                                        : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                                        : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300'
                                     }`}
                                     title={
                                       activeCommentEmoji === emoji
@@ -528,10 +528,10 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                       reply.authorHeadline
                                     )
                                   }
-                                  className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 cursor-pointer shrink-0 mt-0.5"
+                                  className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200/85 dark:ring-slate-700 cursor-pointer shrink-0 mt-0.5"
                                 />
                                 <div className="flex-1 min-w-0">
-                                  <div className="bg-slate-100/90 dark:bg-slate-800/60 rounded-xl p-3 border border-slate-200/70 dark:border-slate-700/60">
+                                  <div className="bg-slate-100/90 dark:bg-slate-800/60 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800">
                                     <div className="flex items-center justify-between gap-1 flex-wrap">
                                       <div className="flex items-center gap-1.5">
                                         <span
@@ -628,7 +628,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                                 className="absolute left-0 bottom-full mb-1 z-30 flex flex-col items-start gap-1.5"
                                               >
                                                 {expandedEmojiPickerFor === `reply_${reply.id}` && (
-                                                  <div className="p-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 grid grid-cols-6 gap-1 w-[216px] animate-in fade-in zoom-in-95 duration-150">
+                                                  <div className="p-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800 grid grid-cols-6 gap-1 w-[216px] animate-in fade-in zoom-in-95 duration-150">
                                                     {MORE_REACTION_EMOJIS.map((emoji) => {
                                                       const isSelected = activeReplyEmoji === emoji;
                                                       return (
@@ -659,7 +659,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                                     })}
                                                   </div>
                                                 )}
-                                                <div className="p-1 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 flex items-center gap-1 animate-in fade-in duration-150">
+                                                <div className="p-1 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200/80 dark:border-slate-800 flex items-center gap-1 animate-in fade-in duration-150">
                                                   {REACTION_EMOJIS.map((emoji) => {
                                                     const isSelected = activeReplyEmoji === emoji;
                                                     return (
@@ -731,7 +731,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                                 className={`px-1.5 py-0.5 rounded-full text-[11.5px] flex items-center gap-0.5 border transition-all active:scale-95 cursor-pointer ${
                                                   activeReplyEmoji === emoji
                                                     ? 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 font-bold'
-                                                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                                                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300'
                                                 }`}
                                                 title={
                                                   activeReplyEmoji === emoji
@@ -801,14 +801,14 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
 
         {/* Replying banner */}
         {replyTarget && (
-          <div className="px-4 py-2 bg-indigo-50 dark:bg-indigo-950/60 border-t border-indigo-100 dark:border-indigo-900 flex items-center justify-between text-xs text-slate-800 dark:text-slate-200 shrink-0">
+          <div className="px-4 py-2 bg-slate-50 dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs text-slate-800 dark:text-slate-200 shrink-0">
             <span className="flex items-center gap-1.5 font-medium">
               <CornerDownRight className="w-3.5 h-3.5 text-slate-800 dark:text-slate-200" />
-              Replying to <strong className="font-bold">@{replyTarget.authorName}</strong>
+              Replying to <strong className="font-bold text-indigo-600 dark:text-indigo-400">@{replyTarget.authorName}</strong>
             </span>
             <button
               onClick={() => setReplyTarget(null)}
-              className="p-1 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-full text-slate-800 dark:text-slate-200 cursor-pointer"
+              className="p-1 hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded-full text-slate-800 dark:text-slate-200 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -816,7 +816,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
         )}
 
         {/* Bottom Input Composer */}
-        <div className="p-3.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+        <div className="p-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
           <form onSubmit={handleSubmit} className="flex items-center gap-2.5">
             <img
               src={CURRENT_USER.avatar}
@@ -834,7 +834,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                     ? `Reply to @${replyTarget.authorName}...`
                     : 'Add a thoughtful comment (1-3 sentences)...'
                 }
-                className="w-full bg-slate-100 dark:bg-slate-800 text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-full pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 border border-slate-200/70 dark:border-slate-700"
+                className="w-full bg-slate-100 dark:bg-slate-800 text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-full pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 border border-slate-200/80 dark:border-slate-800"
               />
               <button
                 type="button"

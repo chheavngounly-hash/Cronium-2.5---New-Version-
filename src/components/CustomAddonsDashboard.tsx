@@ -280,7 +280,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
       className={`px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
         selected
           ? 'bg-[#633BF5] text-white shadow-2xs'
-          : 'bg-slate-100 hover:bg-[#F5F2FF] dark:bg-slate-800 dark:hover:bg-violet-950/60 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
+          : 'bg-slate-100 hover:bg-[#F5F2FF] dark:bg-slate-800 dark:hover:bg-violet-950/60 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800'
       }`}
     >
       {selected ? <Check className="w-3 h-3 stroke-[2.6]" /> : <Plus className="w-3 h-3 stroke-[2.5]" />}
@@ -295,7 +295,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
     unitText: string;
     accentClass?: string;
   }> = ({ value, max, onChange, unitText, accentClass = 'text-[#633BF5] dark:text-violet-300' }) => (
-    <div className="flex items-center justify-between gap-2 bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5">
+    <div className="flex items-center justify-between gap-2 bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 rounded-xl px-2.5 py-1.5">
       <span className={`text-[11.5px] font-bold ${value > 0 ? accentClass : 'text-slate-500 dark:text-slate-400'}`}>
         {unitText}
       </span>
@@ -304,7 +304,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
           type="button"
           onClick={() => onChange(Math.max(0, value - 1))}
           disabled={value <= 0}
-          className="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#633BF5] hover:text-[#633BF5] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+          className="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#633BF5] hover:text-[#633BF5] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
           aria-label="Decrease quantity"
         >
           <Minus className="w-3.5 h-3.5" />
@@ -360,20 +360,20 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               </div>
             </div>
 
-            <span className="w-8 h-8 rounded-full bg-white/95 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#F5F2FF] dark:group-hover:bg-violet-950/60 transition-colors">
+            <span className="w-8 h-8 rounded-full bg-white/95 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#F5F2FF] dark:group-hover:bg-violet-950/60 transition-colors">
               {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </span>
           </div>
 
           <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-indigo-100/80 dark:border-slate-800">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                 Create or Join Nest
               </span>
-              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                 AI Jobs 3-in-1
               </span>
-              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                 +8 more
               </span>
             </div>
@@ -459,7 +459,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
                     draftTotals.selectedCount === 10
                       ? 'bg-[#633BF5] hover:bg-[#552EE8] text-white border-[#633BF5] shadow-2xs'
-                      : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border-slate-200/80 dark:border-slate-700'
+                      : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border-slate-200/80 dark:border-slate-800'
                   }`}
                 >
                   Select All (10)
@@ -777,7 +777,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   draft.adsBadgeTier === 'blue'
                     ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 ring-1 ring-emerald-500/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-emerald-400'
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
@@ -803,7 +803,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   draft.adsBadgeTier === 'gold'
                     ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-500 ring-1 ring-amber-500/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-amber-400'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-amber-400'
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
@@ -911,7 +911,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   draft.impressionsTier === 'medium'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#633BF5]/60'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <span className="text-[11px] font-bold text-slate-900 dark:text-white block">
@@ -936,7 +936,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   draft.impressionsTier === 'superb'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#633BF5]/60'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
@@ -1041,7 +1041,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.algorithmTier === 'moderate'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#633BF5]/60'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div>
@@ -1068,7 +1068,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.algorithmTier === 'excellent'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#633BF5]/60'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div>
@@ -1193,7 +1193,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.aiJobTier === 'starter'
                     ? 'bg-white dark:bg-slate-900 border-[#633BF5] ring-1 ring-[#633BF5]/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#633BF5]/60'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div>
@@ -1221,7 +1221,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.aiJobTier === 'pro'
                     ? 'bg-white dark:bg-slate-900 border-[#633BF5] ring-1 ring-[#633BF5]/30'
-                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#633BF5]/60'
+                    : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div>
@@ -1242,7 +1242,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             </div>
 
             {draft.aiJobTier !== 'none' && (
-              <div className="flex items-center justify-between gap-2 bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5">
+              <div className="flex items-center justify-between gap-2 bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 rounded-xl px-2.5 py-1.5">
                 <span className="text-[11.5px] font-bold text-slate-700 dark:text-slate-200">
                   Duration: {draft.aiJobWeeks} {draft.aiJobWeeks === 1 ? 'week' : 'weeks'}
                 </span>
@@ -1551,7 +1551,7 @@ export const CustomAddonsStickyCheckoutBar: React.FC<CustomAddonsStickyCheckoutB
   if (totals.selectedCount === 0) return null;
 
   return (
-    <div className="px-4 py-3 border-t border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shrink-0 relative z-20 space-y-2">
+    <div className="px-4 py-3 border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shrink-0 relative z-20 space-y-2">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
