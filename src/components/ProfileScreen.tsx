@@ -2563,13 +2563,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   {/* Account Protection Details */}
                   <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs">
-                    <div className="flex items-center gap-2 text-[#633BF5] dark:text-violet-400 font-bold uppercase tracking-wider text-[11px]">
+                    <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold uppercase tracking-wider text-[11px]">
                       <ShieldCheck className="w-4 h-4 text-[#5A6577] dark:text-slate-400" />
                       <span>Account Protection</span>
                     </div>
                     <div className="flex items-center justify-between py-1 border-t border-slate-100 dark:border-slate-800">
                       <span className="text-slate-500 dark:text-slate-400">Sign-in Protection</span>
-                      <span className="font-semibold text-[#633BF5] dark:text-violet-300">
+                      <span className="font-semibold text-slate-900 dark:text-white">
                         {biometricsEnabled ? 'Active & Ready' : 'Not Enabled'}
                       </span>
                     </div>
@@ -2711,7 +2711,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   {/* Storage Breakdown */}
                   <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs">
-                    <div className="flex items-center gap-2 text-[#633BF5] dark:text-violet-400 font-bold uppercase tracking-wider text-[11px]">
+                    <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold uppercase tracking-wider text-[11px]">
                       <Database className="w-4 h-4 text-[#5A6577] dark:text-slate-400" />
                       <span>Storage Breakdown</span>
                     </div>
@@ -3634,14 +3634,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </span>
                   </div>
                   <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                    Projected weekly reach:{' '}
-                    <span className="font-bold text-slate-900 dark:text-white">
-                      {activeOption.reach.replace('/wk', '')}
-                    </span>{' '}
-                    · Current ({visibilityRange}):{' '}
                     <span className="font-bold text-[#6C2CF6] dark:text-violet-400">
                       {projectedViews.toLocaleString()} views
-                    </span>
+                    </span>{' '}
+                    ({visibilityRange}) ·{' '}
+                    <span className="font-bold text-slate-900 dark:text-white">
+                      {activeOption.reach.replace('/wk', '').replace(/\s*–\s*/, '–')}
+                    </span>{' '}
+                    weekly reach
                   </p>
                 </div>
               </div>

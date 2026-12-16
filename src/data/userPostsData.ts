@@ -519,7 +519,7 @@ Writing up a plain-English summary of what worked best so other small teams can 
       content: `Brewed a bright Ethiopian pour-over this morning with fresh filtered water — crisp citrus and floral notes, the coziest way to start a busy day.`,
       tags: ['SpecialtyCoffee', 'MorningRoutine', 'Brewing', 'Craft'],
       mediaType: 'image',
-      mediaUrl: 'https://picsum.photos/id/971/1200/800',
+      mediaUrl: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1200&auto=format&fit=crop&q=80',
       reactions: { love: 148, like: 94, celebrate: 62 },
       totalCommentsCount: 144,
       sharesCount: 15,
@@ -682,7 +682,7 @@ Writing up a plain-English summary of what worked best so other small teams can 
       content: `Finished compass-free optical-flow calibration in a GPS-denied hangar. Onboard IMU + stereo-event fusion held position drift under 3.2 cm over a 12-minute autonomous hover.`,
       tags: ['Drones', 'OpticalFlow', 'Autonomy', 'FlightControl'],
       mediaType: 'image',
-      mediaUrl: 'https://picsum.photos/id/972/1200/800',
+      mediaUrl: 'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=1200&auto=format&fit=crop&q=80',
       reactions: { like: 156, brilliant: 94, celebrate: 58 },
       totalCommentsCount: 139,
       sharesCount: 28,
@@ -1252,186 +1252,169 @@ Writing up a plain-English summary of what worked best so other small teams can 
 };
 
 // ---------------------------------------------------------------------------
-// Dedicated fallback media pool — 72 verified HTTP-200 URLs with ZERO overlap
-// against Feed posts, cover banners, or DEDICATED_USER_POSTS
+// Strictly topic-categorized fallback media pools — verified Unsplash photos
+// and videos with ZERO random picsum.photos images, ensuring every post's
+// visual always directly matches its description and domain.
 // ---------------------------------------------------------------------------
-const FALLBACK_UNIQUE_MEDIA: Array<{
+type FallbackMediaCategory =
+  | 'coding'
+  | 'hardware'
+  | 'whiteboard'
+  | 'desk'
+  | 'charts'
+  | 'space'
+  | 'culinary'
+  | 'music'
+  | 'art_cinema'
+  | 'gaming'
+  | 'chess'
+  | 'greentech'
+  | 'biotech'
+  | 'travel_outdoor';
+
+interface CategorizedMediaItem {
   url: string;
   mediaType: 'image' | 'video';
   videoDuration?: string;
-}> = [
-  { url: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:49' },
-  { url: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:42' },
-  { url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1581092335397-9583eb92d232?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:38' },
-  { url: 'https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '1:04' },
-  { url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1548613053-22087dd8edb8?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:52' },
-  { url: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1560174038-da43ac74f01b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1562813733-b31f71025d54?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1464802686167-b939a6910659?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1526374870839-e155464bb9b2?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1544256718-3bcf237f3974?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1511497584788-876760111969?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1525182008055-f88b95ff7980?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1520085601670-ee14aa5fa3e8?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1502791451862-7bd8c1df43a7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1516571748831-5d81767b788d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1545987796-200677ee1011?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1560264280-88b68371db39?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1534665482403-a909d0d97c67?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1581090700227-1e37b190418e?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1604079628040-94301bb21b91?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1573495627361-d9b87960b12d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1568952433726-3896e3881c65?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1617791160505-6f00504e3519?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1624996379697-f01d168b1a52?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1642104704074-907c0698cbd9?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  { url: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
-  ...[
-    310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327,
-    328, 329, 330, 331, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 347, 348,
-    349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 360, 361, 362, 363, 364, 365, 366, 367,
-    368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385,
-    386, 387, 388, 389, 390, 391, 392, 393, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404,
-    405, 406, 407, 408, 409, 410, 411, 412, 413, 415, 416, 417, 418, 419, 420, 421, 423, 424,
-    425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 439, 440, 441, 442, 443,
-    444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461,
-    464, 465, 466, 467, 468, 469, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482,
-    483, 484, 485, 487, 488, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502,
-    503, 504, 505, 506, 507, 509, 510, 511, 513, 515, 516, 517, 518, 519, 521, 523, 524, 525,
-    526, 527, 528, 529, 531, 532, 533, 534, 536, 538, 539, 541, 542, 543, 544, 545, 546, 547,
-    548, 549, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 562, 563, 564, 565, 566, 568,
-    569, 570, 571, 572, 573, 574, 575, 576, 577, 579, 580, 581, 582, 583, 584, 585, 586, 588,
-    590, 594, 596, 598, 599, 600, 602, 603, 604, 605, 606, 608, 609, 610, 611, 612, 614, 615,
-    616, 617, 618, 619, 620, 621, 622, 623, 625, 626, 627, 628, 629, 630, 631, 633, 634, 635,
-    637, 639, 640, 641, 642, 643, 645, 646, 648, 649, 650, 651, 652, 653, 654, 655, 656, 658,
-    659, 660, 661, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 674, 675, 676, 677, 678,
-    681, 683, 684, 685, 686, 687, 688, 689, 690, 691, 692, 693, 694, 695, 696, 698, 699, 700,
-    701, 702, 703, 704, 705, 715, 716, 717, 718, 719, 721, 723, 724, 726, 727, 729, 730, 731,
-    732, 733, 737, 739, 741, 743, 744, 755, 756, 757, 760, 764, 765, 766, 767, 768, 769, 770,
-    772, 773, 774, 775, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790,
-    791, 793, 794, 795, 796, 797, 798, 799, 800, 802, 803, 804, 805, 807, 808, 809, 810, 811,
-    813, 814, 815, 816, 817, 818, 820, 821, 822, 823, 824, 825, 826, 828, 830, 831, 832, 835,
-    836, 837, 838, 839, 841, 844, 845, 846, 847, 848, 849, 851, 852, 853, 855, 856, 857, 858,
-    860, 861, 862, 863, 864, 865, 866, 867, 869, 871, 872, 875, 876, 877, 878, 879, 880, 881,
-    882, 883, 884, 885, 886, 887, 888, 889, 890, 891, 892, 893, 894, 896, 900, 902, 903, 904,
-    905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 918, 919, 921, 922, 923, 924,
-    925, 926, 927, 928, 929, 931, 932, 933, 935, 937, 938, 939, 941, 942, 943, 944, 945, 946,
-    947, 950, 951, 952, 953, 954, 955, 957, 958, 959, 960, 961, 962, 964, 965, 966, 967, 969,
-  ].map((id) => ({ url: `https://picsum.photos/id/${id}/1200/800`, mediaType: 'image' as const })),
-];
+}
 
-// Global registry ensuring NO TWO PEOPLE EVER share a post photo AND NO post photo collides with any cover banner
+const CATEGORIZED_FALLBACK_MEDIA: Record<FallbackMediaCategory, CategorizedMediaItem[]> = {
+  coding: [
+    { url: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1562813733-b31f71025d54?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1534665482403-a909d0d97c67?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1526374870839-e155464bb9b2?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1544256718-3bcf237f3974?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1573495627361-d9b87960b12d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  hardware: [
+    { url: 'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:49' },
+    { url: 'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581092335397-9583eb92d232?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:38' },
+    { url: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581090700227-1e37b190418e?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  whiteboard: [
+    { url: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1560264280-88b68371db39?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  desk: [
+    { url: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  charts: [
+    { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1624996379697-f01d168b1a52?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  space: [
+    { url: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1464802686167-b939a6910659?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  culinary: [
+    { url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  music: [
+    { url: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  art_cinema: [
+    { url: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '1:04' },
+    { url: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:52' },
+    { url: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  gaming: [
+    { url: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:42' },
+    { url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  chess: [
+    { url: 'https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1560174038-da43ac74f01b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  greentech: [
+    { url: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  biotech: [
+    { url: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  travel_outdoor: [
+    { url: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1502791451862-7bd8c1df43a7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+};
+
+// Track used media URLs so profiles prefer fresh, non-overlapping visuals within each matching category
 const usedGlobalPostMediaUrls = new Set<string>(getAllReservedCoverUrls());
 for (const p of [...INITIAL_SOCIAL_POSTS, ...COMPREHENSIVE_FRESH_POSTS]) {
   if (p.mediaUrl) usedGlobalPostMediaUrls.add(p.mediaUrl);
@@ -1443,9 +1426,9 @@ for (const list of Object.values(DEDICATED_USER_POSTS)) {
 }
 
 const finalizedPostsByPerson = new Map<string, Post[]>();
-const claimedProfilePostMediaUrls = new Set<string>(getAllReservedCoverUrls());
 
-// Diverse personalized fallback post archetypes — every template incorporates person-specific metrics & focus
+// Diverse personalized fallback post archetypes — every visual archetype is paired
+// with its exact matching FallbackMediaCategory so text and visual always align.
 interface FallbackArchetype {
   communityId: string;
   communityName: string;
@@ -1454,6 +1437,7 @@ interface FallbackArchetype {
   buildContent: (focus: string, fullName: string, metricA: number, metricB: number) => string;
   tags: string[];
   hasMedia: boolean;
+  mediaCategory: FallbackMediaCategory;
   baseReactions: Post['reactions'];
   commentsCount: number;
   sharesCount: number;
@@ -1468,9 +1452,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'indigo',
     timestamp: '3h ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Ran ${mB} back-to-back trials on ${focus} before lunch today and finally cut jitter by ${mA}%. Swapping out a noisy sensor cable did more than three hours of software tuning—classic reminder to check the physical layer first.`,
+      `Ran ${mB} back-to-back bench trials for ${focus} before lunch today and cut signal noise by ${mA}%. Swapping out a loose sensor cable fixed more than three hours of tuning—classic reminder to check the hardware bench first.`,
     tags: ['BenchLog', 'FieldNotes', 'Hardware', 'Debugging'],
     hasMedia: true,
+    mediaCategory: 'hardware',
     baseReactions: { like: 112, insightful: 68, brilliant: 44 },
     commentsCount: 132,
     sharesCount: 19,
@@ -1481,9 +1466,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'emerald',
     timestamp: '9h ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Curious how others working in ${focus} handle messy edge cases: after ${mB} rounds of testing this month, one tiny sanity check caught ${mA}% of our sneaky regressions before anyone noticed. What is your go-to smoke test?`,
+      `Curious how others focused on ${focus} handle messy edge cases: after ${mB} rounds of testing this month, one tiny sanity check caught ${mA}% of our sneaky regressions before release. What is your go-to smoke test?`,
     tags: ['Methodology', 'Diagnostics', 'DeepWork', 'Community'],
     hasMedia: false,
+    mediaCategory: 'coding',
     baseReactions: { insightful: 94, like: 78 },
     commentsCount: 124,
     sharesCount: 14,
@@ -1494,9 +1480,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'cyan',
     timestamp: '1d ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Wrapped revision ${mB} of a small ${focus} side prototype tonight. Replaced two over-engineered modules with a 40-line state table and watched reliability jump ${mA}% on the first cold start.`,
+      `Wrapped revision ${mB} of a small hardware prototype for ${focus} tonight. Replacing two over-engineered boards with a cleaner controller layout boosted reliability by ${mA}% on the first cold start.`,
     tags: ['Prototyping', 'Iteration', 'Simplicity', 'LabNotes'],
     hasMedia: true,
+    mediaCategory: 'hardware',
     baseReactions: { celebrate: 98, like: 84, brilliant: 52 },
     commentsCount: 129,
     sharesCount: 17,
@@ -1507,9 +1494,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'violet',
     timestamp: '2d ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Wrote up my honest field retrospective on ${focus}—including all ${mB} dead ends that eventually led to a ${mA}% cleaner workflow. Sharing the messy drafts always sparks better conversations than polished highlight reels.`,
+      `Wrote up an honest project retrospective on ${focus}—including all ${mB} dead ends that eventually led to a ${mA}% cleaner workflow. Sharing the rough drafts always sparks better peer conversations than polished highlight reels.`,
     tags: ['Retrospective', 'OpenNotes', 'Learning', 'Writing'],
     hasMedia: false,
+    mediaCategory: 'desk',
     baseReactions: { insightful: 128, like: 92, brilliant: 61 },
     commentsCount: 138,
     sharesCount: 25,
@@ -1520,9 +1508,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'amber',
     timestamp: '3d ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Took a phone-free morning walk after ${mB} intense days buried in ${focus}. Sketched the whole layout on a café napkin in ten minutes and trimmed ${mA}% of the complexity before opening my laptop.`,
+      `Stepped away from notifications after ${mB} intense days on ${focus}. Sketching the whole workflow on paper trimmed ${mA}% of the clutter before we even opened our editors again.`,
     tags: ['Perspective', 'DesignClarity', 'Focus', 'Craft'],
     hasMedia: false,
+    mediaCategory: 'desk',
     baseReactions: { love: 106, like: 79, celebrate: 36 },
     commentsCount: 118,
     sharesCount: 12,
@@ -1533,9 +1522,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'indigo',
     timestamp: '4d ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Tiny quality-of-life win for anyone living inside ${focus}: automated ${mB} repetitive setup steps with a single shell alias and saved roughly ${mA} minutes every afternoon. Best Sunday script I wrote all year.`,
+      `Tiny quality-of-life win while working on ${focus}: automated ${mB} repetitive setup steps with a single shell script and saved roughly ${mA} minutes every afternoon. Best Sunday script I wrote all year.`,
     tags: ['Automation', 'Workflows', 'SideScripts', 'DevTools'],
     hasMedia: true,
+    mediaCategory: 'coding',
     baseReactions: { like: 89, brilliant: 51, insightful: 43 },
     commentsCount: 115,
     sharesCount: 21,
@@ -1546,9 +1536,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'cyan',
     timestamp: '5d ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Tested an unconventional approach to ${focus} over ${mB} rainy evenings. Half expected it to fall apart under load, yet peak efficiency actually climbed ${mA}%—dropping the raw charts in our channel shortly.`,
+      `Tested a fresh approach to ${focus} over ${mB} evenings and tracked every run on our metrics dashboard. Half expected it to stall under load, yet efficiency climbed ${mA}%—sharing the raw charts in our channel shortly.`,
     tags: ['Experiments', 'Benchmarks', 'Curiosity', 'Charts'],
     hasMedia: true,
+    mediaCategory: 'charts',
     baseReactions: { brilliant: 77, like: 103, celebrate: 29 },
     commentsCount: 121,
     sharesCount: 16,
@@ -1559,9 +1550,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'violet',
     timestamp: '6d ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Re-read a classic 1990s paper connected to ${focus} this morning. Wild how ${mB} ideas from thirty years ago still outperform modern defaults by ${mA}% once you strip away extra abstraction layers.`,
+      `Re-read a classic paper related to ${focus} this morning. Surprising how ${mB} simple principles from thirty years ago still outperform modern defaults by ${mA}% once you strip away extra layers.`,
     tags: ['ReadingNotes', 'HistoryOfTech', 'Fundamentals', 'Research'],
     hasMedia: false,
+    mediaCategory: 'whiteboard',
     baseReactions: { insightful: 119, like: 88, love: 31 },
     commentsCount: 134,
     sharesCount: 28,
@@ -1572,9 +1564,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'emerald',
     timestamp: '1w ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Paired with two peers from this network on a tricky ${focus} bottleneck—${mB} whiteboard sketches later we shaved ${mA}% off tail latency without touching a single external dependency.`,
+      `Paired with two teammates on a tricky bottleneck in ${focus}—${mB} whiteboard sketches later we shaved ${mA}% off response time without adding a single external dependency.`,
     tags: ['Collaboration', 'Whiteboard', 'Performance', 'PeerReview'],
     hasMedia: true,
+    mediaCategory: 'whiteboard',
     baseReactions: { celebrate: 84, like: 96, insightful: 55 },
     commentsCount: 119,
     sharesCount: 15,
@@ -1585,9 +1578,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'amber',
     timestamp: '1w ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Reorganized my entire ${focus} desk setup over the weekend: labeled ${mB} stray cables, calibrated lighting, and somehow my deep-work sessions feel ${mA}% calmer right out of the gate.`,
+      `Reorganized my entire desk workspace for ${focus} over the weekend: labeled ${mB} stray cables, adjusted monitor lighting, and somehow deep-work sessions feel ${mA}% calmer right out of the gate.`,
     tags: ['DeskSetup', 'Ergonomics', 'CalmTech', 'MakerSpace'],
     hasMedia: true,
+    mediaCategory: 'desk',
     baseReactions: { love: 114, like: 91, celebrate: 42 },
     commentsCount: 112,
     sharesCount: 13,
@@ -1598,9 +1592,10 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'indigo',
     timestamp: '1w ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Built a zero-dependency browser visualizer to poke at ${focus} parameters live. Watching ${mB} variables interact in real time made a ${mA}% tuning sweet spot jump right off the screen.`,
+      `Built a clean browser visualizer to poke at live parameters for ${focus}. Watching ${mB} variables interact side by side on screen made a ${mA}% tuning sweet spot jump right out.`,
     tags: ['Visualization', 'Interactive', 'Sandbox', 'SideProject'],
     hasMedia: true,
+    mediaCategory: 'coding',
     baseReactions: { brilliant: 92, like: 118, insightful: 64 },
     commentsCount: 141,
     sharesCount: 27,
@@ -1611,14 +1606,441 @@ const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
     communityColor: 'violet',
     timestamp: '2w ago',
     buildContent: (focus, _fullName, mA, mB) =>
-      `Unpopular lesson from ${mB} months in ${focus}: boring, observable defaults beat clever one-liners ${mA}% of the time when you have to debug something at 7 AM on a Monday.`,
+      `Honest lesson from ${mB} months focused on ${focus}: clear, readable code and observable defaults beat clever one-liners ${mA}% of the time when you have to debug an issue at 7 AM on a Monday.`,
     tags: ['LessonsLearned', 'Reliability', 'Observability', 'Craft'],
-    hasMedia: false,
+    hasMedia: true,
+    mediaCategory: 'coding',
     baseReactions: { like: 135, insightful: 87, celebrate: 33 },
     commentsCount: 147,
     sharesCount: 31,
   },
 ];
+
+// Domain-specific archetypes so non-software members (culinary, space, music, art,
+// chess, gaming, travel, greentech, biotech) get posts whose text AND media both fit their field.
+const DOMAIN_FALLBACK_ARCHETYPES: Partial<Record<FallbackMediaCategory, FallbackArchetype[]>> = {
+  space: [
+    {
+      communityId: 'deep-space',
+      communityName: 'Night Sky & Orbital Log',
+      communityColor: 'cyan',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Clear viewing window for ${focus} tonight—stacked ${mB} long-exposure frames and pulled out ${mA}% sharper horizon detail after recalibrating the tracker mount.`,
+      tags: ['Astronomy', 'SpaceTech', 'Observation', 'FieldNotes'],
+      hasMedia: true,
+      mediaCategory: 'space',
+      baseReactions: { brilliant: 118, like: 94, love: 52 },
+      commentsCount: 128,
+      sharesCount: 24,
+    },
+    {
+      communityId: 'deep-space',
+      communityName: 'Orbital Engineering Notes',
+      communityColor: 'indigo',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Reviewed ${mB} telemetry passes for ${focus} this week—simplifying the thermal schedule cut power draw by ${mA}% without sacrificing tracking accuracy.`,
+      tags: ['Aerospace', 'Telemetry', 'Research', 'Space'],
+      hasMedia: false,
+      mediaCategory: 'space',
+      baseReactions: { insightful: 102, like: 86 },
+      commentsCount: 119,
+      sharesCount: 18,
+    },
+    {
+      communityId: 'deep-space',
+      communityName: 'Deep Space Dispatch',
+      communityColor: 'cyan',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Captured a crisp starfield calibration test while working on ${focus}. After ${mB} trial runs, our drift correction stayed ${mA}% tighter across the full arc.`,
+      tags: ['DeepSpace', 'Astrophotography', 'Optics', 'Science'],
+      hasMedia: true,
+      mediaCategory: 'space',
+      baseReactions: { love: 134, like: 98, brilliant: 61 },
+      commentsCount: 136,
+      sharesCount: 29,
+    },
+  ],
+  culinary: [
+    {
+      communityId: 'lifestyle',
+      communityName: 'Kitchen Craft & Flavor Lab',
+      communityColor: 'amber',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Dialed in batch #${mB} for ${focus} this weekend—adjusting resting time and seasoning balance made the finish noticeably brighter and trimmed prep waste by ${mA}%.`,
+      tags: ['Culinary', 'RecipeNotes', 'Craft', 'KitchenLab'],
+      hasMedia: true,
+      mediaCategory: 'culinary',
+      baseReactions: { love: 126, like: 95, celebrate: 44 },
+      commentsCount: 131,
+      sharesCount: 22,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Seasonal Tasting Notes',
+      communityColor: 'amber',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Quick tip from ${mB} mornings spent refining ${focus}: keeping ingredients at room temperature before prep consistently improves texture and saves ${mA} minutes on cleanup.`,
+      tags: ['CookingTips', 'Ingredients', 'Technique', 'FoodCraft'],
+      hasMedia: false,
+      mediaCategory: 'culinary',
+      baseReactions: { insightful: 89, like: 81 },
+      commentsCount: 114,
+      sharesCount: 15,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Table & Technique',
+      communityColor: 'amber',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Plated a fresh seasonal test menu inspired by ${focus} after ${mB} rounds of tasting with friends—everyone voted the simpler garnish ${mA}% better than the complicated version.`,
+      tags: ['Plating', 'FoodCulture', 'TastingMenu', 'Community'],
+      hasMedia: true,
+      mediaCategory: 'culinary',
+      baseReactions: { love: 141, like: 102, celebrate: 49 },
+      commentsCount: 127,
+      sharesCount: 21,
+    },
+  ],
+  music: [
+    {
+      communityId: 'lifestyle',
+      communityName: 'Studio Sound & Acoustics',
+      communityColor: 'violet',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Late-evening studio session exploring ${focus}: recorded ${mB} live takes and trimmed low-mid muddiness by ${mA}% just by nudging mic placement back a few inches.`,
+      tags: ['MusicProduction', 'StudioSession', 'Acoustics', 'SoundDesign'],
+      hasMedia: true,
+      mediaCategory: 'music',
+      baseReactions: { love: 118, like: 92, brilliant: 47 },
+      commentsCount: 124,
+      sharesCount: 19,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Arrangement & Mixing Notes',
+      communityColor: 'indigo',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Best mixing lesson after ${mB} tracks in ${focus}: muting two busy layers almost always makes the groove hit ${mA}% harder than adding another effect plugin.`,
+      tags: ['Mixing', 'Songwriting', 'AudioCraft', 'Practice'],
+      hasMedia: false,
+      mediaCategory: 'music',
+      baseReactions: { insightful: 97, like: 83 },
+      commentsCount: 116,
+      sharesCount: 16,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Live Instruments & Gear',
+      communityColor: 'violet',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Set up a stripped-down signal chain for ${focus} tonight—${mB} warm analog layers blended so cleanly we cut post-processing time by ${mA}%.`,
+      tags: ['LiveAudio', 'Instruments', 'StudioGear', 'Music'],
+      hasMedia: true,
+      mediaCategory: 'music',
+      baseReactions: { love: 129, like: 88, celebrate: 38 },
+      commentsCount: 122,
+      sharesCount: 20,
+    },
+  ],
+  art_cinema: [
+    {
+      communityId: 'lifestyle',
+      communityName: 'Visual Craft & Studio Notes',
+      communityColor: 'rose',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Wrapped ${mB} lighting and framing tests for ${focus} today—softening the key light and keeping natural shadows lifted visual clarity by ${mA}%.`,
+      tags: ['VisualStorytelling', 'Photography', 'Cinema', 'StudioCraft'],
+      hasMedia: true,
+      mediaCategory: 'art_cinema',
+      baseReactions: { love: 132, like: 96, brilliant: 54 },
+      commentsCount: 130,
+      sharesCount: 23,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Creative Process & Critique',
+      communityColor: 'amber',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `After ${mB} drafts exploring ${focus}, stepping back for 24 hours revealed ${mA}% more balance in the composition than staring at the details up close.`,
+      tags: ['CreativeProcess', 'ArtDirection', 'Composition', 'Design'],
+      hasMedia: false,
+      mediaCategory: 'art_cinema',
+      baseReactions: { insightful: 91, like: 84 },
+      commentsCount: 115,
+      sharesCount: 14,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Color, Lens & Frame',
+      communityColor: 'rose',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Tested a tighter color palette across ${mB} scenes for ${focus}—keeping skin tones natural while pulling back highlights made every frame feel ${mA}% more cohesive.`,
+      tags: ['ColorGrading', 'Filmmaking', 'VisualArt', 'Portfolio'],
+      hasMedia: true,
+      mediaCategory: 'art_cinema',
+      baseReactions: { love: 145, like: 101, celebrate: 46 },
+      commentsCount: 134,
+      sharesCount: 26,
+    },
+  ],
+  gaming: [
+    {
+      communityId: 'machine-learning',
+      communityName: 'Playtest & Game Feel Log',
+      communityColor: 'indigo',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Ran ${mB} playtest sessions focused on ${focus}—tightening controller input buffering by a few milliseconds boosted player flow and frame pacing by ${mA}%.`,
+      tags: ['GameDev', 'Playtesting', 'GameFeel', 'Interactive'],
+      hasMedia: true,
+      mediaCategory: 'gaming',
+      baseReactions: { celebrate: 115, like: 98, brilliant: 53 },
+      commentsCount: 129,
+      sharesCount: 21,
+    },
+    {
+      communityId: 'machine-learning',
+      communityName: 'Level Design Notes',
+      communityColor: 'violet',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Watched ${mB} first-time players try our prototype for ${focus}: subtle lighting cues guided ${mA}% of them naturally without needing a single pop-up tutorial.`,
+      tags: ['LevelDesign', 'UX', 'GameDesign', 'Community'],
+      hasMedia: false,
+      mediaCategory: 'gaming',
+      baseReactions: { insightful: 104, like: 88 },
+      commentsCount: 118,
+      sharesCount: 17,
+    },
+    {
+      communityId: 'machine-learning',
+      communityName: 'Real-Time Worlds & Controls',
+      communityColor: 'indigo',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Dialed in camera responsiveness across ${mB} test arenas for ${focus}—smoother motion curves cut visual clutter by ${mA}% during fast action sequences.`,
+      tags: ['Gaming', 'Graphics', 'Engines', 'Craft'],
+      hasMedia: true,
+      mediaCategory: 'gaming',
+      baseReactions: { love: 122, like: 94, brilliant: 48 },
+      commentsCount: 126,
+      sharesCount: 20,
+    },
+  ],
+  chess: [
+    {
+      communityId: 'academia',
+      communityName: 'Endgame Study & Strategy',
+      communityColor: 'amber',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Annotated ${mB} classic rook endgames connected to ${focus} this morning—spotting active king tempo early turned ${mA}% of tricky positions into clean conversions.`,
+      tags: ['Chess', 'Endgames', 'Strategy', 'StudyNotes'],
+      hasMedia: true,
+      mediaCategory: 'chess',
+      baseReactions: { brilliant: 112, like: 91, insightful: 64 },
+      commentsCount: 123,
+      sharesCount: 18,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Opening & Calculation Notes',
+      communityColor: 'violet',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `After reviewing ${mB} tournament games around ${focus}, slowing down for one extra candidate-move check cut tactical blunders by ${mA}% under time pressure.`,
+      tags: ['ChessTactics', 'Calculation', 'Mindfulness', 'Practice'],
+      hasMedia: false,
+      mediaCategory: 'chess',
+      baseReactions: { insightful: 96, like: 82 },
+      commentsCount: 112,
+      sharesCount: 14,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Over-the-Board Reflections',
+      communityColor: 'amber',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Quiet evening analysis over a wooden board for ${focus}—walking through ${mB} positional sacrifices without an engine sharpened pattern recognition by ${mA}%.`,
+      tags: ['ChessClub', 'BoardStrategy', 'Analysis', 'Craft'],
+      hasMedia: true,
+      mediaCategory: 'chess',
+      baseReactions: { love: 119, like: 89, brilliant: 45 },
+      commentsCount: 120,
+      sharesCount: 17,
+    },
+  ],
+  greentech: [
+    {
+      communityId: 'deep-space',
+      communityName: 'Clean Energy Field Log',
+      communityColor: 'emerald',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Checked ${mB} days of field generation data for ${focus}—cleaner panel tilt scheduling and battery balancing lifted afternoon capture by ${mA}%.`,
+      tags: ['CleanEnergy', 'Solar', 'ClimateTech', 'Sustainability'],
+      hasMedia: true,
+      mediaCategory: 'greentech',
+      baseReactions: { celebrate: 124, like: 96, insightful: 58 },
+      commentsCount: 128,
+      sharesCount: 23,
+    },
+    {
+      communityId: 'deep-space',
+      communityName: 'Grid & Sustainability Notes',
+      communityColor: 'emerald',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Practical takeaway from ${mB} local pilots in ${focus}: pairing simple storage rules with community forecasting cuts peak grid draw by ${mA}%.`,
+      tags: ['Renewables', 'EnergyStorage', 'GreenTech', 'Impact'],
+      hasMedia: false,
+      mediaCategory: 'greentech',
+      baseReactions: { insightful: 101, like: 87 },
+      commentsCount: 117,
+      sharesCount: 19,
+    },
+    {
+      communityId: 'deep-space',
+      communityName: 'Renewable Hardware Dispatch',
+      communityColor: 'emerald',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Inspected our test array for ${focus} after ${mB} windy afternoons—weatherproof mounts and updated inverters kept output ${mA}% steadier through passing clouds.`,
+      tags: ['WindEnergy', 'SolarTech', 'FieldEngineering', 'Climate'],
+      hasMedia: true,
+      mediaCategory: 'greentech',
+      baseReactions: { love: 116, like: 92, celebrate: 44 },
+      commentsCount: 124,
+      sharesCount: 21,
+    },
+  ],
+  biotech: [
+    {
+      communityId: 'academia',
+      communityName: 'Wet Lab & Assay Notes',
+      communityColor: 'cyan',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Finished ${mB} replicate runs in the lab for ${focus} today—tightening temperature stability and sample prep improved assay repeatability by ${mA}%.`,
+      tags: ['Biotech', 'LabNotes', 'LifeSciences', 'Research'],
+      hasMedia: true,
+      mediaCategory: 'biotech',
+      baseReactions: { brilliant: 114, like: 91, insightful: 62 },
+      commentsCount: 126,
+      sharesCount: 20,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Open Biology Protocols',
+      communityColor: 'violet',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Updated our shared bench checklist for ${focus} after ${mB} peer reviews—clearer labeling cut sample mix-ups and prep time by ${mA}%.`,
+      tags: ['OpenScience', 'Protocols', 'Biology', 'Collaboration'],
+      hasMedia: false,
+      mediaCategory: 'biotech',
+      baseReactions: { insightful: 95, like: 84 },
+      commentsCount: 115,
+      sharesCount: 16,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Microscopy & Diagnostics',
+      communityColor: 'cyan',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Captured cleaner imaging across ${mB} slides for ${focus} this afternoon—a quick calibration tweak gave us ${mA}% sharper cellular contrast.`,
+      tags: ['Microscopy', 'Diagnostics', 'Science', 'LabCraft'],
+      hasMedia: true,
+      mediaCategory: 'biotech',
+      baseReactions: { love: 121, like: 93, brilliant: 51 },
+      commentsCount: 129,
+      sharesCount: 22,
+    },
+  ],
+  travel_outdoor: [
+    {
+      communityId: 'lifestyle',
+      communityName: 'Trail & Field Journal',
+      communityColor: 'emerald',
+      timestamp: '1d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Early sunrise start while exploring ${focus}—covered ${mB} scenic miles before the crowds arrived and trimmed pack weight by ${mA}% with a simpler kit.`,
+      tags: ['Travel', 'Outdoors', 'TrailNotes', 'Exploration'],
+      hasMedia: true,
+      mediaCategory: 'travel_outdoor',
+      baseReactions: { love: 138, like: 104, celebrate: 48 },
+      commentsCount: 132,
+      sharesCount: 25,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Slow Travel & Route Planning',
+      communityColor: 'amber',
+      timestamp: '4d ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Lesson from ${mB} trips centered on ${focus}: leaving one completely unplanned afternoon per stop makes the whole journey feel ${mA}% more memorable.`,
+      tags: ['SlowTravel', 'Routes', 'Adventure', 'Perspective'],
+      hasMedia: false,
+      mediaCategory: 'travel_outdoor',
+      baseReactions: { insightful: 99, like: 86 },
+      commentsCount: 117,
+      sharesCount: 18,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Landscapes & Local Guides',
+      communityColor: 'emerald',
+      timestamp: '1w ago',
+      buildContent: (focus, _fullName, mA, mB) =>
+        `Mapped ${mB} quiet viewpoints along our route for ${focus}—golden hour light hit the valley right on cue and made every steep climb ${mA}% worth it.`,
+      tags: ['Hiking', 'Landscapes', 'FieldGuide', 'Nature'],
+      hasMedia: true,
+      mediaCategory: 'travel_outdoor',
+      baseReactions: { love: 146, like: 109, celebrate: 52 },
+      commentsCount: 135,
+      sharesCount: 27,
+    },
+  ],
+};
+
+function detectHeadlineDomain(headline: string): FallbackMediaCategory | null {
+  const lower = headline.toLowerCase();
+  if (/(space|orbit|rocket|astro|satellite|lunar|planet|cosmos|telescope|propulsion)/.test(lower)) return 'space';
+  if (/(chef|culinary|bak|coffee|espresso|sourdough|food|kitchen|ferment|pastry|restaurant)/.test(lower)) return 'culinary';
+  if (/(music|audio|synth|acoustic|composer|sound|guitar|piano|record|dj|orchestra)/.test(lower)) return 'music';
+  if (/(cinema|film|director|cinematog|photo|camera|painter|illustrator|sculpt|gallery|visual art)/.test(lower)) return 'art_cinema';
+  if (/(game|gaming|esports|vr|unreal|unity|shader|3d world|level design)/.test(lower)) return 'gaming';
+  if (/(chess|grandmaster|endgame|opening theory)/.test(lower)) return 'chess';
+  if (/(solar|wind|climate|renewable|sustainab|clean energy|grid|carbon|green)/.test(lower)) return 'greentech';
+  if (/(biotech|biology|genomic|protein|neuro|clinical|medical|pharma|wet lab|microscop)/.test(lower)) return 'biotech';
+  if (/(travel|hiking|trail|mountaineer|alpinist|expedition|nomad|outdoor|cartograph)/.test(lower)) return 'travel_outdoor';
+  return null;
+}
+
+function inferPostMediaCategory(post: Post): FallbackMediaCategory {
+  const haystack = `${post.communityName || ''} ${post.content || ''} ${(post.tags || []).join(' ')} ${post.authorHeadline || ''}`.toLowerCase();
+  const domainMatch = detectHeadlineDomain(haystack);
+  if (domainMatch) return domainMatch;
+  if (/(hardware|sensor|circuit|pcb|robot|drone|solder|bench|prototype|board|chip|silicon)/.test(haystack)) return 'hardware';
+  if (/(whiteboard|paired|teammate|collaboration|review|meeting|workshop|sparring|architecture)/.test(haystack)) return 'whiteboard';
+  if (/(desk|ergonomic|workspace|cable|monitor lighting|studio setup|calm)/.test(haystack)) return 'desk';
+  if (/(chart|benchmark|metric|dashboard|graph|experiment|analytics|data)/.test(haystack)) return 'charts';
+  return 'coding';
+}
 
 function hashString(input: string): number {
   let hash = 2166136261;
@@ -1732,57 +2154,65 @@ function getIndividualFeedPosts(
   });
 }
 
-function claimUniqueFallbackMedia(seed: number): {
-  url: string;
-  mediaType: 'image' | 'video';
-  videoDuration?: string;
-} | null {
-  const count = FALLBACK_UNIQUE_MEDIA.length;
-  const start = seed % count;
+function claimCategoryMedia(
+  category: FallbackMediaCategory,
+  seed: number,
+  excludeUrls?: Set<string>
+): CategorizedMediaItem {
+  const pool = CATEGORIZED_FALLBACK_MEDIA[category] || CATEGORIZED_FALLBACK_MEDIA.coding;
+  const count = pool.length;
+  const start = Math.abs(seed) % count;
+
+  // Pass 1: prefer globally unused media from this exact topic category
   for (let offset = 0; offset < count; offset++) {
-    const candidate = FALLBACK_UNIQUE_MEDIA[(start + offset) % count];
-    if (!usedGlobalPostMediaUrls.has(candidate.url)) {
+    const candidate = pool[(start + offset) % count];
+    if (!usedGlobalPostMediaUrls.has(candidate.url) && !excludeUrls?.has(candidate.url)) {
       usedGlobalPostMediaUrls.add(candidate.url);
       return candidate;
     }
   }
-  return null;
+
+  // Pass 2: if all unique URLs in this category were claimed across many profiles,
+  // still pick strictly within this EXACT topic category (never an off-topic photo!),
+  // avoiding duplicates within the same person's posts.
+  for (let offset = 0; offset < count; offset++) {
+    const candidate = pool[(start + offset) % count];
+    if (!excludeUrls?.has(candidate.url)) {
+      return candidate;
+    }
+  }
+
+  return pool[start];
 }
 
 /**
  * Enforces an exact 2/3 visual-post ratio on any person's posts (e.g. 2/3 for 3 posts,
- * 4/6 for 6 posts) while guaranteeing every attached image is globally unique across all
- * different profiles and never overlaps with any cover banner.
+ * 4/6 for 6 posts) while ensuring every attached image/video directly matches the
+ * post's topic and description.
  */
 function enforceTwoThirdsVisualPosts(
   posts: Post[],
   seed: number,
-  feedPostIds: Set<string>
+  feedPostIds: Set<string>,
+  categoryByPostId: Map<string, FallbackMediaCategory>
 ): Post[] {
-  // Keep Jennies Vance's rich 6-post archive (4/6 = 2/3), and keep every other profile at
-  // a crisp 3 posts (2/3 = exact 2 images + 1 text-only under both Recent and Top sort).
   const targetLen = posts.length >= 6 ? 6 : 3;
   const targetVisual = (targetLen * 2) / 3; // 2 for 3 posts, 4 for 6 posts
 
-  // Separate visual vs text-only posts, preserving original order inside each bucket
   const visual = posts.filter((p) => Boolean(p.mediaUrl));
   const textOnly = posts.filter((p) => !p.mediaUrl);
 
   const selected: Post[] = [];
 
-  // Select up to targetVisual visual posts
   for (let i = 0; i < Math.min(visual.length, targetVisual); i++) {
     selected.push({ ...visual[i] });
   }
 
-  // Select up to (targetLen - targetVisual) text-only posts
   const targetText = targetLen - targetVisual;
   for (let i = 0; i < Math.min(textOnly.length, targetText); i++) {
     selected.push({ ...textOnly[i] });
   }
 
-  // If we still need posts to reach targetLen, pull remaining visual posts (converting extras to text-only)
-  // or remaining text-only posts (which will receive unique images below)
   let extraVisualIdx = Math.min(visual.length, targetVisual);
   let extraTextIdx = Math.min(textOnly.length, targetText);
 
@@ -1802,24 +2232,26 @@ function enforceTwoThirdsVisualPosts(
     }
   }
 
-  // Ensure exact count of visual posts === targetVisual
   let currentVisualCount = selected.filter((p) => Boolean(p.mediaUrl)).length;
+  const personUsedUrls = new Set<string>(
+    selected.map((p) => p.mediaUrl).filter((u): u is string => Boolean(u))
+  );
 
-  // Attach unique unused images if fewer than targetVisual posts have media
+  // Attach strictly topic-matched media if fewer than targetVisual posts have media
   let claimStep = 0;
   for (let i = 0; i < selected.length && currentVisualCount < targetVisual; i++) {
     if (!selected[i].mediaUrl) {
-      const claimed = claimUniqueFallbackMedia(seed + claimStep * 17);
+      const category = categoryByPostId.get(selected[i].id) || inferPostMediaCategory(selected[i]);
+      const claimed = claimCategoryMedia(category, seed + claimStep * 17, personUsedUrls);
       claimStep += 1;
-      if (claimed) {
-        selected[i] = {
-          ...selected[i],
-          mediaType: claimed.mediaType,
-          mediaUrl: claimed.url,
-          videoDuration: claimed.videoDuration,
-        };
-        currentVisualCount += 1;
-      }
+      personUsedUrls.add(claimed.url);
+      selected[i] = {
+        ...selected[i],
+        mediaType: claimed.mediaType,
+        mediaUrl: claimed.url,
+        videoDuration: claimed.videoDuration,
+      };
+      currentVisualCount += 1;
     }
   }
 
@@ -1845,7 +2277,7 @@ function enforceTwoThirdsVisualPosts(
     }
   }
 
-  // Interleave cleanly so every 3-post slice has [visual, text-only, visual] (exact 2/3 on top 3 too!)
+  // Interleave cleanly so every 3-post slice has [visual, text-only, visual]
   const finalVisual = selected.filter((p) => Boolean(p.mediaUrl));
   const finalText = selected.filter((p) => !p.mediaUrl);
   const ordered: Post[] = [];
@@ -1861,8 +2293,7 @@ function enforceTwoThirdsVisualPosts(
 
 /**
  * Returns distinct, non-overlapping posts for any individual, guaranteeing
- * exactly 2/3 of posts have unique images attached and zero image overlap across
- * different profiles or cover backgrounds.
+ * every attached image/video directly matches its post description.
  */
 export function getUserPosts(
   userId: string,
@@ -1870,7 +2301,6 @@ export function getUserPosts(
   userAvatar?: string,
   userHeadline?: string
 ): Post[] {
-  // Preserve the EXACT avatar shown before clicking whenever userAvatar is provided
   const trimmedAvatar = (userAvatar || '').trim();
   const resolvedAvatar =
     trimmedAvatar.length > 0
@@ -1901,6 +2331,7 @@ export function getUserPosts(
   const merged: Post[] = [];
   const usedIds = new Set<string>();
   const usedMediaUrls = new Set<string>();
+  const categoryByPostId = new Map<string, FallbackMediaCategory>();
 
   const pushUnique = (post: Post) => {
     if (usedIds.has(post.id)) return;
@@ -1924,15 +2355,23 @@ export function getUserPosts(
   }
 
   const displayHeadline = userHeadline || `${displayName}'s Applied Research`;
-  const focusPhrase = displayHeadline.split('•')[0].trim() || displayHeadline;
+  const rawFocus = displayHeadline.split('•')[0].trim() || displayHeadline;
+  const focusPhrase = rawFocus.replace(/[.!?:;,\s]+$/, '').trim() || 'applied projects';
   const cleanId = userId || `user_${personKey.replace(/\s+/g, '_')}`;
   const seed = hashString(`${personKey}::posts`);
 
   const needed = Math.max(0, 3 - merged.length);
-  const archetypeCount = FALLBACK_ARCHETYPES.length;
+  const detectedDomain = detectHeadlineDomain(displayHeadline);
+  const domainArchetypes = detectedDomain ? DOMAIN_FALLBACK_ARCHETYPES[detectedDomain] : undefined;
+  const archetypePool =
+    domainArchetypes && domainArchetypes.length >= needed ? domainArchetypes : FALLBACK_ARCHETYPES;
+  const archetypeCount = archetypePool.length;
 
   for (let idx = 0; idx < needed; idx++) {
-    const archetype = FALLBACK_ARCHETYPES[(seed + idx * 3) % archetypeCount];
+    const archetype =
+      archetypePool === domainArchetypes
+        ? archetypePool[idx % archetypeCount]
+        : archetypePool[(seed + idx * 3) % archetypeCount];
     const metricA = 14 + ((seed + idx * 17) % 63);
     const metricB = 3 + ((seed + idx * 11) % 21);
 
@@ -1943,8 +2382,15 @@ export function getUserPosts(
     }
     usedPostDescriptions.add(content.toLowerCase());
 
+    const postId = `gen_post_${cleanId}_${idx + 1}`;
+    categoryByPostId.set(postId, archetype.mediaCategory);
+
+    const claimedMedia = archetype.hasMedia
+      ? claimCategoryMedia(archetype.mediaCategory, seed + idx * 23, usedMediaUrls)
+      : null;
+
     const post: Post = {
-      id: `gen_post_${cleanId}_${idx + 1}`,
+      id: postId,
       authorId: cleanId,
       authorName: displayName,
       authorAvatar: resolvedAvatar,
@@ -1955,6 +2401,13 @@ export function getUserPosts(
       timestamp: archetype.timestamp,
       content,
       tags: archetype.tags,
+      ...(claimedMedia
+        ? {
+            mediaType: claimedMedia.mediaType,
+            mediaUrl: claimedMedia.url,
+            videoDuration: claimedMedia.videoDuration,
+          }
+        : {}),
       reactions: { ...archetype.baseReactions },
       totalCommentsCount: archetype.commentsCount + ((seed + idx * 7) % 25),
       sharesCount: archetype.sharesCount + ((seed + idx * 3) % 11),
@@ -1963,25 +2416,7 @@ export function getUserPosts(
     pushUnique(post);
   }
 
-  const finalizedRaw = enforceTwoThirdsVisualPosts(merged, seed, feedPostIds);
-  const finalized = finalizedRaw.map((post, idx) => {
-    if (!post.mediaUrl) return post;
-    if (!claimedProfilePostMediaUrls.has(post.mediaUrl)) {
-      claimedProfilePostMediaUrls.add(post.mediaUrl);
-      return post;
-    }
-    const replacement = claimUniqueFallbackMedia(seed + idx * 31 + 13);
-    if (replacement) {
-      claimedProfilePostMediaUrls.add(replacement.url);
-      return {
-        ...post,
-        mediaType: replacement.mediaType,
-        mediaUrl: replacement.url,
-        videoDuration: replacement.videoDuration,
-      };
-    }
-    return post;
-  });
+  const finalized = enforceTwoThirdsVisualPosts(merged, seed, feedPostIds, categoryByPostId);
   finalizedPostsByPerson.set(personKey, finalized);
   return syncWithAuthor(finalized);
 }

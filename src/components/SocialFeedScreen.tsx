@@ -1446,21 +1446,20 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
 
             const userReactionObj = resolvePostReaction(post.userReaction);
 
-            // Long post threshold (more than 220 chars or contains more than 1 paragraph)
-            const isLongPost =
-              post.content.length > 220 || post.content.split('\n\n').filter((l) => l.trim()).length > 1;
-
-            // Compute truncated preview if not expanded
-            let previewText = post.content;
-            if (isLongPost && !isContentExpanded) {
-              const paragraphs = post.content.split('\n\n').filter((l) => l.trim());
-              const firstParagraph = paragraphs[0] || post.content;
-              const basePreview =
-                firstParagraph.length <= 260
-                  ? firstParagraph.trimEnd()
-                  : firstParagraph.slice(0, 240).trimEnd();
-              previewText = basePreview.replace(/(?:\.\.\.|…)+$/, '');
-            }
+            // Compute truncated preview and only allow expand/collapse if additional text is actually hidden
+            const fullContent = post.content.trimEnd();
+            const paragraphs = fullContent.split('\n\n').filter((l) => l.trim());
+            const firstParagraph = (paragraphs[0] || fullContent).trimEnd();
+            const rawPreview =
+              paragraphs.length > 1
+                ? firstParagraph.length <= 260
+                  ? firstParagraph
+                  : firstParagraph.slice(0, 220).replace(/\s+\S*$/, '').trimEnd()
+                : fullContent.length > 260
+                  ? fullContent.slice(0, 220).replace(/\s+\S*$/, '').trimEnd()
+                  : fullContent;
+            const previewText = rawPreview.replace(/(?:\.\.\.|…)+$/, '').trimEnd();
+            const hasMoreContent = fullContent.length > previewText.length + 12;
 
             return (
               <article
@@ -1630,9 +1629,9 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   </div>
                 </div>
 
-                {/* Post Content Text with inline "... See more" and "See less" */}
+                {/* Post Content Text with inline "...See more" and "...See less" */}
                 <div className="px-4 py-2 text-[14px] text-slate-800 dark:text-slate-200 leading-[1.5]">
-                  {isLongPost && !isContentExpanded ? (
+                  {hasMoreContent && !isContentExpanded ? (
                     <div className="whitespace-pre-line">
                       <HashtagText
                         text={previewText}
@@ -1643,16 +1642,16 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                         onClick={() => toggleExpandContent(post.id)}
                         className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                       >
-                        ... See more
+                        ...See more
                       </button>
                     </div>
                   ) : (
                     <div className="whitespace-pre-line">
                       <HashtagText
-                        text={post.content.trimEnd()}
+                        text={fullContent}
                         onHashtagClick={(tag) => setActiveHashtag(tag)}
                       />
-                      {isLongPost && (
+                      {hasMoreContent && (
                         <>
                           {' '}
                           <button
@@ -1660,7 +1659,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                             onClick={() => toggleExpandContent(post.id)}
                             className="inline p-0 m-0 bg-transparent border-0 text-[14px] font-normal leading-[1.5] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer select-none transition-colors"
                           >
-                            See less
+                            ...See less
                           </button>
                         </>
                       )}

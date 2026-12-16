@@ -790,6 +790,543 @@ async function startServer() {
     }
   });
 
+  // In-memory map of client chat sessionId -> server-verified Gemini interactionId & model
+  const agentSessions = new Map<
+    string,
+    { interactionId: string; model: string; updatedAt: number }
+  >();
+  const MAX_AGENT_SESSIONS = 400;
+  let searchToolQuotaBlockedUntil = 0;
+  let hydrogenHighDemandUntil = 0;
+
+  const pruneAgentSessions = () => {
+    if (agentSessions.size <= MAX_AGENT_SESSIONS) return;
+    const entries = Array.from(agentSessions.entries()).sort(
+      (a, b) => a[1].updatedAt - b[1].updatedAt
+    );
+    const toRemove = entries.length - Math.floor(MAX_AGENT_SESSIONS * 0.75);
+    for (let i = 0; i < toRemove; i++) {
+      agentSessions.delete(entries[i][0]);
+    }
+  };
+
+  interface AgentHistoryTurn {
+    role: 'user' | 'assistant';
+    text: string;
+  }
+
+  interface AgentSource {
+    title: string;
+    url: string;
+  }
+
+  app.post('/api/ai/agent-chat', async (req: Request, res: Response) => {
+    const ai = getGeminiClient();
+    if (!ai) {
+      res.status(503).json({
+        error: 'Gemini API key is not configured on the server.',
+      });
+      return;
+    }
+
+    const rawMessage = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
+    if (!rawMessage) {
+      res.status(400).json({ error: 'Please enter a message to send.' });
+      return;
+    }
+    const message = rawMessage.slice(0, 4000);
+
+    const rawSessionId = typeof req.body?.sessionId === 'string' ? req.body.sessionId.trim() : '';
+    const sessionId = rawSessionId.slice(0, 80);
+
+    const rawHistory = Array.isArray(req.body?.history) ? req.body.history : [];
+    const history: AgentHistoryTurn[] = rawHistory
+      .filter(
+        (item: unknown): item is { role: unknown; text: unknown } =>
+          Boolean(item && typeof item === 'object')
+      )
+      .map((item: { role: unknown; text: unknown }): AgentHistoryTurn | null => {
+        const role = item.role === 'assistant' ? 'assistant' : item.role === 'user' ? 'user' : null;
+        const text = typeof item.text === 'string' ? item.text.trim().slice(0, 3000) : '';
+        if (!role || !text) return null;
+        return { role, text };
+      })
+      .filter((item: AgentHistoryTurn | null): item is AgentHistoryTurn => item !== null)
+      .slice(-16);
+
+    const rawContext =
+      req.body?.appContext && typeof req.body.appContext === 'object' ? req.body.appContext : {};
+    const userName =
+      typeof rawContext.userName === 'string' && rawContext.userName.trim()
+        ? rawContext.userName.trim().slice(0, 60)
+        : 'jennies';
+    const userPlan =
+      typeof rawContext.userPlan === 'string' && rawContext.userPlan.trim()
+        ? rawContext.userPlan.trim().slice(0, 20)
+        : 'free';
+
+    const sanitizeList = (value: unknown, maxItems = 12, maxLen = 80): string[] =>
+      Array.isArray(value)
+        ? value
+            .filter((item): item is string => typeof item === 'string' && Boolean(item.trim()))
+            .map((item) => item.trim().slice(0, maxLen))
+            .slice(0, maxItems)
+        : [];
+
+    const joinedNests = sanitizeList(rawContext.joinedNests, 15, 100);
+    const availableNests = sanitizeList(rawContext.availableNests, 15, 100);
+    const currentGoals = sanitizeList(rawContext.goals, 10, 80);
+    const currentInterests = sanitizeList(rawContext.interests, 10, 80);
+    const currentHobbies = sanitizeList(rawContext.hobbies, 10, 80);
+
+    const systemInstruction = [
+      `You are Cronium AI, a real, dynamic, and helpful AI assistant powered by Gemini inside the Cronium app.`,
+      `You seamlessly help the user with BOTH:`,
+      `1. Questions relevant to Cronium — discovering or creating Nests (communities), navigating Home (AI Community Matchmaker), Nests (channels, sub-nests, events, workshops, live rooms), Seeds (social feed posts, photos, videos), Profile (Executive Profile, Profile Insights, Offline Storage, Account Protection, Settings), brainstorming posts, or interpreting their matches and goals.`,
+      `2. Questions completely unrelated to Cronium — general knowledge, science, coding, math, travel, career advice, writing, brainstorming, everyday life, and real-time current events.`,
+      ``,
+      `Behavior guidelines:`,
+      `- Be warm, clear, direct, and genuinely useful. Use clean formatting (short paragraphs, bullet points, or concise code blocks when helpful).`,
+      `- Use Google Search dynamically whenever the user asks about live/recent information, facts you want to verify, current events, weather, places, or external web topics.`,
+      `- Never refuse a general question just because it is unrelated to Cronium, and never force Cronium into unrelated answers.`,
+      `- Keep answers concise and easy to read on mobile, expanding in detail when the user asks for depth.`,
+      ``,
+      `Current Cronium user context (use only when relevant to the user's question):`,
+      `- Display name: ${userName}`,
+      `- Plan tier: ${userPlan}`,
+      joinedNests.length > 0
+        ? `- Joined Nests: ${joinedNests.join(', ')}`
+        : `- Joined Nests: None joined yet`,
+      availableNests.length > 0
+        ? `- Recommended/Available Nests on Home: ${availableNests.join(', ')}`
+        : '',
+      currentGoals.length > 0 ? `- Selected Right Now goals: ${currentGoals.join(', ')}` : '',
+      currentInterests.length > 0 ? `- Selected Topics: ${currentInterests.join(', ')}` : '',
+      currentHobbies.length > 0 ? `- Selected Offline & Fun hobbies: ${currentHobbies.join(', ')}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const buildStatelessInput = () => {
+      if (history.length === 0) return message;
+      return [
+        ...history.map((turn) => ({
+          type: turn.role === 'user' ? ('user_input' as const) : ('model_output' as const),
+          content: [{ type: 'text' as const, text: turn.text }],
+        })),
+        {
+          type: 'user_input' as const,
+          content: [{ type: 'text' as const, text: message }],
+        },
+      ];
+    };
+
+    const existingSession = sessionId ? agentSessions.get(sessionId) : undefined;
+    let sseStarted = false;
+    let textEmitted = false;
+    let clientClosed = false;
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        clientClosed = true;
+      }
+    });
+
+    const sendSse = (payload: Record<string, unknown>) => {
+      if (clientClosed || res.writableEnded) return;
+      if (!sseStarted) {
+        sseStarted = true;
+        res.status(200);
+        res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache, no-transform');
+        res.setHeader('Connection', 'keep-alive');
+        res.setHeader('X-Accel-Buffering', 'no');
+        res.flushHeaders?.();
+      }
+      res.write(`data: ${JSON.stringify(payload)}\n\n`);
+    };
+
+    const extractErrorInfo = (err: unknown): { status: number; message: string } => {
+      const rec = err && typeof err === 'object' ? (err as Record<string, unknown>) : {};
+      const rawStatus = typeof rec.status === 'number' ? rec.status : 0;
+      const rawMsg = err instanceof Error ? err.message : String(err ?? 'Unexpected Gemini API error');
+      const compactMsg = rawMsg.replace(/\s+/g, ' ').trim();
+      const lower = compactMsg.toLowerCase();
+
+      const status =
+        rawStatus ||
+        (lower.includes('403') || lower.includes('permission')
+          ? 403
+          : lower.includes('429') || lower.includes('quota') || lower.includes('too_many_requests')
+          ? 429
+          : lower.includes('503') || lower.includes('service_unavailable') || lower.includes('high demand')
+          ? 503
+          : lower.includes('404') || lower.includes('not_found')
+          ? 404
+          : 502);
+
+      return { status, message: compactMsg };
+    };
+
+    const runStream = async (
+      model: 'gemini-4-hydrogen' | 'gemini-3.5-flash-lite',
+      useSearchTool: boolean,
+      previousInteractionId?: string
+    ) => {
+      const stream = await ai.interactions.create(
+        {
+          model,
+          input: previousInteractionId ? message : buildStatelessInput(),
+          ...(previousInteractionId ? { previous_interaction_id: previousInteractionId } : {}),
+          system_instruction: systemInstruction,
+          ...(useSearchTool ? { tools: [{ type: 'google_search' }] } : {}),
+          ...(model === 'gemini-4-hydrogen'
+            ? { generation_config: { thinking_level: 'low' as const } }
+            : {}),
+          stream: true,
+        },
+        {
+          retries: { strategy: 'none' },
+          timeout_ms: 25000,
+        }
+      );
+
+      let latestInteractionId = previousInteractionId || '';
+      let streamedText = '';
+      let lastStreamError = '';
+      const sourcesMap = new Map<string, AgentSource>();
+      const searchedQueriesSet = new Set<string>();
+
+      const addSource = (rawUrl?: string, rawTitle?: string) => {
+        if (!rawUrl || typeof rawUrl !== 'string') return;
+        const trimmedUrl = rawUrl.trim();
+        if (!/^https?:\/\//i.test(trimmedUrl)) return;
+        if (!sourcesMap.has(trimmedUrl)) {
+          let fallbackTitle = trimmedUrl;
+          try {
+            fallbackTitle = new URL(trimmedUrl).hostname.replace(/^www\./, '');
+          } catch {
+            // keep raw url
+          }
+          sourcesMap.set(trimmedUrl, {
+            url: trimmedUrl,
+            title:
+              typeof rawTitle === 'string' && rawTitle.trim()
+                ? rawTitle.trim().slice(0, 120)
+                : fallbackTitle,
+          });
+        }
+      };
+
+      const extractQueries = (args: unknown): string[] => {
+        if (!args || typeof args !== 'object') return [];
+        const record = args as Record<string, unknown>;
+        if (Array.isArray(record.queries)) {
+          return record.queries
+            .filter((q): q is string => typeof q === 'string' && Boolean(q.trim()))
+            .map((q) => q.trim());
+        }
+        if (typeof record.query === 'string' && record.query.trim()) {
+          return [record.query.trim()];
+        }
+        return [];
+      };
+
+      for await (const event of stream) {
+        if (clientClosed) break;
+
+        if (event.event_type === 'interaction.created') {
+          if (event.interaction?.id) {
+            latestInteractionId = event.interaction.id;
+          }
+          continue;
+        }
+
+        if (event.event_type === 'step.start') {
+          const step = event.step;
+          if (step?.type === 'thought') {
+            sendSse({ type: 'status', phase: 'thinking', label: 'Thinking...' });
+          } else if (step?.type === 'google_search_call') {
+            const queries = extractQueries(step.arguments);
+            queries.forEach((q) => searchedQueriesSet.add(q));
+            const firstQuery = queries[0];
+            sendSse({
+              type: 'status',
+              phase: 'searching',
+              label: firstQuery ? `Searching "${firstQuery}"...` : 'Searching the web...',
+              queries,
+            });
+          } else if (step?.type === 'google_search_result' && Array.isArray(step.result)) {
+            for (const item of step.result) {
+              if (item && typeof item === 'object') {
+                const rec = item as { url?: string; title?: string };
+                addSource(rec.url, rec.title);
+              }
+            }
+          }
+          continue;
+        }
+
+        if (event.event_type === 'step.delta') {
+          const delta = event.delta;
+          if (delta.type === 'text' && delta.text) {
+            streamedText += delta.text;
+            textEmitted = true;
+            sendSse({ type: 'delta', text: delta.text });
+          } else if (delta.type === 'text_annotation_delta' && Array.isArray(delta.annotations)) {
+            for (const ann of delta.annotations) {
+              if (ann && ann.type === 'url_citation') {
+                addSource(ann.url, ann.title);
+              }
+            }
+          } else if (delta.type === 'google_search_call') {
+            const queries = extractQueries(delta.arguments);
+            if (queries.length > 0) {
+              queries.forEach((q) => searchedQueriesSet.add(q));
+              sendSse({
+                type: 'status',
+                phase: 'searching',
+                label: `Searching "${queries[0]}"...`,
+                queries,
+              });
+            }
+          } else if (delta.type === 'google_search_result' && Array.isArray(delta.result)) {
+            for (const item of delta.result) {
+              if (item && typeof item === 'object') {
+                const rec = item as { url?: string; title?: string };
+                addSource(rec.url, rec.title);
+              }
+            }
+          }
+          continue;
+        }
+
+        if (event.event_type === 'interaction.completed') {
+          if (event.interaction?.id) {
+            latestInteractionId = event.interaction.id;
+          }
+          const outputs = (event.interaction as unknown as { outputs?: unknown[] })?.outputs;
+          if (Array.isArray(outputs)) {
+            for (const outputStep of outputs) {
+              if (!outputStep || typeof outputStep !== 'object') continue;
+              const rec = outputStep as {
+                type?: string;
+                content?: Array<{
+                  type?: string;
+                  text?: string;
+                  annotations?: Array<{ type?: string; url?: string; title?: string }>;
+                }>;
+                result?: Array<{ url?: string; title?: string }>;
+              };
+              if (rec.type === 'model_output' && Array.isArray(rec.content)) {
+                for (const block of rec.content) {
+                  if (block?.type === 'text') {
+                    if (!streamedText && typeof block.text === 'string' && block.text) {
+                      streamedText = block.text;
+                      textEmitted = true;
+                      sendSse({ type: 'delta', text: block.text });
+                    }
+                    if (Array.isArray(block.annotations)) {
+                      for (const ann of block.annotations) {
+                        if (ann?.type === 'url_citation') {
+                          addSource(ann.url, ann.title);
+                        }
+                      }
+                    }
+                  }
+                }
+              } else if (rec.type === 'google_search_result' && Array.isArray(rec.result)) {
+                for (const item of rec.result) {
+                  addSource(item?.url, item?.title);
+                }
+              }
+            }
+          }
+          continue;
+        }
+
+        if (event.event_type === 'error') {
+          lastStreamError = event.error?.message || 'The Gemini agent encountered an error.';
+          continue;
+        }
+      }
+
+      if (!clientClosed && !streamedText.trim()) {
+        throw new Error(lastStreamError || 'EMPTY_STREAM_OUTPUT');
+      }
+
+      if (sessionId && latestInteractionId) {
+        agentSessions.set(sessionId, {
+          interactionId: latestInteractionId,
+          model,
+          updatedAt: Date.now(),
+        });
+        pruneAgentSessions();
+      }
+
+      sendSse({
+        type: 'done',
+        sources: Array.from(sourcesMap.values()).slice(0, 6),
+        searchedQueries: Array.from(searchedQueriesSet).slice(0, 4),
+      });
+    };
+
+    const now = Date.now();
+    const wantsLiveSearch =
+      now >= searchToolQuotaBlockedUntil &&
+      /\b(news|today|latest|current|recent|trending|weather|price|score|release|2025|2026|this week|right now|live)\b/i.test(
+        message
+      );
+
+    interface AgentAttempt {
+      model: 'gemini-4-hydrogen' | 'gemini-3.5-flash-lite';
+      useSearch: boolean;
+      previousInteractionId?: string;
+    }
+
+    const attempts: AgentAttempt[] = [];
+    const canTryHydrogen = now >= hydrogenHighDemandUntil;
+
+    const getMatchingPrevId = (model: string): string | undefined =>
+      existingSession && existingSession.model === model && history.length > 0
+        ? existingSession.interactionId
+        : undefined;
+
+    if (canTryHydrogen) {
+      if (wantsLiveSearch) {
+        attempts.push({
+          model: 'gemini-4-hydrogen',
+          useSearch: true,
+          previousInteractionId: getMatchingPrevId('gemini-4-hydrogen'),
+        });
+      }
+      attempts.push({
+        model: 'gemini-4-hydrogen',
+        useSearch: false,
+        previousInteractionId: getMatchingPrevId('gemini-4-hydrogen'),
+      });
+    }
+
+    if (wantsLiveSearch && !canTryHydrogen) {
+      attempts.push({
+        model: 'gemini-3.5-flash-lite',
+        useSearch: true,
+        previousInteractionId: getMatchingPrevId('gemini-3.5-flash-lite'),
+      });
+    }
+    attempts.push({
+      model: 'gemini-3.5-flash-lite',
+      useSearch: false,
+      previousInteractionId: getMatchingPrevId('gemini-3.5-flash-lite'),
+    });
+
+    let lastErrorInfo: { status: number; message: string } | null = null;
+    let succeeded = false;
+
+    for (let i = 0; i < attempts.length; i++) {
+      if (clientClosed) break;
+      const attempt = attempts[i];
+      if (attempt.useSearch && Date.now() < searchToolQuotaBlockedUntil) {
+        continue;
+      }
+      if (attempt.model === 'gemini-4-hydrogen' && Date.now() < hydrogenHighDemandUntil) {
+        continue;
+      }
+
+      try {
+        await runStream(attempt.model, attempt.useSearch, attempt.previousInteractionId);
+        succeeded = true;
+        break;
+      } catch (err: unknown) {
+        const info = extractErrorInfo(err);
+        lastErrorInfo = info;
+
+        // If actual response text already streamed to the client, do not duplicate output
+        if (textEmitted || clientClosed) {
+          break;
+        }
+
+        // If Google Search tool returned 429 or empty stream, cool down search and retry cleanly
+        if (
+          attempt.useSearch &&
+          (info.status === 429 || info.message === 'EMPTY_STREAM_OUTPUT')
+        ) {
+          searchToolQuotaBlockedUntil = Date.now() + 15 * 60_000;
+          continue;
+        }
+
+        // If a cached previous_interaction_id expired or returned empty, retry same model statelessly
+        if (
+          attempt.previousInteractionId &&
+          (info.status === 400 || info.status === 404 || info.message === 'EMPTY_STREAM_OUTPUT')
+        ) {
+          if (sessionId) agentSessions.delete(sessionId);
+          try {
+            await runStream(attempt.model, attempt.useSearch, undefined);
+            succeeded = true;
+            break;
+          } catch (statelessErr: unknown) {
+            lastErrorInfo = extractErrorInfo(statelessErr);
+          }
+        }
+
+        // Cache brief high-demand cooldown when gemini-4-hydrogen returns 503/429
+        if (
+          attempt.model === 'gemini-4-hydrogen' &&
+          (lastErrorInfo.status === 503 || lastErrorInfo.status === 429)
+        ) {
+          hydrogenHighDemandUntil = Date.now() + 60_000;
+          continue;
+        }
+
+        // On the fallback model, retry once after a short backoff if hit by a transient 503 spike
+        if (attempt.model === 'gemini-3.5-flash-lite' && lastErrorInfo.status === 503) {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+          if (!clientClosed) {
+            try {
+              await runStream(attempt.model, false, undefined);
+              succeeded = true;
+              break;
+            } catch (retryErr: unknown) {
+              lastErrorInfo = extractErrorInfo(retryErr);
+            }
+          }
+        }
+
+        // Don't retry permission/auth errors across models
+        if (lastErrorInfo.status === 403 || lastErrorInfo.status === 401) {
+          break;
+        }
+      }
+    }
+
+    if (succeeded) {
+      if (!clientClosed && !res.writableEnded) {
+        res.end();
+      }
+      return;
+    }
+
+    const finalStatus = lastErrorInfo?.status || 502;
+    const finalRawMsg = lastErrorInfo?.message || 'Unexpected Gemini API error';
+    console.warn(`[agent-chat] Gemini request failed (${finalStatus}): ${finalRawMsg.slice(0, 200)}`);
+
+    const userFacingError =
+      finalStatus === 403
+        ? 'Gemini API permission denied. Please verify your API key in Settings > Secrets.'
+        : finalStatus === 429
+        ? 'Gemini rate limit reached. Please wait a moment and try again.'
+        : finalStatus === 503
+        ? 'Gemini is experiencing high demand right now. Please try again in a moment.'
+        : 'Could not reach the Gemini assistant right now. Please try again.';
+
+    if (sseStarted) {
+      sendSse({ type: 'error', message: userFacingError });
+      if (!res.writableEnded) res.end();
+    } else if (!clientClosed && !res.writableEnded) {
+      res.status(finalStatus).json({ error: userFacingError });
+    }
+  });
+
   app.post('/api/feedback', async (req: Request, res: Response) => {
     const rawComment = typeof req.body?.comment === 'string' ? req.body.comment : '';
     const comment = rawComment.trim();
@@ -912,38 +1449,48 @@ async function startServer() {
 
     const fallbackRouter = express.Router();
     let fallbackMounted = false;
+    let viteReadyPromise: Promise<void> | null = null;
 
-    const viteReadyPromise = (async () => {
-      try {
-        const { createServer: createViteServer } = await import('vite');
-        const vite = await createViteServer({
-          server: {
-            middlewareMode: true,
-            allowedHosts: true,
-            cors: true,
-            hmr: false,
-            ws: false,
-          },
-          appType: 'spa',
-        });
-        viteServer = vite;
-      } catch (viteErr) {
-        if (hasDistBuild) {
-          console.warn('Vite dev server unavailable, falling back to built dist/ assets:', viteErr);
-          if (!fallbackMounted) {
-            fallbackMounted = true;
-            mountStaticProductionRoutes(fallbackRouter as unknown as express.Express, distDir, distIndexPath);
+    const ensureViteStarted = () => {
+      if (viteReadyPromise) return viteReadyPromise;
+      viteReadyPromise = (async () => {
+        try {
+          const { createServer: createViteServer } = await import('vite');
+          const vite = await createViteServer({
+            server: {
+              middlewareMode: true,
+              allowedHosts: true,
+              cors: true,
+              hmr: false,
+              ws: false,
+              watch: process.env.DISABLE_HMR === 'true' ? null : undefined,
+            },
+            appType: 'spa',
+          });
+          viteServer = vite;
+        } catch (viteErr) {
+          if (hasDistBuild) {
+            console.warn('Vite dev server unavailable, falling back to built dist/ assets:', viteErr);
+            if (!fallbackMounted) {
+              fallbackMounted = true;
+              mountStaticProductionRoutes(
+                fallbackRouter as unknown as express.Express,
+                distDir,
+                distIndexPath
+              );
+            }
+          } else {
+            viteInitError = viteErr;
+            console.error('Failed to initialize Vite dev server:', viteErr);
           }
-        } else {
-          viteInitError = viteErr;
-          console.error('Failed to initialize Vite dev server:', viteErr);
         }
-      }
-    })();
+      })();
+      return viteReadyPromise;
+    };
 
     app.use(async (req: Request, res: Response, next: NextFunction) => {
       if (!viteServer && !fallbackMounted && !viteInitError) {
-        await viteReadyPromise;
+        await ensureViteStarted();
       }
       if (viteServer) {
         viteServer.middlewares(req, res, next);
@@ -954,6 +1501,11 @@ async function startServer() {
         return;
       }
       res.status(503).type('text/plain').send('Development server failed to initialize');
+    });
+
+    // Warm up Vite right after the HTTP server starts listening so port binding is never delayed
+    setImmediate(() => {
+      void ensureViteStarted();
     });
   } else {
     mountStaticProductionRoutes(app, distDir, distIndexPath);
@@ -968,16 +1520,30 @@ async function startServer() {
     process.exit(1);
   });
 
+  let shuttingDown = false;
   const shutdown = () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    const forceTimer = setTimeout(() => {
+      process.exit(0);
+    }, 1500);
+
     httpServer.close(() => {
       if (viteServer) {
-        viteServer.close().finally(() => process.exit(0));
+        viteServer
+          .close()
+          .catch(() => undefined)
+          .finally(() => {
+            clearTimeout(forceTimer);
+            process.exit(0);
+          });
       } else {
+        clearTimeout(forceTimer);
         process.exit(0);
       }
     });
+    httpServer.closeIdleConnections?.();
     httpServer.closeAllConnections?.();
-    setTimeout(() => process.exit(0), 2000).unref();
   };
 
   process.once('SIGTERM', shutdown);

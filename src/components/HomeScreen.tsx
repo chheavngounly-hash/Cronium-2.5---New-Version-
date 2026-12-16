@@ -18,6 +18,11 @@ import { loadPromptHistory, savePromptHistoryItem, deletePromptHistoryItem, clea
 import { GamificationDashboard } from './GamificationDashboard';
 import { gamificationService, MAX_FREE_EARNED_SERVER_SLOTS } from '../utils/gamificationService';
 import { useVoiceCapture, VoicePromptStage } from '../hooks/useVoiceCapture';
+import {
+  GeminiAgentChatView,
+  AgentChatMessage,
+  AgentAppContext,
+} from './GeminiAgentChatModal';
 
 // Attached-image pill style: soft slate pill when unselected; Find my communities purple when selected
 const ML_BAR_STYLE = {
@@ -311,6 +316,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const [pendingCommunity, setPendingCommunity] = useState<Community | null>(null);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [showGeminiAssistant, setShowGeminiAssistant] = useState(false);
+  const [assistantMessages, setAssistantMessages] = useState<AgentChatMessage[]>([]);
+  const [assistantSessionId, setAssistantSessionId] = useState(
+    () => `cronium-ai-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+  );
   const [promptGuidanceMessage, setPromptGuidanceMessageState] = useState<string | null>(null);
   const promptGuidanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastResetTriggerRef = useRef<number>(resetTrigger ?? 0);
@@ -324,6 +334,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       setShowGamificationModal(false);
       setShowPremiumModal(false);
       setShowProLimitsModal(false);
+      setShowGeminiAssistant(false);
       setPendingCommunity(null);
     }
   }, [resetTrigger]);
@@ -1236,6 +1247,62 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     }
   };
 
+  const assistantAppContext = useMemo<AgentAppContext>(() => {
+    const joinedNests = communities
+      .filter((c) => c.joined)
+      .map((c) => c.name)
+      .slice(0, 12);
+    const availableNests = communities
+      .filter((c) => !c.joined)
+      .map((c) => c.name)
+      .slice(0, 12);
+    const goals = (selectedGoals.length > 0 ? selectedGoals : promptedGoals || []).slice(0, 8);
+    const interests = (
+      selectedInterests.length > 0 ? selectedInterests : promptedInterests || []
+    ).slice(0, 8);
+    const hobbies = (selectedHobbies.length > 0 ? selectedHobbies : promptedHobbies || []).slice(
+      0,
+      8
+    );
+
+    return {
+      userName: 'jennies',
+      userPlan,
+      joinedNests,
+      availableNests,
+      goals,
+      interests,
+      hobbies,
+    };
+  }, [
+    communities,
+    userPlan,
+    selectedGoals,
+    promptedGoals,
+    selectedInterests,
+    promptedInterests,
+    selectedHobbies,
+    promptedHobbies,
+  ]);
+
+  if (showGeminiAssistant) {
+    return (
+      <GeminiAgentChatView
+        onBack={() => setShowGeminiAssistant(false)}
+        appContext={assistantAppContext}
+        messages={assistantMessages}
+        setMessages={setAssistantMessages}
+        sessionId={assistantSessionId}
+        onResetSession={() => {
+          setAssistantMessages([]);
+          setAssistantSessionId(
+            `cronium-ai-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+          );
+        }}
+      />
+    );
+  }
+
   // Render Step 2: Topics in a separate interface (after Step 1: Right Now)
   // Users can continue to Step 3 or skip the rest and discover communities right away
   if (promptStage === 'interests' && !hasPrompted) {
@@ -1341,9 +1408,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </span>
               </h1>
             </div>
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none pointer-events-none">
+            <button
+              type="button"
+              onClick={() => setShowGeminiAssistant(true)}
+              aria-label="Open Cronium AI Gemini Assistant"
+              title="Ask Cronium AI"
+              className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
+            >
               <Sparkles className="w-5 h-5" />
-            </div>
+            </button>
           </div>
 
           <CurvedProgressBar
@@ -1653,9 +1726,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </span>
               </h1>
             </div>
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none pointer-events-none">
+            <button
+              type="button"
+              onClick={() => setShowGeminiAssistant(true)}
+              aria-label="Open Cronium AI Gemini Assistant"
+              title="Ask Cronium AI"
+              className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
+            >
               <Sparkles className="w-5 h-5" />
-            </div>
+            </button>
           </div>
 
           <CurvedProgressBar
@@ -1964,9 +2043,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </h1>
           </div>
 
-          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none pointer-events-none">
+          <button
+            type="button"
+            onClick={() => setShowGeminiAssistant(true)}
+            aria-label="Open Cronium AI Gemini Assistant"
+            title="Ask Cronium AI"
+            className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
+          >
             <Sparkles className="w-5 h-5" />
-          </div>
+          </button>
         </div>
 
         {/* Step 1 Progress Bar (Right Now) */}

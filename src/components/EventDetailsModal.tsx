@@ -172,10 +172,19 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
 
   const dateTile = parseEventDateTile(event.dateStr);
   const hasEmbeddedCoverOverlay = event.coverImage === TOP_EVENT_EMBEDDED_COVER;
-  const primaryOverview = event.fullDescription || event.description;
-  const hasExtraDescription =
-    Boolean(event.fullDescription && event.description && event.fullDescription !== event.description);
-  const canToggleOverview = hasExtraDescription || primaryOverview.length > 145;
+  const primaryOverview = (event.fullDescription || event.description || '').trim();
+  const extraDescription =
+    event.fullDescription && event.description && event.fullDescription.trim() !== event.description.trim()
+      ? event.description.trim()
+      : '';
+  const hasExtraDescription = Boolean(extraDescription);
+  const collapsedOverview = hasExtraDescription
+    ? primaryOverview
+    : primaryOverview.length > 180
+      ? primaryOverview.slice(0, 145).replace(/\s+\S*$/, '').replace(/(?:\.\.\.|…)+$/, '').trimEnd()
+      : primaryOverview;
+  const canToggleOverview =
+    hasExtraDescription || primaryOverview.length > collapsedOverview.length + 12;
 
   const openPersonProfile = (person: {
     id?: string;
@@ -449,12 +458,12 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                   {primaryOverview}
                   {hasExtraDescription && (
                     <span className="block mt-2 text-slate-600 dark:text-slate-300">
-                      {event.description}
+                      {extraDescription}
                     </span>
                   )}
                 </>
               ) : (
-                primaryOverview
+                collapsedOverview
               )}
               {canToggleOverview && (
                 <button
@@ -462,7 +471,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                   onClick={() => setIsOverviewExpanded((prev) => !prev)}
                   className="ml-1.5 text-[13px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer inline transition-colors"
                 >
-                  {isOverviewExpanded ? 'See less' : 'Read more'}
+                  {isOverviewExpanded ? 'See less' : '...Read more'}
                 </button>
               )}
             </p>
