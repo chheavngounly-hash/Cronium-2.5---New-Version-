@@ -1286,6 +1286,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* Overlapping Curved White Hero Surface */}
       <div className="relative z-10 -mt-5 rounded-t-[24px] bg-white dark:bg-slate-900 dark:border-b dark:border-slate-800/80 shrink-0">
         <div className="max-w-lg mx-auto w-full px-4 sm:px-5 pt-0 pb-2 text-left">
+          <div className="pl-[3px]">
           {/* Avatar + Right Action Pills (locked to a single horizontal row on every screen width) */}
           <div className="flex items-start justify-between gap-2 min-[410px]:gap-3">
             <div className="relative -mt-[40px] min-[410px]:-mt-[46px] z-20 shrink-0">
@@ -1421,6 +1422,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </div>
               );
             })()}
+          </div>
           </div>
 
           {/* Monochrome 3-Column Metrics Summary Card */}

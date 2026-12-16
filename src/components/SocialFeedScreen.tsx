@@ -1107,7 +1107,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
                   showSearchBar || searchQuery.trim()
                     ? 'bg-[#EFE9FF] dark:bg-violet-950/70 border-[#633BF5]/30 dark:border-violet-500/40 text-[#633BF5] dark:text-violet-300'
-                    : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
                 title="Search posts, topics, or people"
                 aria-label="Search Seeds"
@@ -1129,7 +1129,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   data-search-bar-font="13"
                   placeholder="Search posts, topics, or people..."
-                  className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-200/90 dark:border-slate-700 focus:outline-none focus:border-[#633BF5] transition-colors"
+                  className="w-full h-11 pl-10 pr-[76px] font-sans text-[13px] placeholder:text-[13px] font-normal tracking-normal bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 placeholder-slate-400 rounded-full border border-slate-300 dark:border-slate-600 focus:outline-none focus:border-[#633BF5] transition-colors"
                 />
                 <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                   <button
@@ -1176,8 +1176,8 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     <span
                       className={`block px-3.5 py-1.5 rounded-full font-sans text-[13.5px] leading-snug whitespace-nowrap transition-colors bg-white group-hover:bg-slate-50 dark:bg-slate-900 dark:group-hover:bg-slate-800 border ${
                         isActive
-                          ? 'border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-semibold'
-                          : 'border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium'
+                          ? 'border-slate-400 dark:border-slate-500 text-slate-900 dark:text-white font-semibold'
+                          : 'border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-medium'
                       }`}
                     >
                       {filter.label}
@@ -1219,7 +1219,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             <button
               type="button"
               onClick={() => setCreateModalMode('post')}
-              className="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-left font-sans text-[14.5px] font-normal text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer truncate"
+              className="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-left font-sans text-[14.5px] font-normal text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer truncate"
             >
               Share a win, topic, or story...
             </button>

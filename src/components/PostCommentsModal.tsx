@@ -295,7 +295,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                               {comment.authorName}
                             </span>
                             {isCommentByCreator && (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
                                 <Sparkles className="w-2.5 h-2.5 text-indigo-500 fill-indigo-500" />
                                 <span>Creator</span>
                               </span>
@@ -549,7 +549,7 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                         </span>
                                         {/* Creator active engagement badge */}
                                         {isReplyByCreator && (
-                                          <span className="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
+                                          <span className="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
                                             <Sparkles className="w-2.5 h-2.5 text-indigo-500 fill-indigo-500" />
                                             <span>Creator</span>
                                           </span>
@@ -801,14 +801,14 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
 
         {/* Replying banner */}
         {replyTarget && (
-          <div className="px-4 py-2 bg-indigo-50 dark:bg-indigo-950/60 border-t border-indigo-100 dark:border-indigo-900 flex items-center justify-between text-xs text-indigo-700 dark:text-indigo-300 shrink-0">
+          <div className="px-4 py-2 bg-indigo-50 dark:bg-indigo-950/60 border-t border-indigo-100 dark:border-indigo-900 flex items-center justify-between text-xs text-slate-800 dark:text-slate-200 shrink-0">
             <span className="flex items-center gap-1.5 font-medium">
-              <CornerDownRight className="w-3.5 h-3.5 text-indigo-500" />
+              <CornerDownRight className="w-3.5 h-3.5 text-slate-800 dark:text-slate-200" />
               Replying to <strong className="font-bold">@{replyTarget.authorName}</strong>
             </span>
             <button
               onClick={() => setReplyTarget(null)}
-              className="p-1 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-full text-indigo-600 cursor-pointer"
+              className="p-1 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-full text-slate-800 dark:text-slate-200 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
