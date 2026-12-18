@@ -21,8 +21,76 @@ import { useVoiceCapture, VoicePromptStage } from '../hooks/useVoiceCapture';
 import {
   GeminiAgentChatView,
   AgentChatMessage,
+  AgentChatSession,
   AgentAppContext,
 } from './GeminiAgentChatModal';
+
+const AGENT_HISTORY_STORAGE_KEY = 'cronium_ai_chat_sessions_v1';
+
+const createAgentSessionId = () =>
+  `cronium-ai-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+const deriveSessionTitle = (msgs: AgentChatMessage[]): string => {
+  const firstUser = msgs.find((m) => m.role === 'user');
+  if (!firstUser) return 'New Conversation';
+  if (firstUser.text.trim()) {
+    const clean = firstUser.text.replace(/\s+/g, ' ').trim();
+    return clean.length > 52 ? `${clean.slice(0, 52)}...` : clean;
+  }
+  if (firstUser.attachments && firstUser.attachments.length > 0) {
+    return firstUser.attachments.length === 1
+      ? firstUser.attachments[0].name
+      : `${firstUser.attachments[0].name} +${firstUser.attachments.length - 1}`;
+  }
+  return 'New Conversation';
+};
+
+const loadStoredAgentSessions = (): AgentChatSession[] => {
+  try {
+    const raw = localStorage.getItem(AGENT_HISTORY_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (s): s is AgentChatSession =>
+          Boolean(s && typeof s === 'object' && typeof s.id === 'string' && Array.isArray(s.messages))
+      )
+      .slice(0, 30);
+  } catch {
+    return [];
+  }
+};
+
+const persistAgentSessions = (sessions: AgentChatSession[]) => {
+  try {
+    // Strip heavy raw base64 payloads for storage safety while preserving small image thumbnails & text files
+    const compact = sessions.slice(0, 25).map((session) => ({
+      ...session,
+      messages: session.messages.map((msg) => ({
+        ...msg,
+        isStreaming: false,
+        statusLabel: undefined,
+        statusPhase: undefined,
+        attachments: msg.attachments?.map((att) => ({
+          id: att.id,
+          name: att.name,
+          mimeType: att.mimeType,
+          size: att.size,
+          kind: att.kind,
+          previewUrl:
+            att.kind === 'image' && att.previewUrl && att.previewUrl.length <= 220_000
+              ? att.previewUrl
+              : undefined,
+          textContent: att.textContent ? att.textContent.slice(0, 8000) : undefined,
+        })),
+      })),
+    }));
+    localStorage.setItem(AGENT_HISTORY_STORAGE_KEY, JSON.stringify(compact));
+  } catch {
+    // Ignore storage quota errors cleanly
+  }
+};
 
 // Attached-image pill style: soft slate pill when unselected; Find my communities purple when selected
 const ML_BAR_STYLE = {
@@ -317,10 +385,34 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const [pendingCommunity, setPendingCommunity] = useState<Community | null>(null);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [showGeminiAssistant, setShowGeminiAssistant] = useState(false);
-  const [assistantMessages, setAssistantMessages] = useState<AgentChatMessage[]>([]);
-  const [assistantSessionId, setAssistantSessionId] = useState(
-    () => `cronium-ai-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+  const [assistantSessions, setAssistantSessions] = useState<AgentChatSession[]>(() =>
+    loadStoredAgentSessions()
   );
+  const [assistantMessages, setAssistantMessages] = useState<AgentChatMessage[]>([]);
+  const [assistantSessionId, setAssistantSessionId] = useState(() => createAgentSessionId());
+
+  useEffect(() => {
+    if (assistantMessages.length === 0) return;
+    const hasSettledContent = assistantMessages.some(
+      (m) => m.role === 'user' || (!m.isStreaming && Boolean(m.text.trim()))
+    );
+    if (!hasSettledContent) return;
+
+    setAssistantSessions((prev) => {
+      const existing = prev.find((s) => s.id === assistantSessionId);
+      const updatedSession: AgentChatSession = {
+        id: assistantSessionId,
+        title: deriveSessionTitle(assistantMessages),
+        updatedAt: Date.now(),
+        messages: assistantMessages,
+      };
+      const next = existing
+        ? [updatedSession, ...prev.filter((s) => s.id !== assistantSessionId)]
+        : [updatedSession, ...prev].slice(0, 25);
+      persistAgentSessions(next);
+      return next;
+    });
+  }, [assistantMessages, assistantSessionId]);
   const [promptGuidanceMessage, setPromptGuidanceMessageState] = useState<string | null>(null);
   const promptGuidanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastResetTriggerRef = useRef<number>(resetTrigger ?? 0);
@@ -1293,11 +1385,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         messages={assistantMessages}
         setMessages={setAssistantMessages}
         sessionId={assistantSessionId}
+        chatSessions={assistantSessions}
+        onSelectSession={(targetId) => {
+          const found = assistantSessions.find((s) => s.id === targetId);
+          if (!found) return;
+          setAssistantSessionId(found.id);
+          setAssistantMessages(found.messages);
+        }}
+        onDeleteSession={(targetId) => {
+          setAssistantSessions((prev) => {
+            const next = prev.filter((s) => s.id !== targetId);
+            persistAgentSessions(next);
+            return next;
+          });
+          if (targetId === assistantSessionId) {
+            setAssistantMessages([]);
+            setAssistantSessionId(createAgentSessionId());
+          }
+        }}
         onResetSession={() => {
           setAssistantMessages([]);
-          setAssistantSessionId(
-            `cronium-ai-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
-          );
+          setAssistantSessionId(createAgentSessionId());
         }}
       />
     );

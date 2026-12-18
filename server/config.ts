@@ -7,12 +7,7 @@ const env = process.env;
 const isProduction = env.NODE_ENV === 'production';
 
 function readDatabaseUrl(): string {
-  const url = env.DATABASE_URL?.trim();
-  if (url) return url;
-  if (isProduction) {
-    throw new Error('DATABASE_URL must be set in production.');
-  }
-  return 'postgres://cronium:cronium@localhost:5432/cronium';
+  return env.DATABASE_URL?.trim() || '';
 }
 
 export const config = {

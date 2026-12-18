@@ -1,59 +1,76 @@
 /**
  * Follow Service
- * Keeps following state in step across Feed, Servers, DMs and Profile screens.
- *
- * People who have a Cronium account are followed on the server, so it lasts
- * across devices. Sample people that only exist in the app's built-in
- * directory (not yet backed by accounts) are followed for this visit only.
- * Changes show at once and are rolled back if the server refuses them.
+ * Keeps following state synchronized across Feed, Servers, DMs, and Profile Modals.
  */
-import { api, errorMessage } from '../api/client';
-import { reportError } from '../components/ErrorToast';
 
-const ACCOUNT_ID = /^user_[0-9a-f]{32}$/;
-
-export function isAccountUserId(id: string): boolean {
-  return ACCOUNT_ID.test(id);
-}
+const STORAGE_KEY = 'cronium_following_v1';
+const EVENT_NAME = 'cronium_follow_changed';
 
 class FollowService {
-  private followingIds = new Set<string>();
+  private followingIds: Set<string>;
   private listeners: ((ids: Set<string>) => void)[] = [];
-  /** Latest requested state per person, so rapid taps settle on the last one. */
-  private pending = new Map<string, boolean>();
+
+  constructor() {
+    this.followingIds = new Set<string>();
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // ignore
+      }
+
+      window.addEventListener(EVENT_NAME, (e: Event) => {
+        const customEvent = e as CustomEvent<string[]>;
+        if (customEvent.detail && Array.isArray(customEvent.detail)) {
+          this.followingIds = new Set(customEvent.detail);
+          this.notifyListeners();
+        }
+      });
+    }
+  }
 
   public getFollowingIds(): Set<string> {
     return new Set(this.followingIds);
   }
 
   public isFollowing(userId: string): boolean {
-    return Boolean(userId) && this.followingIds.has(userId);
-  }
-
-  /** Loads who the signed-in person follows. */
-  public async load(): Promise<void> {
-    try {
-      const { ids } = await api<{ ids: string[] }>('/follows');
-      const localOnly = [...this.followingIds].filter((id) => !isAccountUserId(id));
-      this.followingIds = new Set([...ids, ...localOnly]);
-      this.notifyListeners();
-    } catch {
-      // Keep whatever is shown; the next load will catch up.
-    }
-  }
-
-  public toggleFollow(userId: string, _userName?: string): boolean {
     if (!userId) return false;
-    const next = !this.followingIds.has(userId);
-    this.apply(userId, next);
-    if (isAccountUserId(userId)) void this.persist(userId, next);
-    return next;
+    return this.followingIds.has(userId);
+  }
+
+  public toggleFollow(userId: string, userName?: string): boolean {
+    if (!userId) return false;
+    const nextState = !this.followingIds.has(userId);
+    if (nextState) {
+      this.followingIds.add(userId);
+    } else {
+      this.followingIds.delete(userId);
+    }
+
+    this.save();
+    this.notifyListeners();
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent(EVENT_NAME, {
+          detail: Array.from(this.followingIds),
+        })
+      );
+    }
+
+    return nextState;
   }
 
   public reset(): void {
     this.followingIds.clear();
-    this.pending.clear();
     this.notifyListeners();
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent(EVENT_NAME, {
+          detail: [],
+        })
+      );
+    }
   }
 
   public subscribe(cb: (ids: Set<string>) => void): () => void {
@@ -64,28 +81,8 @@ class FollowService {
     };
   }
 
-  private apply(userId: string, following: boolean) {
-    if (following) this.followingIds.add(userId);
-    else this.followingIds.delete(userId);
-    this.notifyListeners();
-  }
-
-  private async persist(userId: string, following: boolean) {
-    const alreadyRunning = this.pending.has(userId);
-    this.pending.set(userId, following);
-    if (alreadyRunning) return;
-    let sent: boolean | undefined;
-    try {
-      while (this.pending.get(userId) !== sent) {
-        sent = this.pending.get(userId)!;
-        await api(`/follows/${encodeURIComponent(userId)}`, { method: sent ? 'PUT' : 'DELETE' });
-      }
-    } catch (err) {
-      this.apply(userId, !sent);
-      reportError(errorMessage(err));
-    } finally {
-      this.pending.delete(userId);
-    }
+  private save() {
+    // Session-only in-memory state; intentionally not persisted across reloads
   }
 
   private notifyListeners() {

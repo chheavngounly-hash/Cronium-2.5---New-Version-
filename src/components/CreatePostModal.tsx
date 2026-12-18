@@ -427,7 +427,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       authorId: CURRENT_USER.id,
       authorName: CURRENT_USER.name,
       authorAvatar: CURRENT_USER.avatar,
-      authorHeadline: CURRENT_USER.customStatus || '',
+      authorHeadline: CURRENT_USER.customStatus || 'Head of AI Product & Systems Architecture',
       communityName: resolvedCommunity,
       timestamp: 'Just now',
       content: finalContent,

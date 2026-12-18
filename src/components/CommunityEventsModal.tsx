@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Calendar,
   CalendarCheck,
@@ -26,9 +26,6 @@ import {
 } from '../data/mockData';
 import { notificationService } from '../services/notifications';
 import { EventDetailsModal } from './EventDetailsModal';
-import { createEvent, fetchEvents, isServerEvent, setEventRsvp } from '../api/events';
-import { errorMessage } from '../api/client';
-import { reportError } from './ErrorToast';
 import { CreateEventModal } from './CreateEventModal';
 import { MemberProfileModal } from './MemberProfileModal';
 
@@ -84,35 +81,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   initialEventNonce,
 }) => {
   const [events, setEvents] = useState<CommunityEvent[]>(INITIAL_COMMUNITY_EVENTS);
-
-  // Events people created are loaded from the server and listed before the sample events.
-  // Going / not going is saved for both.
-  useEffect(() => {
-    if (!isOpen) return;
-    let cancelled = false;
-    fetchEvents()
-      .then(({ events: saved, rsvps }) => {
-        if (cancelled) return;
-        const going = new Set(rsvps);
-        const samples = INITIAL_COMMUNITY_EVENTS.map((e) => {
-          const isRsvpd = going.has(e.id);
-          const extra = isRsvpd && !e.isRsvpd ? 1 : !isRsvpd && e.isRsvpd ? -1 : 0;
-          return { ...e, isRsvpd, attendeesCount: Math.max(0, e.attendeesCount + extra) };
-        });
-        setEvents((prev) => [
-          // Keep events still being saved on this device.
-          ...prev.filter((e) => e.id.startsWith('pending_')),
-          ...saved,
-          ...samples,
-        ]);
-      })
-      .catch((err) => {
-        if (!cancelled) reportError(errorMessage(err));
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [isOpen]);
 
   const [activeTab, setActiveTab] = useState<'all' | 'joined'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -216,23 +184,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   const visibleEvents = filteredEvents;
 
   const handleToggleRsvp = (eventId: string) => {
-    const current = events.find((e) => e.id === eventId);
-    if (!current || eventId.startsWith('pending_')) return;
-    const nextGoing = !current.isRsvpd;
-    setEventRsvp(eventId, nextGoing)
-      .then((result) => {
-        if (isServerEvent(eventId)) {
-          setEvents((prev) => prev.map((e) => (e.id === eventId ? { ...e, ...result } : e)));
-        }
-      })
-      .catch((err) => {
-        reportError(`Your RSVP for ${current.title} did not save. ${errorMessage(err)}`);
-        setEvents((prev) =>
-          prev.map((e) =>
-            e.id === eventId ? { ...e, isRsvpd: current.isRsvpd, attendeesCount: current.attendeesCount } : e
-          )
-        );
-      });
     notificationService.playSentChime();
     setEvents((prev) => {
       let targetEvent: CommunityEvent | null = null;
@@ -269,8 +220,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             });
           }, 0);
 
-          // Sample events keep the prototype's sample activity; real events show only real RSVPs.
-          if (!isServerEvent(ev.id)) {
           const otherAttendees = [
             { name: 'Mateo Silva', avatar: portraitMateoSilva },
             { name: 'Astrid Lindholm', avatar: portraitAstridLindholm },
@@ -290,7 +239,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               eventId: ev.id,
             });
           }, 2600);
-          }
         } else {
           setTimeout(() => {
             notificationService.notify({
@@ -341,17 +289,9 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
     }
   };
 
-  const handleCreateEvent = (draft: CommunityEvent) => {
-    const tempId = `pending_${Date.now()}`;
-    const newEvent: CommunityEvent = { ...draft, id: tempId };
+  const handleCreateEvent = (newEvent: CommunityEvent) => {
     notificationService.playSentChime();
     setEvents((prev) => [newEvent, ...prev]);
-    createEvent(draft)
-      .then((saved) => setEvents((prev) => prev.map((e) => (e.id === tempId ? saved : e))))
-      .catch((err) => {
-        setEvents((prev) => prev.filter((e) => e.id !== tempId));
-        reportError(`${draft.title} was not published. ${errorMessage(err)}`);
-      });
     setActiveTab('all');
     setSearchQuery('');
     setLocationFilter('all');
@@ -403,7 +343,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             >
               <ArrowLeft className="w-5 h-5 stroke-[2]" />
             </button>
-            <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0">
               <CalendarCheck className="w-4.5 h-4.5 stroke-[2]" />
             </div>
             <h2 className="text-[20px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">

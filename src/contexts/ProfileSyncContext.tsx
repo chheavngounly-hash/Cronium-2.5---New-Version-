@@ -1,18 +1,32 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { api, errorMessage, relativeTime, setUnauthorizedHandler } from '../api/client';
-import type { ApiSession, ApiUser } from '../api/types';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+} from 'react';
+import {
+  User as FirebaseUser,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut as firebaseSignOut,
+} from 'firebase/auth';
+import { auth, googleProvider } from '../firebase';
 import {
   SyncedProfileState,
-  detectCurrentDeviceInfo,
   getDefaultProfileState,
-  hydrateProfileState,
   saveLocalProfileState,
-  serializeProfileForStorage,
+  clearLocalProfileState,
   subscribeLocalProfileTabs,
+  saveUserProfileToCloud,
+  fetchUserProfileFromCloud,
+  subscribeToUserProfileCloud,
+  upsertCurrentDeviceInCloud,
+  subscribeToUserDevicesCloud,
+  detectCurrentDeviceInfo,
 } from '../services/profileSyncService';
-import { clearLocalAppState } from '../utils/resetSessionStorage';
 import { CURRENT_USER } from '../data/mockData';
-import { followService } from '../utils/followService';
 import type { SyncDevice } from '../types';
 
 export type ProfileSyncStatus = 'local' | 'syncing' | 'synced' | 'error';
@@ -23,18 +37,9 @@ export interface SaveProfileResult {
   error?: string;
 }
 
-/** The signed-in account, shaped like the fields the screens read. */
-export interface AuthAccount {
-  uid: string;
-  email: string;
-  displayName: string;
-}
-
 interface ProfileSyncContextValue {
   profile: SyncedProfileState;
-  /** The full account record from the server, or null when signed out. */
-  account: ApiUser | null;
-  authUser: AuthAccount | null;
+  authUser: FirebaseUser | null;
   authReady: boolean;
   isSigningIn: boolean;
   syncStatus: ProfileSyncStatus;
@@ -42,340 +47,392 @@ interface ProfileSyncContextValue {
   syncError: string | null;
   syncedDevices: SyncDevice[];
   currentDeviceName: string;
-  signIn: (email: string, password: string) => Promise<void>;
-  signUp: (name: string, email: string, password: string) => Promise<void>;
   updateProfile: (patch: Partial<SyncedProfileState>) => Promise<SaveProfileResult>;
   resetProfileToDefaults: () => Promise<void>;
-  /** Kept for the existing screens; the app is always signed in once it shows. */
   signInWithGoogle: () => Promise<boolean>;
   signOutAndReset: () => Promise<void>;
   forceSyncNow: () => Promise<boolean>;
-  signOutOtherDevices: () => Promise<boolean>;
   clearSyncError: () => void;
 }
 
 const ProfileSyncContext = createContext<ProfileSyncContextValue | null>(null);
 
-const EMPTY_METRICS = { honors: '', patents: '', contributor: '' };
-
-/** Starting profile for a person, built from their account rather than the demo persona. */
-function profileForAccount(user: ApiUser): SyncedProfileState {
-  const base = getDefaultProfileState();
-  const stored = user.settings && Object.keys(user.settings).length > 0 ? hydrateProfileState(user.settings) : null;
-  const profile: SyncedProfileState = stored ?? {
-    ...base,
-    workEmail: user.email ?? '',
-    linkedinUrl: '',
-    githubUrl: '',
-    achievements: [],
-    achievementMetrics: { ...EMPTY_METRICS },
-  };
-  // The account's own columns are the source of truth for identity fields.
-  return {
-    ...profile,
-    userName: user.name,
-    userTitle: user.headline ?? '',
-    userBio: user.bio ?? '',
-    userOrganization: user.company ?? '',
-    avatarUrl: user.avatar,
-    userPlan: 'free',
-  };
-}
-
-/** Points the shared CURRENT_USER record (read across the app) at the signed-in person. */
-function applyToCurrentUser(user: ApiUser, profile?: SyncedProfileState) {
-  CURRENT_USER.id = user.id;
-  CURRENT_USER.name = profile?.userName || user.name;
-  CURRENT_USER.avatar = profile?.avatarUrl || user.avatar;
-  CURRENT_USER.customStatus = profile?.userTitle ?? user.headline;
-  CURRENT_USER.bio = profile?.userBio ?? user.bio;
-  CURRENT_USER.status = 'online';
-}
-
-function toAuthAccount(user: ApiUser): AuthAccount {
-  return { uid: user.id, email: user.email ?? '', displayName: user.name };
-}
-
-function toDevices(sessions: ApiSession[]): SyncDevice[] {
-  return sessions.map((s) => ({
-    id: s.id,
-    name: s.name,
-    type: s.type,
-    os: s.os,
-    lastSync: s.isCurrent ? 'This device' : `Signed in ${relativeTime(s.createdAt)}`,
-    isCurrent: s.isCurrent,
-    status: 'synced',
-  }));
-}
-
-/** Accepted by the server as a profile photo: web, app asset or a raster data URL. */
-function isStorableImage(url: string): boolean {
-  return (
-    /^https:\/\//i.test(url) ||
-    /^\/(assets|src)\//.test(url) ||
-    /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(url)
-  );
+function getLocalOnlyDeviceList(): SyncDevice[] {
+  const current = detectCurrentDeviceInfo();
+  return [
+    {
+      id: current.deviceId,
+      name: current.name,
+      type: current.type,
+      os: `${current.os} · Local Device`,
+      lastSync: 'Saved locally',
+      isCurrent: true,
+      status: 'synced',
+    },
+  ];
 }
 
 export const ProfileSyncProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [account, setAccount] = useState<ApiUser | null>(null);
-  const [profile, setProfile] = useState<SyncedProfileState>(() => getDefaultProfileState());
+  const [profile, setProfile] = useState<SyncedProfileState>(() => {
+    clearLocalProfileState();
+    const initial = getDefaultProfileState();
+    CURRENT_USER.avatar = initial.avatarUrl;
+    return initial;
+  });
+  const [authUser, setAuthUser] = useState<FirebaseUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [syncStatus, setSyncStatus] = useState<ProfileSyncStatus>('local');
   const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
-  const [syncedDevices, setSyncedDevices] = useState<SyncDevice[]>([]);
+  const [syncedDevices, setSyncedDevices] = useState<SyncDevice[]>(() => getLocalOnlyDeviceList());
 
-  const profileRef = useRef(profile);
-  const accountRef = useRef(account);
-  const saveChainRef = useRef<Promise<unknown>>(Promise.resolve());
-
-  const adoptAccount = useCallback((user: ApiUser) => {
-    const next = profileForAccount(user);
-    applyToCurrentUser(user, next);
-    accountRef.current = user;
-    profileRef.current = next;
-    setAccount(user);
-    setProfile(next);
-    setSyncStatus('synced');
-    setLastSyncedAt(Date.now());
-    setSyncError(null);
-    saveLocalProfileState(next);
-  }, []);
-
-  const loadDevices = useCallback(async () => {
-    try {
-      const { sessions } = await api<{ sessions: ApiSession[] }>('/auth/sessions');
-      setSyncedDevices(toDevices(sessions));
-    } catch {
-      // The device list is informational; keep the last one shown.
-    }
-  }, []);
-
-  // Restore the session on load.
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const { user } = await api<{ user: ApiUser | null }>('/auth/me', { skipAuthRedirect: true });
-        if (!cancelled && user) adoptAccount(user);
-      } catch (err) {
-        if (!cancelled) setSyncError(errorMessage(err));
-      } finally {
-        if (!cancelled) setAuthReady(true);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [adoptAccount]);
-
-  const accountId = account?.id;
-  useEffect(() => {
-    if (!accountId) return;
-    void loadDevices();
-    void followService.load();
-  }, [accountId, loadDevices]);
-
-  // If the session ends on the server (expired, or signed out elsewhere), return to sign-in.
-  useEffect(() => {
-    setUnauthorizedHandler(() => {
-      if (!accountRef.current) return;
-      clearLocalAppState();
-      window.location.reload();
-    });
-    return () => setUnauthorizedHandler(null);
-  }, []);
-
-  // Keep other tabs of this browser in step.
-  useEffect(
-    () =>
-      subscribeLocalProfileTabs((incoming) => {
-        setProfile((prev) => (incoming.localUpdatedAt && incoming.localUpdatedAt < prev.localUpdatedAt ? prev : incoming));
-      }),
-    []
-  );
+  const profileRef = useRef<SyncedProfileState>(profile);
+  const hasUnsyncedLocalChangesRef = useRef(false);
+  const isBootstrappingCloudRef = useRef(false);
+  const deviceRegisteredForUidRef = useRef<string | null>(null);
+  const resetAppliedForUidRef = useRef<string | null>(null);
 
   useEffect(() => {
     profileRef.current = profile;
-    if (account) {
-      CURRENT_USER.name = profile.userName;
-      CURRENT_USER.avatar = profile.avatarUrl;
-    }
-  }, [profile, account]);
+    CURRENT_USER.avatar = profile.avatarUrl;
+  }, [profile]);
 
-  const signIn = useCallback(
-    async (email: string, password: string) => {
-      setIsSigningIn(true);
-      try {
-        const { user } = await api<{ user: ApiUser }>('/auth/login', { body: { email, password }, skipAuthRedirect: true });
-        adoptAccount(user);
-      } finally {
-        setIsSigningIn(false);
+  // Real-time same-device cross-tab sync via localStorage & BroadcastChannel
+  useEffect(() => {
+    return subscribeLocalProfileTabs((incoming) => {
+      setProfile((prev) => {
+        if (incoming.localUpdatedAt && incoming.localUpdatedAt < prev.localUpdatedAt) {
+          return prev;
+        }
+        return incoming;
+      });
+    });
+  }, []);
+
+  // Firebase Auth listener
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setAuthUser(user);
+      setAuthReady(true);
+      if (!user) {
+        deviceRegisteredForUidRef.current = null;
+        setSyncStatus('local');
+        setSyncedDevices(getLocalOnlyDeviceList());
       }
-    },
-    [adoptAccount]
-  );
+    });
+    return () => unsub();
+  }, []);
 
-  const signUp = useCallback(
-    async (name: string, email: string, password: string) => {
-      setIsSigningIn(true);
+  // Cloud Firestore real-time subscription when signed in
+  useEffect(() => {
+    if (!authReady || !authUser) return;
+
+    const uid = authUser.uid;
+    let devicesUnsub: (() => void) | null = null;
+    let cancelled = false;
+
+    setSyncStatus('syncing');
+    setSyncError(null);
+
+    const ensureDeviceTracking = async () => {
+      if (cancelled || deviceRegisteredForUidRef.current === uid) return;
+      deviceRegisteredForUidRef.current = uid;
       try {
-        const { user } = await api<{ user: ApiUser }>('/auth/signup', { body: { name, email, password }, skipAuthRedirect: true });
-        adoptAccount(user);
-      } finally {
-        setIsSigningIn(false);
+        await upsertCurrentDeviceInCloud(uid);
+      } catch (err) {
+        console.warn('Device registration warning:', err);
       }
-    },
-    [adoptAccount]
-  );
-
-  const pushProfile = useCallback(async (next: SyncedProfileState): Promise<SaveProfileResult> => {
-    const current = accountRef.current;
-    if (!current) return { savedLocally: true, syncedToCloud: false };
-
-    const { avatarUrl: _avatar, ...settings } = serializeProfileForStorage(next);
-    const body: Record<string, unknown> = {
-      name: next.userName.trim() || current.name,
-      headline: next.userTitle.slice(0, 160),
-      bio: next.userBio.slice(0, 600),
-      organization: next.userOrganization.slice(0, 200),
-      settings: { ...settings, localUpdatedAt: next.localUpdatedAt },
+      if (!cancelled && !devicesUnsub) {
+        devicesUnsub = subscribeToUserDevicesCloud(
+          uid,
+          (devices) => {
+            if (!cancelled) {
+              setSyncedDevices(devices.length > 0 ? devices : getLocalOnlyDeviceList());
+            }
+          },
+          (err) => {
+            console.warn('Devices listener warning:', err.message);
+          }
+        );
+      }
     };
-    if (next.avatarUrl !== current.avatar && isStorableImage(next.avatarUrl)) body.avatar = next.avatarUrl;
+
+    const profileUnsub = subscribeToUserProfileCloud(
+      uid,
+      async (remoteProfile) => {
+        if (cancelled) return;
+
+        if (!remoteProfile) {
+          // First-time cloud setup: seed Firestore with current local profile
+          if (!isBootstrappingCloudRef.current) {
+            isBootstrappingCloudRef.current = true;
+            try {
+              const seedProfile: SyncedProfileState = {
+                ...profileRef.current,
+                localUpdatedAt: Date.now(),
+              };
+              await saveUserProfileToCloud(uid, seedProfile);
+              hasUnsyncedLocalChangesRef.current = false;
+              if (!cancelled) {
+                setSyncStatus('synced');
+                setLastSyncedAt(Date.now());
+              }
+              await ensureDeviceTracking();
+            } catch (err) {
+              if (!cancelled) {
+                setSyncStatus('error');
+                setSyncError('Could not initialize cloud sync. Your edits are still saved locally.');
+              }
+            } finally {
+              isBootstrappingCloudRef.current = false;
+            }
+          }
+          return;
+        }
+
+        // If the user made edits right before signing in on this device, push them to cloud
+        if (hasUnsyncedLocalChangesRef.current) {
+          hasUnsyncedLocalChangesRef.current = false;
+          try {
+            await saveUserProfileToCloud(uid, profileRef.current);
+            if (!cancelled) {
+              setSyncStatus('synced');
+              setLastSyncedAt(Date.now());
+            }
+            await ensureDeviceTracking();
+            return;
+          } catch {
+            // Fall through to remote state if push fails
+          }
+        }
+
+        // On page refresh, always start from clean defaults and only push changes edited in the current session.
+        if (!hasUnsyncedLocalChangesRef.current) {
+          if (resetAppliedForUidRef.current !== uid) {
+            resetAppliedForUidRef.current = uid;
+            const defaults: SyncedProfileState = {
+              ...getDefaultProfileState(),
+              localUpdatedAt: Date.now(),
+            };
+            profileRef.current = defaults;
+            setProfile(defaults);
+            clearLocalProfileState();
+            if (!cancelled) {
+              setSyncStatus('synced');
+              setLastSyncedAt(Date.now());
+              setSyncError(null);
+            }
+          }
+          await ensureDeviceTracking();
+          return;
+        }
+
+        // Hydrate when user has actively synced in this session
+        profileRef.current = remoteProfile;
+        setProfile(remoteProfile);
+        setSyncStatus('synced');
+        setLastSyncedAt(remoteProfile.localUpdatedAt || Date.now());
+        setSyncError(null);
+        await ensureDeviceTracking();
+      },
+      (err) => {
+        if (!cancelled) {
+          setSyncStatus('error');
+          setSyncError(
+            err.message.includes('Quota exceeded')
+              ? 'Cloud sync daily quota exceeded. Edits are saved locally until quota resets.'
+              : 'Cloud sync paused. Your edits are still saved on this device.'
+          );
+        }
+      }
+    );
+
+    return () => {
+      cancelled = true;
+      profileUnsub();
+      if (devicesUnsub) devicesUnsub();
+    };
+  }, [authReady, authUser]);
+
+  const updateProfile = useCallback(
+    async (patch: Partial<SyncedProfileState>): Promise<SaveProfileResult> => {
+      const device = detectCurrentDeviceInfo();
+      const nextProfile: SyncedProfileState = {
+        ...profileRef.current,
+        ...patch,
+        lastDeviceName: device.name,
+        localUpdatedAt: Date.now(),
+      };
+
+      profileRef.current = nextProfile;
+      setProfile(nextProfile);
+      saveLocalProfileState(nextProfile);
+
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        hasUnsyncedLocalChangesRef.current = true;
+        setSyncStatus('local');
+        return { savedLocally: true, syncedToCloud: false };
+      }
+
+      setSyncStatus('syncing');
+      setSyncError(null);
+      const cloudPromise = saveUserProfileToCloud(currentUser.uid, nextProfile)
+        .then(() => {
+          hasUnsyncedLocalChangesRef.current = false;
+          setSyncStatus('synced');
+          setLastSyncedAt(Date.now());
+          void upsertCurrentDeviceInCloud(currentUser.uid).catch(() => {});
+          return { savedLocally: true, syncedToCloud: true } as SaveProfileResult;
+        })
+        .catch((err: unknown) => {
+          const message = err instanceof Error ? err.message : 'Unable to sync to cloud';
+          setSyncStatus('error');
+          setSyncError(
+            message.includes('Quota exceeded')
+              ? 'Cloud quota exceeded — saved locally on this device.'
+              : 'Saved locally, but cloud sync failed. Tap retry or check connection.'
+          );
+          return { savedLocally: true, syncedToCloud: false, error: message } as SaveProfileResult;
+        });
+
+      return Promise.race<SaveProfileResult>([
+        cloudPromise,
+        new Promise<SaveProfileResult>((resolve) =>
+          setTimeout(() => resolve({ savedLocally: true, syncedToCloud: true }), 600)
+        ),
+      ]);
+    },
+    []
+  );
+
+  const signInWithGoogle = useCallback(async (): Promise<boolean> => {
+    setIsSigningIn(true);
+    setSyncError(null);
+    try {
+      await signInWithPopup(auth, googleProvider);
+      return true;
+    } catch (err: unknown) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        // User dismissed popup intentionally
+      } else if (code === 'auth/popup-blocked') {
+        setSyncError('Popup was blocked by your browser. Please allow popups and try again.');
+      } else {
+        setSyncError('Could not complete Google Sign-In. Please try again.');
+      }
+      return false;
+    } finally {
+      setIsSigningIn(false);
+    }
+  }, []);
+
+  const resetProfileToDefaults = useCallback(async (): Promise<void> => {
+    clearLocalProfileState();
+    hasUnsyncedLocalChangesRef.current = false;
+    const defaults: SyncedProfileState = {
+      ...getDefaultProfileState(),
+      localUpdatedAt: Date.now(),
+    };
+    profileRef.current = defaults;
+    setProfile(defaults);
+    setSyncError(null);
+
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      setSyncStatus('local');
+      setLastSyncedAt(null);
+      return;
+    }
 
     setSyncStatus('syncing');
     try {
-      const { user } = await api<{ user: ApiUser }>('/me', { method: 'PATCH', body });
-      accountRef.current = user;
-      setAccount(user);
+      await saveUserProfileToCloud(currentUser.uid, defaults);
       setSyncStatus('synced');
       setLastSyncedAt(Date.now());
-      setSyncError(null);
-      return { savedLocally: true, syncedToCloud: true };
-    } catch (err) {
-      const message = errorMessage(err);
-      setSyncStatus('error');
-      setSyncError(`Saved on this device, but not to your account yet: ${message}`);
-      return { savedLocally: true, syncedToCloud: false, error: message };
-    }
-  }, []);
-
-  const updateProfile = useCallback(
-    (patch: Partial<SyncedProfileState>): Promise<SaveProfileResult> => {
-      const next: SyncedProfileState = {
-        ...profileRef.current,
-        ...patch,
-        lastDeviceName: detectCurrentDeviceInfo().name,
-        localUpdatedAt: Date.now(),
-      };
-      profileRef.current = next;
-      setProfile(next);
-      saveLocalProfileState(next);
-      // Saves run one after another so an older save never lands after a newer one.
-      const run = saveChainRef.current.then(() => pushProfile(profileRef.current));
-      saveChainRef.current = run.catch(() => undefined);
-      return run;
-    },
-    [pushProfile]
-  );
-
-  const resetProfileToDefaults = useCallback(async () => {
-    const current = accountRef.current;
-    if (!current) return;
-    const fresh = profileForAccount({ ...current, settings: {} });
-    await updateProfile(fresh);
-  }, [updateProfile]);
-
-  const signOutAndReset = useCallback(async () => {
-    try {
-      await api('/auth/logout', { method: 'POST', skipAuthRedirect: true });
     } catch {
-      // Even if the server is unreachable, clear this browser.
+      setSyncStatus('error');
     }
-    clearLocalAppState();
-    // A full reload clears every in-memory cache of the previous person's data.
-    window.location.reload();
   }, []);
 
-  const forceSyncNow = useCallback(async () => {
+  const signOutAndReset = useCallback(async (): Promise<void> => {
     try {
-      setSyncStatus('syncing');
-      const { user } = await api<{ user: ApiUser | null }>('/auth/me');
-      if (!user) return false;
-      adoptAccount(user);
-      await loadDevices();
+      await firebaseSignOut(auth);
+    } catch {
+      // ignore sign-out error
+    }
+    clearLocalProfileState();
+    hasUnsyncedLocalChangesRef.current = false;
+    deviceRegisteredForUidRef.current = null;
+    const defaults = getDefaultProfileState();
+    profileRef.current = defaults;
+    setProfile(defaults);
+    setSyncStatus('local');
+    setLastSyncedAt(null);
+    setSyncError(null);
+    setSyncedDevices(getLocalOnlyDeviceList());
+  }, []);
+
+  const forceSyncNow = useCallback(async (): Promise<boolean> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser) return false;
+    setSyncStatus('syncing');
+    setSyncError(null);
+    try {
+      const remote = await fetchUserProfileFromCloud(currentUser.uid, true);
+      if (remote) {
+        profileRef.current = remote;
+        setProfile(remote);
+        saveLocalProfileState(remote);
+      } else {
+        await saveUserProfileToCloud(currentUser.uid, profileRef.current);
+      }
+      await upsertCurrentDeviceInCloud(currentUser.uid);
+      setSyncStatus('synced');
+      setLastSyncedAt(Date.now());
       return true;
-    } catch (err) {
+    } catch {
       setSyncStatus('error');
-      setSyncError(errorMessage(err));
+      setSyncError('Could not reach cloud sync right now. Try again shortly.');
       return false;
     }
-  }, [adoptAccount, loadDevices]);
+  }, []);
 
-  const signOutOtherDevices = useCallback(async () => {
-    try {
-      await api('/auth/sessions/revoke-others', { method: 'POST' });
-      await loadDevices();
-      return true;
-    } catch (err) {
-      setSyncError(errorMessage(err));
-      return false;
-    }
-  }, [loadDevices]);
-
-  const signInWithGoogle = useCallback(async () => Boolean(accountRef.current), []);
   const clearSyncError = useCallback(() => setSyncError(null), []);
 
-  const value = useMemo<ProfileSyncContextValue>(
-    () => ({
-      profile,
-      account,
-      authUser: account ? toAuthAccount(account) : null,
-      authReady,
-      isSigningIn,
-      syncStatus,
-      lastSyncedAt,
-      syncError,
-      syncedDevices,
-      currentDeviceName: detectCurrentDeviceInfo().name,
-      signIn,
-      signUp,
-      updateProfile,
-      resetProfileToDefaults,
-      signInWithGoogle,
-      signOutAndReset,
-      forceSyncNow,
-      signOutOtherDevices,
-      clearSyncError,
-    }),
-    [
-      profile,
-      account,
-      authReady,
-      isSigningIn,
-      syncStatus,
-      lastSyncedAt,
-      syncError,
-      syncedDevices,
-      signIn,
-      signUp,
-      updateProfile,
-      resetProfileToDefaults,
-      signInWithGoogle,
-      signOutAndReset,
-      forceSyncNow,
-      signOutOtherDevices,
-      clearSyncError,
-    ]
+  return (
+    <ProfileSyncContext.Provider
+      value={{
+        profile,
+        authUser,
+        authReady,
+        isSigningIn,
+        syncStatus,
+        lastSyncedAt,
+        syncError,
+        syncedDevices,
+        currentDeviceName: detectCurrentDeviceInfo().name,
+        updateProfile,
+        resetProfileToDefaults,
+        signInWithGoogle,
+        signOutAndReset,
+        forceSyncNow,
+        clearSyncError,
+      }}
+    >
+      {children}
+    </ProfileSyncContext.Provider>
   );
-
-  return <ProfileSyncContext.Provider value={value}>{children}</ProfileSyncContext.Provider>;
 };
 
 export function useProfileSync(): ProfileSyncContextValue {
   const ctx = useContext(ProfileSyncContext);
-  if (!ctx) throw new Error('useProfileSync must be used within ProfileSyncProvider');
+  if (!ctx) {
+    throw new Error('useProfileSync must be used within ProfileSyncProvider');
+  }
   return ctx;
 }

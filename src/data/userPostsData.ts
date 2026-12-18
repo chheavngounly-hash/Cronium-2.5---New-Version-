@@ -25,10 +25,13 @@ import {
   portraitMateoSilva,
   portraitJasonZhao,
   portraitNadiaChernova,
+  EXTRA_FEMALE_PORTRAITS,
+  EXTRA_MALE_PORTRAITS,
   resolveGenderMatchedAvatar,
 } from './mockData';
 import { INITIAL_SOCIAL_POSTS } from './mockSocialPosts';
 import { COMPREHENSIVE_FRESH_POSTS } from './freshFeedPostsData';
+import { DIVERSIFIED_INITIAL_POSTS, REFRESH_BATCH_POSTS } from './diversifiedFeedPosts';
 import { getAllReservedCoverUrls } from './mockMemberProfiles';
 
 // ---------------------------------------------------------------------------
@@ -1249,6 +1252,478 @@ Writing up a plain-English summary of what worked best so other small teams can 
       comments: [],
     },
   ],
+
+  // Sofia Mendoza — Principal Computational Biologist • HelixCraft BioLabs
+  user_sofia_mendoza: [
+    {
+      id: 'post_sofia_enzyme_diffusion',
+      authorId: 'user_sofia_mendoza',
+      authorName: 'Sofia Mendoza',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[0],
+      authorHeadline: 'Principal Computational Biologist • HelixCraft BioLabs',
+      communityId: 'academia',
+      communityName: 'Protein Design & Wet Lab',
+      communityColor: 'cyan',
+      timestamp: '3h ago',
+      content: `Our closed-loop enzyme screening bench just wrapped 96 de novo variants overnight—three candidates held catalytic stability past 62°C with zero aggregation. Watching an automated liquid handler validate a backbone you sketched on Monday never gets old.`,
+      tags: ['ProteinDesign', 'RFdiffusion', 'LabAutomation', 'Biotech'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1200&auto=format&fit=crop&q=80',
+      reactions: { brilliant: 148, like: 112, celebrate: 64 },
+      totalCommentsCount: 92,
+      sharesCount: 28,
+      comments: [],
+    },
+    {
+      id: 'post_sofia_cold_brew_swirl',
+      authorId: 'user_sofia_mendoza',
+      authorName: 'Sofia Mendoza',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[0],
+      authorHeadline: 'Principal Computational Biologist • HelixCraft BioLabs',
+      communityId: 'lifestyle',
+      communityName: 'Kitchen Experiments & Coffee',
+      communityColor: 'amber',
+      timestamp: '2d ago',
+      content: `Borrowed a retired lab magnetic stir plate principle for Sunday morning cold brew in Baltimore—gentle continuous swirl dropped extraction time from 14 hours down to 3 hours without any harsh bitterness.`,
+      tags: ['ColdBrew', 'WeekendBuild', 'LabToKitchen', 'Coffee'],
+      reactions: { love: 119, like: 88, insightful: 41 },
+      totalCommentsCount: 74,
+      sharesCount: 19,
+      comments: [],
+    },
+    {
+      id: 'post_sofia_assay_microscopy',
+      authorId: 'user_sofia_mendoza',
+      authorName: 'Sofia Mendoza',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[0],
+      authorHeadline: 'Principal Computational Biologist • HelixCraft BioLabs',
+      communityId: 'academia',
+      communityName: 'Computational Biology Circle',
+      communityColor: 'emerald',
+      timestamp: '6d ago',
+      content: `New rule for our metabolic assay pipeline at HelixCraft: every predicted sequence has to pass a quick expression-solubility filter before touching pipette tips. Saved two full weeks of bench time this quarter.`,
+      tags: ['Genomics', 'WetLab', 'MetabolicCures', 'OpenScience'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1200&auto=format&fit=crop&q=80',
+      reactions: { insightful: 127, like: 94, brilliant: 53 },
+      totalCommentsCount: 68,
+      sharesCount: 21,
+      comments: [],
+    },
+  ],
+
+  // Devon Brooks — Principal Cryptographer & Formal Verification Lead • ProofMesh Security
+  user_devon_brooks: [
+    {
+      id: 'post_devon_lattice_handshake',
+      authorId: 'user_devon_brooks',
+      authorName: 'Devon Brooks',
+      authorAvatar: EXTRA_MALE_PORTRAITS[0],
+      authorHeadline: 'Principal Cryptographer & Formal Verification Lead • ProofMesh Security',
+      communityId: 'infosec',
+      communityName: 'Post-Quantum & Formal Proofs',
+      communityColor: 'emerald',
+      timestamp: '4h ago',
+      content: `Trimmed our hybrid ML-KEM post-quantum handshake footprint by 19% on embedded ARM chips without sacrificing constant-time guarantees. Machine-checking every state transition in TLA+ caught a subtle replay edge case before a single line hit production.`,
+      tags: ['PostQuantum', 'TLAPlus', 'Cryptography', 'RustCrypto'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&auto=format&fit=crop&q=80',
+      reactions: { brilliant: 162, insightful: 108, like: 95 },
+      totalCommentsCount: 84,
+      sharesCount: 33,
+      comments: [],
+    },
+    {
+      id: 'post_devon_audit_checklist',
+      authorId: 'user_devon_brooks',
+      authorName: 'Devon Brooks',
+      authorAvatar: EXTRA_MALE_PORTRAITS[0],
+      authorHeadline: 'Principal Cryptographer & Formal Verification Lead • ProofMesh Security',
+      communityId: 'infosec',
+      communityName: 'Security Architecture',
+      communityColor: 'indigo',
+      timestamp: '3d ago',
+      content: `Unpopular opinion from years of protocol audits in Pittsburgh: most critical security failures aren't exotic math breaks—they're ambiguous key-rotation states nobody wrote down on a single page.`,
+      tags: ['SecurityAudit', 'ProtocolDesign', 'ZeroTrust', 'InfoSec'],
+      reactions: { insightful: 154, like: 121, celebrate: 37 },
+      totalCommentsCount: 91,
+      sharesCount: 42,
+      comments: [],
+    },
+    {
+      id: 'post_devon_entropy_rig',
+      authorId: 'user_devon_brooks',
+      authorName: 'Devon Brooks',
+      authorAvatar: EXTRA_MALE_PORTRAITS[0],
+      authorHeadline: 'Principal Cryptographer & Formal Verification Lead • ProofMesh Security',
+      communityId: 'infosec',
+      communityName: 'Applied Cryptography Lab',
+      communityColor: 'violet',
+      timestamp: '1w ago',
+      content: `Set up a fresh hardware key-attestation test rack at ProofMesh today—zero-knowledge device proofs now verify in under 8ms across flaky rural mobile links.`,
+      tags: ['ZKProofs', 'HardwareSecurity', 'PrivacyTech', 'ProofMesh'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&auto=format&fit=crop&q=80',
+      reactions: { like: 118, brilliant: 79, insightful: 62 },
+      totalCommentsCount: 64,
+      sharesCount: 18,
+      comments: [],
+    },
+  ],
+
+  // Aisha Al-Haddad — Silicon Photonics Architect • LumenMatrix Compute
+  user_aisha_haddad: [
+    {
+      id: 'post_aisha_optical_wafer',
+      authorId: 'user_aisha_haddad',
+      authorName: 'Aisha Al-Haddad',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[1],
+      authorHeadline: 'Silicon Photonics Architect • LumenMatrix Compute',
+      communityId: 'machine-learning',
+      communityName: 'Silicon Photonics & Optical AI',
+      communityColor: 'indigo',
+      timestamp: '5h ago',
+      content: `First laser-coupled test off our 1.6 Tbps co-packaged optical interconnect wafer in Cambridge! Moving matrix traffic over silicon waveguides cut thermal load by nearly half compared to copper traces.`,
+      tags: ['SiliconPhotonics', 'OpticalAI', 'Semiconductors', 'Hardware'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=1200&auto=format&fit=crop&q=80',
+      reactions: { brilliant: 173, celebrate: 96, like: 124 },
+      totalCommentsCount: 87,
+      sharesCount: 35,
+      comments: [],
+    },
+    {
+      id: 'post_aisha_prism_clock',
+      authorId: 'user_aisha_haddad',
+      authorName: 'Aisha Al-Haddad',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[1],
+      authorHeadline: 'Silicon Photonics Architect • LumenMatrix Compute',
+      communityId: 'lifestyle',
+      communityName: 'Optics & Everyday Light',
+      communityColor: 'amber',
+      timestamp: '3d ago',
+      content: `My favorite non-work optics project this month: three small BK7 glass prisms mounted on our living room sill that project a drifting rainbow strip across brass hour pins every sunny afternoon.`,
+      tags: ['Optics', 'PrismArt', 'WeekendCraft', 'Light'],
+      reactions: { love: 144, like: 103, celebrate: 48 },
+      totalCommentsCount: 61,
+      sharesCount: 22,
+      comments: [],
+    },
+    {
+      id: 'post_aisha_memory_wall',
+      authorId: 'user_aisha_haddad',
+      authorName: 'Aisha Al-Haddad',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[1],
+      authorHeadline: 'Silicon Photonics Architect • LumenMatrix Compute',
+      communityId: 'academia',
+      communityName: 'Next-Gen Compute Architecture',
+      communityColor: 'cyan',
+      timestamp: '1w ago',
+      content: `Cleanroom alignment check complete for our ring-resonator modulator bank. Once packaging tolerances get below two microns, optical switching starts beating electrical SerDes on every single watt-per-bit chart.`,
+      tags: ['ASIC', 'Photonics', 'AIHardware', 'Cambridge'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&auto=format&fit=crop&q=80',
+      reactions: { insightful: 132, brilliant: 88, like: 97 },
+      totalCommentsCount: 73,
+      sharesCount: 24,
+      comments: [],
+    },
+  ],
+
+  // Henrik Solberg — Glaciologist & High-Latitude Field Cartographer • Nordic Polar Institute
+  user_henrik_solberg: [
+    {
+      id: 'post_henrik_glacier_radar',
+      authorId: 'user_henrik_solberg',
+      authorName: 'Henrik Solberg',
+      authorAvatar: EXTRA_MALE_PORTRAITS[1],
+      authorHeadline: 'Glaciologist & High-Latitude Field Cartographer • Nordic Polar Institute',
+      communityId: 'lifestyle',
+      communityName: 'Alpine Cartography & Field Notes',
+      communityColor: 'cyan',
+      timestamp: '6h ago',
+      content: `Pulled ground-penetrating radar profiles along three high ridges outside Trondheim before the afternoon squall rolled in. Updated open-access snowpack layers are live for anyone planning a weekend ski tour.`,
+      tags: ['Glaciology', 'AvalancheSafety', 'Cartography', 'Alpinism'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&auto=format&fit=crop&q=80',
+      reactions: { love: 158, like: 126, insightful: 67 },
+      totalCommentsCount: 79,
+      sharesCount: 31,
+      comments: [],
+    },
+    {
+      id: 'post_henrik_fjord_woodmap',
+      authorId: 'user_henrik_solberg',
+      authorName: 'Henrik Solberg',
+      authorAvatar: EXTRA_MALE_PORTRAITS[1],
+      authorHeadline: 'Glaciologist & High-Latitude Field Cartographer • Nordic Polar Institute',
+      communityId: 'lifestyle',
+      communityName: 'Maps & Makers',
+      communityColor: 'emerald',
+      timestamp: '4d ago',
+      content: `Nothing teaches you contour lines faster than cutting 14 birch plywood elevation layers of your home fjord by hand. Every hidden gully shows up immediately when side-lit.`,
+      tags: ['Topography', 'Woodworking', 'Maps', 'Norway'],
+      reactions: { love: 131, like: 95, celebrate: 42 },
+      totalCommentsCount: 58,
+      sharesCount: 16,
+      comments: [],
+    },
+    {
+      id: 'post_henrik_polar_camp',
+      authorId: 'user_henrik_solberg',
+      authorName: 'Henrik Solberg',
+      authorAvatar: EXTRA_MALE_PORTRAITS[1],
+      authorHeadline: 'Glaciologist & High-Latitude Field Cartographer • Nordic Polar Institute',
+      communityId: 'deep-space',
+      communityName: 'Polar Science & Climate',
+      communityColor: 'indigo',
+      timestamp: '1w ago',
+      content: `Zero wind and -14°C at our meltwater gauge station this morning. Our solar-buffered telemetry node survived six straight weeks of polar twilight without dropping a single packet.`,
+      tags: ['PolarFieldwork', 'ClimateScience', 'Backcountry', 'GIS'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200&auto=format&fit=crop&q=80',
+      reactions: { brilliant: 119, love: 112, like: 89 },
+      totalCommentsCount: 64,
+      sharesCount: 23,
+      comments: [],
+    },
+  ],
+
+  // Meera Subramanian — Director of Solid-State Electrochemistry • NordCell Energy
+  user_meera_subramanian: [
+    {
+      id: 'post_meera_solid_state_cycles',
+      authorId: 'user_meera_subramanian',
+      authorName: 'Meera Subramanian',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[2],
+      authorHeadline: 'Director of Solid-State Electrochemistry • NordCell Energy',
+      communityId: 'deep-space',
+      communityName: 'Battery Chemistry & Clean Flight',
+      communityColor: 'emerald',
+      timestamp: '3h ago',
+      content: `Our pouch-cell batch #14 just crossed 1,250 fast-charge cycles at 91% capacity retention—zero lithium dendrite formation on post-mortem imaging. Regional electric commuter hops are getting very close to commercial reality.`,
+      tags: ['SolidState', 'Batteries', 'CleanEnergy', 'Electrochemistry'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1200&auto=format&fit=crop&q=80',
+      reactions: { celebrate: 164, brilliant: 112, like: 129 },
+      totalCommentsCount: 88,
+      sharesCount: 37,
+      comments: [],
+    },
+    {
+      id: 'post_meera_cell_safety_note',
+      authorId: 'user_meera_subramanian',
+      authorName: 'Meera Subramanian',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[2],
+      authorHeadline: 'Director of Solid-State Electrochemistry • NordCell Energy',
+      communityId: 'academia',
+      communityName: 'Materials & Energy Systems',
+      communityColor: 'amber',
+      timestamp: '3d ago',
+      content: `Biggest lesson scaling silicon anodes from coin cells to factory lines in Bengaluru: uniform stack pressure matters just as much as the electrolyte recipe itself.`,
+      tags: ['MaterialsScience', 'EnergyStorage', 'Manufacturing', 'CleanTech'],
+      reactions: { insightful: 138, like: 101, brilliant: 49 },
+      totalCommentsCount: 66,
+      sharesCount: 25,
+      comments: [],
+    },
+    {
+      id: 'post_meera_solar_microgrid',
+      authorId: 'user_meera_subramanian',
+      authorName: 'Meera Subramanian',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[2],
+      authorHeadline: 'Director of Solid-State Electrochemistry • NordCell Energy',
+      communityId: 'deep-space',
+      communityName: 'Renewable Hardware Lab',
+      communityColor: 'emerald',
+      timestamp: '1w ago',
+      content: `Paired our second-life test cells with a rooftop solar bench for weekend off-grid cycling—keeping lab test rigs powered by clean midday sun closes the loop nicely.`,
+      tags: ['SolarStorage', 'CircularEnergy', 'Sustainability', 'NordCell'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&auto=format&fit=crop&q=80',
+      reactions: { love: 121, like: 94, celebrate: 53 },
+      totalCommentsCount: 59,
+      sharesCount: 19,
+      comments: [],
+    },
+  ],
+
+  // Julian Mercer — Spatial Audio Director & C++ DSP Craftsman • ResonanceDSP Studios
+  user_julian_mercer: [
+    {
+      id: 'post_julian_atmos_room',
+      authorId: 'user_julian_mercer',
+      authorName: 'Julian Mercer',
+      authorAvatar: EXTRA_MALE_PORTRAITS[2],
+      authorHeadline: 'Spatial Audio Director & C++ DSP Craftsman • ResonanceDSP Studios',
+      communityId: 'lifestyle',
+      communityName: 'Spatial Audio & DSP Craft',
+      communityColor: 'violet',
+      timestamp: '2h ago',
+      content: `Dialed in our head-tracked 7.1.4 binaural renderer in London today—rebuilding the early-reflection convolution kernel in SIMD C++ dropped CPU load by 38% while keeping room depth crystal clear.`,
+      tags: ['AudioDSP', 'DolbyAtmos', 'SpatialAudio', 'Cpp'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1200&auto=format&fit=crop&q=80',
+      reactions: { love: 146, brilliant: 94, like: 108 },
+      totalCommentsCount: 77,
+      sharesCount: 24,
+      comments: [],
+    },
+    {
+      id: 'post_julian_mint_tin_synth',
+      authorId: 'user_julian_mercer',
+      authorName: 'Julian Mercer',
+      authorAvatar: EXTRA_MALE_PORTRAITS[2],
+      authorHeadline: 'Spatial Audio Director & C++ DSP Craftsman • ResonanceDSP Studios',
+      communityId: 'lifestyle',
+      communityName: 'Modular & Pocket Synths',
+      communityColor: 'indigo',
+      timestamp: '4d ago',
+      content: `Built a tiny tape-delay drone synth inside a vintage mint tin for train rides—one filter cutoff knob, zero menus, and somehow it sparked two full film cue ideas this week.`,
+      tags: ['Synthesizers', 'DIYAudio', 'SoundDesign', 'MusicTech'],
+      reactions: { love: 138, like: 97, celebrate: 45 },
+      totalCommentsCount: 63,
+      sharesCount: 21,
+      comments: [],
+    },
+    {
+      id: 'post_julian_analog_filter',
+      authorId: 'user_julian_mercer',
+      authorName: 'Julian Mercer',
+      authorAvatar: EXTRA_MALE_PORTRAITS[2],
+      authorHeadline: 'Spatial Audio Director & C++ DSP Craftsman • ResonanceDSP Studios',
+      communityId: 'lifestyle',
+      communityName: 'Studio Acoustics & Mixing',
+      communityColor: 'violet',
+      timestamp: '1w ago',
+      content: `Benchmarked our zero-delay ladder filter model against a 1978 analog console channel—matching component drift at warm saturation levels is where the real musical character lives.`,
+      tags: ['AnalogModeling', 'JUCE', 'Mixing', 'CinemaAudio'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&auto=format&fit=crop&q=80',
+      reactions: { brilliant: 116, like: 89, love: 58 },
+      totalCommentsCount: 54,
+      sharesCount: 17,
+      comments: [],
+    },
+  ],
+
+  // Naomi Watanabe — Staff Bipedal Control Engineer • Stride Dynamics Tokyo
+  user_naomi_watanabe: [
+    {
+      id: 'post_naomi_bipedal_gravel',
+      authorId: 'user_naomi_watanabe',
+      authorName: 'Naomi Watanabe',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[3],
+      authorHeadline: 'Staff Bipedal Control Engineer • Stride Dynamics Tokyo',
+      communityId: 'machine-learning',
+      communityName: 'Humanoid & Legged Robotics',
+      communityColor: 'indigo',
+      timestamp: '3h ago',
+      content: `Fresh outdoor trial in Tokyo: our bipedal prototype walked 400 meters over loose wet river gravel without a single safety-tether catch. Adding ankle-torque compliance in MuJoCo domain randomization made all the difference.`,
+      tags: ['HumanoidRobotics', 'WholeBodyMPC', 'Sim2Real', 'MuJoCo'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=1200&auto=format&fit=crop&q=80',
+      reactions: { celebrate: 171, brilliant: 118, like: 136 },
+      totalCommentsCount: 95,
+      sharesCount: 39,
+      comments: [],
+    },
+    {
+      id: 'post_naomi_control_loop_tip',
+      authorId: 'user_naomi_watanabe',
+      authorName: 'Naomi Watanabe',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[3],
+      authorHeadline: 'Staff Bipedal Control Engineer • Stride Dynamics Tokyo',
+      communityId: 'academia',
+      communityName: 'Control Theory & Sim2Real',
+      communityColor: 'cyan',
+      timestamp: '3d ago',
+      content: `Hard-earned robotics rule: before blaming your RL reward function, check your IMU mounting bracket and actuator backlash. Nine times out of ten the sim-to-real gap is mechanical.`,
+      tags: ['Robotics', 'ControlTheory', 'Hardware', 'Engineering'],
+      reactions: { insightful: 149, like: 115, brilliant: 61 },
+      totalCommentsCount: 82,
+      sharesCount: 29,
+      comments: [],
+    },
+    {
+      id: 'post_naomi_actuator_rig',
+      authorId: 'user_naomi_watanabe',
+      authorName: 'Naomi Watanabe',
+      authorAvatar: EXTRA_FEMALE_PORTRAITS[3],
+      authorHeadline: 'Staff Bipedal Control Engineer • Stride Dynamics Tokyo',
+      communityId: 'machine-learning',
+      communityName: 'Mechatronics & Field Trials',
+      communityColor: 'indigo',
+      timestamp: '1w ago',
+      content: `Late-night dynamometer sweep on our new quasi-direct-drive knee actuator—peak recovery torque jumped 22% while shaving 180 grams off the lower leg assembly.`,
+      tags: ['Actuators', 'Mechatronics', 'TokyoRobotics', 'StrideDynamics'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1581092162384-8987c1d64718?w=1200&auto=format&fit=crop&q=80',
+      reactions: { brilliant: 128, like: 98, celebrate: 46 },
+      totalCommentsCount: 71,
+      sharesCount: 22,
+      comments: [],
+    },
+  ],
+
+  // Mateo Castellanos — Director of Photography & Color Science Architect • SilverFrame Cinema
+  user_mateo_castellanos: [
+    {
+      id: 'post_mateo_anamorphic_test',
+      authorId: 'user_mateo_castellanos',
+      authorName: 'Mateo Castellanos',
+      authorAvatar: EXTRA_MALE_PORTRAITS[3],
+      authorHeadline: 'Director of Photography & Color Science Architect • SilverFrame Cinema',
+      communityId: 'lifestyle',
+      communityName: 'Cinematography & Color Science',
+      communityColor: 'rose',
+      timestamp: '4h ago',
+      content: `Dusk lens test along the Barcelona waterfront with a rehoused 40mm 2x anamorphic prime—gentle oval bokeh and warm sodium-vapor falloff with zero artificial digital sharpening needed.`,
+      tags: ['Cinematography', 'Anamorphic', 'FilmCraft', 'Barcelona'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200&auto=format&fit=crop&q=80',
+      reactions: { love: 162, like: 118, brilliant: 74 },
+      totalCommentsCount: 83,
+      sharesCount: 27,
+      comments: [],
+    },
+    {
+      id: 'post_mateo_aces_lut_note',
+      authorId: 'user_mateo_castellanos',
+      authorName: 'Mateo Castellanos',
+      authorAvatar: EXTRA_MALE_PORTRAITS[3],
+      authorHeadline: 'Director of Photography & Color Science Architect • SilverFrame Cinema',
+      communityId: 'lifestyle',
+      communityName: 'Open Film Color & Finishing',
+      communityColor: 'amber',
+      timestamp: '3d ago',
+      content: `Published our updated open-source ACES 2.0 print-film emulation DCTL today—focusing on clean highlight roll-off on mixed-tungsten skin tones rather than heavy stylized tints.`,
+      tags: ['ACESColor', 'ColorGrading', 'OpenSourceFilm', 'PostProduction'],
+      reactions: { insightful: 129, like: 96, celebrate: 51 },
+      totalCommentsCount: 69,
+      sharesCount: 34,
+      comments: [],
+    },
+    {
+      id: 'post_mateo_pinhole_darkroom',
+      authorId: 'user_mateo_castellanos',
+      authorName: 'Mateo Castellanos',
+      authorAvatar: EXTRA_MALE_PORTRAITS[3],
+      authorHeadline: 'Director of Photography & Color Science Architect • SilverFrame Cinema',
+      communityId: 'lifestyle',
+      communityName: 'Analog Cameras & Darkroom',
+      communityColor: 'rose',
+      timestamp: '1w ago',
+      content: `Pulled a roll of hand-exposed pinhole beach negatives out of the darkroom tray this morning. Shooting 12-second exposures through a brass aperture resets how you see light on set.`,
+      tags: ['AnalogFilm', 'Darkroom', 'PinholeCamera', 'VisualStorytelling'],
+      mediaType: 'image',
+      mediaUrl: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1200&auto=format&fit=crop&q=80',
+      reactions: { love: 147, like: 104, celebrate: 39 },
+      totalCommentsCount: 62,
+      sharesCount: 18,
+      comments: [],
+    },
+  ],
 };
 
 // ---------------------------------------------------------------------------
@@ -1258,6 +1733,10 @@ Writing up a plain-English summary of what worked best so other small teams can 
 // ---------------------------------------------------------------------------
 type FallbackMediaCategory =
   | 'coding'
+  | 'ml_ai'
+  | 'cyber_security'
+  | 'startups_product'
+  | 'physics_quantum'
   | 'hardware'
   | 'whiteboard'
   | 'desk'
@@ -1266,6 +1745,8 @@ type FallbackMediaCategory =
   | 'culinary'
   | 'music'
   | 'art_cinema'
+  | 'design_craft'
+  | 'literature_culture'
   | 'gaming'
   | 'chess'
   | 'greentech'
@@ -1296,6 +1777,44 @@ const CATEGORIZED_FALLBACK_MEDIA: Record<FallbackMediaCategory, CategorizedMedia
     { url: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1573495627361-d9b87960b12d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  ml_ai: [
+    { url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1624996379697-f01d168b1a52?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1597733336794-12d05021d510?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  cyber_security: [
+    { url: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  startups_product: [
+    { url: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  physics_quantum: [
+    { url: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   hardware: [
     { url: 'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:49' },
@@ -1355,6 +1874,8 @@ const CATEGORIZED_FALLBACK_MEDIA: Record<FallbackMediaCategory, CategorizedMedia
     { url: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   culinary: [
     { url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
@@ -1362,6 +1883,10 @@ const CATEGORIZED_FALLBACK_MEDIA: Record<FallbackMediaCategory, CategorizedMedia
     { url: 'https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   music: [
     { url: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
@@ -1369,6 +1894,9 @@ const CATEGORIZED_FALLBACK_MEDIA: Record<FallbackMediaCategory, CategorizedMedia
     { url: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   art_cinema: [
     { url: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '1:04' },
@@ -1379,6 +1907,27 @@ const CATEGORIZED_FALLBACK_MEDIA: Record<FallbackMediaCategory, CategorizedMedia
     { url: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  design_craft: [
+    { url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581783898377-1c85bf937427?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+  ],
+  literature_culture: [
+    { url: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   gaming: [
     { url: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=1200&auto=format&fit=crop&q=80', mediaType: 'video', videoDuration: '0:42' },
@@ -1387,22 +1936,35 @@ const CATEGORIZED_FALLBACK_MEDIA: Record<FallbackMediaCategory, CategorizedMedia
     { url: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   chess: [
     { url: 'https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1560174038-da43ac74f01b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1580541832626-2a7131ee809f?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   greentech: [
     { url: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   biotech: [
     { url: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
   travel_outdoor: [
     { url: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
@@ -1411,12 +1973,15 @@ const CATEGORIZED_FALLBACK_MEDIA: Record<FallbackMediaCategory, CategorizedMedia
     { url: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
     { url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
+    { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&auto=format&fit=crop&q=80', mediaType: 'image' },
   ],
 };
 
 // Track used media URLs so profiles prefer fresh, non-overlapping visuals within each matching category
 const usedGlobalPostMediaUrls = new Set<string>(getAllReservedCoverUrls());
-for (const p of [...INITIAL_SOCIAL_POSTS, ...COMPREHENSIVE_FRESH_POSTS]) {
+for (const p of [...INITIAL_SOCIAL_POSTS, ...COMPREHENSIVE_FRESH_POSTS, ...DIVERSIFIED_INITIAL_POSTS, ...REFRESH_BATCH_POSTS]) {
   if (p.mediaUrl) usedGlobalPostMediaUrls.add(p.mediaUrl);
 }
 for (const list of Object.values(DEDICATED_USER_POSTS)) {
@@ -1427,17 +1992,26 @@ for (const list of Object.values(DEDICATED_USER_POSTS)) {
 
 const finalizedPostsByPerson = new Map<string, Post[]>();
 
-// Diverse personalized fallback post archetypes — every visual archetype is paired
-// with its exact matching FallbackMediaCategory so text and visual always align.
-interface FallbackArchetype {
+export interface UserPostContext {
+  bio?: string;
+  company?: string;
+  location?: string;
+  serverName?: string;
+  skills?: string[];
+}
+
+interface DomainPostBlueprint {
   communityId: string;
   communityName: string;
   communityColor: string;
-  timestamp: string;
-  buildContent: (focus: string, fullName: string, metricA: number, metricB: number) => string;
+  timestamps: string[];
   tags: string[];
   hasMedia: boolean;
   mediaCategory: FallbackMediaCategory;
+  artifacts: string[];
+  actions: string[];
+  outcomes: string[];
+  closers: string[];
   baseReactions: Post['reactions'];
   commentsCount: number;
   sharesCount: number;
@@ -1445,222 +2019,355 @@ interface FallbackArchetype {
 
 const usedPostDescriptions = new Set<string>();
 
-const FALLBACK_ARCHETYPES: FallbackArchetype[] = [
-  {
-    communityId: 'machine-learning',
-    communityName: 'Weekend Tinker & Bench Log',
-    communityColor: 'indigo',
-    timestamp: '3h ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Ran ${mB} back-to-back bench trials for ${focus} before lunch today and cut signal noise by ${mA}%. Swapping out a loose sensor cable fixed more than three hours of tuning—classic reminder to check the hardware bench first.`,
-    tags: ['BenchLog', 'FieldNotes', 'Hardware', 'Debugging'],
-    hasMedia: true,
-    mediaCategory: 'hardware',
-    baseReactions: { like: 112, insightful: 68, brilliant: 44 },
-    commentsCount: 132,
-    sharesCount: 19,
-  },
-  {
-    communityId: 'infosec',
-    communityName: 'Peer Discussions & Methods',
-    communityColor: 'emerald',
-    timestamp: '9h ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Curious how others focused on ${focus} handle messy edge cases: after ${mB} rounds of testing this month, one tiny sanity check caught ${mA}% of our sneaky regressions before release. What is your go-to smoke test?`,
-    tags: ['Methodology', 'Diagnostics', 'DeepWork', 'Community'],
-    hasMedia: false,
-    mediaCategory: 'coding',
-    baseReactions: { insightful: 94, like: 78 },
-    commentsCount: 124,
-    sharesCount: 14,
-  },
-  {
-    communityId: 'deep-space',
-    communityName: 'Prototypes & Lab Notes',
-    communityColor: 'cyan',
-    timestamp: '1d ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Wrapped revision ${mB} of a small hardware prototype for ${focus} tonight. Replacing two over-engineered boards with a cleaner controller layout boosted reliability by ${mA}% on the first cold start.`,
-    tags: ['Prototyping', 'Iteration', 'Simplicity', 'LabNotes'],
-    hasMedia: true,
-    mediaCategory: 'hardware',
-    baseReactions: { celebrate: 98, like: 84, brilliant: 52 },
-    commentsCount: 129,
-    sharesCount: 17,
-  },
-  {
-    communityId: 'academia',
-    communityName: 'Retrospectives & Open Notes',
-    communityColor: 'violet',
-    timestamp: '2d ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Wrote up an honest project retrospective on ${focus}—including all ${mB} dead ends that eventually led to a ${mA}% cleaner workflow. Sharing the rough drafts always sparks better peer conversations than polished highlight reels.`,
-    tags: ['Retrospective', 'OpenNotes', 'Learning', 'Writing'],
-    hasMedia: false,
-    mediaCategory: 'desk',
-    baseReactions: { insightful: 128, like: 92, brilliant: 61 },
-    commentsCount: 138,
-    sharesCount: 25,
-  },
-  {
-    communityId: 'lifestyle',
-    communityName: 'Practice & Perspective',
-    communityColor: 'amber',
-    timestamp: '3d ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Stepped away from notifications after ${mB} intense days on ${focus}. Sketching the whole workflow on paper trimmed ${mA}% of the clutter before we even opened our editors again.`,
-    tags: ['Perspective', 'DesignClarity', 'Focus', 'Craft'],
-    hasMedia: false,
-    mediaCategory: 'desk',
-    baseReactions: { love: 106, like: 79, celebrate: 36 },
-    commentsCount: 118,
-    sharesCount: 12,
-  },
-  {
-    communityId: 'machine-learning',
-    communityName: 'Tooling & Setup Notes',
-    communityColor: 'indigo',
-    timestamp: '4d ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Tiny quality-of-life win while working on ${focus}: automated ${mB} repetitive setup steps with a single shell script and saved roughly ${mA} minutes every afternoon. Best Sunday script I wrote all year.`,
-    tags: ['Automation', 'Workflows', 'SideScripts', 'DevTools'],
-    hasMedia: true,
-    mediaCategory: 'coding',
-    baseReactions: { like: 89, brilliant: 51, insightful: 43 },
-    commentsCount: 115,
-    sharesCount: 21,
-  },
-  {
-    communityId: 'deep-space',
-    communityName: 'Field Experiments',
-    communityColor: 'cyan',
-    timestamp: '5d ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Tested a fresh approach to ${focus} over ${mB} evenings and tracked every run on our metrics dashboard. Half expected it to stall under load, yet efficiency climbed ${mA}%—sharing the raw charts in our channel shortly.`,
-    tags: ['Experiments', 'Benchmarks', 'Curiosity', 'Charts'],
-    hasMedia: true,
-    mediaCategory: 'charts',
-    baseReactions: { brilliant: 77, like: 103, celebrate: 29 },
-    commentsCount: 121,
-    sharesCount: 16,
-  },
-  {
-    communityId: 'academia',
-    communityName: 'Reading Circle',
-    communityColor: 'violet',
-    timestamp: '6d ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Re-read a classic paper related to ${focus} this morning. Surprising how ${mB} simple principles from thirty years ago still outperform modern defaults by ${mA}% once you strip away extra layers.`,
-    tags: ['ReadingNotes', 'HistoryOfTech', 'Fundamentals', 'Research'],
-    hasMedia: false,
-    mediaCategory: 'whiteboard',
-    baseReactions: { insightful: 119, like: 88, love: 31 },
-    commentsCount: 134,
-    sharesCount: 28,
-  },
-  {
-    communityId: 'infosec',
-    communityName: 'Architecture Sparring',
-    communityColor: 'emerald',
-    timestamp: '1w ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Paired with two teammates on a tricky bottleneck in ${focus}—${mB} whiteboard sketches later we shaved ${mA}% off response time without adding a single external dependency.`,
-    tags: ['Collaboration', 'Whiteboard', 'Performance', 'PeerReview'],
-    hasMedia: true,
-    mediaCategory: 'whiteboard',
-    baseReactions: { celebrate: 84, like: 96, insightful: 55 },
-    commentsCount: 119,
-    sharesCount: 15,
-  },
-  {
-    communityId: 'lifestyle',
-    communityName: 'Workbench & Craft',
-    communityColor: 'amber',
-    timestamp: '1w ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Reorganized my entire desk workspace for ${focus} over the weekend: labeled ${mB} stray cables, adjusted monitor lighting, and somehow deep-work sessions feel ${mA}% calmer right out of the gate.`,
-    tags: ['DeskSetup', 'Ergonomics', 'CalmTech', 'MakerSpace'],
-    hasMedia: true,
-    mediaCategory: 'desk',
-    baseReactions: { love: 114, like: 91, celebrate: 42 },
-    commentsCount: 112,
-    sharesCount: 13,
-  },
-  {
-    communityId: 'machine-learning',
-    communityName: 'Tiny Demos & Sandboxes',
-    communityColor: 'indigo',
-    timestamp: '1w ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Built a clean browser visualizer to poke at live parameters for ${focus}. Watching ${mB} variables interact side by side on screen made a ${mA}% tuning sweet spot jump right out.`,
-    tags: ['Visualization', 'Interactive', 'Sandbox', 'SideProject'],
-    hasMedia: true,
-    mediaCategory: 'coding',
-    baseReactions: { brilliant: 92, like: 118, insightful: 64 },
-    commentsCount: 141,
-    sharesCount: 27,
-  },
-  {
-    communityId: 'academia',
-    communityName: 'Lessons Learned',
-    communityColor: 'violet',
-    timestamp: '2w ago',
-    buildContent: (focus, _fullName, mA, mB) =>
-      `Honest lesson from ${mB} months focused on ${focus}: clear, readable code and observable defaults beat clever one-liners ${mA}% of the time when you have to debug an issue at 7 AM on a Monday.`,
-    tags: ['LessonsLearned', 'Reliability', 'Observability', 'Craft'],
-    hasMedia: true,
-    mediaCategory: 'coding',
-    baseReactions: { like: 135, insightful: 87, celebrate: 33 },
-    commentsCount: 147,
-    sharesCount: 31,
-  },
-];
-
-// Domain-specific archetypes so non-software members (culinary, space, music, art,
-// chess, gaming, travel, greentech, biotech) get posts whose text AND media both fit their field.
-const DOMAIN_FALLBACK_ARCHETYPES: Partial<Record<FallbackMediaCategory, FallbackArchetype[]>> = {
+const DOMAIN_BLUEPRINTS: Record<FallbackMediaCategory, DomainPostBlueprint[]> = {
+  ml_ai: [
+    {
+      communityId: 'machine-learning',
+      communityName: 'Applied AI & Evaluation',
+      communityColor: 'indigo',
+      timestamps: ['3h ago', '1d ago', '2d ago'],
+      tags: ['MachineLearning', 'Evaluation', 'AIResearch', 'Benchmarks'],
+      hasMedia: true,
+      mediaCategory: 'ml_ai',
+      artifacts: ['synthetic eval suite', 'quantized inference loop', 'retrieval reranker', 'multimodal prompt pipeline', 'fine-tuning checkpoint', 'distilled edge model'],
+      actions: ['trimmed noisy edge cases across', 're-calibrated confidence thresholds over', 'pruned redundant attention layers across', 'benchmarked real-world latency across'],
+      outcomes: ['cut median latency by {mA}%', 'lifted answer faithfulness by {mA}%', 'reduced GPU memory pressure by {mA}%', 'held accuracy steady while dropping cost {mA}%'],
+      closers: ['Small clean datasets still beat throwing more compute at messy labels.', 'Sharing the eval rubric in our Nest later today.', 'Curious what failure slices everyone else tests first.', 'Way calmer debugging once every score is reproducible.'],
+      baseReactions: { brilliant: 118, like: 94, insightful: 62 },
+      commentsCount: 84,
+      sharesCount: 22,
+    },
+    {
+      communityId: 'machine-learning',
+      communityName: 'Model Craft & Field Notes',
+      communityColor: 'violet',
+      timestamps: ['1d ago', '4d ago', '6d ago'],
+      tags: ['DeepLearning', 'AISystems', 'Inference', 'OpenNotes'],
+      hasMedia: false,
+      mediaCategory: 'ml_ai',
+      artifacts: ['token streaming router', 'training data curriculum', 'embedding index', 'agent verification harness', 'batching scheduler'],
+      actions: ['compared {mB} ablation runs on our', 'audited {mB} failure traces in our', 'walked teammates through {mB} design trade-offs in our', 'simplified {mB} brittle heuristics inside our'],
+      outcomes: ['eliminated {mA}% of tail-latency spikes', 'cut hallucinated tool calls by {mA}%', 'boosted throughput by {mA}% on single-node hardware', 'saved {mA} hours of manual review every sprint'],
+      closers: ['Simple baselines are undefeated when you measure what users actually feel.', 'Always happy to swap notes with folks building in this space.', 'Write down the negative results too—they age better than hype.', 'Happy to compare numbers if anyone else ran similar sweeps.'],
+      baseReactions: { insightful: 109, like: 88, brilliant: 46 },
+      commentsCount: 72,
+      sharesCount: 19,
+    },
+    {
+      communityId: 'machine-learning',
+      communityName: 'AI Builders Sandbox',
+      communityColor: 'indigo',
+      timestamps: ['3d ago', '1w ago', '2w ago'],
+      tags: ['AIBuilders', 'NeuralSystems', 'Experimentation', 'MLOps'],
+      hasMedia: true,
+      mediaCategory: 'charts',
+      artifacts: ['live error-analysis notebook', 'context-compression prototype', 'reward-model calibration chart', 'vision-language alignment run', 'latency telemetry dashboard'],
+      actions: ['spent {mB} quiet mornings refining a', 'ran {mB} side-by-side comparisons on a', 'built a lightweight visual debugger for our', 'wrapped {mB} overnight sweeps on a'],
+      outcomes: ['spotted a {mA}% drift issue we had missed for weeks', 'shaved {mA}% off cold-start wait times', 'improved calibration error by {mA}%', 'made iteration cycles {mA}% faster for the whole team'],
+      closers: ['Seeing distributions plotted side by side beats staring at a single average.', 'Best productivity upgrade we shipped all month.', 'Open to feedback on cleaner ways to visualize multi-turn evals.', 'Clean telemetry turns guesswork into calm engineering.'],
+      baseReactions: { celebrate: 96, like: 112, insightful: 57 },
+      commentsCount: 79,
+      sharesCount: 24,
+    },
+  ],
+  cyber_security: [
+    {
+      communityId: 'infosec',
+      communityName: 'Security & Privacy Engineering',
+      communityColor: 'emerald',
+      timestamps: ['4h ago', '1d ago', '3d ago'],
+      tags: ['CyberSecurity', 'PrivacyTech', 'ZeroTrust', 'AppSec'],
+      hasMedia: true,
+      mediaCategory: 'cyber_security',
+      artifacts: ['key-rotation state machine', 'mutual-TLS gateway', 'zero-knowledge proof verifier', 'hardware enclave attestation flow', 'threat-model review'],
+      actions: ['stress-tested {mB} fault scenarios across our', 'audited {mB} privilege boundaries inside our', 'hardened {mB} fallback paths in our', 'walked through {mB} adversarial replays against our'],
+      outcomes: ['closed {mA}% of noisy false-positive alerts', 'cut verification overhead by {mA}%', 'trimmed attack surface across {mA} endpoints', 'caught two subtle race conditions before launch'],
+      closers: ['Boring, predictable security defaults beat clever workarounds every single time.', 'Documenting failure modes clearly is half the defense.', 'What is the first invariant you check during a protocol review?', 'Glad we tested key expiry on offline devices too.'],
+      baseReactions: { brilliant: 114, insightful: 96, like: 88 },
+      commentsCount: 78,
+      sharesCount: 26,
+    },
+    {
+      communityId: 'infosec',
+      communityName: 'Cryptography & Verification',
+      communityColor: 'indigo',
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Cryptography', 'FormalVerification', 'InfoSec', 'Defense'],
+      hasMedia: false,
+      mediaCategory: 'cyber_security',
+      artifacts: ['post-quantum handshake', 'supply-chain signing pipeline', 'sandbox policy engine', 'memory-safe parser', 'access-control matrix'],
+      actions: ['reviewed {mB} independent specs for our', 'refactored {mB} legacy assumptions inside our', 'tested {mB} fuzzing corpora against our', 'trimmed {mB} unnecessary permissions from our'],
+      outcomes: ['dropped policy complexity by {mA}%', 'sped up signature checks by {mA}%', 'prevented {mA} classes of misconfiguration', 'made incident triage {mA}% clearer'],
+      closers: ['Least privilege works best when developers do not have to fight the tooling.', 'Readable security specs save everyone on call.', 'Always verify assumptions after a dependency upgrade.', 'Sharing our sanitized threat checklist in the Nest.'],
+      baseReactions: { insightful: 121, like: 92 },
+      commentsCount: 69,
+      sharesCount: 21,
+    },
+    {
+      communityId: 'infosec',
+      communityName: 'Defense & Resilience Notes',
+      communityColor: 'emerald',
+      timestamps: ['4d ago', '1w ago', '2w ago'],
+      tags: ['Resilience', 'RedTeam', 'Privacy', 'SecurityCraft'],
+      hasMedia: true,
+      mediaCategory: 'coding',
+      artifacts: ['automated fuzzing harness', 'certificate pinning monitor', 'encrypted sync protocol', 'audit-log integrity checker', 'secrets-scanning hook'],
+      actions: ['ran {mB} tabletop drills with our', 'deployed {mB} targeted checks in our', 'tuned {mB} anomaly rules for our', 'built a minimal reproduction kit for our'],
+      outcomes: ['cut mean-time-to-detect by {mA}%', 'verified {mA}% deterministic recovery under packet loss', 'eliminated credential leaks across staging', 'gave engineers instant pre-commit feedback'],
+      closers: ['Good security feels invisible when things go right and crystal clear when they do not.', 'Nothing beats practicing recovery before you actually need it.', 'Curious how other small teams automate continuous audits.', 'Clean logs are a security engineer’s best friend.'],
+      baseReactions: { celebrate: 89, like: 104, insightful: 64 },
+      commentsCount: 74,
+      sharesCount: 20,
+    },
+  ],
+  startups_product: [
+    {
+      communityId: 'academia',
+      communityName: 'Product & Founder Notes',
+      communityColor: 'indigo',
+      timestamps: ['3h ago', '1d ago', '3d ago'],
+      tags: ['ProductDesign', 'Founders', 'Strategy', 'CustomerDiscovery'],
+      hasMedia: true,
+      mediaCategory: 'startups_product',
+      artifacts: ['onboarding flow redesign', 'customer interview synthesis', 'roadmap prioritization memo', 'pricing clarity experiment', 'weekly team cadence'],
+      actions: ['sat down with {mB} real users to test our', 'stripped out {mB} extra clicks from our', 'rebuilt {mB} core assumptions behind our', 'mapped {mB} friction points across our'],
+      outcomes: ['lifted first-week activation by {mA}%', 'cut support questions by {mA}%', 'saved the team {mA} hours of recurring status meetings', 'made the core value obvious in under 30 seconds'],
+      closers: ['Watching one person hesitate on a live call teaches more than ten internal debates.', 'Simple products are harder to design and far easier to love.', 'What small copy change surprised you most this year?', 'Protecting focus time is still our highest-leverage habit.'],
+      baseReactions: { insightful: 126, like: 104, celebrate: 48 },
+      commentsCount: 86,
+      sharesCount: 29,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Operations & Civic Craft',
+      communityColor: 'amber',
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Leadership', 'AsyncWork', 'SystemsThinking', 'Growth'],
+      hasMedia: false,
+      mediaCategory: 'startups_product',
+      artifacts: ['written decision log', 'quarterly planning doc', 'community feedback loop', 'launch readiness checklist', 'service-delivery map'],
+      actions: ['replaced {mB} recurring syncs with a crisp', 'refined {mB} bottlenecks using a shared', 'tested {mB} lightweight rituals around our', 'reviewed {mB} real-world field stories for our'],
+      outcomes: ['shortened decision turnaround by {mA}%', 'raised follow-through across teams by {mA}%', 'cut coordination overhead by {mA}%', 'uncovered three quick wins nobody noticed on spreadsheets'],
+      closers: ['Clear writing forces clear thinking before anyone writes a slide deck.', 'Talk to the people closest to the daily friction first.', 'Small, reliable improvements compound faster than dramatic reorgs.', 'Always grateful for teammates who give candid feedback early.'],
+      baseReactions: { insightful: 112, like: 95 },
+      commentsCount: 71,
+      sharesCount: 23,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Strategy & Workshops',
+      communityColor: 'violet',
+      timestamps: ['4d ago', '1w ago', '2w ago'],
+      tags: ['Workshops', 'ProductCraft', 'Collaboration', 'Execution'],
+      hasMedia: true,
+      mediaCategory: 'whiteboard',
+      artifacts: ['journey-mapping session', 'retention cohort breakdown', 'prototype usability sprint', 'partner alignment workshop', 'public-feedback digest'],
+      actions: ['facilitated {mB} focused working sessions on our', 'distilled {mB} weeks of field notes into a', 'ran {mB} rapid paper tests during our', 'compared {mB} real community scenarios in our'],
+      outcomes: ['aligned every stakeholder in {mA} minutes flat', 'boosted repeat engagement by {mA}%', 'trimmed scope by {mA}% while shipping a sharper release', 'turned vague complaints into three concrete fixes'],
+      closers: ['A good whiteboard sketch gets everyone looking at the same problem instead of each other.', 'Shipping smaller slices keeps momentum high and ego low.', 'Happy to share our one-page template if useful.', 'Listening carefully is still the most underrated founder skill.'],
+      baseReactions: { celebrate: 98, like: 108, insightful: 61 },
+      commentsCount: 77,
+      sharesCount: 25,
+    },
+  ],
+  physics_quantum: [
+    {
+      communityId: 'deep-space',
+      communityName: 'Physics & Experimental Notes',
+      communityColor: 'cyan',
+      timestamps: ['5h ago', '1d ago', '3d ago'],
+      tags: ['Physics', 'Quantum', 'Optics', 'ExperimentalScience'],
+      hasMedia: true,
+      mediaCategory: 'physics_quantum',
+      artifacts: ['optical interferometry bench', 'cryogenic coherence sweep', 'atmospheric wave model', 'laser pulse-shaping setup', 'thermal noise calibration'],
+      actions: ['aligned {mB} mirror stages on our', 'logged {mB} overnight drift traces across our', 're-modeled {mB} boundary conditions for our', 'ran {mB} cross-checks on our'],
+      outcomes: ['extended phase stability by {mA}%', 'dropped background noise floor by {mA}%', 'matched theoretical predictions within {mA} milliseconds of drift', 'sharpened measurement repeatability by {mA}%'],
+      closers: ['Nature always rewards patience when you isolate one variable at a time.', 'Clean vibration damping solves half of experimental physics.', 'Love comparing calibration tricks with other lab builders.', 'A quiet lab bench at 7 AM is unbeatable.'],
+      baseReactions: { brilliant: 124, like: 96, insightful: 68 },
+      commentsCount: 76,
+      sharesCount: 24,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Theory & Simulation',
+      communityColor: 'indigo',
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Science', 'Simulation', 'AppliedPhysics', 'Research'],
+      hasMedia: false,
+      mediaCategory: 'physics_quantum',
+      artifacts: ['numerical solver', 'error-mitigation derivation', 'fluid-dynamics grid', 'spectral analysis script', 'first-principles scaling estimate'],
+      actions: ['checked {mB} limiting cases inside our', 'simplified {mB} coupled equations in our', 'reproduced {mB} classic benchmark curves for our', 'trimmed {mB} redundant parameters from our'],
+      outcomes: ['cut simulation runtime by {mA}%', 'explained a {mA}% discrepancy from last month’s run', 'kept energy conservation tight over long horizons', 'made the physical intuition immediately obvious'],
+      closers: ['Back-of-the-envelope order-of-magnitude checks save days of wasted compute.', 'Always plot the residuals before celebrating a clean fit.', 'Reading a 40-year-old textbook chapter still unlocks fresh insights.', 'Open science gets better every time someone shares raw calibration notes.'],
+      baseReactions: { insightful: 108, like: 84, brilliant: 52 },
+      commentsCount: 65,
+      sharesCount: 18,
+    },
+    {
+      communityId: 'deep-space',
+      communityName: 'Optics & Instrumentation',
+      communityColor: 'cyan',
+      timestamps: ['4d ago', '1w ago', '2w ago'],
+      tags: ['Instrumentation', 'Photonics', 'LabNotes', 'Discovery'],
+      hasMedia: true,
+      mediaCategory: 'hardware',
+      artifacts: ['photodiode readout stage', 'precision piezo mount', 'field barometer array', 'waveguide coupler test', 'spectrometer calibration'],
+      actions: ['assembled {mB} shielded leads for our', 'calibrated {mB} wavelength channels on our', 'tested {mB} ambient temperature swings across our', 'documented {mB} repeatable alignment steps for our'],
+      outcomes: ['improved signal-to-noise by {mA}%', 'cut setup warmup time by {mA}%', 'eliminated stray reflections completely', 'held lock smoothly across the full sweep'],
+      closers: ['Good lab notebooks are love letters to your future self.', 'Nothing beats watching a crisp resonance peak appear on the scope.', 'Always label your cables before turning off the bench lights.', 'Grateful for peers who troubleshoot weird noise floors together.'],
+      baseReactions: { celebrate: 92, like: 99, brilliant: 58 },
+      commentsCount: 70,
+      sharesCount: 20,
+    },
+  ],
+  design_craft: [
+    {
+      communityId: 'lifestyle',
+      communityName: 'Studio Craft & Materiality',
+      communityColor: 'amber',
+      timestamps: ['3h ago', '1d ago', '2d ago'],
+      tags: ['Craftsmanship', 'Design', 'Architecture', 'StudioNotes'],
+      hasMedia: true,
+      mediaCategory: 'design_craft',
+      artifacts: ['mortise-and-tenon mock-up', 'daylight louver study', 'glaze shrinkage tile set', 'hand-stitched binding sample', 'brass escapement jig', 'modular spatial plan'],
+      actions: ['tested {mB} material prototypes for a', 'refined {mB} subtle proportions across a', 'spent {mB} quiet hours hand-finishing a', 'compared {mB} natural lighting angles on a'],
+      outcomes: ['made the piece feel {mA}% lighter visually without losing strength', 'cut material offcuts by {mA}%', 'brought out a much warmer tactile finish', 'solved a tricky joinery tolerance cleanly'],
+      closers: ['Good materials tell you when to stop fussing with them.', 'Stepping back ten feet always reveals what squinting up close hides.', 'Slow, deliberate handwork pays back every hour you put in.', 'Sharing the process sketches alongside the finished piece.'],
+      baseReactions: { love: 142, like: 108, brilliant: 54 },
+      commentsCount: 82,
+      sharesCount: 26,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Form, Space & Function',
+      communityColor: 'rose',
+      timestamps: ['2d ago', '4d ago', '6d ago'],
+      tags: ['IndustrialDesign', 'SpatialDesign', 'Handmade', 'Aesthetics'],
+      hasMedia: false,
+      mediaCategory: 'design_craft',
+      artifacts: ['workshop layout', 'scale paper model', 'surface-texture study', 'ergonomic grip prototype', 'adaptive-reuse floorplan'],
+      actions: ['iterated through {mB} full-size mock-ups of a', 'reworked {mB} awkward transitions in a', 'cataloged {mB} natural patina samples for a', 'sketched {mB} alternate elevations for a'],
+      outcomes: ['freed up {mA}% more usable daylight and breathing room', 'simplified assembly down to half the fasteners', 'made everyday handling noticeably more comfortable', 'kept the silhouette calm and timeless'],
+      closers: ['Restraint is almost always the hardest design choice—and the one that ages best.', 'Physical prototypes answer questions no screen render ever catches.', 'What classic everyday object do you think got the proportions 100% right?', 'Keeping a physical swatch drawer still sparks my best ideas.'],
+      baseReactions: { insightful: 116, like: 94, love: 52 },
+      commentsCount: 68,
+      sharesCount: 19,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Makers & Workshops',
+      communityColor: 'amber',
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['MakerSpace', 'Craft', 'DetailsMatter', 'DesignProcess'],
+      hasMedia: true,
+      mediaCategory: 'desk',
+      artifacts: ['bench tool organization', 'color-and-material board', 'custom fixture template', 'drafting table sketch series', 'lighting diffusion test'],
+      actions: ['cleaned up {mB} recurring workflow snags in my', 'documented {mB} joinery and finish notes on my', 'arranged {mB} seasonal samples across my', 'dialed in natural north-light framing around my'],
+      outcomes: ['cut setup friction by {mA}% each morning', 'kept color accuracy consistent from sketch to finished piece', 'turned a cluttered corner into a calm making space', 'made client walkthroughs twice as clear'],
+      closers: ['Sharp tools and tidy surfaces quietly double your joy in the workshop.', 'Every detail you care about shows up in how a piece feels ten years later.', 'Always love seeing how other makers organize their benches.', 'Making something tangible with your hands resets the whole week.'],
+      baseReactions: { love: 134, like: 98, celebrate: 41 },
+      commentsCount: 73,
+      sharesCount: 22,
+    },
+  ],
+  literature_culture: [
+    {
+      communityId: 'academia',
+      communityName: 'Reading, Archives & Essays',
+      communityColor: 'amber',
+      timestamps: ['4h ago', '1d ago', '3d ago'],
+      tags: ['Literature', 'Writing', 'Archives', 'BookCulture'],
+      hasMedia: true,
+      mediaCategory: 'literature_culture',
+      artifacts: ['annotated reading list', 'archival paper restoration', 'etymology margin notes', 'essay revision draft', 'independent bookshop shelf curation'],
+      actions: ['spent {mB} quiet evenings assembling an', 'cross-referenced {mB} primary editions for an', 'trimmed {mB} cluttered paragraphs out of an', 'cataloged {mB} overlooked regional gems for an'],
+      outcomes: ['uncovered a thread linking three centuries of travelers', 'made the central argument {mA}% sharper and more conversational', 'sparked the liveliest reader discussion we have had all season', 'saved delicate sewn bindings for another generation of readers'],
+      closers: ['A well-placed shelf note still beats any recommendation algorithm.', 'Cutting your favorite overly clever sentence usually makes the whole page sing.', 'What book have you gifted more than three times?', 'Nothing beats pencil notes in the margin of a well-loved paperback.'],
+      baseReactions: { love: 136, insightful: 98, like: 92 },
+      commentsCount: 81,
+      sharesCount: 27,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Words, History & Craft',
+      communityColor: 'violet',
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Essays', 'History', 'Linguistics', 'SlowReading'],
+      hasMedia: false,
+      mediaCategory: 'literature_culture',
+      artifacts: ['commonplace notebook', 'translation comparison', 'stationery & ink test', 'oral-history transcript', 'quiet reading salon'],
+      actions: ['compared {mB} translations side by side in my', 'collected {mB} forgotten trade idioms for my', 'edited {mB} long-form letters in my', 'hosted {mB} readers for an unplugged discussion around my'],
+      outcomes: ['noticed how a single verb choice shifts the entire mood', 'kept everyone lingering an hour past closing time', 'turned a tangled outline into a clean three-part story', 'reminded me why slow reading changes how you think'],
+      closers: ['Read the paragraph out loud—your ear catches rhythm glitches your eyes skip.', 'Old dictionaries are secret portals into how everyday people used to live.', 'Always collecting recommendations for essays under 3,000 words.', 'Good ink on cotton paper makes even a grocery list feel thoughtful.'],
+      baseReactions: { insightful: 118, love: 89, like: 84 },
+      commentsCount: 69,
+      sharesCount: 21,
+    },
+    {
+      communityId: 'lifestyle',
+      communityName: 'Print, Paper & Notebooks',
+      communityColor: 'amber',
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['Printmaking', 'Books', 'AnalogLiving', 'CuratorNotes'],
+      hasMedia: true,
+      mediaCategory: 'literature_culture',
+      artifacts: ['hand-sewn pocket chapbook', 'fountain-pen nib grind', 'rare-book provenance folder', 'weekend reading table', 'essay research index cards'],
+      actions: ['sorted {mB} index cards into a fresh structure for a', 'tested {mB} paper stocks for our next', 'tuned {mB} fine details on a', 'photographed {mB} favorite spreads from our'],
+      outcomes: ['turned scattered quotes into a cohesive chapter arc', 'gave the pages a crisp, tactile weight that invites rereading', 'kept screen time near zero all Sunday afternoon', 'helped two new visitors discover an author they now adore'],
+      closers: ['Physical index cards let you rearrange ideas with your hands instead of endless scrolling.', 'Bookshelves are quiet maps of the conversations that shaped us.', 'Drop the last essay or novel that genuinely stayed with you.', 'Analog tools slow you down just enough to notice what matters.'],
+      baseReactions: { love: 144, like: 102, celebrate: 38 },
+      commentsCount: 75,
+      sharesCount: 24,
+    },
+  ],
   space: [
     {
       communityId: 'deep-space',
       communityName: 'Night Sky & Orbital Log',
       communityColor: 'cyan',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Clear viewing window for ${focus} tonight—stacked ${mB} long-exposure frames and pulled out ${mA}% sharper horizon detail after recalibrating the tracker mount.`,
+      timestamps: ['4h ago', '1d ago', '3d ago'],
       tags: ['Astronomy', 'SpaceTech', 'Observation', 'FieldNotes'],
       hasMedia: true,
       mediaCategory: 'space',
-      baseReactions: { brilliant: 118, like: 94, love: 52 },
-      commentsCount: 128,
-      sharesCount: 24,
+      artifacts: ['deep-sky imaging stack', 'star-tracker mount calibration', 'orbital pass prediction', 'dark-sky brightness survey', 'lunar terminator mosaic'],
+      actions: ['aligned {mB} sub-exposures during a clear window for our', 'logged {mB} horizon passes for our', 'refined polar alignment across {mB} test frames on our', 'mapped {mB} quiet ridge sites for our'],
+      outcomes: ['pulled out {mA}% finer nebula dust lanes', 'held guiding error tight across the entire meridian flip', 'cut light-pollution glare noticeably', 'captured crisp crater shadow relief right before moonset'],
+      closers: ['Standing under a Bortle-2 sky puts every inbox alert in perspective.', 'Patience and cold fingers are half of astrophotography.', 'Always check dew heaters before midnight—learned that the hard way.', 'Sharing the full exposure settings for anyone shooting tonight.'],
+      baseReactions: { brilliant: 128, love: 96, like: 94 },
+      commentsCount: 84,
+      sharesCount: 25,
     },
     {
       communityId: 'deep-space',
-      communityName: 'Orbital Engineering Notes',
+      communityName: 'Orbital & Aerospace Notes',
       communityColor: 'indigo',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Reviewed ${mB} telemetry passes for ${focus} this week—simplifying the thermal schedule cut power draw by ${mA}% without sacrificing tracking accuracy.`,
-      tags: ['Aerospace', 'Telemetry', 'Research', 'Space'],
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Aerospace', 'Telemetry', 'SpaceScience', 'Cosmology'],
       hasMedia: false,
       mediaCategory: 'space',
-      baseReactions: { insightful: 102, like: 86 },
-      commentsCount: 119,
-      sharesCount: 18,
+      artifacts: ['thermal-cycle schedule', 'link-budget spreadsheet', 'propulsion valve test', 'satellite pass planner', 'dark-sky advocacy brief'],
+      actions: ['reviewed {mB} telemetry windows for our', 'tightened {mB} margin assumptions in our', 'walked local students through {mB} real calculations for our', 'compared {mB} seasonal sky logs in our'],
+      outcomes: ['trimmed power draw by {mA}% with zero tracking loss', 'kept downlink margins clean even at low elevation angles', 'sparked twenty great questions from first-time stargazers', 'verified our drift model within a fraction of an arcsecond'],
+      closers: ['Shielded warm streetlamps protect both wildlife and the Milky Way.', 'Simple orbital mechanics visualizations make space feel wonderfully tangible.', 'What was the first deep-sky object that made you gasp through an eyepiece?', 'Clear skies to everyone setting up tripods this weekend.'],
+      baseReactions: { insightful: 109, like: 88, brilliant: 51 },
+      commentsCount: 71,
+      sharesCount: 19,
     },
     {
       communityId: 'deep-space',
       communityName: 'Deep Space Dispatch',
       communityColor: 'cyan',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Captured a crisp starfield calibration test while working on ${focus}. After ${mB} trial runs, our drift correction stayed ${mA}% tighter across the full arc.`,
-      tags: ['DeepSpace', 'Astrophotography', 'Optics', 'Science'],
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['DeepSpace', 'Astrophotography', 'Optics', 'Stargazing'],
       hasMedia: true,
       mediaCategory: 'space',
-      baseReactions: { love: 134, like: 98, brilliant: 61 },
-      commentsCount: 136,
-      sharesCount: 29,
+      artifacts: ['narrowband color calibration', 'wide-field Milky Way panorama', 'portable refractor rig', 'celestial navigation sight reduction', 'meteor shower count'],
+      actions: ['tested {mB} filter combinations on our', 'packed a compact tripod kit for {mB} hours of', 'calibrated {mB} dark frames before starting our', 'compared {mB} atmospheric seeing forecasts for our'],
+      outcomes: ['kept star cores natural and crisp edge to edge', 'cut setup time in the dark by {mA}%', 'recorded our cleanest horizon transparency of the season', 'turned a chilly hilltop night into our favorite frame of the year'],
+      closers: ['Red headlamps and a thermos of hot tea are non-negotiable field gear.', 'Nothing compares to watching the first raw frame download on a quiet ridge.', 'Always glad to help beginners pick a sturdy mount over an oversized tube.', 'Still amazed at what modest optics can resolve under dark skies.'],
+      baseReactions: { love: 139, like: 101, brilliant: 63 },
+      commentsCount: 82,
+      sharesCount: 28,
     },
   ],
   culinary: [
@@ -1668,43 +2375,49 @@ const DOMAIN_FALLBACK_ARCHETYPES: Partial<Record<FallbackMediaCategory, Fallback
       communityId: 'lifestyle',
       communityName: 'Kitchen Craft & Flavor Lab',
       communityColor: 'amber',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Dialed in batch #${mB} for ${focus} this weekend—adjusting resting time and seasoning balance made the finish noticeably brighter and trimmed prep waste by ${mA}%.`,
+      timestamps: ['3h ago', '1d ago', '2d ago'],
       tags: ['Culinary', 'RecipeNotes', 'Craft', 'KitchenLab'],
       hasMedia: true,
       mediaCategory: 'culinary',
-      baseReactions: { love: 126, like: 95, celebrate: 44 },
-      commentsCount: 131,
-      sharesCount: 22,
+      artifacts: ['cold-fermented dough batch', 'single-origin roast curve', 'seasonal broth reduction', 'wild-foraged herb oil', 'oolong oxidation lot', 'hand-pulled noodle hydration test'],
+      actions: ['dialed in batch #{mB} of our', 'adjusted resting temperature across {mB} trials of our', 'cupped and scored {mB} side-by-side samples of our', 'trimmed prep complexity across {mB} rounds of our'],
+      outcomes: ['brought out a noticeably brighter, cleaner finish', 'improved crumb structure and aroma by {mA}%', 'cut kitchen waste by {mA}% without losing depth', 'had everyone at the tasting table asking for seconds'],
+      closers: ['Good ingredients and patient resting do 80% of the heavy lifting.', 'Tasting as you go beats following any timer blindly.', 'Always write down room humidity when fermenting—it explains everything.', 'Happy to share the exact ratios if anyone wants to try this weekend.'],
+      baseReactions: { love: 141, like: 98, celebrate: 47 },
+      commentsCount: 85,
+      sharesCount: 24,
     },
     {
       communityId: 'lifestyle',
       communityName: 'Seasonal Tasting Notes',
       communityColor: 'amber',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Quick tip from ${mB} mornings spent refining ${focus}: keeping ingredients at room temperature before prep consistently improves texture and saves ${mA} minutes on cleanup.`,
+      timestamps: ['2d ago', '4d ago', '1w ago'],
       tags: ['CookingTips', 'Ingredients', 'Technique', 'FoodCraft'],
       hasMedia: false,
       mediaCategory: 'culinary',
-      baseReactions: { insightful: 89, like: 81 },
-      commentsCount: 114,
-      sharesCount: 15,
+      artifacts: ['prep mise-en-place', 'spice-toasting sequence', 'water-mineral balance', 'starter feeding schedule', 'market sourcing walk'],
+      actions: ['refined {mB} tiny habits around our', 'tested {mB} local harvests for our', 'taught {mB} friends the fundamentals of our', 'compared {mB} extraction temperatures in our'],
+      outcomes: ['made weeknight cooking {mA}% calmer and faster', 'unlocked sweeter aromatics without adding a pinch of sugar', 'kept texture consistent from the first serving to the last', 'saved {mA} minutes of cleanup every evening'],
+      closers: ['Salt early for depth, acid late for brightness—rarely fails.', 'Sharp knives and warm plates are the easiest restaurant upgrades at home.', 'What underrated pantry staple do you reach for almost every day?', 'Early morning market walks are still the best menu inspiration.'],
+      baseReactions: { insightful: 97, love: 88, like: 84 },
+      commentsCount: 72,
+      sharesCount: 18,
     },
     {
       communityId: 'lifestyle',
       communityName: 'Table & Technique',
-      communityColor: 'amber',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Plated a fresh seasonal test menu inspired by ${focus} after ${mB} rounds of tasting with friends—everyone voted the simpler garnish ${mA}% better than the complicated version.`,
-      tags: ['Plating', 'FoodCulture', 'TastingMenu', 'Community'],
+      communityColor: 'rose',
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['FoodCulture', 'TastingMenu', 'Fermentation', 'Community'],
       hasMedia: true,
       mediaCategory: 'culinary',
-      baseReactions: { love: 141, like: 102, celebrate: 49 },
-      commentsCount: 127,
-      sharesCount: 21,
+      artifacts: ['wood-fired hearth bake', 'Sunday neighborhood supper', 'espresso extraction log', 'heritage grain test loaf', 'market tasting platter'],
+      actions: ['plated {mB} seasonal courses for a', 'tweaked grind and bloom across {mB} pours in our', 'shared {mB} regional recipes during a', 'documented {mB} temperature stages of our'],
+      outcomes: ['proved the simpler garnish beat the fussy version by a mile', 'balanced smoky richness with crisp citrus lift', 'filled the whole dining room with conversation for three hours', 'gave us our cleanest cup profile of the month'],
+      closers: ['Food always tastes better when you know the grower’s name.', 'Keep one notebook in the kitchen stained with olive oil and coffee—that is where the real recipes live.', 'Nothing brings a neighborhood together faster than warm bread.', 'Already planning next Sunday’s seasonal test menu.'],
+      baseReactions: { love: 152, like: 109, celebrate: 53 },
+      commentsCount: 89,
+      sharesCount: 26,
     },
   ],
   music: [
@@ -1712,43 +2425,49 @@ const DOMAIN_FALLBACK_ARCHETYPES: Partial<Record<FallbackMediaCategory, Fallback
       communityId: 'lifestyle',
       communityName: 'Studio Sound & Acoustics',
       communityColor: 'violet',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Late-evening studio session exploring ${focus}: recorded ${mB} live takes and trimmed low-mid muddiness by ${mA}% just by nudging mic placement back a few inches.`,
+      timestamps: ['3h ago', '1d ago', '3d ago'],
       tags: ['MusicProduction', 'StudioSession', 'Acoustics', 'SoundDesign'],
       hasMedia: true,
       mediaCategory: 'music',
-      baseReactions: { love: 118, like: 92, brilliant: 47 },
-      commentsCount: 124,
-      sharesCount: 19,
+      artifacts: ['live room mic array', 'analog synth patch', 'chamber rehearsal recording', 'acoustic brace voicing', 'mastering bus chain'],
+      actions: ['captured {mB} unedited takes while dialing in our', 'nudged placement by just a few inches across {mB} tests on our', 'revoiced {mB} resonant frequencies inside our', 'layered {mB} warm acoustic textures over our'],
+      outcomes: ['cleared out {mA}% of low-mid muddiness before touching EQ', 'gave the groove way more pocket and breathing room', 'preserved natural dynamic transients without harsh limiting', 'made the room itself sound like an instrument'],
+      closers: ['Fix the sound at the source and mixing suddenly feels effortless.', 'Sometimes the bravest production move is muting two busy tracks.', 'Recording live in one room still captures magic plugins cannot fake.', 'Drop your favorite piece of gear that inspires ideas in under two minutes.'],
+      baseReactions: { love: 132, like: 96, brilliant: 54 },
+      commentsCount: 78,
+      sharesCount: 21,
     },
     {
       communityId: 'lifestyle',
-      communityName: 'Arrangement & Mixing Notes',
+      communityName: 'Arrangement & Listening Notes',
       communityColor: 'indigo',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Best mixing lesson after ${mB} tracks in ${focus}: muting two busy layers almost always makes the groove hit ${mA}% harder than adding another effect plugin.`,
-      tags: ['Mixing', 'Songwriting', 'AudioCraft', 'Practice'],
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Mixing', 'MusicCraft', 'Audio', 'Practice'],
       hasMedia: false,
       mediaCategory: 'music',
-      baseReactions: { insightful: 97, like: 83 },
-      commentsCount: 116,
-      sharesCount: 16,
+      artifacts: ['tempo map', 'harmonic voicing sketch', 'rehearsal warm-up', 'narrative pacing edit', 'monitor calibration curve'],
+      actions: ['spent {mB} focused rehearsals refining our', 'trimmed {mB} extra bars out of our', 'A/B tested {mB} reference rooms against our', 'listened back on small speakers after {mB} passes on our'],
+      outcomes: ['made the chorus land {mA}% harder without raising volume', 'helped the ensemble lock phrasing cleanly on the first cue', 'cut ear fatigue during long afternoon sessions', 'kept the storytelling front and center'],
+      closers: ['Take a ten-minute walk outside before finalizing any mix—your ears reset instantly.', 'Space between notes is what gives a phrase weight.', 'Playing with musicians better than you is the fastest shortcut to growth.', 'Great acoustics are felt more than noticed.'],
+      baseReactions: { insightful: 106, like: 88, love: 49 },
+      commentsCount: 66,
+      sharesCount: 17,
     },
     {
       communityId: 'lifestyle',
-      communityName: 'Live Instruments & Gear',
+      communityName: 'Instruments & Live Audio',
       communityColor: 'violet',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Set up a stripped-down signal chain for ${focus} tonight—${mB} warm analog layers blended so cleanly we cut post-processing time by ${mA}%.`,
+      timestamps: ['5d ago', '1w ago', '2w ago'],
       tags: ['LiveAudio', 'Instruments', 'StudioGear', 'Music'],
       hasMedia: true,
       mediaCategory: 'music',
-      baseReactions: { love: 129, like: 88, celebrate: 38 },
-      commentsCount: 122,
-      sharesCount: 20,
+      artifacts: ['stripped-down signal chain', 'late-night quartet jam', 'custom acoustic treatment panel', 'hand-carved spruce soundboard', 'field-recorded ambient bed'],
+      actions: ['wired up {mB} minimal pieces of gear for a', 'tuned {mB} room modes before our', 'captured {mB} improvised passages during a', 'tested {mB} microphone capsules on a'],
+      outcomes: ['trimmed post-processing time by {mA}%', 'brought out crisp string overtones with zero brittle sheen', 'kept the whole session loose, playful, and alive', 'turned a quiet rehearsal room into a warm recording space'],
+      closers: ['Limitations spark better music than infinite plugin menus.', 'Always hit record during soundcheck—half the best takes happen when nobody is overthinking.', 'Grateful for collaborators who listen generously.', 'Acoustic wood and honest room air never go out of style.'],
+      baseReactions: { love: 138, like: 94, celebrate: 42 },
+      commentsCount: 74,
+      sharesCount: 22,
     },
   ],
   art_cinema: [
@@ -1756,43 +2475,49 @@ const DOMAIN_FALLBACK_ARCHETYPES: Partial<Record<FallbackMediaCategory, Fallback
       communityId: 'lifestyle',
       communityName: 'Visual Craft & Studio Notes',
       communityColor: 'rose',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Wrapped ${mB} lighting and framing tests for ${focus} today—softening the key light and keeping natural shadows lifted visual clarity by ${mA}%.`,
+      timestamps: ['3h ago', '1d ago', '3d ago'],
       tags: ['VisualStorytelling', 'Photography', 'Cinema', 'StudioCraft'],
       hasMedia: true,
       mediaCategory: 'art_cinema',
-      baseReactions: { love: 132, like: 96, brilliant: 54 },
-      commentsCount: 130,
-      sharesCount: 23,
+      artifacts: ['golden-hour street series', 'soft-key lighting test', 'stop-motion miniature set', 'plein air watercolor study', 'underwater macro dive reel'],
+      actions: ['shot {mB} patient frames during our', 're-balanced natural shadow falloff across {mB} setups in our', 'painted {mB} rapid color thumbnails before starting our', 'edited down {mB} raw sequences from our'],
+      outcomes: ['lifted visual clarity and mood without heavy post-processing', 'held natural skin tones cleanly across mixed practical lights', 'gave the sequence a much steadier emotional rhythm', 'captured one fleeting gesture that anchors the whole story'],
+      closers: ['Waiting ten extra minutes for the light to turn almost always pays off.', 'Leave room in the frame for the viewer’s imagination.', 'One fixed prime lens teaches composition faster than a bag full of zooms.', 'Sharing the uncropped test frame alongside the final cut.'],
+      baseReactions: { love: 148, like: 102, brilliant: 59 },
+      commentsCount: 84,
+      sharesCount: 26,
     },
     {
       communityId: 'lifestyle',
       communityName: 'Creative Process & Critique',
       communityColor: 'amber',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `After ${mB} drafts exploring ${focus}, stepping back for 24 hours revealed ${mA}% more balance in the composition than staring at the details up close.`,
-      tags: ['CreativeProcess', 'ArtDirection', 'Composition', 'Design'],
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['CreativeProcess', 'ArtDirection', 'Composition', 'VisualArt'],
       hasMedia: false,
       mediaCategory: 'art_cinema',
-      baseReactions: { insightful: 91, like: 84 },
-      commentsCount: 115,
-      sharesCount: 14,
+      artifacts: ['contact sheet edit', 'storyboard pacing pass', 'gallery sequencing wall', 'color-script palette', 'visual research sketchbook'],
+      actions: ['pinned {mB} work prints to the wall during our', 'stepped away for 24 hours before revisiting {mB} drafts of our', 'cut {mB} redundant shots from our', 'shared {mB} honest works-in-progress at our'],
+      outcomes: ['revealed a cleaner visual arc immediately', 'tightened the edit by {mA}% without losing a single beat', 'made the quiet moments carry twice the tension', 'reminded me how valuable fresh eyes from fellow artists are'],
+      closers: ['Editing is half of photography—what you leave out defines the series.', 'Good critique asks what the piece is trying to become, not how someone else would make it.', 'Carry a pocket sketchbook everywhere; memory edits light too quickly.', 'Always inspired by artists who show the messy middle drafts.'],
+      baseReactions: { insightful: 102, love: 91, like: 86 },
+      commentsCount: 68,
+      sharesCount: 18,
     },
     {
       communityId: 'lifestyle',
       communityName: 'Color, Lens & Frame',
       communityColor: 'rose',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Tested a tighter color palette across ${mB} scenes for ${focus}—keeping skin tones natural while pulling back highlights made every frame feel ${mA}% more cohesive.`,
-      tags: ['ColorGrading', 'Filmmaking', 'VisualArt', 'Portfolio'],
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['ColorGrading', 'Filmmaking', 'Photography', 'Portfolio'],
       hasMedia: true,
       mediaCategory: 'art_cinema',
-      baseReactions: { love: 145, like: 101, celebrate: 46 },
-      commentsCount: 134,
-      sharesCount: 26,
+      artifacts: ['rainy-dusk lens test', 'natural-light portrait study', 'hand-inked illustration plate', 'documentary sound-and-picture cut', 'practical-lamp interior scene'],
+      actions: ['dialed in a restrained palette across {mB} scenes of our', 'tested {mB} vintage glass pairings during our', 'mixed {mB} earth pigments from scratch for our', 'walked {mB} quiet blocks before dawn shooting our'],
+      outcomes: ['made every frame feel noticeably more cohesive and tactile', 'kept highlights gentle and filmic straight out of camera', 'turned an overcast afternoon into the richest texture of the week', 'found a calmer visual cadence for the entire project'],
+      closers: ['Overcast skies are nature’s largest softbox.', 'When in doubt, turn off one light instead of adding two more.', 'Seeing prints in real ink changes how you judge contrast forever.', 'Grateful for creative communities that care deeply about craft.'],
+      baseReactions: { love: 154, like: 108, celebrate: 49 },
+      commentsCount: 86,
+      sharesCount: 28,
     },
   ],
   gaming: [
@@ -1800,43 +2525,49 @@ const DOMAIN_FALLBACK_ARCHETYPES: Partial<Record<FallbackMediaCategory, Fallback
       communityId: 'machine-learning',
       communityName: 'Playtest & Game Feel Log',
       communityColor: 'indigo',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Ran ${mB} playtest sessions focused on ${focus}—tightening controller input buffering by a few milliseconds boosted player flow and frame pacing by ${mA}%.`,
+      timestamps: ['3h ago', '1d ago', '3d ago'],
       tags: ['GameDev', 'Playtesting', 'GameFeel', 'Interactive'],
       hasMedia: true,
       mediaCategory: 'gaming',
-      baseReactions: { celebrate: 115, like: 98, brilliant: 53 },
-      commentsCount: 129,
-      sharesCount: 21,
+      artifacts: ['input-buffering combat loop', 'tabletop resource deck', 'custom cel-shading pass', 'co-op boss arena', 'procedural dungeon pacing'],
+      actions: ['ran {mB} blind playtests on our', 'tuned {mB} frame-timing curves inside our', 'rebalanced {mB} economy rules across our', 'prototyped {mB} fresh movement mechanics for our'],
+      outcomes: ['boosted player flow and responsiveness immediately', 'cut mid-game stalling by {mA}%', 'held rock-solid frame pacing even on modest laptops', 'had playtesters asking for "just one more run" past midnight'],
+      closers: ['Watch players’ faces, not just telemetry—confusion shows up in two seconds.', 'A crisp 3-frame anticipation pose sells impact better than extra particles.', 'Paper prototypes save weeks of engine work.', 'Drop your favorite tiny game-feel detail that most players never consciously notice.'],
+      baseReactions: { celebrate: 124, like: 102, brilliant: 58 },
+      commentsCount: 83,
+      sharesCount: 23,
     },
     {
       communityId: 'machine-learning',
-      communityName: 'Level Design Notes',
+      communityName: 'Level & Systems Design',
       communityColor: 'violet',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Watched ${mB} first-time players try our prototype for ${focus}: subtle lighting cues guided ${mA}% of them naturally without needing a single pop-up tutorial.`,
-      tags: ['LevelDesign', 'UX', 'GameDesign', 'Community'],
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['LevelDesign', 'GameDesign', 'UX', 'IndieDev'],
       hasMedia: false,
       mediaCategory: 'gaming',
-      baseReactions: { insightful: 104, like: 88 },
-      commentsCount: 118,
-      sharesCount: 17,
+      artifacts: ['opening tutorial courtyard', 'sightline lighting pass', 'turn-order rulebook', 'difficulty-curve telemetry', 'co-op communication pings'],
+      actions: ['watched {mB} first-time players navigate our', 'removed {mB} text pop-ups from our', 'simplified {mB} overlapping mechanics in our', 'iterated on {mB} greybox layouts for our'],
+      outcomes: ['guided {mA}% of testers naturally using environmental landmarks alone', 'cut onboarding time in half', 'made emergent combos way easier to discover', 'turned the quietest zone into everyone’s favorite moment'],
+      closers: ['If a rule takes three paragraphs to explain, the mechanic probably wants to be simpler.', 'Greybox until moving through the space feels fun with zero art.', 'Good audio cues teach timing faster than any HUD arrow.', 'Playtesting with fresh eyes is humbling and priceless.'],
+      baseReactions: { insightful: 112, like: 92 },
+      commentsCount: 72,
+      sharesCount: 19,
     },
     {
       communityId: 'machine-learning',
-      communityName: 'Real-Time Worlds & Controls',
+      communityName: 'Real-Time Worlds & Graphics',
       communityColor: 'indigo',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Dialed in camera responsiveness across ${mB} test arenas for ${focus}—smoother motion curves cut visual clutter by ${mA}% during fast action sequences.`,
-      tags: ['Gaming', 'Graphics', 'Engines', 'Craft'],
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['Gaming', 'Graphics', 'Shaders', 'Craft'],
       hasMedia: true,
       mediaCategory: 'gaming',
-      baseReactions: { love: 122, like: 94, brilliant: 48 },
-      commentsCount: 126,
-      sharesCount: 20,
+      artifacts: ['camera spring-damping rig', 'stylized water shader', 'spatial audio trigger map', 'local multiplayer lobby', 'physics-sandbox playground'],
+      actions: ['profiled {mB} test arenas for our', 'trimmed {mB} draw-call spikes inside our', 'polished {mB} subtle animation blends on our', 'tested {mB} controller layouts for our'],
+      outcomes: ['cut visual clutter by {mA}% during fast encounters', 'kept frame times smooth and consistent', 'made couch co-op readable from across the living room', 'sparked three unplanned player strategies we are keeping in'],
+      closers: ['Frame-rate stability always beats cranking up one extra reflection toggle.', 'Best feeling in game dev: seeing a player invent a solution you never scripted.', 'Keep playable builds small enough to share every Friday.', 'Always happy to swap playtest builds with fellow indie makers.'],
+      baseReactions: { love: 129, like: 98, brilliant: 52 },
+      commentsCount: 79,
+      sharesCount: 22,
     },
   ],
   chess: [
@@ -1844,130 +2575,148 @@ const DOMAIN_FALLBACK_ARCHETYPES: Partial<Record<FallbackMediaCategory, Fallback
       communityId: 'academia',
       communityName: 'Endgame Study & Strategy',
       communityColor: 'amber',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Annotated ${mB} classic rook endgames connected to ${focus} this morning—spotting active king tempo early turned ${mA}% of tricky positions into clean conversions.`,
+      timestamps: ['4h ago', '1d ago', '3d ago'],
       tags: ['Chess', 'Endgames', 'Strategy', 'StudyNotes'],
       hasMedia: true,
       mediaCategory: 'chess',
-      baseReactions: { brilliant: 112, like: 91, insightful: 64 },
-      commentsCount: 123,
-      sharesCount: 18,
+      artifacts: ['rook-and-pawn endgame set', 'practical time-trouble study', 'pawn-structure breakdown', 'classical game annotation', 'club tournament recap'],
+      actions: ['annotated {mB} instructive endgames from our', 'walked students through {mB} quiet king marches in our', 'analyzed {mB} tense practical positions without an engine for our', 'compared {mB} exchange-sacrifice motifs in our'],
+      outcomes: ['turned tricky drawn positions into clean technique', 'sharpened candidate-move discipline under clock pressure', 'cut hasty one-move blunders dramatically', 'revealed a hidden defensive resource nobody spotted live'],
+      closers: ['Active pieces and an active king solve more endgames than memorizing twenty moves of opening theory.', 'Analyze your own games before turning on the engine bar.', 'Nothing beats the quiet focus of an over-the-board classical game.', 'What endgame study permanently changed how you see the board?'],
+      baseReactions: { brilliant: 118, like: 94, insightful: 69 },
+      commentsCount: 78,
+      sharesCount: 20,
     },
     {
       communityId: 'academia',
-      communityName: 'Opening & Calculation Notes',
+      communityName: 'Calculation & Game Theory',
       communityColor: 'violet',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `After reviewing ${mB} tournament games around ${focus}, slowing down for one extra candidate-move check cut tactical blunders by ${mA}% under time pressure.`,
-      tags: ['ChessTactics', 'Calculation', 'Mindfulness', 'Practice'],
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['ChessTactics', 'GameTheory', 'Calculation', 'Practice'],
       hasMedia: false,
       mediaCategory: 'chess',
-      baseReactions: { insightful: 96, like: 82 },
-      commentsCount: 112,
-      sharesCount: 14,
+      artifacts: ['blunder-check routine', 'opening repertoire tree', 'prophylaxis exercise', 'clock-management log', 'post-mortem sparring session'],
+      actions: ['reviewed {mB} recent tournament rounds around our', 'drilled {mB} quiet prophylaxis puzzles in our', 'trimmed {mB} low-value sidelines from our', 'practiced {mB} visualization exercises for our'],
+      outcomes: ['saved crucial minutes heading into move 30', 'caught opponent counterplay two moves earlier', 'boosted confidence in unbalanced middlegames', 'made training sessions way more focused'],
+      closers: ['Always ask "what is my opponent threatening if it were their turn again?" before moving.', 'Understanding one typical middlegame plan beats memorizing ten forced lines.', 'Post-game discussions over coffee are the best part of chess culture.', 'Consistency in small daily studies beats weekend cramming.'],
+      baseReactions: { insightful: 102, like: 86 },
+      commentsCount: 64,
+      sharesCount: 16,
     },
     {
       communityId: 'academia',
       communityName: 'Over-the-Board Reflections',
       communityColor: 'amber',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Quiet evening analysis over a wooden board for ${focus}—walking through ${mB} positional sacrifices without an engine sharpened pattern recognition by ${mA}%.`,
+      timestamps: ['5d ago', '1w ago', '2w ago'],
       tags: ['ChessClub', 'BoardStrategy', 'Analysis', 'Craft'],
       hasMedia: true,
       mediaCategory: 'chess',
-      baseReactions: { love: 119, like: 89, brilliant: 45 },
-      commentsCount: 120,
-      sharesCount: 17,
+      artifacts: ['wooden-board study evening', 'weekend Swiss event', 'minor-piece imbalance clinic', 'king-safety case study', 'blindfold tactic drill'],
+      actions: ['set up {mB} classic positions on a wooden board for a', 'coached {mB} improving club players through a', 'mapped {mB} recurring structural themes during our', 'recorded {mB} honest takeaways from a'],
+      outcomes: ['made complex positional ideas click right away', 'helped players spot weak squares almost instinctively', 'kept calculation calm even in sharp tactical storms', 'reminded everyone why slow thinking is a superpower'],
+      closers: ['Physical pieces give you spatial intuition a glowing screen never quite replicates.', 'Every painful loss carries a free lesson if you annotate it honestly.', 'Always up for an unrated training game with post-mortem notes.', 'Good strategy is mostly patience paired with timing.'],
+      baseReactions: { love: 124, like: 92, brilliant: 48 },
+      commentsCount: 73,
+      sharesCount: 19,
     },
   ],
   greentech: [
     {
       communityId: 'deep-space',
-      communityName: 'Clean Energy Field Log',
+      communityName: 'Clean Energy & Ecology Log',
       communityColor: 'emerald',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Checked ${mB} days of field generation data for ${focus}—cleaner panel tilt scheduling and battery balancing lifted afternoon capture by ${mA}%.`,
-      tags: ['CleanEnergy', 'Solar', 'ClimateTech', 'Sustainability'],
+      timestamps: ['3h ago', '1d ago', '3d ago'],
+      tags: ['CleanEnergy', 'Sustainability', 'ClimateTech', 'Ecology'],
       hasMedia: true,
       mediaCategory: 'greentech',
-      baseReactions: { celebrate: 124, like: 96, insightful: 58 },
-      commentsCount: 128,
-      sharesCount: 23,
+      artifacts: ['community microgrid array', 'urban canopy heat-island survey', 'rooftop greenhouse irrigation loop', 'coral nursery frame', 'agroforestry soil core', 'EV powertrain conversion bench'],
+      actions: ['monitored {mB} days of field telemetry across our', 'inspected {mB} thriving pilot plots inside our', 'rebalanced {mB} seasonal schedules for our', 'documented {mB} local biodiversity readings across our'],
+      outcomes: ['lifted afternoon clean capture by {mA}%', 'cooled surrounding block temperatures noticeably', 'cut irrigation water demand by {mA}%', 'kept local ecosystems healthier through dry spells'],
+      closers: ['Practical local pilots scale faster than grand whitepapers.', 'Designing with local climate rhythms saves energy from day one.', 'Grateful for neighbors who show up on Saturday mornings with gloves and curiosity.', 'Small ecological wins add up fast when communities share what works.'],
+      baseReactions: { celebrate: 132, love: 101, insightful: 64 },
+      commentsCount: 84,
+      sharesCount: 27,
     },
     {
       communityId: 'deep-space',
-      communityName: 'Grid & Sustainability Notes',
+      communityName: 'Regenerative Systems Notes',
       communityColor: 'emerald',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Practical takeaway from ${mB} local pilots in ${focus}: pairing simple storage rules with community forecasting cuts peak grid draw by ${mA}%.`,
-      tags: ['Renewables', 'EnergyStorage', 'GreenTech', 'Impact'],
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Renewables', 'GreenTech', 'UrbanNature', 'Impact'],
       hasMedia: false,
       mediaCategory: 'greentech',
-      baseReactions: { insightful: 101, like: 87 },
-      commentsCount: 117,
-      sharesCount: 19,
+      artifacts: ['battery-load forecast', 'heirloom seed catalog', 'pollinator corridor plan', 'circular textile dye bath', 'rainwater catchment calculation'],
+      actions: ['compared {mB} seasonal field logs for our', 'simplified {mB} maintenance steps in our', 'shared {mB} open field protocols from our', 'tested {mB} low-energy alternatives inside our'],
+      outcomes: ['cut peak grid draw by {mA}%', 'improved germination and resilience across dry weeks', 'made upkeep simple enough for volunteers to run smoothly', 'slashed embodied carbon without raising cost'],
+      closers: ['Resilience starts with noticing what already thrives naturally in your region.', 'Measure real-world outcomes, not just nameplate ratings.', 'Always eager to trade notes with folks working on climate adaptation.', 'Long-term stewardship is the quietest and strongest form of innovation.'],
+      baseReactions: { insightful: 108, like: 91 },
+      commentsCount: 70,
+      sharesCount: 22,
     },
     {
       communityId: 'deep-space',
-      communityName: 'Renewable Hardware Dispatch',
+      communityName: 'Field Engineering & Stewardship',
       communityColor: 'emerald',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Inspected our test array for ${focus} after ${mB} windy afternoons—weatherproof mounts and updated inverters kept output ${mA}% steadier through passing clouds.`,
-      tags: ['WindEnergy', 'SolarTech', 'FieldEngineering', 'Climate'],
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['ClimateAction', 'FieldWork', 'Biodiversity', 'Solar'],
       hasMedia: true,
       mediaCategory: 'greentech',
-      baseReactions: { love: 116, like: 92, celebrate: 44 },
-      commentsCount: 124,
-      sharesCount: 21,
+      artifacts: ['weatherproof inverter rig', 'native meadow test bed', 'coastal restoration transect', 'compost thermal monitor', 'low-carbon transit study'],
+      actions: ['walked {mB} active sites checking our', 'upgraded {mB} weather seals on our', 'logged {mB} species observations around our', 'shared {mB} open-data snapshots from our'],
+      outcomes: ['kept output {mA}% steadier through passing clouds', 'brought native pollinators back within a single season', 'extended hardware service life in salty coastal air', 'gave municipal planners clear numbers to act on'],
+      closers: ['Repairable, modular hardware is the real foundation of sustainability.', 'Spending half the week outdoors keeps climate work grounded in reality.', 'Drop a local restoration project that gives you genuine hope.', 'Every healthy patch of soil and clean kilowatt counts.'],
+      baseReactions: { love: 128, like: 96, celebrate: 48 },
+      commentsCount: 77,
+      sharesCount: 24,
     },
   ],
   biotech: [
     {
       communityId: 'academia',
-      communityName: 'Wet Lab & Assay Notes',
+      communityName: 'Life Sciences & Lab Notes',
       communityColor: 'cyan',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Finished ${mB} replicate runs in the lab for ${focus} today—tightening temperature stability and sample prep improved assay repeatability by ${mA}%.`,
+      timestamps: ['4h ago', '1d ago', '3d ago'],
       tags: ['Biotech', 'LabNotes', 'LifeSciences', 'Research'],
       hasMedia: true,
       mediaCategory: 'biotech',
-      baseReactions: { brilliant: 114, like: 91, insightful: 62 },
-      commentsCount: 126,
-      sharesCount: 20,
+      artifacts: ['circadian light-exposure cohort', 'assay replicate plate', 'running-stride force profile', 'wildlife acoustic spectrogram', 'open-source prosthetic socket', 'microscopy staining panel'],
+      actions: ['completed {mB} controlled replicate runs for our', 'refined {mB} sample-prep protocols across our', 'calibrated {mB} wearable sensors during our', 'reviewed {mB} peer-checked datasets from our'],
+      outcomes: ['boosted measurement repeatability by {mA}%', 'cut prep variability without adding expensive reagents', 'revealed a clear recovery pattern we can now test further', 'made everyday comfort and fit noticeably better'],
+      closers: ['Clean controls and clear labeling prevent 90% of mysterious lab anomalies.', 'Bridging careful science with human usability is where breakthroughs matter.', 'Always glad to share open protocols with fellow researchers.', 'Patience at the bench pays off when the data comes back clean.'],
+      baseReactions: { brilliant: 122, like: 94, insightful: 67 },
+      commentsCount: 81,
+      sharesCount: 23,
     },
     {
       communityId: 'academia',
-      communityName: 'Open Biology Protocols',
+      communityName: 'Open Biology & Health',
       communityColor: 'violet',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Updated our shared bench checklist for ${focus} after ${mB} peer reviews—clearer labeling cut sample mix-ups and prep time by ${mA}%.`,
-      tags: ['OpenScience', 'Protocols', 'Biology', 'Collaboration'],
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['OpenScience', 'Biology', 'HealthTech', 'Protocols'],
       hasMedia: false,
       mediaCategory: 'biotech',
-      baseReactions: { insightful: 95, like: 84 },
-      commentsCount: 115,
-      sharesCount: 16,
+      artifacts: ['shared bench checklist', 'sleep-recovery journal', 'bioacoustics classifier', 'biomechanics screening guide', 'field sample archive'],
+      actions: ['updated {mB} key steps in our', 'audited {mB} noisy baselines across our', 'walked clinical collaborators through {mB} findings in our', 'trimmed {mB} unnecessary steps out of our'],
+      outcomes: ['cut turnaround time by {mA}%', 'eliminated sample mix-ups completely', 'made results far easier for non-specialists to interpret', 'improved adherence across the entire study group'],
+      closers: ['Reproducibility starts with writing down the boring temperature and timing details.', 'Good science listens carefully to the people it aims to help.', 'What paper or lab habit improved your daily workflow most this year?', 'Sharing negative controls saves the whole field weeks of guesswork.'],
+      baseReactions: { insightful: 104, like: 88 },
+      commentsCount: 68,
+      sharesCount: 19,
     },
     {
       communityId: 'academia',
-      communityName: 'Microscopy & Diagnostics',
+      communityName: 'Imaging, Sensing & Diagnostics',
       communityColor: 'cyan',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Captured cleaner imaging across ${mB} slides for ${focus} this afternoon—a quick calibration tweak gave us ${mA}% sharper cellular contrast.`,
+      timestamps: ['5d ago', '1w ago', '2w ago'],
       tags: ['Microscopy', 'Diagnostics', 'Science', 'LabCraft'],
       hasMedia: true,
       mediaCategory: 'biotech',
-      baseReactions: { love: 121, like: 93, brilliant: 51 },
-      commentsCount: 129,
+      artifacts: ['high-contrast slide series', 'low-cost diagnostic fixture', 'endurance physiology test', 'acoustic biodiversity log', 'thermal-stability chamber'],
+      actions: ['imaged {mB} fresh slides for our', 'ran {mB} cross-validation checks on our', 'tested {mB} field-ready housings for our', 'compared {mB} lighting filters during our'],
+      outcomes: ['sharpened structural contrast by {mA}%', 'kept readings steady outside climate-controlled rooms', 'cut analysis time in half', 'opened up a clean next round of field validation'],
+      closers: ['Accessible diagnostics only work if they survive real-world conditions.', 'Watching clean biological patterns emerge under the lens never loses its wonder.', 'Grateful for multidisciplinary teams that speak both engineering and biology.', 'Small protocol improvements compound across every experiment.'],
+      baseReactions: { love: 126, like: 95, brilliant: 54 },
+      commentsCount: 76,
       sharesCount: 22,
     },
   ],
@@ -1976,70 +2725,185 @@ const DOMAIN_FALLBACK_ARCHETYPES: Partial<Record<FallbackMediaCategory, Fallback
       communityId: 'lifestyle',
       communityName: 'Trail & Field Journal',
       communityColor: 'emerald',
-      timestamp: '1d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Early sunrise start while exploring ${focus}—covered ${mB} scenic miles before the crowds arrived and trimmed pack weight by ${mA}% with a simpler kit.`,
-      tags: ['Travel', 'Outdoors', 'TrailNotes', 'Exploration'],
+      timestamps: ['3h ago', '1d ago', '3d ago'],
+      tags: ['Outdoors', 'TrailNotes', 'Endurance', 'Exploration'],
       hasMedia: true,
       mediaCategory: 'travel_outdoor',
-      baseReactions: { love: 138, like: 104, celebrate: 48 },
-      commentsCount: 132,
-      sharesCount: 25,
+      artifacts: ['alpine ridge traverse', 'coastal dawn swim', 'backcountry snowpack pit', 'gravel-bike route map', 'offshore weather passage', 'hand-cut switchback trail'],
+      actions: ['set out before sunrise covering {mB} quiet miles on our', 'mapped {mB} water-and-shelter waypoints along our', 'tested a lighter {mB}-item pack setup during our', 'logged {mB} elevation and weather readings along our'],
+      outcomes: ['beat the midday wind and had the entire ridgeline to ourselves', 'trimmed pack weight by {mA}% without giving up warmth', 'found a much safer drainage line for rainy seasons', 'came back tired, muddy, and completely recharged'],
+      closers: ['Early starts trade one hour of sleep for the best light of the day.', 'Pack for the weather that might arrive, not the forecast you wish for.', 'Nothing resets perspective faster than moving under your own steam.', 'Happy to share the GPX track and trail conditions in our Nest.'],
+      baseReactions: { love: 149, like: 108, celebrate: 51 },
+      commentsCount: 86,
+      sharesCount: 28,
     },
     {
       communityId: 'lifestyle',
-      communityName: 'Slow Travel & Route Planning',
+      communityName: 'Slow Travel & Route Craft',
       communityColor: 'amber',
-      timestamp: '4d ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Lesson from ${mB} trips centered on ${focus}: leaving one completely unplanned afternoon per stop makes the whole journey feel ${mA}% more memorable.`,
+      timestamps: ['2d ago', '5d ago', '1w ago'],
       tags: ['SlowTravel', 'Routes', 'Adventure', 'Perspective'],
       hasMedia: false,
       mediaCategory: 'travel_outdoor',
-      baseReactions: { insightful: 99, like: 86 },
-      commentsCount: 117,
-      sharesCount: 18,
+      artifacts: ['unplanned afternoon rule', 'shaded-relief map sheet', 'endurance fueling plan', 'cold-water acclimation log', 'seasonal gear repair kit'],
+      actions: ['tested {mB} small pacing adjustments across our', 'patched {mB} well-worn layers from our', 'compared {mB} topographic maps before finalizing our', 'recorded {mB} calm recovery notes after our'],
+      outcomes: ['kept energy steady right through the final steep climb', 'made the whole journey feel twice as unhurried', 'saved a favorite jacket for another five winters', 'uncovered a quiet local bakery nobody had pinned online'],
+      closers: ['Leave one blank day on every itinerary—that is always the day you remember.', 'Steady pacing in the first hour buys joy in the fifth.', 'Repairing trusted gear beats buying shiny replacements every season.', 'Where is the quietest stretch of trail or coast you discovered this year?'],
+      baseReactions: { insightful: 104, love: 92, like: 88 },
+      commentsCount: 71,
+      sharesCount: 20,
     },
     {
       communityId: 'lifestyle',
       communityName: 'Landscapes & Local Guides',
       communityColor: 'emerald',
-      timestamp: '1w ago',
-      buildContent: (focus, _fullName, mA, mB) =>
-        `Mapped ${mB} quiet viewpoints along our route for ${focus}—golden hour light hit the valley right on cue and made every steep climb ${mA}% worth it.`,
+      timestamps: ['5d ago', '1w ago', '2w ago'],
       tags: ['Hiking', 'Landscapes', 'FieldGuide', 'Nature'],
       hasMedia: true,
       mediaCategory: 'travel_outdoor',
-      baseReactions: { love: 146, like: 109, celebrate: 52 },
-      commentsCount: 135,
-      sharesCount: 27,
+      artifacts: ['valley overlook sketch', 'dawn harbor crossing', 'high-pass cycling climb', 'winter ski-tour descent', 'forest watershed walk'],
+      actions: ['scouted {mB} quiet viewpoints along our', 'shared {mB} seasonal safety notes from our', 'timed {mB} tidal and wind windows for our', 'walked {mB} switchbacks checking trail erosion after our'],
+      outcomes: ['caught golden hour breaking cleanly across the ridge', 'kept our whole group comfortable and moving together', 'spotted fresh wildlife tracks along the creek bank', 'proved that slower miles always show you more'],
+      closers: ['Leave every trail a little cleaner than you found it.', 'Good company turns even a sideways rainstorm into a story.', 'Maps are still my favorite kind of daydreaming.', 'Already eyeing the next ridgeline once the snow settles.'],
+      baseReactions: { love: 156, like: 112, celebrate: 55 },
+      commentsCount: 88,
+      sharesCount: 29,
     },
   ],
+  hardware: [
+    {
+      communityId: 'machine-learning',
+      communityName: 'Hardware & Robotics Bench',
+      communityColor: 'indigo',
+      timestamps: ['3h ago', '1d ago', '3d ago'],
+      tags: ['Hardware', 'Robotics', 'Prototyping', 'BenchLog'],
+      hasMedia: true,
+      mediaCategory: 'hardware',
+      artifacts: ['sensor-fusion breakout board', 'actuator torque test rig', 'custom CNC linkage', 'thermal-imaging enclosure check', 'FPGA timing prototype'],
+      actions: ['ran {mB} cold-start trials on our', 're-routed {mB} noisy ground planes on our', 'machined {mB} lighter brackets for our', 'logged {mB} continuous load cycles across our'],
+      outcomes: ['cut signal noise by {mA}%', 'dropped steady-state heat by {mA}%', 'boosted mechanical reliability on rough starts', 'shaved precious grams off the moving assembly'],
+      closers: ['Check the physical connectors first—it saves hours of phantom debugging.', 'Clean wiring harnesses make future repairs ten times faster.', 'Nothing beats watching a physical mechanism move smoothly on the first power-up.', 'Sharing the revised schematic notes with the lab group.'],
+      baseReactions: { brilliant: 119, like: 98, celebrate: 49 },
+      commentsCount: 82,
+      sharesCount: 23,
+    },
+    {
+      communityId: 'deep-space',
+      communityName: 'Embedded & Mechatronics',
+      communityColor: 'cyan',
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Embedded', 'Electronics', 'Mechatronics', 'FieldNotes'],
+      hasMedia: false,
+      mediaCategory: 'hardware',
+      artifacts: ['firmware state machine', 'power-rail sequencing chart', 'BOM simplification pass', 'field-service checklist', 'oscilloscope capture review'],
+      actions: ['trimmed {mB} redundant parts from our', 'verified {mB} brownout recovery paths in our', 'documented {mB} calibration offsets for our', 'walked teammates through {mB} failure modes on our'],
+      outcomes: ['cut board assembly cost by {mA}%', 'eliminated intermittent resets under peak draw', 'sped up bench bring-up by {mA}%', 'made diagnostics readable from a single status LED'],
+      closers: ['Test points on every rail cost zero cents and save entire weekends.', 'Simpler assemblies survive the real world far better than clever fragile ones.', 'What is your favorite bench tool under fifty dollars?', 'Good documentation turns a prototype into real hardware.'],
+      baseReactions: { insightful: 106, like: 89 },
+      commentsCount: 69,
+      sharesCount: 18,
+    },
+    {
+      communityId: 'machine-learning',
+      communityName: 'Prototypes & Lab Trials',
+      communityColor: 'indigo',
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['LabNotes', 'HardwareCraft', 'Iteration', 'Engineering'],
+      hasMedia: true,
+      mediaCategory: 'hardware',
+      artifacts: ['revision-3 controller layout', 'closed-loop motion sweep', 'weather-sealed field enclosure', 'benchtop power profiler', 'modular gripper finger set'],
+      actions: ['assembled {mB} test units of our', 'stressed {mB} vibration frequencies on our', 'calibrated {mB} force sensors across our', 'tuned {mB} PID gains inside our'],
+      outcomes: ['improved repeatability by {mA}%', 'kept response crisp with zero overshoot', 'survived an afternoon of dust and splash testing', 'cut assembly time per unit in half'],
+      closers: ['Physical hardware keeps you honest—physics does not care about slide decks.', 'Always order two extra spare connectors before starting a weekend build.', 'Love seeing other builders’ messy workbenches in progress.', 'Version 3 is finally feeling rock solid.'],
+      baseReactions: { celebrate: 112, like: 96, brilliant: 54 },
+      commentsCount: 77,
+      sharesCount: 21,
+    },
+  ],
+  coding: [
+    {
+      communityId: 'machine-learning',
+      communityName: 'Software & Open Source Craft',
+      communityColor: 'indigo',
+      timestamps: ['3h ago', '1d ago', '3d ago'],
+      tags: ['OpenSource', 'SoftwareCraft', 'Systems', 'Engineering'],
+      hasMedia: true,
+      mediaCategory: 'coding',
+      artifacts: ['local-first sync engine', 'CLI developer workflow', 'query-planner refactor', 'browser interactive sandbox', 'zero-dependency parser'],
+      actions: ['deleted {mB} layers of indirection from our', 'benchmarked {mB} realistic workloads against our', 'automated {mB} repetitive setup steps inside our', 'simplified {mB} tricky concurrency paths in our'],
+      outcomes: ['cut cold-start latency by {mA}%', 'saved roughly {mA} minutes of daily build friction', 'eliminated a whole class of flaky test failures', 'made onboarding new contributors twice as smooth'],
+      closers: ['Readable, boring code you can debug at 7 AM beats clever one-liners every time.', 'Deleting code that no longer pulls its weight is the best kind of refactor.', 'Good error messages are a gift to your teammates and your future self.', 'Happy to share the benchmark script if anyone wants to reproduce.'],
+      baseReactions: { like: 116, brilliant: 78, insightful: 64 },
+      commentsCount: 81,
+      sharesCount: 24,
+    },
+    {
+      communityId: 'academia',
+      communityName: 'Architecture & Retrospectives',
+      communityColor: 'violet',
+      timestamps: ['2d ago', '5d ago', '1w ago'],
+      tags: ['Architecture', 'Retrospective', 'Reliability', 'DevTools'],
+      hasMedia: false,
+      mediaCategory: 'coding',
+      artifacts: ['post-incident write-up', 'API boundary cleanup', 'observability trace map', 'dependency audit', 'pull-request review guide'],
+      actions: ['walked through {mB} honest dead ends in our', 'tightened {mB} public interfaces across our', 'added {mB} crisp smoke tests to our', 'paired with teammates on {mB} stubborn bottlenecks in our'],
+      outcomes: ['caught {mA}% of regressions before staging', 'shaved {mA}% off p99 response times', 'trimmed bundle overhead significantly', 'made production behavior easy to reason about'],
+      closers: ['Sharing the rough drafts and dead ends sparks way better conversations than polished highlight reels.', 'Measure before optimizing—the real bottleneck is rarely where you guessed.', 'Small, focused PRs get 10x better reviews.', 'Clean defaults are the quiet secret of great developer tools.'],
+      baseReactions: { insightful: 121, like: 94, brilliant: 52 },
+      commentsCount: 74,
+      sharesCount: 22,
+    },
+    {
+      communityId: 'infosec',
+      communityName: 'Performance & Tooling',
+      communityColor: 'emerald',
+      timestamps: ['5d ago', '1w ago', '2w ago'],
+      tags: ['Performance', 'Tooling', 'CleanCode', 'Collaboration'],
+      hasMedia: true,
+      mediaCategory: 'charts',
+      artifacts: ['flamegraph profiling session', 'incremental cache layer', 'live parameter visualizer', 'cross-platform build matrix', 'streaming pipeline monitor'],
+      actions: ['profiled {mB} real production traces across our', 'replaced {mB} blocking calls inside our', 'built a lightweight inspector for our', 'tuned {mB} memory allocation hotspots in our'],
+      outcomes: ['lifted steady throughput by {mA}%', 'cut memory churn in half under peak traffic', 'made tricky state transitions immediately visible', 'kept CI runs crisp and predictable'],
+      closers: ['Watching live metrics while tuning turns intuition into certainty.', 'Fast feedback loops make engineering genuinely joyful.', 'Always keep one minimal reproduction handy when chasing subtle bugs.', 'Shipping steady, quiet reliability never goes out of style.'],
+      baseReactions: { celebrate: 98, like: 109, insightful: 59 },
+      commentsCount: 79,
+      sharesCount: 25,
+    },
+  ],
+  whiteboard: [],
+  desk: [],
+  charts: [],
 };
 
-function detectHeadlineDomain(headline: string): FallbackMediaCategory | null {
-  const lower = headline.toLowerCase();
-  if (/(space|orbit|rocket|astro|satellite|lunar|planet|cosmos|telescope|propulsion)/.test(lower)) return 'space';
-  if (/(chef|culinary|bak|coffee|espresso|sourdough|food|kitchen|ferment|pastry|restaurant)/.test(lower)) return 'culinary';
-  if (/(music|audio|synth|acoustic|composer|sound|guitar|piano|record|dj|orchestra)/.test(lower)) return 'music';
-  if (/(cinema|film|director|cinematog|photo|camera|painter|illustrator|sculpt|gallery|visual art)/.test(lower)) return 'art_cinema';
-  if (/(game|gaming|esports|vr|unreal|unity|shader|3d world|level design)/.test(lower)) return 'gaming';
-  if (/(chess|grandmaster|endgame|opening theory)/.test(lower)) return 'chess';
-  if (/(solar|wind|climate|renewable|sustainab|clean energy|grid|carbon|green)/.test(lower)) return 'greentech';
-  if (/(biotech|biology|genomic|protein|neuro|clinical|medical|pharma|wet lab|microscop)/.test(lower)) return 'biotech';
-  if (/(travel|hiking|trail|mountaineer|alpinist|expedition|nomad|outdoor|cartograph)/.test(lower)) return 'travel_outdoor';
-  return null;
+// Reuse startups_product / coding blueprints if whiteboard/desk/charts are ever requested directly
+DOMAIN_BLUEPRINTS.whiteboard = DOMAIN_BLUEPRINTS.startups_product;
+DOMAIN_BLUEPRINTS.desk = DOMAIN_BLUEPRINTS.design_craft;
+DOMAIN_BLUEPRINTS.charts = DOMAIN_BLUEPRINTS.ml_ai;
+
+function detectHeadlineDomain(haystack: string): FallbackMediaCategory {
+  const lower = haystack.toLowerCase();
+  if (/(chef|culinary|bak(?:er|ing)|coffee|roast|q-grader|espresso|sourdough|pizzaiolo|dough|noodle|tea farmer|forag|food|kitchen|ferment|pastry|restaurant|sommelier)/.test(lower)) return 'culinary';
+  if (/(chess|fide|grandmaster|endgame|opening theory|game theory coach)/.test(lower)) return 'chess';
+  if (/(music|audio|dsp|mastering|synth|acoustic|composer|sound|guitar|luthier|cellist|choral|conductor|vocal|jazz|bassist|piano|orchestra|dj)/.test(lower)) return 'music';
+  if (/(cinema|film|director of photography|cinematog|photo|camera|painter|plein air|illustrator|stop-motion|animator|visual art|darkroom|anamorphic)/.test(lower)) return 'art_cinema';
+  if (/(bookseller|literary|linguist|etymolog|archival|conservator|nibmeister|stationery|essayist|writer|author|historian|philosoph|bookbinder|letterpress|analog living)/.test(lower)) return 'literature_culture';
+  if (/(architect|furniture|woodwork|potter|ceramic|kiln|horolog|watchmak|glassblow|textile|printmak|lighting design|timber|cabin build|bicycle frame|ergonomic|origami|industrial craft|design system|ui\/ux)/.test(lower)) return 'design_craft';
+  if (/(space|orbit|rocket|astro|satellite|lunar|planet|cosmos|telescope|propulsion|dark-sky|celestial)/.test(lower)) return 'space';
+  if (/(game dev|gaming|esports|tabletop game|vr|unreal|unity|shader|3d world|level design|graphics programmer)/.test(lower)) return 'gaming';
+  if (/(solar|wind|climate|renewable|sustainab|clean energy|microgrid|grid|carbon|green|botan|greenhouse|agroforest|soil|beekeeper|pollinator|forester|heat-island|seed archiv|urban agriculture|coral|ev conversion|electrochem|battery|solid-state)/.test(lower)) return 'greentech';
+  if (/(biotech|biolog|genomic|protein|enzyme|neuro|circadian|sleep research|clinical|medical|pharma|wet lab|microscop|bioacoustic|biomechan|sports scien|prosthetic|physiolog)/.test(lower)) return 'biotech';
+  if (/(travel|hiking|trail|mountaineer|alpinist|glaciolog|polar|expedition|nomad|outdoor|cartograph|ultramarathon|cyclist|ski guide|snowpack|swimmer|skipper|sailplane|nutritionist)/.test(lower)) return 'travel_outdoor';
+  if (/(cyber|security|cryptograph|zero-knowledge|zkp|privacy|infosec|formal verification|post-quantum|red team|threat)/.test(lower)) return 'cyber_security';
+  if (/(quantum|physic|photonic|optic|atmospheric|meteorolog|thermo|nuclear|particle)/.test(lower)) return 'physics_quantum';
+  if (/(robot|bipedal|humanoid|hardware|silicon|asic|fpga|embedded|drone|sensor|circuit|pcb|mechatron|actuator|chip)/.test(lower)) return 'hardware';
+  if (/(machine learning|deep learning|neural|llm|nlp|computer vision|ai research|ai product|mlops|generative ai|data scien|autonomous ai|\bai\b)/.test(lower)) return 'ml_ai';
+  if (/(founder|startup|venture|product|coach|transit|mobility|civic|strategy|operations|growth|workplace|design director|community lead)/.test(lower)) return 'startups_product';
+  return 'coding';
 }
 
 function inferPostMediaCategory(post: Post): FallbackMediaCategory {
-  const haystack = `${post.communityName || ''} ${post.content || ''} ${(post.tags || []).join(' ')} ${post.authorHeadline || ''}`.toLowerCase();
-  const domainMatch = detectHeadlineDomain(haystack);
-  if (domainMatch) return domainMatch;
-  if (/(hardware|sensor|circuit|pcb|robot|drone|solder|bench|prototype|board|chip|silicon)/.test(haystack)) return 'hardware';
-  if (/(whiteboard|paired|teammate|collaboration|review|meeting|workshop|sparring|architecture)/.test(haystack)) return 'whiteboard';
-  if (/(desk|ergonomic|workspace|cable|monitor lighting|studio setup|calm)/.test(haystack)) return 'desk';
-  if (/(chart|benchmark|metric|dashboard|graph|experiment|analytics|data)/.test(haystack)) return 'charts';
-  return 'coding';
+  const haystack = `${post.communityName || ''} ${post.content || ''} ${(post.tags || []).join(' ')} ${post.authorHeadline || ''}`;
+  return detectHeadlineDomain(haystack);
 }
 
 function hashString(input: string): number {
@@ -2092,6 +2956,14 @@ const DEDICATED_CANONICAL_NAME_MAP: Record<string, string> = {
   'mateo silva': 'user_mateo',
   'jason zhao': 'user_jason',
   'nadia chernova': 'user_nadia',
+  'sofia mendoza': 'user_sofia_mendoza',
+  'devon brooks': 'user_devon_brooks',
+  'aisha al haddad': 'user_aisha_haddad',
+  'henrik solberg': 'user_henrik_solberg',
+  'meera subramanian': 'user_meera_subramanian',
+  'julian mercer': 'user_julian_mercer',
+  'naomi watanabe': 'user_naomi_watanabe',
+  'mateo castellanos': 'user_mateo_castellanos',
 };
 
 function resolveDedicatedKey(userId: string, userName?: string): string | null {
@@ -2108,7 +2980,7 @@ function getAllFeedPostsForMatching(): Post[] {
   const combined: Post[] = [];
   const seenIds = new Set<string>();
 
-  for (const p of [...INITIAL_SOCIAL_POSTS, ...COMPREHENSIVE_FRESH_POSTS]) {
+  for (const p of [...INITIAL_SOCIAL_POSTS, ...COMPREHENSIVE_FRESH_POSTS, ...DIVERSIFIED_INITIAL_POSTS, ...REFRESH_BATCH_POSTS]) {
     if (!seenIds.has(p.id)) {
       seenIds.add(p.id);
       combined.push(p);
@@ -2172,9 +3044,7 @@ function claimCategoryMedia(
     }
   }
 
-  // Pass 2: if all unique URLs in this category were claimed across many profiles,
-  // still pick strictly within this EXACT topic category (never an off-topic photo!),
-  // avoiding duplicates within the same person's posts.
+  // Pass 2: pick strictly within this exact topic category while avoiding duplicates on the same person
   for (let offset = 0; offset < count; offset++) {
     const candidate = pool[(start + offset) % count];
     if (!excludeUrls?.has(candidate.url)) {
@@ -2183,6 +3053,66 @@ function claimCategoryMedia(
   }
 
   return pool[start];
+}
+
+function synthesizeUniqueDomainPostContent(
+  blueprint: DomainPostBlueprint,
+  focusPhrase: string,
+  personContext: {
+    displayName: string;
+    location?: string;
+    company?: string;
+    skill?: string;
+  },
+  seed: number,
+  idx: number
+): string {
+  const s1 = hashString(`${personContext.displayName}::${idx}::a::${seed}`);
+  const s2 = hashString(`${personContext.displayName}::${idx}::b::${seed}`);
+  const s3 = hashString(`${personContext.displayName}::${idx}::c::${seed}`);
+
+  const metricA = 14 + ((s1 + idx * 17) % 44);
+  const metricB = 3 + ((s2 + idx * 11) % 14);
+
+  const artifact = blueprint.artifacts[s1 % blueprint.artifacts.length];
+  const rawAction = blueprint.actions[s2 % blueprint.actions.length];
+  const rawOutcome = blueprint.outcomes[s3 % blueprint.outcomes.length];
+  const closer = blueprint.closers[(s1 + s3) % blueprint.closers.length];
+
+  const action = rawAction.replace('{mB}', String(metricB)).replace('{mA}', String(metricA));
+  const outcome = rawOutcome.replace('{mA}', String(metricA)).replace('{mB}', String(metricB));
+
+  const cleanCity = personContext.location?.split(',')[0]?.trim();
+  const cleanCompany = personContext.company?.split('•')[0]?.trim();
+  const cleanSkill = personContext.skill?.trim();
+
+  const contextTag =
+    idx === 0 && cleanCity
+      ? ` in ${cleanCity}`
+      : idx === 1 && cleanCompany && !focusPhrase.toLowerCase().includes(cleanCompany.toLowerCase())
+      ? ` at ${cleanCompany}`
+      : idx === 2 && cleanSkill && !focusPhrase.toLowerCase().includes(cleanSkill.toLowerCase())
+      ? ` with ${cleanSkill}`
+      : '';
+
+  const leadIns = [
+    `Field update on ${focusPhrase}${contextTag}: ${action} ${artifact} and ${outcome}. ${closer}`,
+    `Quick note from this week’s work in ${focusPhrase}${contextTag}—${action} ${artifact}, which ${outcome}. ${closer}`,
+    `Wrapped a focused sprint on ${focusPhrase}${contextTag}: ${action} ${artifact} and ${outcome}. ${closer}`,
+    `One takeaway from my recent work on ${focusPhrase}${contextTag}: ${action} ${artifact} and ${outcome}. ${closer}`,
+    `Good momentum on ${focusPhrase}${contextTag} today—${action} ${artifact} and ${outcome}. ${closer}`,
+  ];
+
+  let content = leadIns[(s1 + idx * 2) % leadIns.length];
+
+  // Guarantee strict uniqueness across every generated profile without awkward numeric tags
+  if (usedPostDescriptions.has(content.toLowerCase())) {
+    const altCloser = blueprint.closers[(s1 + s3 + 1) % blueprint.closers.length];
+    const altArtifact = blueprint.artifacts[(s1 + 1) % blueprint.artifacts.length];
+    content = `${leadIns[(s2 + idx + 1) % leadIns.length].split('. ')[0]} (pairing ${artifact} with ${altArtifact}). ${altCloser}`;
+  }
+  usedPostDescriptions.add(content.toLowerCase());
+  return content;
 }
 
 /**
@@ -2292,14 +3222,15 @@ function enforceTwoThirdsVisualPosts(
 }
 
 /**
- * Returns distinct, non-overlapping posts for any individual, guaranteeing
- * every attached image/video directly matches its post description.
+ * Returns distinct, non-overlapping, domain-relevant posts for any individual,
+ * guaranteeing every attached image/video directly matches its post description.
  */
 export function getUserPosts(
   userId: string,
   userName?: string,
   userAvatar?: string,
-  userHeadline?: string
+  userHeadline?: string,
+  context?: UserPostContext
 ): Post[] {
   const trimmedAvatar = (userAvatar || '').trim();
   const resolvedAvatar =
@@ -2354,40 +3285,67 @@ export function getUserPosts(
     pushUnique(profileOnlyPosts[i]);
   }
 
-  const displayHeadline = userHeadline || `${displayName}'s Applied Research`;
-  const rawFocus = displayHeadline.split('•')[0].trim() || displayHeadline;
+  const inferredHeadlineFromFeed = feedPosts[0]?.authorHeadline;
+  const displayHeadline =
+    (userHeadline && userHeadline.trim()) ||
+    inferredHeadlineFromFeed ||
+    `${displayName}'s Applied Projects`;
+
+  const headlineParts = displayHeadline.split('•').map((s) => s.trim()).filter(Boolean);
+  const rawFocus = headlineParts[0] || displayHeadline;
   const focusPhrase = rawFocus.replace(/[.!?:;,\s]+$/, '').trim() || 'applied projects';
+  const inferredLocation =
+    context?.location || (headlineParts.length > 1 ? headlineParts[headlineParts.length - 1] : undefined);
   const cleanId = userId || `user_${personKey.replace(/\s+/g, '_')}`;
-  const seed = hashString(`${personKey}::posts`);
+  const seed = hashString(`${personKey}::${focusPhrase}::posts`);
 
   const needed = Math.max(0, 3 - merged.length);
-  const detectedDomain = detectHeadlineDomain(displayHeadline);
-  const domainArchetypes = detectedDomain ? DOMAIN_FALLBACK_ARCHETYPES[detectedDomain] : undefined;
-  const archetypePool =
-    domainArchetypes && domainArchetypes.length >= needed ? domainArchetypes : FALLBACK_ARCHETYPES;
-  const archetypeCount = archetypePool.length;
+  const richClassificationHaystack = [
+    displayHeadline,
+    context?.bio || '',
+    context?.company || '',
+    context?.serverName || '',
+    (context?.skills || []).join(' '),
+    feedPosts[0]?.communityName || '',
+    (feedPosts[0]?.tags || []).join(' '),
+  ].join(' ');
+
+  const detectedDomain = detectHeadlineDomain(richClassificationHaystack);
+  const blueprintPool = DOMAIN_BLUEPRINTS[detectedDomain] || DOMAIN_BLUEPRINTS.coding;
+  const blueprintCount = blueprintPool.length;
 
   for (let idx = 0; idx < needed; idx++) {
-    const archetype =
-      archetypePool === domainArchetypes
-        ? archetypePool[idx % archetypeCount]
-        : archetypePool[(seed + idx * 3) % archetypeCount];
-    const metricA = 14 + ((seed + idx * 17) % 63);
-    const metricB = 3 + ((seed + idx * 11) % 21);
+    const blueprint = blueprintPool[(seed + idx) % blueprintCount];
+    const skillForIdx = context?.skills && context.skills.length > 0
+      ? context.skills[(seed + idx) % context.skills.length]
+      : undefined;
 
-    let content = archetype.buildContent(focusPhrase, displayName, metricA, metricB);
-    if (usedPostDescriptions.has(content.toLowerCase())) {
-      const firstWord = displayName.split(' ')[0] || 'Note';
-      content = `${content} (${firstWord}'s notebook #${(seed % 89) + 11})`;
-    }
-    usedPostDescriptions.add(content.toLowerCase());
+    const content = synthesizeUniqueDomainPostContent(
+      blueprint,
+      focusPhrase,
+      {
+        displayName,
+        location: inferredLocation,
+        company: context?.company,
+        skill: skillForIdx,
+      },
+      seed,
+      idx
+    );
 
     const postId = `gen_post_${cleanId}_${idx + 1}`;
-    categoryByPostId.set(postId, archetype.mediaCategory);
+    categoryByPostId.set(postId, blueprint.mediaCategory);
 
-    const claimedMedia = archetype.hasMedia
-      ? claimCategoryMedia(archetype.mediaCategory, seed + idx * 23, usedMediaUrls)
+    const claimedMedia = blueprint.hasMedia
+      ? claimCategoryMedia(blueprint.mediaCategory, seed + idx * 23, usedMediaUrls)
       : null;
+
+    const customSkillTag = skillForIdx
+      ? skillForIdx.replace(/[^a-zA-Z0-9]/g, '').slice(0, 22)
+      : '';
+    const mergedTags = customSkillTag && !blueprint.tags.includes(customSkillTag)
+      ? [customSkillTag, ...blueprint.tags.slice(0, 3)]
+      : blueprint.tags;
 
     const post: Post = {
       id: postId,
@@ -2395,12 +3353,17 @@ export function getUserPosts(
       authorName: displayName,
       authorAvatar: resolvedAvatar,
       authorHeadline: displayHeadline,
-      communityId: archetype.communityId,
-      communityName: archetype.communityName,
-      communityColor: archetype.communityColor,
-      timestamp: archetype.timestamp,
+      communityId: blueprint.communityId,
+      communityName:
+        idx === 0 && context?.serverName
+          ? context.serverName
+          : feedPosts[0]?.communityName && idx === 0
+          ? feedPosts[0].communityName
+          : blueprint.communityName,
+      communityColor: blueprint.communityColor,
+      timestamp: blueprint.timestamps[(seed + idx) % blueprint.timestamps.length],
       content,
-      tags: archetype.tags,
+      tags: mergedTags,
       ...(claimedMedia
         ? {
             mediaType: claimedMedia.mediaType,
@@ -2408,9 +3371,12 @@ export function getUserPosts(
             videoDuration: claimedMedia.videoDuration,
           }
         : {}),
-      reactions: { ...archetype.baseReactions },
-      totalCommentsCount: archetype.commentsCount + ((seed + idx * 7) % 25),
-      sharesCount: archetype.sharesCount + ((seed + idx * 3) % 11),
+      reactions: {
+        ...blueprint.baseReactions,
+        like: (blueprint.baseReactions.like || 60) + ((seed + idx * 13) % 35),
+      },
+      totalCommentsCount: blueprint.commentsCount + ((seed + idx * 7) % 29),
+      sharesCount: blueprint.sharesCount + ((seed + idx * 3) % 14),
       comments: [],
     };
     pushUnique(post);

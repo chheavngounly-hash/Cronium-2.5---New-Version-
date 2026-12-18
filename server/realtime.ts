@@ -30,6 +30,7 @@ function deliver(evt: RealtimeEvent) {
 }
 
 async function ensureListener(): Promise<void> {
+  if (!config.databaseUrl) return;
   if (listenerReady) return listenerReady;
   listenerReady = (async () => {
     const client = new pg.Client({
@@ -63,6 +64,10 @@ async function ensureListener(): Promise<void> {
 /** Publishes an event to the given users on every instance. Never throws. */
 export async function publish(evt: RealtimeEvent, db: Queryable = pool): Promise<void> {
   if (evt.to.length === 0) return;
+  if (!config.databaseUrl) {
+    deliver(evt);
+    return;
+  }
   let payload = JSON.stringify(evt);
   // NOTIFY payloads are capped near 8 KB; large items are sent as a nudge
   // and the browser refetches.

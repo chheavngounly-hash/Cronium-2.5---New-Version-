@@ -1,15 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  POST_CREATED_EVENT,
-  POST_DELETED_EVENT,
-  deletePost as deleteServerPost,
-  fetchPostsByAuthor,
-  isServerPost,
-  recordShare,
-} from '../api/feed';
-import { errorMessage } from '../api/client';
-import { reportError } from './ErrorToast';
+import { getUserPosts } from '../data/userPostsData';
 import { UserPostsSection } from './UserPostsSection';
 import { UserPostsScreen } from './UserPostsScreen';
 import { GamificationDashboard } from './GamificationDashboard';
@@ -555,69 +546,48 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [communityAlertsEnabled, setCommunityAlertsEnabled] = useState(true);
   const [connectionAlertsEnabled, setConnectionAlertsEnabled] = useState(true);
 
-  // The signed-in person's own posts, loaded from the server.
-  const [jenniesPosts, setJenniesPosts] = useState<Post[]>([]);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchPostsByAuthor(CURRENT_USER.id)
-      .then((list) => !cancelled && setJenniesPosts(list))
-      .catch((err) => !cancelled && reportError(errorMessage(err)));
-    const onCreated = (e: Event) => {
-      const post = (e as CustomEvent<Post>).detail;
-      if (post?.authorId === CURRENT_USER.id) setJenniesPosts((prev) => [post, ...prev.filter((p) => p.id !== post.id)]);
-    };
-    const onDeleted = (e: Event) => {
-      const id = (e as CustomEvent<string>).detail;
-      setJenniesPosts((prev) => prev.filter((p) => p.id !== id));
-    };
-    window.addEventListener(POST_CREATED_EVENT, onCreated);
-    window.addEventListener(POST_DELETED_EVENT, onDeleted);
-    return () => {
-      cancelled = true;
-      window.removeEventListener(POST_CREATED_EVENT, onCreated);
-      window.removeEventListener(POST_DELETED_EVENT, onDeleted);
-    };
-  }, []);
-
-  // Keep the author details on those posts in step with profile edits.
-  useEffect(() => {
-    setJenniesPosts((prev) =>
-      prev.map((post) =>
-        post.authorId === CURRENT_USER.id
-          ? {
-              ...post,
-              authorName: syncedProfile.userName,
-              authorAvatar: syncedProfile.avatarUrl,
-              authorHeadline: syncedProfile.userTitle,
-            }
-          : post
-      )
+  const [jenniesPosts, setJenniesPosts] = useState<Post[]>(() => {
+    const basePosts = getUserPosts(
+      CURRENT_USER.id,
+      syncedProfile.userName,
+      syncedProfile.avatarUrl,
+      syncedProfile.userTitle
     );
-  }, [syncedProfile.avatarUrl, syncedProfile.userName, syncedProfile.userTitle]);
+    const deletedSet = new Set(syncedProfile.deletedPostIds);
+    return basePosts.filter((p) => !deletedSet.has(p.id));
+  });
+
+  useEffect(() => {
+    const deletedSet = new Set(syncedProfile.deletedPostIds);
+    setJenniesPosts((prev) =>
+      prev
+        .filter((p) => !deletedSet.has(p.id))
+        .map((post) =>
+          post.authorId === CURRENT_USER.id || post.authorId === 'user_jennies'
+            ? {
+                ...post,
+                authorName: syncedProfile.userName,
+                authorAvatar: syncedProfile.avatarUrl,
+                authorHeadline: syncedProfile.userTitle,
+              }
+            : post
+        )
+    );
+  }, [syncedProfile.deletedPostIds, syncedProfile.avatarUrl, syncedProfile.userName, syncedProfile.userTitle]);
 
   const handleDeleteJenniesPost = (postId: string) => {
-    const index = jenniesPosts.findIndex((p) => p.id === postId);
-    const removed = jenniesPosts[index];
+    sessionProfileStore.deletedPostIds.add(postId);
     setJenniesPosts((prev) => prev.filter((p) => p.id !== postId));
-    if (!isServerPost(postId)) return;
-    deleteServerPost(postId).catch((err) => {
-      if (removed) {
-        setJenniesPosts((prev) => {
-          const next = [...prev];
-          next.splice(Math.max(0, index), 0, removed);
-          return next;
-        });
-      }
-      reportError(errorMessage(err));
-    });
+    const nextDeleted = Array.from(new Set([...syncedProfile.deletedPostIds, postId]));
+    void updateProfile({ deletedPostIds: nextDeleted });
   };
 
   const handleRepostJenniesPost = (post: Post, _thoughts: string) => {
     setJenniesPosts((prev) =>
-      prev.map((p) => (p.id === post.id ? { ...p, sharesCount: (p.sharesCount || 0) + 1 } : p))
+      prev.map((p) =>
+        p.id === post.id ? { ...p, sharesCount: (p.sharesCount || 78) + 1 } : p
+      )
     );
-    if (isServerPost(post.id)) void recordShare(post.id).catch(() => undefined);
     notificationService.playSentChime();
   };
 
@@ -3279,18 +3249,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </div>
               </div>
 
-              {/* AI-Powered Profile Customizer (Moved from Edit Profile, replacing AI Frame Picker) */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#F4F0FF] via-[#EEF2FF] to-[#F0F9FF] dark:from-indigo-950/60 dark:via-violet-950/40 dark:to-slate-900 border border-indigo-200/80 dark:border-indigo-800/60 space-y-2.5">
+              {/* AI-Powered Profile Customizer */}
+              <div className="p-4 rounded-[22px] bg-[#F7F4FF] dark:bg-indigo-950/55 border border-[#DFD4FF] dark:border-indigo-800/70 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-[#6C3BF5] to-[#4F46E5] text-white flex items-center justify-center shadow-2xs shrink-0">
-                      <Sparkles className="w-3.5 h-3.5" />
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 rounded-[9px] bg-gradient-to-br from-[#8569FF] to-[#6B3BF6] text-white flex items-center justify-center shadow-xs shrink-0">
+                      <Sparkles className="w-4 h-4" />
                     </div>
-                    <span className="text-[12.5px] font-bold text-slate-900 dark:text-white">
+                    <span className="text-[14px] font-bold text-slate-900 dark:text-white tracking-tight">
                       AI Profile Customizer
                     </span>
                   </div>
-                  <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-300">
+                  <span className="text-[11.5px] font-medium text-[#8B6EF7] dark:text-indigo-300 whitespace-nowrap shrink-0">
                     Prompt-powered
                   </span>
                 </div>
@@ -3306,11 +3276,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     }
                   }}
                   placeholder="Describe how you want to customize your profile (role, tone, bio, frame, or backdrop)..."
-                  className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/90 dark:border-indigo-800/80 text-[12.5px] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#6C2CF6] transition-colors resize-none leading-snug"
+                  className="w-full px-3.5 py-3 rounded-[16px] bg-white dark:bg-slate-900 border border-[#E5DEFA] dark:border-indigo-800/80 shadow-[0_1px_3px_rgba(99,59,245,0.05)] text-[13px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7B4BFF] transition-colors resize-none leading-relaxed"
                 />
 
                 {/* Quick Prompt Ideas */}
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
                   {AI_PROFILE_PROMPT_SUGGESTIONS.map((suggestion) => (
                     <button
                       key={suggestion}
@@ -3320,27 +3290,36 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         handleRunAiProfileEdit(suggestion);
                       }}
                       disabled={isAiEditingProfile}
-                      className="px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/60 border border-indigo-200/70 dark:border-indigo-800/70 text-[10.5px] font-medium text-indigo-700 dark:text-indigo-300 whitespace-nowrap shrink-0 cursor-pointer transition-colors disabled:opacity-50"
+                      className="px-3.5 py-2 rounded-full bg-[#EFE9FF] hover:bg-[#E6DCFF] dark:bg-indigo-900/50 dark:hover:bg-indigo-900/75 border border-[#DFD3FF] dark:border-indigo-700/70 text-[11.5px] font-medium text-[#6B3BF6] dark:text-indigo-200 whitespace-nowrap shrink-0 cursor-pointer transition-colors disabled:opacity-50"
                     >
-                      {suggestion}
+                      Try: &ldquo;{suggestion}&rdquo;
                     </button>
                   ))}
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => handleRunAiProfileEdit()}
-                  disabled={isAiEditingProfile || !aiProfilePrompt.trim()}
-                  className="w-full py-2 px-3.5 rounded-xl bg-gradient-to-r from-[#6C3BF5] to-[#4F46E5] hover:from-[#5B2BE0] hover:to-[#4338CA] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all active:scale-[0.99] cursor-pointer"
+                  onClick={() => {
+                    const trimmed = aiProfilePrompt.trim();
+                    if (!trimmed) {
+                      const fallback = AI_PROFILE_PROMPT_SUGGESTIONS[0];
+                      setAiProfilePrompt(fallback);
+                      handleRunAiProfileEdit(fallback);
+                      return;
+                    }
+                    handleRunAiProfileEdit();
+                  }}
+                  disabled={isAiEditingProfile}
+                  className="w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#6D42FF] via-[#7535FF] to-[#7C2BF7] hover:from-[#5F34F5] hover:to-[#6E20EB] disabled:opacity-60 text-white text-[13px] font-bold flex items-center justify-center gap-2 shadow-[0_6px_16px_-4px_rgba(115,53,255,0.45)] transition-all active:scale-[0.99] cursor-pointer"
                 >
                   {isAiEditingProfile ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                       <span>Customizing profile...</span>
                     </>
                   ) : (
                     <>
-                      <Wand2 className="w-3.5 h-3.5" />
+                      <Wand2 className="w-4 h-4" />
                       <span>Customize with AI</span>
                     </>
                   )}

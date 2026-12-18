@@ -1,10 +1,9 @@
+import './utils/resetSessionStorage';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { ProfileSyncProvider } from './contexts/ProfileSyncContext';
-import { AuthGate } from './components/AuthScreen';
-import { ErrorToast } from './components/ErrorToast';
 import './index.css';
 
 declare global {
@@ -32,6 +31,29 @@ function attemptStaleChunkRecovery() {
 }
 
 if (typeof window !== 'undefined') {
+  // Always reset all user edits back to default state whenever the page is refreshed
+  try {
+    const localKeysToRemove: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const key = window.localStorage.key(i);
+      if (key && key.startsWith('cronium_') && key !== 'cronium_device_id_v1') {
+        localKeysToRemove.push(key);
+      }
+    }
+    localKeysToRemove.forEach((key) => window.localStorage.removeItem(key));
+
+    const sessionKeysToRemove: string[] = [];
+    for (let i = 0; i < window.sessionStorage.length; i++) {
+      const sKey = window.sessionStorage.key(i);
+      if (sKey && sKey.startsWith('cronium_') && sKey !== PRELOAD_RELOAD_KEY) {
+        sessionKeysToRemove.push(sKey);
+      }
+    }
+    sessionKeysToRemove.forEach((sKey) => window.sessionStorage.removeItem(sKey));
+  } catch {
+    // ignore restricted storage environments
+  }
+
   window.addEventListener('vite:preloadError', (event) => {
     event.preventDefault();
     attemptStaleChunkRecovery();
@@ -217,10 +239,7 @@ if (rootElement) {
     <React.StrictMode>
       <AppErrorBoundary>
         <ProfileSyncProvider>
-          <AuthGate>
-            <App />
-          </AuthGate>
-          <ErrorToast />
+          <App />
         </ProfileSyncProvider>
       </AppErrorBoundary>
     </React.StrictMode>

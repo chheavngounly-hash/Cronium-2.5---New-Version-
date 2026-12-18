@@ -18,6 +18,7 @@ interface MemberProfileModalProps {
 
 export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
   member,
+  serverName,
   onClose,
   onDirectMessage,
   isConnected = false,
@@ -39,23 +40,38 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
     }
   };
 
+  const profile = useMemo(() => {
+    if (!member) return null;
+    return getMemberProfile(member.id, member.name, member.avatar, member.headline, {
+      role: member.role,
+      company: member.company,
+      bio: member.bio,
+      location: member.location,
+      linkedinUrl: member.linkedinUrl,
+      githubUrl: member.githubUrl,
+      skills: member.skills,
+      preserveExactAvatar: true,
+    });
+  }, [member]);
+
   const authorPosts = useMemo(() => {
-    if (!member) return [];
-    return getUserPosts(member.id, member.name, member.avatar, member.headline);
-  }, [member?.id, member?.name, member?.avatar, member?.headline]);
+    if (!member || !profile) return [];
+    return getUserPosts(
+      member.id,
+      profile.name,
+      member.avatar || profile.avatar,
+      profile.title || member.headline,
+      {
+        bio: profile.bio || member.bio,
+        company: profile.organization || member.company,
+        location: profile.location || member.location,
+        serverName,
+        skills: member.skills,
+      }
+    );
+  }, [member, profile, serverName]);
 
-  if (!member) return null;
-
-  const profile = getMemberProfile(member.id, member.name, member.avatar, member.headline, {
-    role: member.role,
-    company: member.company,
-    bio: member.bio,
-    location: member.location,
-    linkedinUrl: member.linkedinUrl,
-    githubUrl: member.githubUrl,
-    skills: member.skills,
-    preserveExactAvatar: true,
-  });
+  if (!member || !profile) return null;
 
   const linkedinHandle =
     profile.linkedinUrl || `linkedin.com/in/${profile.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`;

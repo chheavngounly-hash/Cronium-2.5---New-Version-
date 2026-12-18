@@ -19,7 +19,8 @@ import { pool } from './db';
 export function createApiRouter(): Router {
   const router = Router();
 
-  // Larger bodies only where photos are uploaded; everything else stays small.
+  // Larger bodies only where photos or AI attachments are uploaded; everything else stays small.
+  router.use('/ai/agent-chat', express.json({ limit: '25mb' }));
   router.use(/^\/(posts|me|conversations|nests|community-events)(\/|$)/, express.json({ limit: '4mb' }));
   router.use(express.json({ limit: '128kb' }));
 

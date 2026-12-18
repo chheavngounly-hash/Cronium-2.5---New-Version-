@@ -316,11 +316,11 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Navigation Bar */}
-        <div className="px-[11px] py-3 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div className="px-3.5 py-3 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
             title="Back"
             aria-label="Back to Events"
           >
@@ -328,7 +328,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           </button>
 
           <div className="min-w-0 flex-1 flex justify-center">
-            <span className="px-3.5 py-1 rounded-full bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-800 text-[12px] font-medium text-slate-600 dark:text-slate-300 truncate max-w-[230px]">
+            <span className="px-4 py-1 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 text-[13px] font-medium text-slate-800 dark:text-slate-200 truncate max-w-[240px]">
               {event.communityName}
             </span>
           </div>
@@ -337,11 +337,11 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             <button
               type="button"
               onClick={() => onShare(event)}
-              className="w-8 h-8 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
               title="Share Event"
               aria-label="Share Event"
             >
-              <Share2 className="w-[17px] h-[17px]" />
+              <Share2 className="w-[18px] h-[18px]" />
             </button>
           </div>
         </div>
@@ -349,10 +349,10 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
         {/* Scrollable Event Content */}
         <div
           ref={scrollContainerRef}
-          className="overflow-y-auto no-scrollbar px-3 pt-3.5 pb-6 flex-1 min-h-0"
+          className="overflow-y-auto no-scrollbar px-4 pt-3.5 pb-6 flex-1 min-h-0"
         >
-          {/* Exact Event Hero Cover Photo shown first before details */}
-          <div className="relative h-[204px] w-full rounded-[20px] overflow-hidden bg-slate-100 dark:bg-slate-800 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.2)]">
+          {/* Event Hero Cover Photo */}
+          <div className="relative h-[208px] w-full rounded-[20px] overflow-hidden bg-slate-100 dark:bg-slate-800 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)]">
             <img
               src={event.coverImage}
               alt={event.title}
@@ -362,12 +362,12 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               }`}
             />
 
-            {/* Floating Top-Left Date Tile (slightly larger) */}
-            <div className="absolute top-3 left-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm rounded-[16px] px-3.5 py-2.5 min-w-[62px] shadow-[0_6px_18px_-4px_rgba(15,23,42,0.22)] flex flex-col items-center justify-center leading-none">
-              <span className="text-[11px] font-bold tracking-wider text-[#633BF5] dark:text-indigo-400 uppercase">
+            {/* Floating Top-Left Date Tile (non-purple weekday) */}
+            <div className="absolute top-3 left-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm rounded-[16px] px-3.5 py-2.5 min-w-[62px] shadow-[0_6px_18px_-4px_rgba(15,23,42,0.2)] flex flex-col items-center justify-center leading-none">
+              <span className="text-[11px] font-bold tracking-wider text-[#5B5675] dark:text-slate-400 uppercase">
                 {dateTile.weekday}
               </span>
-              <span className="text-[24px] font-extrabold text-[#14112C] dark:text-white leading-tight tabular-nums my-0.5">
+              <span className="text-[24px] font-extrabold text-[#111827] dark:text-white leading-tight tabular-nums my-0.5">
                 {dateTile.day}
               </span>
               <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -376,33 +376,33 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             </div>
 
             {/* Floating Top-Right Live Session Badge */}
-            <span className="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm text-[#14112C] dark:text-white text-xs font-semibold flex items-center gap-1.5 shadow-[0_4px_14px_-4px_rgba(15,23,42,0.2)]">
+            <span className="absolute top-3 right-3 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm text-[#111827] dark:text-white text-[12.5px] font-semibold flex items-center gap-1.5 shadow-[0_4px_14px_-4px_rgba(15,23,42,0.18)]">
               <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  isOnline || isHybrid ? 'bg-emerald-500' : 'bg-[#633BF5]'
+                className={`w-2 h-2 rounded-full ${
+                  isOnline || isHybrid ? 'bg-emerald-500' : 'bg-slate-600'
                 }`}
               />
               <span>{sessionPillLabel}</span>
             </span>
           </div>
 
-          {/* Schedule Date & Main Title (top interest bars removed) */}
-          <div className="pt-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
-            <div className="flex items-center justify-between gap-2 flex-wrap mb-1.5">
-              <span className="text-[14px] font-medium text-[#5D5876] dark:text-slate-400">
+          {/* Schedule Date & Main Title (date kept non-purple) */}
+          <div className="pt-3.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
+              <span className="text-[14px] font-semibold text-[#5B5675] dark:text-slate-400">
                 {event.dateStr}
               </span>
             </div>
 
-            <h2 className="text-[18px] font-bold text-[#14112C] dark:text-white leading-[1.28] tracking-tight">
+            <h2 className="text-[19px] font-bold text-[#111827] dark:text-white leading-[1.26] tracking-tight">
               {event.title}
             </h2>
           </div>
 
           {/* Attendees Avatar Stack + Copy Link */}
-          <div className="py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div className="pt-4 pb-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex -space-x-2 shrink-0">
+              <div className="flex -space-x-2.5 shrink-0">
                 {attendeeProfiles.map((attendee) => (
                   <button
                     key={attendee.id}
@@ -416,13 +416,13 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                       src={attendee.avatar}
                       alt={attendee.name}
                       referrerPolicy="no-referrer"
-                      className="w-8 h-8 rounded-full object-cover ring-2 ring-white dark:ring-slate-900 bg-slate-100"
+                      className="w-9 h-9 rounded-full object-cover ring-2 ring-white dark:ring-slate-900 bg-slate-100"
                     />
                   </button>
                 ))}
               </div>
               <div className="min-w-0">
-                <span className="text-[13.5px] font-bold text-[#14112C] dark:text-white block leading-tight tabular-nums">
+                <span className="text-[14.5px] font-semibold text-[#111827] dark:text-white block leading-tight tabular-nums">
                   {event.attendeesCount.toLocaleString()} attending
                 </span>
               </div>
@@ -431,7 +431,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="px-3.5 py-2 rounded-full border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0"
+              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[13px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0"
             >
               {copiedLink ? (
                 <>
@@ -448,16 +448,16 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           </div>
 
           {/* Overview Section */}
-          <div className="py-4 border-b border-slate-200/80 dark:border-slate-800">
-            <h3 className="text-[14.5px] font-bold text-[#14112C] dark:text-white mb-1.5">
+          <div className="py-4 border-b border-slate-100 dark:border-slate-800">
+            <h3 className="text-[15.5px] font-bold text-[#111827] dark:text-white mb-2">
               Overview
             </h3>
-            <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-[1.6]">
+            <p className="text-[14px] text-slate-700 dark:text-slate-300 leading-[1.62]">
               {isOverviewExpanded ? (
                 <>
                   {primaryOverview}
                   {hasExtraDescription && (
-                    <span className="block mt-2 text-slate-600 dark:text-slate-300">
+                    <span className="block mt-2 text-slate-700 dark:text-slate-300">
                       {extraDescription}
                     </span>
                   )}
@@ -469,9 +469,11 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOverviewExpanded((prev) => !prev)}
-                  className="ml-1.5 text-[13px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer inline transition-colors"
+                  className={`${
+                    isOverviewExpanded ? 'ml-1.5' : ''
+                  } text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:underline cursor-pointer inline transition-colors`}
                 >
-                  {isOverviewExpanded ? 'See less' : '...Read more'}
+                  {isOverviewExpanded ? 'See less' : '...See more'}
                 </button>
               )}
             </p>
@@ -479,18 +481,18 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
 
           {/* Prerequisites Accordion */}
           {event.prerequisites && event.prerequisites.length > 0 && (
-            <div className="border-b border-slate-200/80 dark:border-slate-800">
+            <div className="border-b border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setIsPrereqsExpanded((prev) => !prev)}
-                className="w-full py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer group"
+                className="w-full py-4 flex items-center justify-between gap-2 text-left cursor-pointer group"
                 aria-expanded={isPrereqsExpanded}
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-full border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800 flex items-center justify-center text-emerald-500 shrink-0">
-                    <Check className="w-3 h-3 stroke-[2.5]" />
+                <div className="flex items-center gap-3">
+                  <span className="w-6 h-6 rounded-full border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-emerald-500 shrink-0">
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                   </span>
-                  <span className="text-[13.5px] font-medium text-slate-800 dark:text-slate-200">
+                  <span className="text-[14.5px] font-semibold text-[#111827] dark:text-white">
                     Prerequisites ({event.prerequisites.length})
                   </span>
                 </div>
@@ -502,13 +504,13 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               </button>
 
               {isPrereqsExpanded && (
-                <ul className="pb-4 pl-7.5 space-y-2 animate-in fade-in duration-150">
+                <ul className="pb-4 pl-9 space-y-2 animate-in fade-in duration-150">
                   {event.prerequisites.map((prereq, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 text-[13px] text-slate-600 dark:text-slate-300"
+                      className="flex items-start gap-2 text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
                       <span>{prereq}</span>
                     </li>
                   ))}
@@ -519,17 +521,17 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
 
           {/* Schedule & Speakers Section */}
           {event.schedule && event.schedule.length > 0 && (
-            <div className="py-4 border-b border-slate-200/80 dark:border-slate-800">
+            <div className="py-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center justify-between mb-3.5">
-                <h3 className="text-[15px] font-bold text-[#14112C] dark:text-white">
+                <h3 className="text-[15.5px] font-bold text-[#111827] dark:text-white">
                   Schedule &amp; Speakers
                 </h3>
-                <span className="text-xs font-medium text-slate-400">
+                <span className="text-[13px] font-medium text-slate-400">
                   {event.schedule.length} {event.schedule.length === 1 ? 'session' : 'sessions'}
                 </span>
               </div>
 
-              <div className="divide-y divide-slate-200/75 dark:divide-slate-800">
+              <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {event.schedule.map((item, idx) => {
                   const matchedSpeaker = findSpeakerGuest(item.speaker);
                   const speakerActivityRole = matchedSpeaker?.role?.trim() || 'Session Lead';
@@ -537,27 +539,21 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3"
+                      className="py-4 first:pt-1 last:pb-0 flex items-start gap-3.5"
                     >
-                      <div className="w-[66px] shrink-0 pt-0.5">
-                        <span
-                          className={`text-xs font-semibold tabular-nums block ${
-                            idx === 0
-                              ? 'text-slate-600 dark:text-slate-300'
-                              : 'text-slate-500 dark:text-slate-400'
-                          }`}
-                        >
+                      <div className="w-[68px] shrink-0 pt-0.5">
+                        <span className="text-[13.5px] font-medium text-slate-500 dark:text-slate-400 tabular-nums block">
                           {item.time}
                         </span>
                       </div>
 
-                      <div className="flex-1 min-w-0 space-y-2">
-                        <h4 className="text-[13.5px] font-bold text-[#14112C] dark:text-white leading-snug">
+                      <div className="flex-1 min-w-0 space-y-2.5">
+                        <h4 className="text-[14.5px] font-bold text-[#111827] dark:text-white leading-snug">
                           {item.title}
                         </h4>
 
                         {matchedSpeaker ? (
-                          <div className="flex items-center gap-2 flex-wrap">
+                          <div className="flex items-center gap-2.5 flex-wrap">
                             <button
                               type="button"
                               onClick={() => openPersonProfile(matchedSpeaker)}
@@ -568,18 +564,18 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                                 src={matchedSpeaker.avatar}
                                 alt={matchedSpeaker.name}
                                 referrerPolicy="no-referrer"
-                                className="w-6 h-6 rounded-full object-cover ring-1 ring-slate-200/85 dark:ring-slate-700 shrink-0"
+                                className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200/80 dark:ring-slate-700 shrink-0"
                               />
-                              <span className="text-[13px] font-medium text-slate-700 dark:text-slate-300">
+                              <span className="text-[13.5px] font-medium text-slate-700 dark:text-slate-200">
                                 {matchedSpeaker.name}
                               </span>
                             </button>
                             {matchedSpeaker.isHost ? (
-                              <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-300 text-[10.5px] font-medium">
+                              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[12px] font-medium">
                                 Host
                               </span>
                             ) : speakerActivityRole ? (
-                              <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-300 text-[10.5px] font-medium">
+                              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[12px] font-medium">
                                 {speakerActivityRole}
                               </span>
                             ) : null}
@@ -594,20 +590,20 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                                 company: event.communityName,
                               })
                             }
-                            className="text-[12.5px] font-medium text-slate-600 dark:text-slate-300 hover:text-[#633BF5] dark:hover:text-indigo-300 transition-colors cursor-pointer text-left"
+                            className="text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer text-left"
                           >
                             {item.description || `Speaker: ${item.speaker}`}
                           </button>
                         ) : (
                           item.description && (
-                            <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                            <p className="text-[13.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
                               {item.description}
                             </p>
                           )
                         )}
 
                         {matchedSpeaker && item.description && (
-                          <p className="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                          <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
                             {item.description}
                           </p>
                         )}
@@ -620,16 +616,16 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           )}
 
           {/* Location / Platform + Calendar Action */}
-          <div className="py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div className="py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 border border-[#ECE5FF] dark:border-indigo-900 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <MapPin className="w-4 h-4" />
+              <div className="w-11 h-11 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 border border-[#ECE5FF] dark:border-indigo-900 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <span className="text-[13.5px] font-bold text-[#14112C] dark:text-white block leading-snug">
+                <span className="text-[14.5px] font-bold text-[#111827] dark:text-white block leading-snug">
                   {event.venueOrPlatform}
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                <span className="text-[13px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
                   {locationSubtext}
                 </span>
               </div>
@@ -638,7 +634,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             <button
               type="button"
               onClick={handleAddToCalendar}
-              className="px-3.5 py-2 rounded-full border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-1"
+              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[13px] font-semibold text-slate-800 dark:text-slate-200 transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-1"
             >
               {addedToCalendar ? (
                 <>
@@ -651,9 +647,9 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             </button>
           </div>
 
-          {/* Hosted By Row (only profile avatar & name clickable, no hover layout box) */}
-          <div className="pt-4 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
+          {/* Hosted By Row (host name kept non-purple) */}
+          <div className="pt-4 pb-1 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() =>
@@ -675,15 +671,15 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                     src={event.hostAvatar}
                     alt={event.hostName}
                     referrerPolicy="no-referrer"
-                    className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200/85 dark:ring-slate-700 shrink-0"
+                    className="w-11 h-11 rounded-full object-cover ring-1 ring-slate-200/85 dark:ring-slate-700 shrink-0"
                   />
                 ) : (
-                  <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 flex items-center justify-center font-bold text-[#5A6577] dark:text-slate-300 text-xs shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-[#EFF3F8] dark:bg-slate-800 flex items-center justify-center font-bold text-[#5A6577] dark:text-slate-300 text-xs shrink-0">
                     {event.hostName.slice(0, 2).toUpperCase()}
                   </div>
                 )}
               </button>
-              <span className="text-[13.5px] text-slate-500 dark:text-slate-400 truncate">
+              <span className="text-[14.5px] text-slate-500 dark:text-slate-400 truncate">
                 Hosted by{' '}
                 <button
                   type="button"
@@ -697,7 +693,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                       bio: event.hostBio,
                     })
                   }
-                  className="font-bold text-[#14112C] dark:text-white cursor-pointer focus:outline-none"
+                  className="font-bold text-[#111827] dark:text-white cursor-pointer focus:outline-none"
                   title={`View ${event.hostName}'s profile`}
                 >
                   {event.hostName}
@@ -708,19 +704,19 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
         </div>
 
         {/* Sticky Bottom Action Bar */}
-        <div className="px-4.5 py-3.5 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 flex items-center gap-3 shrink-0">
+        <div className="px-4 py-3.5 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onToggleAttend(event.id)}
-            className={`px-4 py-3 rounded-full text-[13.5px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap border ${
+            className={`px-5 py-3 rounded-full text-[14px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap border ${
               event.isRsvpd
-                ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-transparent text-[#334155] dark:text-slate-200'
+                ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-transparent text-[#1E293B] dark:text-slate-100'
                 : 'bg-[#F5F2FF] dark:bg-indigo-950/60 border-[#DDD0FF] dark:border-indigo-800 text-[#633BF5] dark:text-indigo-300 hover:bg-[#ECE5FF]'
             }`}
           >
             {event.isRsvpd ? (
               <>
-                <Check className="w-4 h-4 text-[#334155] dark:text-slate-200 stroke-[2.5]" />
+                <Check className="w-4 h-4 text-[#1E293B] dark:text-slate-100 stroke-[2.5]" />
                 <span>Attending</span>
               </>
             ) : (
@@ -737,7 +733,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               setActiveRoom(null);
               setShowLiveRoomSheet(true);
             }}
-            className="flex-1 py-3 px-5 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:from-[#552EE8] hover:to-[#633BF5] text-white text-[14px] font-semibold flex items-center justify-center gap-2 shadow-[0_10px_24px_-8px_rgba(107,49,248,0.6)] transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap"
+            className="flex-1 py-3 px-5 rounded-full bg-gradient-to-r from-[#633BF5] via-[#633BF5] to-[#633BF5] hover:from-[#552EE8] hover:to-[#633BF5] text-white text-[14.5px] font-semibold flex items-center justify-center gap-2 shadow-[0_10px_24px_-8px_rgba(107,49,248,0.6)] transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap"
           >
             <span>Join Live Room</span>
             <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
@@ -832,7 +828,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                         className={`flex-1 py-2.5 px-3 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer ${
                           isMuted
                             ? 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200'
-                            : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-transparent text-[#334155] dark:text-slate-200'
+                            : 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] border-transparent text-white shadow-xs'
                         }`}
                       >
                         {isMuted ? (
@@ -853,7 +849,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                         onClick={() => setHandRaised((prev) => !prev)}
                         className={`flex-1 py-2.5 px-3 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer ${
                           handRaised
-                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-transparent text-[#334155] dark:text-slate-200'
+                            ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] border-transparent text-white shadow-xs'
                             : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200'
                         }`}
                       >

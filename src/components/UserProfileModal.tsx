@@ -43,8 +43,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   const authorPosts = useMemo(() => {
     if (!profile) return [];
-    return getUserPosts(profile.id, profile.name, profile.avatar, profile.title);
-  }, [profile?.id, profile?.name, profile?.avatar, profile?.title]);
+    return getUserPosts(profile.id, profile.name, profile.avatar, profile.title, {
+      bio: profile.bio,
+      company: profile.organization,
+      location: profile.location,
+    });
+  }, [profile?.id, profile?.name, profile?.avatar, profile?.title, profile?.bio, profile?.organization, profile?.location]);
 
   if (!isOpen || !profile) return null;
 

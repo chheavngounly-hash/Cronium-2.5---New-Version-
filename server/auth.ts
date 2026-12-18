@@ -44,21 +44,37 @@ function parseCookies(header: string | undefined): Record<string, string> {
   return out;
 }
 
-function setSessionCookie(res: Response, token: string, maxAgeMs: number) {
-  res.cookie(SESSION_COOKIE, token, {
+function isHttpsRequest(req: Request): boolean {
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  return req.secure || forwardedProto === 'https' || config.cookieSecure;
+}
+
+function cookieBaseOptions(req: Request) {
+  const secure = isHttpsRequest(req);
+  return {
     httpOnly: true,
-    secure: config.cookieSecure,
-    sameSite: 'lax',
+    secure,
+    sameSite: (secure ? 'none' : 'lax') as 'none' | 'lax',
+    ...(secure ? { partitioned: true } : {}),
     path: '/',
+  };
+}
+
+function setSessionCookie(req: Request, res: Response, token: string, maxAgeMs: number) {
+  res.cookie(SESSION_COOKIE, token, {
+    ...cookieBaseOptions(req),
     maxAge: maxAgeMs,
   });
 }
 
-function clearSessionCookie(res: Response) {
-  res.clearCookie(SESSION_COOKIE, { httpOnly: true, secure: config.cookieSecure, sameSite: 'lax', path: '/' });
+function clearSessionCookie(req: Request, res: Response) {
+  res.clearCookie(SESSION_COOKIE, cookieBaseOptions(req));
 }
 
-async function createSession(res: Response, userId: string, userAgent: string) {
+async function createSession(req: Request, res: Response, userId: string, userAgent: string) {
   const token = crypto.randomBytes(32).toString('base64url');
   const ttlMs = config.sessionTtlDays * 24 * 60 * 60 * 1000;
   await query(
@@ -66,7 +82,7 @@ async function createSession(res: Response, userId: string, userAgent: string) {
      VALUES ($1, $2, $3, now() + ($4 || ' milliseconds')::interval)`,
     [hashToken(token), userId, userAgent.slice(0, 300), String(ttlMs)]
   );
-  setSessionCookie(res, token, ttlMs);
+  setSessionCookie(req, res, token, ttlMs);
 }
 
 /**
@@ -215,7 +231,7 @@ export function authRouter(): Router {
          VALUES ($1, $2, $3, $4, $5, now())`,
         [id, input.email, passwordHash, input.name, username]
       );
-      await createSession(res, id, String(req.headers['user-agent'] || ''));
+      await createSession(req, res, id, String(req.headers['user-agent'] || ''));
       res.status(201).json({ user: await loadSelf(id) });
     })
   );
@@ -233,7 +249,7 @@ export function authRouter(): Router {
       if (!row || !ok) {
         throw new HttpError(401, 'That email and password do not match an account.', 'invalid_credentials');
       }
-      await createSession(res, row.id, String(req.headers['user-agent'] || ''));
+      await createSession(req, res, row.id, String(req.headers['user-agent'] || ''));
       res.json({ user: await loadSelf(row.id) });
     })
   );
@@ -244,7 +260,7 @@ export function authRouter(): Router {
       if (req.sessionTokenHash) {
         await query('DELETE FROM sessions WHERE token_hash = $1', [req.sessionTokenHash]);
       }
-      clearSessionCookie(res);
+      clearSessionCookie(req, res);
       res.json({ ok: true });
     })
   );
@@ -257,7 +273,7 @@ export function authRouter(): Router {
         return;
       }
       const user = await loadSelf(req.userId);
-      if (!user) clearSessionCookie(res);
+      if (!user) clearSessionCookie(req, res);
       res.json({ user });
     })
   );

@@ -6,14 +6,6 @@ import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import helmet from 'helmet';
-import { createApiRouter } from './server/api';
-import { config } from './server/config';
-import { pool } from './server/db';
-import { runMigrations } from './server/migrate';
-import { purgeExpiredSessions } from './server/auth';
-import { purgeOldNotifications } from './server/notifications';
-import { closeRealtime } from './server/realtime';
-import { apiErrorHandler } from './server/http';
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -248,35 +240,41 @@ async function startServer() {
   app.disable('x-powered-by');
   const port = resolvePort();
 
-  if (config.autoMigrate) {
-    await runMigrations();
-  }
+  const isProduction = process.env.NODE_ENV === 'production';
 
   app.use(
     helmet({
-      // The app renders images from data: and blob: URLs and from https hosts.
-      contentSecurityPolicy: {
-        useDefaults: true,
-        directives: {
-          'img-src': ["'self'", 'data:', 'blob:', 'https:'],
-          'media-src': ["'self'", 'data:', 'blob:', 'https:'],
-          'connect-src': ["'self'"],
-          'font-src': ["'self'", 'data:', 'https:'],
-          'style-src': ["'self'", "'unsafe-inline'", 'https:'],
-          'script-src': ["'self'"],
-          'frame-src': ["'self'", 'https:'],
-          'upgrade-insecure-requests': config.isProduction ? [] : null,
-        },
-      },
+      // Allow the preview iframe while keeping strict production CSP.
+      frameguard: false,
+      contentSecurityPolicy: isProduction
+        ? {
+            useDefaults: true,
+            directives: {
+              'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+              'media-src': ["'self'", 'data:', 'blob:', 'https:'],
+              'connect-src': ["'self'"],
+              'font-src': ["'self'", 'data:', 'https:'],
+              'style-src': ["'self'", "'unsafe-inline'", 'https:'],
+              'script-src': ["'self'"],
+              'frame-src': ["'self'", 'https:'],
+              'frame-ancestors': [
+                "'self'",
+                'https://aistudio.google.com',
+                'https://*.google.com',
+                'https://*.googleusercontent.com',
+                'https://*.run.app',
+              ],
+              'upgrade-insecure-requests': [],
+            },
+          }
+        : false,
       crossOriginEmbedderPolicy: false,
-      hsts: config.isProduction,
+      hsts: isProduction,
     })
   );
 
-  // Accounts, profiles, follows, feed and messages.
-  app.use('/api', createApiRouter());
-
-  app.use(express.json({ limit: '128kb' }));
+  app.use('/api/ai/agent-chat', express.json({ limit: '25mb' }));
+  app.use(express.json({ limit: '2mb' }));
 
   app.get('/health', (_req: Request, res: Response) => {
     res.status(200).json({ ok: true });
@@ -1565,14 +1563,6 @@ async function startServer() {
     }
   });
 
-  app.use('/api', apiErrorHandler);
-
-  const sessionSweep = setInterval(() => {
-    purgeExpiredSessions().catch((err) => console.error('[auth] session cleanup failed:', err.message));
-    purgeOldNotifications().catch((err) => console.error('[notifications] cleanup failed:', err.message));
-  }, 60 * 60 * 1000);
-  sessionSweep.unref();
-
   const distDir = path.resolve(__dirname, 'dist');
   const distIndexPath = path.join(distDir, 'index.html');
   let hasDistBuild = false;
@@ -1688,9 +1678,7 @@ async function startServer() {
       process.exit(0);
     }, 1500);
 
-    void closeRealtime();
     httpServer.close(() => {
-      void pool.end().catch(() => undefined);
       if (viteServer) {
         viteServer
           .close()

@@ -1082,7 +1082,12 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
           nestedConnectionProfile.id,
           nestedConnectionProfile.name,
           nestedConnectionProfile.avatar,
-          nestedConnectionProfile.title
+          nestedConnectionProfile.title,
+          {
+            bio: nestedConnectionProfile.bio,
+            company: nestedConnectionProfile.organization,
+            location: nestedConnectionProfile.location,
+          }
         );
         const nestedLinkedin =
           nestedConnectionProfile.linkedinUrl ||

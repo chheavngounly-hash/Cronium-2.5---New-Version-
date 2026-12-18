@@ -21,6 +21,9 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    optimizeDeps: {
+      entries: ['index.html'],
+    },
     build: {
       target: ['es2020', 'safari14', 'chrome87', 'firefox78'],
       cssTarget: ['chrome87', 'safari14', 'firefox78'],
