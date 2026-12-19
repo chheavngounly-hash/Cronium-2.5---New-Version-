@@ -1,6 +1,6 @@
 import { UserPlan } from '../types';
 
-export type ProfileBadgeTier = 'standard' | 'green' | 'gold' | 'blue';
+export type ProfileBadgeTier = 'none' | 'standard' | 'purple' | 'gold' | 'green' | 'blue';
 
 export interface ProfileBadgeStyle {
   tier: ProfileBadgeTier;
@@ -10,38 +10,40 @@ export interface ProfileBadgeStyle {
   title: string;
 }
 
-const BADGE_STYLES: Record<ProfileBadgeTier, ProfileBadgeStyle> = {
-  standard: {
-    tier: 'standard',
-    bgClass: 'bg-slate-400',
-    iconClass: 'text-slate-400 dark:text-slate-400',
-    fillClass: 'fill-slate-100 dark:fill-slate-800/60',
-    title: 'Verified profile',
-  },
-  green: {
-    tier: 'green',
-    bgClass: 'bg-emerald-500',
-    iconClass: 'text-emerald-500 dark:text-emerald-400',
-    fillClass: 'fill-emerald-50 dark:fill-emerald-950/60',
-    title: 'Green badge verification · Cronium Plus',
-  },
-  blue: {
-    tier: 'green',
-    bgClass: 'bg-emerald-500',
-    iconClass: 'text-emerald-500 dark:text-emerald-400',
-    fillClass: 'fill-emerald-50 dark:fill-emerald-950/60',
-    title: 'Green badge verification · Cronium Plus',
-  },
-  gold: {
-    tier: 'gold',
-    bgClass: 'bg-amber-500',
-    iconClass: 'text-amber-500 dark:text-amber-400',
-    fillClass: 'fill-amber-50 dark:fill-amber-950/60',
-    title: 'Gold badge verification · Cronium Pro',
-  },
+const NONE_BADGE_STYLE: ProfileBadgeStyle = {
+  tier: 'none',
+  bgClass: '',
+  iconClass: '',
+  fillClass: '',
+  title: '',
 };
 
-const TIER_CYCLE: ProfileBadgeTier[] = ['green', 'gold', 'green'];
+const PURPLE_BADGE_STYLE: ProfileBadgeStyle = {
+  tier: 'purple',
+  bgClass: 'bg-[#633BF5]',
+  iconClass: 'text-[#633BF5] dark:text-[#A78BFA]',
+  fillClass: 'fill-[#F5F2FF] dark:fill-violet-950/60',
+  title: 'Purple badge verification · Cronium Plus',
+};
+
+const GOLD_BADGE_STYLE: ProfileBadgeStyle = {
+  tier: 'gold',
+  bgClass: 'bg-amber-500',
+  iconClass: 'text-amber-500 dark:text-amber-400',
+  fillClass: 'fill-amber-50 dark:fill-amber-950/60',
+  title: 'Gold badge verification · Cronium Pro',
+};
+
+const BADGE_STYLES: Record<ProfileBadgeTier, ProfileBadgeStyle> = {
+  none: NONE_BADGE_STYLE,
+  standard: NONE_BADGE_STYLE,
+  purple: PURPLE_BADGE_STYLE,
+  green: PURPLE_BADGE_STYLE,
+  blue: PURPLE_BADGE_STYLE,
+  gold: GOLD_BADGE_STYLE,
+};
+
+const TIER_CYCLE: ProfileBadgeTier[] = ['purple', 'gold', 'purple'];
 
 let activeCurrentUserPlan: UserPlan = 'free';
 
@@ -74,8 +76,8 @@ function hashSeed(input: string): number {
 }
 
 /**
- * Returns ONE permanent, deterministic badge colour (green for Plus/Verified, gold for Pro)
- * for each person across the entire platform—never changing between screens or reloads.
+ * Returns ONE permanent, deterministic badge style (none for free users without a subscription,
+ * purple for Cronium Plus, gold for Cronium Pro) for each person across the entire platform.
  */
 export function getProfileBadgeStyle(
   name: string,
@@ -92,8 +94,8 @@ export function getProfileBadgeStyle(
   if (isJennies) {
     const plan = options?.userPlan ?? activeCurrentUserPlan;
     if (plan === 'pro') return BADGE_STYLES.gold;
-    if (plan === 'plus') return BADGE_STYLES.green;
-    return BADGE_STYLES.standard;
+    if (plan === 'plus') return BADGE_STYLES.purple;
+    return BADGE_STYLES.none;
   }
 
   const tier = TIER_CYCLE[hashSeed(`badge_s3:${canonical}`) % TIER_CYCLE.length];

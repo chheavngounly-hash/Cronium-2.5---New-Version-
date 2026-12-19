@@ -8,26 +8,30 @@ interface VerificationBadgeProps {
   title?: string;
 }
 
-const CIRCLE_FILLS: Record<ProfileBadgeTier, string> = {
-  green: '#10B981', // Emerald green — Cronium Plus & verified tick
-  standard: '#94A3B8', // Neutral grey — standard / free profile tick
-  gold: '#F59E0B', // Amber gold — Cronium Pro
-  blue: '#3B82F6', // Legacy fallback
+const BADGE_STROKES: Partial<Record<ProfileBadgeTier, string>> = {
+  purple: '#633BF5', // Vibrant Cronium purple — Cronium Plus verification badge
+  green: '#633BF5', // Legacy alias -> purple
+  blue: '#633BF5', // Legacy alias -> purple
+  gold: '#F59E0B', // Amber gold — Cronium Pro verification badge
 };
 
 /**
- * Clean solid circular verification tick badge with a crisp white checkmark.
- * - `standard`: Neutral grey circle with white checkmark (Standard / Jennie's default profile)
- * - `green`: Emerald green circle with white checkmark (Cronium Plus / Verified)
- * - `gold`: Amber gold circle with white checkmark (Cronium Pro)
+ * Outlined scalloped verification tick badge for subscribed members.
+ * - `none` / `standard`: Returns null (no badge for users without a subscription plan)
+ * - `purple`: Cronium purple (#633BF5) scalloped tick (Cronium Plus)
+ * - `gold`: Amber gold (#F59E0B) scalloped tick (Cronium Pro)
  */
 export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
-  tier = 'green',
+  tier = 'purple',
   size = 18,
   className = '',
   title,
 }) => {
-  const fill = CIRCLE_FILLS[tier] ?? CIRCLE_FILLS.green;
+  if (!tier || tier === 'none' || tier === 'standard') {
+    return null;
+  }
+
+  const strokeColor = BADGE_STROKES[tier] ?? BADGE_STROKES.purple!;
 
   return (
     <span
@@ -44,11 +48,17 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-full"
       >
-        <circle cx="12" cy="12" r="11" fill={fill} />
         <path
-          d="M7.3 12.3L10.5 15.5L16.8 9.0"
-          stroke="#FFFFFF"
-          strokeWidth="2.5"
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+          stroke={strokeColor}
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="m9 12 2 2 4-4"
+          stroke={strokeColor}
+          strokeWidth="2.35"
           strokeLinecap="round"
           strokeLinejoin="round"
         />

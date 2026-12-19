@@ -241,9 +241,9 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   {PLAN_CONFIGS[unlockedPlan].tagline}
                 </span>
                 {unlockedPlan === 'plus' && (
-                  <span className="inline-flex items-center gap-1 text-[12px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-                    <VerificationBadge tier="green" size={15} title="Green badge verification" />
-                    Green badge verification
+                  <span className="inline-flex items-center gap-1 text-[12px] font-bold px-2.5 py-0.5 rounded-full bg-[#F5F2FF] dark:bg-violet-950 text-[#633BF5] dark:text-violet-300 border border-[#DDD0FF] dark:border-violet-700">
+                    <VerificationBadge tier="purple" size={15} title="Purple badge verification" />
+                    Purple badge verification
                   </span>
                 )}
                 {unlockedPlan === 'pro' && (
@@ -610,7 +610,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="text-[17px] font-extrabold text-[#1E1A4D] dark:text-white font-display flex items-center gap-1.5">
                         <span>{PLAN_CONFIGS.plus.name}</span>
-                        <VerificationBadge tier="green" size={20} title="Green badge verification" />
+                        <VerificationBadge tier="purple" size={20} title="Purple badge verification" />
                       </h3>
                       <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#4F39F6] text-white uppercase tracking-wider shadow-2xs">
                         Popular
@@ -639,8 +639,8 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                       <Check className="w-4 h-4 text-[#4F39F6] dark:text-[#7C86FF] mt-0.5 shrink-0 stroke-[2.5]" />
                       <span className="flex items-center gap-1.5 flex-wrap">
                         <span>{statement}</span>
-                        {statement.toLowerCase().includes('green badge') && (
-                          <VerificationBadge tier="green" size={16} title="Green badge verification" />
+                        {statement.toLowerCase().includes('purple badge') && (
+                          <VerificationBadge tier="purple" size={16} title="Purple badge verification" />
                         )}
                       </span>
                     </li>

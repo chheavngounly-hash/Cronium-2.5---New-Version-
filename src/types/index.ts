@@ -8,7 +8,7 @@ export interface PlanLimits {
   connectionsPerDay: number | 'unlimited';
   postsPerDay: number;
   statements: string[];
-  badgeVerification?: 'standard' | 'blue' | 'green' | 'gold' | null;
+  badgeVerification?: 'standard' | 'blue' | 'green' | 'purple' | 'gold' | null;
   ads: 'ads' | 'reduce-ads' | 'no-ads';
   matchTierDescription: string;
   hasAiProfileEditing: boolean;
