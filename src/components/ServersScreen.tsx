@@ -527,7 +527,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               <div className="flex items-center justify-between px-[17px] pt-1">
                 <div className="flex items-center gap-2 text-slate-900 dark:text-white">
                   <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                    <Users className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                    <Users className="w-[17px] h-[17px] text-[#5A6577] dark:text-slate-400 stroke-[2.1]" />
                   </span>
                   <h2 className="text-[15px] font-bold tracking-tight font-display">
                     Your Nests
@@ -543,7 +543,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               {joinedCommunities.length === 0 && !normalizedSearchQuery ? (
                 /* Empty State when no servers joined yet */
                 <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-3 shadow-2xs">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900 flex items-center justify-center mx-auto text-indigo-600 dark:text-indigo-400">
+                  <div className="w-12 h-12 rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center mx-auto text-[#5A6577] dark:text-slate-400">
                     <Users className="w-6 h-6" />
                   </div>
                   <div className="space-y-1.5 pt-0.5">
@@ -706,7 +706,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
           <div className="flex items-center justify-between px-[17px]">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white">
               <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                <MessageSquare className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                <MessageSquare className="w-[17px] h-[17px] text-[#5A6577] dark:text-slate-400 stroke-[2.1]" />
               </span>
               <h2 className="text-[15px] font-bold tracking-tight font-display">
                 Direct Messages
