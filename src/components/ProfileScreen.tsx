@@ -1434,7 +1434,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`View ${displayedCommunitiesCount} joined communities`}
               >
-                <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedCommunitiesCount}
                 </span>
                 <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -1447,7 +1447,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`View ${displayedConnectionsCount.toLocaleString()} verified connections`}
               >
-                <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedConnectionsCount.toLocaleString()}
                 </span>
                 <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -1467,7 +1467,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`Jump to ${displayedAchievementsCount} achievements below`}
               >
-                <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedAchievementsCount}
                 </span>
                 <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">

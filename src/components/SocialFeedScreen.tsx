@@ -1238,13 +1238,13 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                 {/* Playful sparkle accent ticks top-right */}
                 <path
                   d="M73 16L76.5 8.5"
-                  stroke="#9D78FF"
+                  className="stroke-[#8B96A8] dark:stroke-slate-500"
                   strokeWidth="3.2"
                   strokeLinecap="round"
                 />
                 <path
                   d="M80 22L86.5 18.5"
-                  stroke="#9D78FF"
+                  className="stroke-[#8B96A8] dark:stroke-slate-500"
                   strokeWidth="3.2"
                   strokeLinecap="round"
                 />
@@ -1257,14 +1257,14 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     width="52"
                     height="62"
                     rx="11"
-                    className="fill-[#F5F2FF] dark:fill-[#210F63]/80 stroke-[#DDD0FF] dark:stroke-[#4724C7]/80"
+                    className="fill-[#F4F6F9] dark:fill-slate-800/80 stroke-[#D5DCE6] dark:stroke-slate-700"
                     strokeWidth="2.4"
                   />
 
                   {/* Row 1 */}
                   <path
                     d="M27 32L30 35L35 28.5"
-                    stroke="#633BF5"
+                    className="stroke-[#5A6577] dark:stroke-slate-300"
                     strokeWidth="2.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -1275,13 +1275,13 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     width="22"
                     height="4.4"
                     rx="2.2"
-                    className="fill-[#C4ADFF] dark:fill-[#744DF8]/50"
+                    className="fill-[#B8C2D1] dark:fill-slate-600"
                   />
 
                   {/* Row 2 */}
                   <path
                     d="M27 45.5L30 48.5L35 42"
-                    stroke="#633BF5"
+                    className="stroke-[#5A6577] dark:stroke-slate-300"
                     strokeWidth="2.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -1292,13 +1292,13 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     width="19"
                     height="4.4"
                     rx="2.2"
-                    className="fill-[#C4ADFF] dark:fill-[#744DF8]/50"
+                    className="fill-[#B8C2D1] dark:fill-slate-600"
                   />
 
                   {/* Row 3 */}
                   <path
                     d="M27 59L30 62L35 55.5"
-                    stroke="#633BF5"
+                    className="stroke-[#5A6577] dark:stroke-slate-300"
                     strokeWidth="2.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -1309,12 +1309,17 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     width="14"
                     height="4.4"
                     rx="2.2"
-                    className="fill-[#C4ADFF] dark:fill-[#744DF8]/50"
+                    className="fill-[#B8C2D1] dark:fill-slate-600"
                   />
                 </g>
 
-                {/* Bottom-right circular Discover purple Plus badge */}
-                <circle cx="67" cy="67" r="14.5" fill="#633BF5" />
+                {/* Bottom-right circular Plus badge matching Verified Links icon color */}
+                <circle
+                  cx="67"
+                  cy="67"
+                  r="14.5"
+                  className="fill-[#5A6577] dark:fill-slate-500"
+                />
                 <path
                   d="M67 60.5V73.5M60.5 67H73.5"
                   stroke="#FFFFFF"

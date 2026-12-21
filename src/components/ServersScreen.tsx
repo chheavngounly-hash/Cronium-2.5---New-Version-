@@ -415,7 +415,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] flex items-center justify-center gap-2 transition-all cursor-pointer group active:scale-[0.98] whitespace-nowrap shrink-0"
               title="Explore community events and meetups"
             >
-              <div className="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0">
+              <div className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shadow-2xs group-hover:bg-[#5A6577] group-hover:text-white transition-all shrink-0">
                 <Calendar className="w-3.5 h-3.5" />
               </div>
               <span className="font-display tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
@@ -429,7 +429,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] transition-all active:scale-[0.98] cursor-pointer group flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
               title="Create an AI-powered nest and auto-invite matched people"
             >
-              <div className="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0">
+              <div className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shadow-2xs group-hover:bg-[#5A6577] group-hover:text-white transition-all shrink-0">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
               <span className="font-display tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
@@ -478,7 +478,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 <div className="flex items-center justify-between px-[17px]">
                   <div className="flex items-center gap-2 text-slate-900 dark:text-white">
                     <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                      <UserPlus className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                      <UserPlus className="w-[17px] h-[17px] text-[#5A6577] dark:text-slate-400 stroke-[1.9]" />
                     </span>
                     <h2 className="text-[15px] font-bold tracking-tight font-display">
                       People
@@ -527,7 +527,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               <div className="flex items-center justify-between px-[17px] pt-1">
                 <div className="flex items-center gap-2 text-slate-900 dark:text-white">
                   <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                    <Users className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                    <Users className="w-[17px] h-[17px] text-[#5A6577] dark:text-slate-400 stroke-[1.9]" />
                   </span>
                   <h2 className="text-[15px] font-bold tracking-tight font-display">
                     Your Nests
@@ -543,8 +543,8 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               {joinedCommunities.length === 0 && !normalizedSearchQuery ? (
                 /* Empty State when no servers joined yet */
                 <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-3 shadow-2xs">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900 flex items-center justify-center mx-auto text-indigo-600 dark:text-indigo-400">
-                    <Users className="w-6 h-6" />
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center mx-auto text-[#5A6577] dark:text-slate-400">
+                    <Users className="w-6 h-6 stroke-[1.85]" />
                   </div>
                   <div className="space-y-1.5 pt-0.5">
                     <h3 className="text-[15.5px] font-bold tracking-tight text-slate-900 dark:text-white font-display">
@@ -657,7 +657,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                 <div className="flex items-center justify-between px-[17px]">
                   <div className="flex items-center gap-2 text-slate-900 dark:text-white">
                     <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                      <UserPlus className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                      <UserPlus className="w-[17px] h-[17px] text-[#5A6577] dark:text-slate-400 stroke-[1.9]" />
                     </span>
                     <h2 className="text-[15px] font-bold tracking-tight font-display">
                       People
@@ -706,7 +706,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
           <div className="flex items-center justify-between px-[17px]">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white">
               <span className="w-5 h-5 flex items-center justify-center shrink-0">
-                <MessageSquare className="w-[17px] h-[17px] text-[#633BF5] dark:text-indigo-400 stroke-[2.1]" />
+                <MessageSquare className="w-[17px] h-[17px] text-[#5A6577] dark:text-slate-400 stroke-[1.9]" />
               </span>
               <h2 className="text-[15px] font-bold tracking-tight font-display">
                 Direct Messages

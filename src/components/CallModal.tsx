@@ -122,14 +122,14 @@ export const CallModal: React.FC<CallModalProps> = ({
   // Minimized floating call pill
   if (isMinimized) {
     return (
-      <div className="fixed bottom-20 right-4 z-50 bg-[#121623]/95 backdrop-blur-xl text-white rounded-2xl p-3 shadow-2xl border border-white/10 flex items-center gap-3 animate-slideUp">
+      <div className="fixed bottom-20 right-4 z-50 bg-[#1E2538]/92 backdrop-blur-xl text-white rounded-2xl p-3 shadow-2xl border border-white/15 flex items-center gap-3 animate-slideUp">
         <div className="relative">
           <img
             src={peerAvatar}
             alt={peerName}
             className="w-10 h-10 rounded-full object-cover object-top ring-2 ring-violet-400/60"
           />
-          <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 rounded-full ring-2 ring-[#121623]" />
+          <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 rounded-full ring-2 ring-[#1E2538]" />
         </div>
         <div className="min-w-0">
           <div className="text-xs font-bold leading-tight truncate max-w-[130px]">{peerName}</div>
@@ -168,20 +168,20 @@ export const CallModal: React.FC<CallModalProps> = ({
     : 'Camera turned on · 1080p HD';
 
   return (
-    <div className="cronium-device-stage fixed inset-0 z-50 flex justify-center bg-slate-950/75 backdrop-blur-sm animate-fadeIn">
-      <div className="cronium-device-shell bg-[#0B0E17] overflow-hidden flex flex-col relative text-white font-sans select-none">
-        {/* Top Dark Obsidian Header */}
-        <div className="bg-[#0B0E17] shrink-0 z-20">
+    <div className="cronium-device-stage fixed inset-0 z-50 flex justify-center bg-slate-900/55 backdrop-blur-sm animate-fadeIn">
+      <div className="cronium-device-shell bg-[#1A2033] overflow-hidden flex flex-col relative text-white font-sans select-none">
+        {/* Top Slate-Indigo Header */}
+        <div className="bg-[#1A2033] shrink-0 z-20">
           <div
             className={`px-5 pt-4 pb-3.5 flex items-center justify-between gap-3 ${
-              !isVideoActive ? 'border-b border-white/[0.07]' : ''
+              !isVideoActive ? 'border-b border-white/[0.11]' : ''
             }`}
           >
             {/* Minimize Button */}
             <button
               type="button"
               onClick={() => setIsMinimized(true)}
-              className="w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.15] active:scale-95 flex items-center justify-center text-white/90 transition-all cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-full bg-white/[0.12] hover:bg-white/[0.2] active:scale-95 flex items-center justify-center text-white/95 transition-all cursor-pointer shrink-0"
               title="Minimize call"
               aria-label="Minimize call"
             >
@@ -196,9 +196,9 @@ export const CallModal: React.FC<CallModalProps> = ({
                   {peerName}
                 </h2>
               </div>
-              <div className="mt-0.5 flex items-center justify-center gap-1.5 text-[12px] text-slate-400 tabular-nums font-medium">
+              <div className="mt-0.5 flex items-center justify-center gap-1.5 text-[12px] text-slate-300 tabular-nums font-medium">
                 <span>{formatDuration(seconds)}</span>
-                <span className="text-slate-500">·</span>
+                <span className="text-slate-400">·</span>
                 <span>{isVideoActive ? '1080p' : 'HD Voice'}</span>
               </div>
             </div>
@@ -208,7 +208,7 @@ export const CallModal: React.FC<CallModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCameraFlipped((prev) => !prev)}
-                className="w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.15] active:scale-95 flex items-center justify-center text-white/90 transition-all cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-full bg-white/[0.12] hover:bg-white/[0.2] active:scale-95 flex items-center justify-center text-white/95 transition-all cursor-pointer shrink-0"
                 title="Flip camera"
                 aria-label="Flip camera"
               >
@@ -220,8 +220,8 @@ export const CallModal: React.FC<CallModalProps> = ({
                 onClick={handleHeaderSpeakerToggle}
                 className={`w-10 h-10 rounded-full active:scale-95 flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                   audioRoute === 'earpiece'
-                    ? 'bg-white/20 text-slate-300'
-                    : 'bg-white/[0.08] hover:bg-white/[0.15] text-white/90'
+                    ? 'bg-white/25 text-slate-200'
+                    : 'bg-white/[0.12] hover:bg-white/[0.2] text-white/95'
                 }`}
                 title={audioRoute === 'earpiece' ? 'Turn speaker on' : 'Mute speaker'}
                 aria-label="Toggle speaker"
@@ -238,7 +238,7 @@ export const CallModal: React.FC<CallModalProps> = ({
 
         {/* Main Body: Video Call Stage OR Voice Call Stage */}
         {isVideoActive ? (
-          <div className="relative flex-1 overflow-hidden bg-slate-950">
+          <div className="relative flex-1 overflow-hidden bg-[#1A2033]">
             {/* Full-Bleed Remote Caller Video Portrait */}
             <img
               src={peerAvatar}
@@ -247,17 +247,17 @@ export const CallModal: React.FC<CallModalProps> = ({
             />
 
             {/* Subtle Top & Bottom Gradient Scrim for Crisp Readability */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/75 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/12 via-transparent to-slate-950/55 pointer-events-none" />
 
             {/* Top-Center Floating Status Pill */}
             <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-              <div className="whitespace-nowrap rounded-full bg-[#111624]/82 backdrop-blur-md border border-white/[0.12] px-4 py-1.5 text-[12px] font-medium text-white shadow-lg">
+              <div className="whitespace-nowrap rounded-full bg-[#222A40]/78 backdrop-blur-md border border-white/[0.16] px-4 py-1.5 text-[12px] font-medium text-white shadow-lg">
                 {videoStatusText}
               </div>
             </div>
 
             {/* Top-Right Picture-in-Picture (PiP) Self View */}
-            <div className="absolute top-4 right-3.5 z-10 w-[104px] h-[148px] rounded-[20px] overflow-hidden border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.65)] bg-slate-900">
+            <div className="absolute top-4 right-3.5 z-10 w-[104px] h-[148px] rounded-[20px] overflow-hidden border border-white/25 shadow-[0_14px_34px_rgba(15,23,42,0.45)] bg-[#222A40]">
               <img
                 src={selfAvatar}
                 alt={CURRENT_USER.name}
@@ -265,23 +265,23 @@ export const CallModal: React.FC<CallModalProps> = ({
                   isCameraFlipped ? '-scale-x-100' : ''
                 }`}
               />
-              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-950/50 to-transparent pointer-events-none" />
               <button
                 type="button"
                 onClick={() => setIsCameraFlipped((prev) => !prev)}
-                className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-900/45 hover:bg-slate-900/65 backdrop-blur-md flex items-center justify-center text-white transition-colors cursor-pointer"
                 title="Switch camera"
                 aria-label="Switch self camera"
               >
                 <RefreshCw className="w-3.5 h-3.5 stroke-[2.2]" />
               </button>
-              <span className="absolute bottom-2 left-2.5 text-[11.5px] font-semibold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+              <span className="absolute bottom-2 left-2.5 text-[11.5px] font-semibold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]">
                 You
               </span>
             </div>
 
             {/* Floating Bottom Control Dock (Video Call Layout) */}
-            <div className="absolute bottom-7 inset-x-4 z-20 rounded-[28px] bg-[#131724]/86 backdrop-blur-xl border border-white/[0.1] px-2 py-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.6)] grid grid-cols-4 items-center">
+            <div className="absolute bottom-7 inset-x-4 z-20 rounded-[28px] bg-[#222A40]/84 backdrop-blur-xl border border-white/[0.15] px-2 py-3.5 shadow-[0_18px_40px_rgba(15,23,42,0.45)] grid grid-cols-4 items-center">
               {/* Mute */}
               <div className="flex flex-col items-center justify-center">
                 <button
@@ -290,7 +290,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                   className={`w-12 h-12 rounded-full flex items-center justify-center active:scale-95 transition-all cursor-pointer ${
                     isMuted
                       ? 'bg-white text-slate-950 shadow-md'
-                      : 'bg-transparent hover:bg-white/[0.08] text-white'
+                      : 'bg-transparent hover:bg-white/[0.12] text-white'
                   }`}
                   title={isMuted ? 'Unmute microphone' : 'Mute microphone'}
                 >
@@ -300,7 +300,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                     <Mic className="w-[22px] h-[22px] stroke-[1.9]" />
                   )}
                 </button>
-                <span className="mt-1.5 text-[11.5px] font-medium text-slate-300">Mute</span>
+                <span className="mt-1.5 text-[11.5px] font-medium text-slate-200">Mute</span>
               </div>
 
               {/* Video (Active White Circle -> turns camera off into Voice Call) */}
@@ -313,7 +313,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                 >
                   <Video className="w-[22px] h-[22px] stroke-[2]" />
                 </button>
-                <span className="mt-1.5 text-[11.5px] font-medium text-slate-300">Video</span>
+                <span className="mt-1.5 text-[11.5px] font-medium text-slate-200">Video</span>
               </div>
 
               {/* AirPods Pro / Speaker Audio Output */}
@@ -330,7 +330,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                     <Volume2 className="w-[22px] h-[22px] stroke-[2]" />
                   )}
                 </button>
-                <span className="mt-1.5 text-[11.5px] font-medium text-slate-300 whitespace-nowrap">
+                <span className="mt-1.5 text-[11.5px] font-medium text-slate-200 whitespace-nowrap">
                   {audioRoute === 'airpods' ? 'AirPods Pro' : 'Speaker'}
                 </span>
               </div>
@@ -345,7 +345,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                 >
                   <PhoneOff className="w-[21px] h-[21px] stroke-[2]" />
                 </button>
-                <span className="mt-1.5 text-[11.5px] font-medium text-slate-300">End</span>
+                <span className="mt-1.5 text-[11.5px] font-medium text-slate-200">End</span>
               </div>
             </div>
 
@@ -355,22 +355,22 @@ export const CallModal: React.FC<CallModalProps> = ({
             </div>
           </div>
         ) : (
-          <div className="relative flex-1 flex flex-col justify-between overflow-hidden bg-[#0B0E17]">
+          <div className="relative flex-1 flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1D2439] via-[#1A2033] to-[#171D2F]">
             {/* Ambient Radial Violet Glow Behind Caller Portrait */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_42%,rgba(91,62,184,0.24)_0%,rgba(11,14,23,0)_60%)]"
+              className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_42%,rgba(124,88,246,0.28)_0%,rgba(26,32,51,0)_62%)]"
             />
 
             {/* Center Caller Portrait, Name, Role & Waveform */}
             <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center pb-4">
               {/* Concentric Violet Halo Rings */}
-              <div className="p-2.5 rounded-full bg-[#24194A]/55 ring-1 ring-violet-400/20 shadow-[0_0_64px_rgba(109,74,226,0.22)]">
-                <div className="p-2 rounded-full bg-[#2D1F5E]/70 ring-1 ring-violet-300/25">
+              <div className="p-2.5 rounded-full bg-[#312662]/55 ring-1 ring-violet-300/25 shadow-[0_0_64px_rgba(124,88,246,0.26)]">
+                <div className="p-2 rounded-full bg-[#3C2E78]/65 ring-1 ring-violet-300/30">
                   <img
                     src={peerAvatar}
                     alt={peerName}
-                    className="w-[126px] h-[126px] rounded-full object-cover object-top block bg-slate-900"
+                    className="w-[126px] h-[126px] rounded-full object-cover object-top block bg-[#222A40]"
                   />
                 </div>
               </div>
@@ -379,7 +379,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                 {peerName}
               </h3>
 
-              <p className="mt-1 text-[13.5px] font-normal text-slate-400 leading-snug max-w-[290px]">
+              <p className="mt-1 text-[13.5px] font-normal text-slate-300 leading-snug max-w-[290px]">
                 {displaySubtitle}
               </p>
 
@@ -394,7 +394,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                     style={{ animationDelay: bar.delay }}
                     className={`w-[3.5px] rounded-full transition-all duration-300 ${
                       isMuted
-                        ? 'h-1.5 bg-slate-600/70'
+                        ? 'h-1.5 bg-slate-400/60'
                         : `${bar.heightClass} ${bar.colorClass} animate-pulse`
                     }`}
                   />
@@ -404,7 +404,7 @@ export const CallModal: React.FC<CallModalProps> = ({
 
             {/* Bottom Floating Control Dock (Voice Call Layout) */}
             <div className="relative z-10 px-5 pb-2">
-              <div className="rounded-[28px] bg-[#131724]/92 backdrop-blur-xl border border-white/[0.08] px-2 py-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.55)] grid grid-cols-4 items-center">
+              <div className="rounded-[28px] bg-[#232B42]/88 backdrop-blur-xl border border-white/[0.14] px-2 py-3.5 shadow-[0_18px_40px_rgba(15,23,42,0.42)] grid grid-cols-4 items-center">
                 {/* Mute */}
                 <div className="flex flex-col items-center justify-center">
                   <button
@@ -413,7 +413,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                     className={`w-12 h-12 rounded-full flex items-center justify-center active:scale-95 transition-all cursor-pointer ${
                       isMuted
                         ? 'bg-white text-slate-950 shadow-md'
-                        : 'bg-transparent hover:bg-white/[0.08] text-white'
+                        : 'bg-transparent hover:bg-white/[0.12] text-white'
                     }`}
                     title={isMuted ? 'Unmute microphone' : 'Mute microphone'}
                   >
@@ -423,7 +423,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                       <Mic className="w-[22px] h-[22px] stroke-[1.9]" />
                     )}
                   </button>
-                  <span className="mt-1.5 text-[11.5px] font-medium text-slate-300">Mute</span>
+                  <span className="mt-1.5 text-[11.5px] font-medium text-slate-200">Mute</span>
                 </div>
 
                 {/* Video (Switches into Video Call View) */}
@@ -431,12 +431,12 @@ export const CallModal: React.FC<CallModalProps> = ({
                   <button
                     type="button"
                     onClick={handleToggleVideo}
-                    className="w-12 h-12 rounded-full bg-transparent hover:bg-white/[0.08] text-white flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+                    className="w-12 h-12 rounded-full bg-transparent hover:bg-white/[0.12] text-white flex items-center justify-center active:scale-95 transition-all cursor-pointer"
                     title="Turn camera on"
                   >
                     <VideoOff className="w-[22px] h-[22px] stroke-[1.9]" />
                   </button>
-                  <span className="mt-1.5 text-[11.5px] font-medium text-slate-300">Video</span>
+                  <span className="mt-1.5 text-[11.5px] font-medium text-slate-200">Video</span>
                 </div>
 
                 {/* Speaker */}
@@ -447,7 +447,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                     className={`w-12 h-12 rounded-full flex items-center justify-center active:scale-95 transition-all cursor-pointer ${
                       isAudioButtonHighlighted
                         ? 'bg-white hover:bg-slate-100 text-slate-950 shadow-md'
-                        : 'bg-transparent hover:bg-white/[0.08] text-white'
+                        : 'bg-transparent hover:bg-white/[0.12] text-white'
                     }`}
                     title={isAudioButtonHighlighted ? 'Turn speaker off' : 'Turn speaker on'}
                   >
@@ -457,11 +457,11 @@ export const CallModal: React.FC<CallModalProps> = ({
                       <Volume2 className="w-[22px] h-[22px] stroke-[2]" />
                     )}
                   </button>
-                  <span className="mt-1.5 text-[11.5px] font-medium text-slate-300">Speaker</span>
+                  <span className="mt-1.5 text-[11.5px] font-medium text-slate-200">Speaker</span>
                 </div>
 
                 {/* End Call with subtle left hairline divider */}
-                <div className="flex flex-col items-center justify-center border-l border-white/[0.08]">
+                <div className="flex flex-col items-center justify-center border-l border-white/[0.12]">
                   <button
                     type="button"
                     onClick={handleEnd}
@@ -470,13 +470,13 @@ export const CallModal: React.FC<CallModalProps> = ({
                   >
                     <PhoneOff className="w-[21px] h-[21px] stroke-[2]" />
                   </button>
-                  <span className="mt-1.5 text-[11.5px] font-medium text-slate-300">End</span>
+                  <span className="mt-1.5 text-[11.5px] font-medium text-slate-200">End</span>
                 </div>
               </div>
 
               {/* Bottom Home Indicator */}
               <div className="pt-3 pb-1 flex justify-center pointer-events-none">
-                <div className="w-[134px] h-[5px] rounded-full bg-white/35" />
+                <div className="w-[134px] h-[5px] rounded-full bg-white/40" />
               </div>
             </div>
           </div>

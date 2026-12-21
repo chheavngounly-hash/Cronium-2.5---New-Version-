@@ -1502,7 +1502,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="px-2 pb-10 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
           <div className="px-2 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
-              <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-[#633BF5]/85 dark:text-[#A78BFA] mb-1.5">
+              <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-slate-500 dark:text-slate-400 mb-1.5">
                 AI Community Matchmaker
               </p>
               <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display text-balance">
@@ -1820,7 +1820,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="px-2 pb-10 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
           <div className="px-2 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
-              <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-[#633BF5]/85 dark:text-[#A78BFA] mb-1.5">
+              <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-slate-500 dark:text-slate-400 mb-1.5">
                 AI Community Matchmaker
               </p>
               <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display text-balance">
@@ -2136,7 +2136,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Hero Greeting */}
         <div className="px-2 flex items-center justify-between gap-3 text-left">
           <div className="min-w-0">
-            <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-[#633BF5]/85 dark:text-[#A78BFA] mb-1.5">
+            <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-slate-500 dark:text-slate-400 mb-1.5">
               AI Community Matchmaker
             </p>
             <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display text-balance">

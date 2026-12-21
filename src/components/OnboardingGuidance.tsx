@@ -31,8 +31,8 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
         <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] animate-pulse shrink-0" />
-            <span className="text-[11px] font-extrabold tracking-wider uppercase text-[#633BF5] dark:text-[#C4ADFF] bg-[#E0E7FF]/90 dark:bg-[#1E1A4D]/80 px-2.5 py-0.5 rounded-full border border-[#C6D2FF] dark:border-[#372AAC]/60 flex items-center gap-1.5 shadow-2xs">
-              <Sparkles className="w-3 h-3 text-[#633BF5] dark:text-[#9D78FF] fill-[#633BF5]" />
+            <span className="text-[11px] font-extrabold tracking-wider uppercase text-[#1E1A4D]/90 dark:text-[#EEF2FF]/90 bg-[#E0E7FF]/90 dark:bg-[#1E1A4D]/80 px-2.5 py-0.5 rounded-full border border-[#C6D2FF] dark:border-[#372AAC]/60 flex items-center gap-1.5 shadow-2xs">
+              <Sparkles className="w-3 h-3 text-[#1E1A4D]/90 dark:text-[#EEF2FF]/90 fill-[#1E1A4D]/90 dark:fill-[#EEF2FF]/90" />
               <span>Step {step} of 2</span>
             </span>
           </div>
@@ -56,7 +56,7 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
             <button
               type="button"
               onClick={onSkip}
-              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold text-[#633BF5] dark:text-[#C4ADFF] hover:text-[#552EE8] dark:hover:text-white hover:bg-[#E0E7FF]/70 dark:hover:bg-[#312C85]/40 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-[#C6D2FF] dark:border-[#372AAC] shadow-2xs"
+              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold text-[#1E1A4D]/90 dark:text-[#EEF2FF]/90 hover:text-[#1E1A4D] dark:hover:text-white hover:bg-[#E0E7FF]/70 dark:hover:bg-[#312C85]/40 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-[#C6D2FF] dark:border-[#372AAC] shadow-2xs"
             >
               Skip
             </button>
@@ -64,7 +64,7 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold text-[#633BF5] dark:text-[#C4ADFF] hover:text-[#552EE8] dark:hover:text-white hover:bg-[#E0E7FF]/70 dark:hover:bg-[#312C85]/40 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-[#C6D2FF] dark:border-[#372AAC] shadow-2xs"
+              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold text-[#1E1A4D]/90 dark:text-[#EEF2FF]/90 hover:text-[#1E1A4D] dark:hover:text-white hover:bg-[#E0E7FF]/70 dark:hover:bg-[#312C85]/40 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-[#C6D2FF] dark:border-[#372AAC] shadow-2xs"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
               <span>Back</span>
