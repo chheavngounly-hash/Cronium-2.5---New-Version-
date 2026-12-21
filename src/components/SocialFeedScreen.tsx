@@ -1080,7 +1080,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
           {/* Row 1: Brand Title + Circular Search Toggle */}
           <div className="max-w-lg mx-auto px-4 pt-3 pb-2.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-10 h-10 rounded-[13px] bg-[#633BF5] text-white flex items-center justify-center shadow-sm shadow-indigo-500/25 shrink-0">
+              <div className="w-10 h-10 rounded-[13px] bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] text-white flex items-center justify-center shadow-sm shadow-[#633BF5]/25 shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
               <h2 className="font-sans text-[21px] font-bold text-slate-950 dark:text-white leading-tight tracking-[-0.02em] truncate">

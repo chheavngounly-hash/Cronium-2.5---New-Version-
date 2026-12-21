@@ -26,52 +26,52 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         {/* Home Tab */}
         <button
           onClick={() => handleTab('home')}
-          className={`flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
+          className={`min-h-[44px] flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
             activeTab === 'home'
-              ? 'text-indigo-600 dark:text-indigo-400 font-bold'
+              ? 'text-[#633BF5] dark:text-[#A78BFA] font-bold'
               : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 font-medium'
           }`}
         >
-          <Home className={`w-5 h-5 ${activeTab === 'home' ? 'stroke-[2.5]' : 'stroke-2'}`} />
+          <Home className={`w-5 h-5 ${activeTab === 'home' ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
           <span className="text-[11px] mt-0.5 whitespace-nowrap">Home</span>
         </button>
 
         {/* Nests Tab */}
         <button
           onClick={() => handleTab('servers')}
-          className={`relative flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
+          className={`relative min-h-[44px] flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
             activeTab === 'servers'
-              ? 'text-indigo-600 dark:text-indigo-400 font-bold'
+              ? 'text-[#633BF5] dark:text-[#A78BFA] font-bold'
               : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 font-medium'
           }`}
         >
-          <MessageSquare className={`w-5 h-5 ${activeTab === 'servers' ? 'stroke-[2.5]' : 'stroke-2'}`} />
+          <MessageSquare className={`w-5 h-5 ${activeTab === 'servers' ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
           <span className="text-[11px] mt-0.5 whitespace-nowrap">Nests</span>
         </button>
 
         {/* Seeds Tab */}
         <button
           onClick={() => handleTab('feed')}
-          className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
+          className={`min-h-[44px] flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
             activeTab === 'feed'
-              ? 'text-indigo-600 dark:text-indigo-400 font-bold'
+              ? 'text-[#633BF5] dark:text-[#A78BFA] font-bold'
               : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 font-medium'
           }`}
         >
-          <Share2 className={`w-5 h-5 ${activeTab === 'feed' ? 'stroke-[2.5]' : 'stroke-2'}`} />
+          <Share2 className={`w-5 h-5 ${activeTab === 'feed' ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
           <span className="text-[11px] mt-0.5 whitespace-nowrap">Seeds</span>
         </button>
 
         {/* Profile Tab */}
         <button
           onClick={() => handleTab('profile')}
-          className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
+          className={`min-h-[44px] flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-colors duration-150 active:scale-95 cursor-pointer ${
             activeTab === 'profile'
-              ? 'text-indigo-600 dark:text-indigo-400 font-bold'
+              ? 'text-[#633BF5] dark:text-[#A78BFA] font-bold'
               : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 font-medium'
           }`}
         >
-          <User className={`w-5 h-5 ${activeTab === 'profile' ? 'stroke-[2.5]' : 'stroke-2'}`} />
+          <User className={`w-5 h-5 ${activeTab === 'profile' ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
           <span className="text-[11px] mt-0.5 whitespace-nowrap">Profile</span>
         </button>
       </div>

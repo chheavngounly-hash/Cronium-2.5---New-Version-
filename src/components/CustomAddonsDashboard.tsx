@@ -27,11 +27,6 @@ import {
   Layers,
 } from 'lucide-react';
 import { notificationService } from '../services/notifications';
-import {
-  ChristmasCornerDecor,
-  RetailCardSnowDecor,
-  RetailGapHolidayAccent,
-} from './ChristmasCornerDecor';
 import { VerificationBadge } from './VerificationBadge';
 
 export type AdsBadgeTier = 'none' | 'blue' | 'gold';
@@ -332,10 +327,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
         type="button"
         onClick={handleBarClick}
         aria-expanded={isExpanded}
-        className="w-full relative overflow-hidden text-left p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 hover:border-[#633BF5] dark:hover:border-[#8B5CF6] shadow-sm transition-all cursor-pointer active:scale-[0.99] group"
+        className="w-full relative overflow-hidden text-left p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-[#633BF5] dark:hover:border-[#8B5CF6] shadow-2xs transition-all cursor-pointer active:scale-[0.99] group"
       >
-        <ChristmasCornerDecor variant="custom" />
-
         <div className="relative z-10">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 min-w-0">
@@ -399,8 +392,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
       {isExpanded && (
         <div className="space-y-2.5 animate-in fade-in duration-200">
           {/* Quick Multi-Select Bar: buy multiple at once without deciding optional tiers */}
-          <div className="relative overflow-hidden p-2.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 shadow-2xs">
-            <RetailCardSnowDecor seed={0} compact />
+          <div className="relative overflow-hidden p-2.5 rounded-2xl bg-[#F7F5FF] dark:bg-slate-900/90 border border-[#DDD0FF] dark:border-slate-800 shadow-2xs">
             <div className="relative z-10 flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-slate-700 dark:text-slate-200">
                 <Layers className="w-3.5 h-3.5 text-[#633BF5] dark:text-violet-300 shrink-0" />
@@ -483,7 +475,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               draft.curatedServersQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <RetailCardSnowDecor seed={1} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -538,7 +529,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Subtotal: ' + formatPrice(draft.curatedServersQty * 0.49)
                 )}
               </span>
-              <RetailGapHolidayAccent kind="presentsFree" />
               <button
                 type="button"
                 onClick={() => {
@@ -571,7 +561,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               draft.extraFeedPacksQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <RetailCardSnowDecor seed={2} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -620,7 +609,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Subtotal: ' + formatPrice(draft.extraFeedPacksQty * 0.49) + '/mo'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="snowman" />
               <button
                 type="button"
                 onClick={() => {
@@ -653,7 +641,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               draft.extraConnectionsPacksQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <RetailCardSnowDecor seed={3} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -704,7 +691,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Subtotal: ' + formatPrice(draft.extraConnectionsPacksQty * 0.99) + '/week'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="spruce" />
               <button
                 type="button"
                 onClick={() => {
@@ -737,7 +723,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               draft.adsBadgeTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <RetailCardSnowDecor seed={4} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -829,7 +814,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Default: Purple ($1.49/mo)'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="presentsPlus" />
               <button
                 type="button"
                 onClick={() => {
@@ -871,7 +855,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   }`
             }`}
           >
-            <RetailCardSnowDecor seed={5} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -966,7 +949,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Default: Medium ($0.99/mo)'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="snowman" />
               <button
                 type="button"
                 onClick={() => {
@@ -1001,7 +983,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               draft.algorithmTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <RetailCardSnowDecor seed={6} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -1098,7 +1079,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Default: Moderate ($0.99/mo)'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="litTree" />
               <button
                 type="button"
                 onClick={() => {
@@ -1135,7 +1115,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               draft.aiJobTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <RetailCardSnowDecor seed={7} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -1292,7 +1271,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Default: 5/day ($2.99/wk)'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="treeAndPresents" />
               <button
                 type="button"
                 onClick={() => {
@@ -1330,7 +1308,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               draft.aiProfileEditing ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <RetailCardSnowDecor seed={8} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -1365,7 +1342,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Special profile frame + AI edits'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="snowman" />
               <button
                 type="button"
                 onClick={() => {
@@ -1395,7 +1371,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               draft.extraLinksShowcases ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <RetailCardSnowDecor seed={9} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -1433,7 +1408,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   '3+ verified links & 5+ highlights'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="spruce" />
               <button
                 type="button"
                 onClick={() => {
@@ -1468,7 +1442,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   }`
             }`}
           >
-            <RetailCardSnowDecor seed={10} />
             <div className="relative z-10 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -1506,7 +1479,6 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   'Selective privacy for nests & connections'
                 )}
               </span>
-              <RetailGapHolidayAccent kind="presentsPro" />
               <button
                 type="button"
                 onClick={() => {

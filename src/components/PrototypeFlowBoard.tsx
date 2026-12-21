@@ -33,6 +33,7 @@ import {
   Send,
   Plus,
 } from 'lucide-react';
+import { CroniumLogo } from './CroniumLogo';
 import {
   CARD_WIDTH,
   CARD_HEIGHT,
@@ -225,7 +226,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
           <div className="p-2.5 flex flex-col gap-2 h-full bg-white dark:bg-slate-950">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1">
-                <span className="w-3.5 h-3.5 rounded bg-[#633BF5]" />
+                <CroniumLogo variant="app-icon" className="w-3.5 h-3.5 rounded-[4px]" />
                 <span className="text-[8px] font-bold text-slate-800 dark:text-slate-100">Cronium</span>
               </div>
               <span className="text-[7px] font-semibold px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
@@ -261,7 +262,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
                   <span className="text-[6.5px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">DeepTech</span>
                 </div>
               </div>
-              <div className="h-5 rounded-lg bg-gradient-to-r from-[#633BF5] to-[#0EA5E9] text-white text-[7.5px] font-bold flex items-center justify-center">
+              <div className="h-5 rounded-lg bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] text-white text-[7.5px] font-bold flex items-center justify-center">
                 Continue to Step 2
               </div>
             </div>

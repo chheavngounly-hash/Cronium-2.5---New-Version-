@@ -584,7 +584,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s communities`}
                   >
-                    <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                    <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                       {profile.communitiesCount}
                     </span>
                     <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -597,7 +597,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s connections`}
                   >
-                    <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                    <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                       {(profile.connectionsCount ?? 0).toLocaleString()}
                     </span>
                     <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -617,7 +617,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`Jump to ${profile.name}'s achievements below`}
                   >
-                    <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                    <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                       {displayedAchievementsCount}
                     </span>
                     <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -835,7 +835,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       key={item.id || idx}
                       type="button"
                       onClick={() => setSelectedAchievement(item)}
-                      className="w-full py-4.5 px-4 bg-white dark:bg-slate-900 text-left transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40 cursor-pointer group"
+                      className="w-full py-5 px-4 bg-white dark:bg-slate-900 text-left transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40 cursor-pointer group"
                     >
                       <div className="flex items-start gap-3">
                         <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
@@ -853,7 +853,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                           </p>
                         </div>
                       </div>
-                      <p className="text-[13px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2">
+                      <p className="text-[13px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2.5">
                         {item.description ||
                           `Recognized by ${item.organization} (${item.year}) for ${item.title}.`}
                       </p>
@@ -866,7 +866,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAllAchievements((prev) => !prev)}
-                    className="w-full py-3.5 px-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="w-full py-4 px-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#EFF3F8] dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {showAllAchievements ? (
                       <>

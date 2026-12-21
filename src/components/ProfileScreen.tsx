@@ -1434,7 +1434,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`View ${displayedCommunitiesCount} joined communities`}
               >
-                <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedCommunitiesCount}
                 </span>
                 <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -1447,7 +1447,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`View ${displayedConnectionsCount.toLocaleString()} verified connections`}
               >
-                <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedConnectionsCount.toLocaleString()}
                 </span>
                 <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -1467,7 +1467,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                 title={`Jump to ${displayedAchievementsCount} achievements below`}
               >
-                <span className="block text-[20px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
+                <span className="block text-[17.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums">
                   {displayedAchievementsCount}
                 </span>
                 <span className="block text-[13px] text-slate-500 dark:text-slate-400 font-normal mt-1">
@@ -1680,7 +1680,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="mt-3.5 flex items-end justify-between gap-3">
                 <div className="space-y-2.5 min-w-0">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-[26px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-none tabular-nums">
+                    <span className="text-[23px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-none tabular-nums">
                       {displayedViews.toLocaleString()}
                     </span>
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBFBF3] dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 text-[13px] font-medium">
@@ -2058,7 +2058,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 key={item.id || index}
                 type="button"
                 onClick={() => setSelectedAchievement(item)}
-                className="w-full py-4.5 px-4 bg-white dark:bg-slate-900 text-left transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40 cursor-pointer group"
+                className="w-full py-5 px-4 bg-white dark:bg-slate-900 text-left transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40 cursor-pointer group"
               >
                 <div className="flex items-start gap-3">
                   <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
@@ -2076,7 +2076,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </p>
                   </div>
                 </div>
-                <p className="text-[13px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2">
+                <p className="text-[13px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2.5">
                   {item.description.length > 96 && CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     ? CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     : item.description}
@@ -2090,7 +2090,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowAllAchievements((prev) => !prev)}
-              className="w-full py-3.5 px-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-4 px-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-[13.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               {showAllAchievements ? (
                 <>

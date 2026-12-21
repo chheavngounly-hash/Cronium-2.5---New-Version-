@@ -1290,7 +1290,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
             <ArrowLeft className="w-5 h-5" />
           </button>
 
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_4px_14px_rgba(79,70,229,0.35)] flex items-center justify-center text-white shrink-0">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_4px_14px_rgba(99,59,245,0.32)] flex items-center justify-center text-white shrink-0">
             <Sparkles className="w-4 h-4" />
           </div>
 
@@ -1700,7 +1700,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
         {messages.length === 0 ? (
           <div className="max-w-md mx-auto pt-3 pb-4 flex flex-col items-center text-center space-y-5">
             <div className="space-y-2.5 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_8px_28px_rgba(79,70,229,0.38)] flex items-center justify-center text-white">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_8px_28px_rgba(99,59,245,0.34)] flex items-center justify-center text-white">
                 <Sparkles className="w-7 h-7" />
               </div>
               <div>
@@ -1716,7 +1716,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
             {/* Starter Prompts: App-Relevant */}
             <div className="w-full space-y-2 text-left">
               <p className="px-1 text-[11.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#818CF8]" />
+                <Compass className="w-3.5 h-3.5 text-[#633BF5] dark:text-[#A78BFA]" />
                 <span>About Cronium</span>
               </p>
               <div className="space-y-2">
@@ -1725,7 +1725,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#6366F1]/60 dark:hover:border-[#6366F1]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
+                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/55 dark:hover:border-[#8B5CF6]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -1736,7 +1736,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
             {/* Starter Prompts: General / Off-App */}
             <div className="w-full space-y-2 text-left">
               <p className="px-1 text-[11.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-                <Lightbulb className="w-3.5 h-3.5 text-[#0EA5E9] dark:text-[#38BDF8]" />
+                <Lightbulb className="w-3.5 h-3.5 text-[#9333EA] dark:text-[#C084FC]" />
                 <span>Beyond the App</span>
               </p>
               <div className="space-y-2">
@@ -1745,7 +1745,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#0EA5E9]/60 dark:hover:border-[#38BDF8]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
+                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#9333EA]/55 dark:hover:border-[#C084FC]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -1843,7 +1843,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
 
               return (
                 <div key={msg.id} className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] flex items-center justify-center text-white shrink-0 mt-0.5 shadow-2xs">
+                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] flex items-center justify-center text-white shrink-0 mt-0.5 shadow-2xs">
                     <Sparkles className="w-3.5 h-3.5" />
                   </div>
 
@@ -1902,9 +1902,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                             />
                           ) : msg.isStreaming ? (
                             <div className="flex items-center gap-1 py-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#6366F1] animate-bounce [animation-delay:-0.2s]" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5] animate-bounce [animation-delay:-0.1s]" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-bounce" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#633BF5] animate-bounce [animation-delay:-0.2s]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] animate-bounce [animation-delay:-0.1s]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-bounce" />
                             </div>
                           ) : null}
 
@@ -2252,7 +2252,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="w-9 h-9 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] text-white flex items-center justify-center shrink-0 shadow-xs transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="w-9 h-9 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] text-white flex items-center justify-center shrink-0 shadow-xs transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 aria-label="Send message"
                 title="Send message"
               >

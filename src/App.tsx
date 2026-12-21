@@ -1412,7 +1412,7 @@ export function App() {
         {/* Brand Lockup */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="flex items-center gap-2 shrink-0">
-            <CroniumLogo variant="app-icon" className="w-6 h-6 rounded-lg shadow-2xs" />
+            <CroniumLogo variant="app-icon" className="w-7 h-7 rounded-[9px]" />
             <span className="font-extrabold text-base sm:text-lg tracking-tight font-display text-slate-900 dark:text-white">
               Cronium
             </span>

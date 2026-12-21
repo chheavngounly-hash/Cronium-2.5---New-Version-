@@ -4,6 +4,7 @@ import { UserPlan } from '../types';
 import { notificationService } from '../services/notifications';
 import { getProfileBadgeStyle } from '../utils/profileBadge';
 import { VerificationBadge } from './VerificationBadge';
+import { CroniumLogo } from './CroniumLogo';
 
 interface ProfileQrModalProps {
   isOpen: boolean;
@@ -330,21 +331,9 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
               ))}
             </svg>
 
-            {/* Centered Soft Lavender Cronium Emblem */}
-            <div className="absolute w-10 h-10 rounded-xl bg-[#F5F2FF] border-[3px] border-white flex items-center justify-center shadow-2xs">
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4.5 5.2L19.8 11.1L12.9 13.4L10.6 20.3L4.5 5.2Z"
-                  fill="#633BF5"
-                />
-              </svg>
+            {/* Centered Cronium Brand Emblem */}
+            <div className="absolute w-11 h-11 rounded-xl bg-white border-[3px] border-white flex items-center justify-center shadow-sm">
+              <CroniumLogo variant="app-icon" className="w-full h-full rounded-lg border border-slate-200/70" />
             </div>
           </div>
         </div>

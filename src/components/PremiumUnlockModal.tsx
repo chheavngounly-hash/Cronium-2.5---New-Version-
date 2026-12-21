@@ -11,14 +11,12 @@ import {
   Briefcase,
   Eye,
   TrendingUp,
-  Snowflake,
 } from 'lucide-react';
 import { UserPlan } from '../types';
 import { PLAN_CONFIGS } from '../data/mockData';
 import { notificationService } from '../services/notifications';
-import cozyChristmasBg from '../assets/images/cozy_christmas_backdrop_1796673048283.jpg';
-import { ChristmasCornerDecor } from './ChristmasCornerDecor';
 import { VerificationBadge } from './VerificationBadge';
+import { CroniumLogo } from './CroniumLogo';
 import {
   CustomAddonsDashboard,
   CustomAddonsStickyCheckoutBar,
@@ -194,22 +192,10 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
       onClick={(e) => e.stopPropagation()}
       className={`fixed inset-0 ${zIndexClassName} bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200`}
     >
-      <div className="w-full max-w-md bg-[#FFFDF8] dark:bg-slate-900 rounded-3xl shadow-2xl border border-amber-200/75 dark:border-amber-500/25 relative overflow-hidden max-h-[90vh] flex flex-col transition-all duration-300">
-        {/* Restored Cozy Merry Christmas Background behind the subscription plans */}
-        <img
-          src={cozyChristmasBg}
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none scale-[1.02]"
-        />
+      <div className="w-full max-w-md bg-[#F8F9FC] dark:bg-slate-950 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 relative overflow-hidden max-h-[90vh] flex flex-col transition-all duration-300">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#FFFDF7]/52 via-[#FFF9EE]/48 to-[#FFFDF7]/58 dark:from-slate-950/78 dark:via-slate-900/72 dark:to-slate-950/84 pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -top-12 left-1/2 -translate-x-1/2 w-80 h-60 bg-gradient-to-b from-amber-200/28 via-rose-200/12 to-transparent dark:from-amber-400/15 dark:via-emerald-500/10 rounded-full blur-3xl pointer-events-none"
+          className="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-48 bg-gradient-to-b from-[#633BF5]/10 via-[#A855F7]/6 to-transparent dark:from-[#633BF5]/20 dark:via-[#A855F7]/10 rounded-full blur-3xl pointer-events-none"
         />
 
         {/* State 1: Active Subscription Overview */}
@@ -454,29 +440,26 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
           /* State 0: Vertical Subscription Plans Layout (preserving exact Cronium statements & color palette) */
           <>
             {/* Fixed Modal Header */}
-            <div className="px-5 pt-5 pb-3.5 flex items-start gap-2.5 shrink-0 relative z-10 bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border-b border-amber-200/60 dark:border-amber-500/20">
+            <div className="px-5 pt-5 pb-4 flex items-start gap-2.5 shrink-0 relative z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 -ml-1 rounded-full bg-white/85 dark:bg-slate-800/85 border border-amber-200/60 dark:border-slate-800 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 mt-0.5 shadow-2xs"
+                className="w-9 h-9 -ml-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 mt-0.5"
                 aria-label="Back from membership plans"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div className="flex items-start gap-3 text-left min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#C83E37] via-[#D97706] to-[#15803D] text-white flex items-center justify-center shadow-md shadow-amber-500/25 shrink-0">
-                  <Crown className="w-5 h-5" />
-                </div>
+                <CroniumLogo variant="app-icon" className="w-10 h-10 rounded-2xl shrink-0" />
                 <div className="min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50/95 dark:bg-rose-950/70 border border-rose-200/80 dark:border-rose-800/70 text-[13.5px] font-bold text-rose-700 dark:text-rose-300 mb-1 shadow-2xs">
-                    <Snowflake className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span>Merry Christmas</span>
-                  </div>
-                  <h2 className="text-[18.5px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
-                    Choose Your Membership Tier
+                  <p className="text-[11.5px] font-semibold tracking-wide text-[#633BF5] dark:text-[#A78BFA] leading-none mb-1">
+                    Cronium Membership
+                  </p>
+                  <h2 className="text-[18.5px] font-extrabold text-slate-950 dark:text-white font-display tracking-tight leading-snug">
+                    Choose Your Plan
                   </h2>
-                  <p className="text-[13px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
-                    Select the plan that matches your networking, Nests, profile insights, and Seeds access needs.
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                    Scale your Nests, profile insights, Seeds access, and verification badge.
                   </p>
                 </div>
               </div>
@@ -527,13 +510,12 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
 
               {/* 1. Free tier Card */}
               <div
-                className={`p-4 rounded-3xl relative overflow-hidden backdrop-blur-md transition-all ${
+                className={`p-4 rounded-3xl relative overflow-hidden transition-all ${
                   currentPlan === 'free'
-                    ? 'bg-white/86 dark:bg-slate-900/84 border-2 border-[#7C86FF] dark:border-[#615FFF] shadow-sm'
-                    : 'bg-white/84 dark:bg-slate-900/78 border border-white/80 dark:border-slate-800 shadow-xs'
+                    ? 'bg-white dark:bg-slate-900 border-2 border-[#633BF5]/50 dark:border-[#7C86FF] shadow-xs'
+                    : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs'
                 }`}
               >
-                <ChristmasCornerDecor variant="free" />
                 <div className="relative z-10">
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -597,13 +579,12 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
 
               {/* 3. Cronium Plus Card */}
               <div
-                className={`p-4 rounded-3xl relative overflow-hidden backdrop-blur-md transition-all ${
+                className={`p-4 rounded-3xl relative overflow-hidden transition-all ${
                   currentPlan === 'plus'
-                    ? 'bg-[#EEF2FF]/86 dark:bg-[#1E1A4D]/80 border-2 border-[#615FFF] dark:border-[#7C86FF] shadow-md'
-                    : 'bg-[#EEF2FF]/82 dark:bg-[#1E1A4D]/74 border-2 border-[#A3B3FF] dark:border-[#432DD7] shadow-sm'
+                    ? 'bg-[#F5F2FF] dark:bg-[#1E1A4D]/80 border-2 border-[#633BF5] dark:border-[#8B5CF6] shadow-sm'
+                    : 'bg-[#F7F5FF] dark:bg-[#1E1A4D]/65 border border-[#DDD0FF] dark:border-[#432DD7]/80 shadow-2xs'
                 }`}
               >
-                <ChristmasCornerDecor variant="plus" />
                 <div className="relative z-10">
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -671,15 +652,14 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               {/* 4. Cronium Pro Card */}
               <div
                 ref={proCardRef}
-                className={`p-4 rounded-3xl relative overflow-hidden backdrop-blur-md transition-all ${
+                className={`p-4 rounded-3xl relative overflow-hidden transition-all ${
                   bannerNotice?.highlightPlan === 'pro'
-                    ? 'bg-gradient-to-br from-[#FAF5FF]/88 to-[#EEF2FF]/88 dark:from-[#3C0366]/82 dark:to-[#1E1A4D]/82 border-2 border-[#9810FA] dark:border-[#C27AFF] shadow-lg ring-2 ring-[#9810FA]/25'
+                    ? 'bg-gradient-to-br from-[#FAF5FF] to-[#F3EEFF] dark:from-[#2B1055]/85 dark:to-[#1E1A4D]/85 border-2 border-[#7C3AED] dark:border-[#C27AFF] shadow-md ring-2 ring-[#7C3AED]/20'
                     : currentPlan === 'pro'
-                    ? 'bg-gradient-to-br from-[#FAF5FF]/88 to-[#EEF2FF]/88 dark:from-[#3C0366]/78 dark:to-[#1E1A4D]/78 border-2 border-[#AD46FF] dark:border-[#C27AFF] shadow-md'
-                    : 'bg-gradient-to-br from-[#FAF5FF]/85 to-[#EEF2FF]/85 dark:from-[#3C0366]/74 dark:to-[#1E1A4D]/74 border-2 border-[#C27AFF] dark:border-[#9810FA] shadow-sm'
+                    ? 'bg-gradient-to-br from-[#FAF5FF] to-[#F3EEFF] dark:from-[#2B1055]/80 dark:to-[#1E1A4D]/80 border-2 border-[#9333EA] dark:border-[#C27AFF] shadow-sm'
+                    : 'bg-gradient-to-br from-[#FAF5FF] to-[#F5F2FF] dark:from-[#2B1055]/70 dark:to-[#1E1A4D]/70 border border-[#D8B4FE] dark:border-[#7C3AED]/80 shadow-2xs'
                 }`}
               >
-                <ChristmasCornerDecor variant="pro" />
                 <div className="relative z-10">
                 <div className="flex items-start justify-between gap-3">
                   <div>

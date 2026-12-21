@@ -1433,7 +1433,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <CroniumLogo variant="app-icon" className="w-7 h-7 rounded-xl shadow-2xs" />
+            <CroniumLogo variant="app-icon" className="w-8 h-8 rounded-[10px]" />
             <span className="text-[19px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
               Cronium
             </span>
@@ -1502,16 +1502,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="px-2 pb-10 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
           <div className="px-2 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
-              <p className="font-display text-[12px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
+              <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-[#633BF5]/85 dark:text-[#A78BFA] mb-1.5">
                 AI Community Matchmaker
               </p>
-              <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
+              <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display text-balance">
                 <span className="text-[#0F172A] dark:text-white">Welcome </span>
-                <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] bg-clip-text text-transparent">
                   jennies
                 </span>
                 <span className="text-[#0F172A] dark:text-white">, to </span>
-                <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] bg-clip-text text-transparent">
                   Cronium
                 </span>
               </h1>
@@ -1521,7 +1521,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onClick={() => setShowGeminiAssistant(true)}
               aria-label="Open Cronium AI Gemini Assistant"
               title="Ask Cronium AI"
-              className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
+              className="w-11 h-11 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_6px_20px_rgba(99,59,245,0.34)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
             >
               <Sparkles className="w-5 h-5" />
             </button>
@@ -1751,7 +1751,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <CroniumLogo variant="app-icon" className="w-7 h-7 rounded-xl shadow-2xs" />
+            <CroniumLogo variant="app-icon" className="w-8 h-8 rounded-[10px]" />
             <span className="text-[19px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
               Cronium
             </span>
@@ -1820,16 +1820,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="px-2 pb-10 pt-3 flex flex-col space-y-5 max-w-lg mx-auto w-full animate-in fade-in duration-200">
           <div className="px-2 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
-              <p className="font-display text-[12px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
+              <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-[#633BF5]/85 dark:text-[#A78BFA] mb-1.5">
                 AI Community Matchmaker
               </p>
-              <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
+              <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display text-balance">
                 <span className="text-[#0F172A] dark:text-white">Welcome </span>
-                <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] bg-clip-text text-transparent">
                   jennies
                 </span>
                 <span className="text-[#0F172A] dark:text-white">, to </span>
-                <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] bg-clip-text text-transparent">
                   Cronium
                 </span>
               </h1>
@@ -1839,7 +1839,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onClick={() => setShowGeminiAssistant(true)}
               aria-label="Open Cronium AI Gemini Assistant"
               title="Ask Cronium AI"
-              className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
+              className="w-11 h-11 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_6px_20px_rgba(99,59,245,0.34)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
             >
               <Sparkles className="w-5 h-5" />
             </button>
@@ -2058,7 +2058,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="px-4 pt-3.5 pb-2 flex items-center justify-between shrink-0 max-w-lg mx-auto w-full">
         {/* Brand */}
         <div className="flex items-center gap-2">
-          <CroniumLogo variant="app-icon" className="w-7 h-7 rounded-xl shadow-2xs" />
+          <CroniumLogo variant="app-icon" className="w-8 h-8 rounded-[10px]" />
           <span className="text-[19px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
             Cronium
           </span>
@@ -2136,16 +2136,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Hero Greeting */}
         <div className="px-2 flex items-center justify-between gap-3 text-left">
           <div className="min-w-0">
-            <p className="font-display text-[12px] font-semibold uppercase tracking-[0.09em] leading-none text-slate-400 dark:text-slate-400 mb-2">
+            <p className="font-display text-[12px] font-semibold tracking-[0.02em] leading-none text-[#633BF5]/85 dark:text-[#A78BFA] mb-1.5">
               AI Community Matchmaker
             </p>
-            <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display">
+            <h1 className="text-[24px] font-extrabold tracking-[-0.03em] leading-[1.16] font-display text-balance">
               <span className="text-[#0F172A] dark:text-white">Welcome </span>
-              <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] bg-clip-text text-transparent">
                 jennies
               </span>
               <span className="text-[#0F172A] dark:text-white">, to </span>
-              <span className="bg-gradient-to-r from-[#4F46E5] via-[#4F6AF5] to-[#0EA5E9] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] bg-clip-text text-transparent">
                 Cronium
               </span>
             </h1>
@@ -2156,7 +2156,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             onClick={() => setShowGeminiAssistant(true)}
             aria-label="Open Cronium AI Gemini Assistant"
             title="Ask Cronium AI"
-            className="w-11 h-11 rounded-full bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#38BDF8] shadow-[0_6px_22px_rgba(79,70,229,0.42)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
+            className="w-11 h-11 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_6px_20px_rgba(99,59,245,0.34)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
           >
             <Sparkles className="w-5 h-5" />
           </button>
