@@ -20,8 +20,8 @@ const NONE_BADGE_STYLE: ProfileBadgeStyle = {
 
 const PURPLE_BADGE_STYLE: ProfileBadgeStyle = {
   tier: 'purple',
-  bgClass: 'bg-[#633BF5]',
-  iconClass: 'text-[#633BF5] dark:text-[#A78BFA]',
+  bgClass: 'bg-[#674DE9]',
+  iconClass: 'text-[#674DE9] dark:text-[#A78BFA]',
   fillClass: 'fill-[#F5F2FF] dark:fill-violet-950/60',
   title: 'Purple badge verification · Cronium Plus',
 };

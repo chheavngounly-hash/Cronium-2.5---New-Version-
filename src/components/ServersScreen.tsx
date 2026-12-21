@@ -415,9 +415,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] flex items-center justify-center gap-2 transition-all cursor-pointer group active:scale-[0.98] whitespace-nowrap shrink-0"
               title="Explore community events and meetups"
             >
-              <div className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shadow-2xs group-hover:bg-[#5A6577] group-hover:text-white transition-all shrink-0">
-                <Calendar className="w-3.5 h-3.5" />
-              </div>
+              <Calendar className="w-4 h-4 text-[#5A6577] dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors shrink-0 stroke-[1.9]" />
               <span className="font-display tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                 Events
               </span>
@@ -429,9 +427,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] transition-all active:scale-[0.98] cursor-pointer group flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
               title="Create an AI-powered nest and auto-invite matched people"
             >
-              <div className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shadow-2xs group-hover:bg-[#5A6577] group-hover:text-white transition-all shrink-0">
-                <Sparkles className="w-3.5 h-3.5" />
-              </div>
+              <Sparkles className="w-4 h-4 text-[#5A6577] dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors shrink-0 stroke-[1.9]" />
               <span className="font-display tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                 Create Nest
               </span>

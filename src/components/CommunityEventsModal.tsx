@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Sparkles,
   Lock,
-  Radio,
   Plus,
 } from 'lucide-react';
 import { CommunityEvent, Community, ServerMember, User, UserPlan } from '../types';
@@ -343,9 +342,6 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             >
               <ArrowLeft className="w-5 h-5 stroke-[2]" />
             </button>
-            <div className="w-9 h-9 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0">
-              <CalendarCheck className="w-4.5 h-4.5 stroke-[2]" />
-            </div>
             <h2 className="text-[20px] font-bold text-[#14112C] dark:text-white tracking-tight leading-none truncate">
               Events
             </h2>
@@ -398,16 +394,13 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
 
               {/* Subtle Teaser of What Unlocks */}
               <div className="w-full mt-4 flex items-center justify-center flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
-                  <Radio className="w-3 h-3 text-[#633BF5] dark:text-indigo-400" />
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
                   <span>Live Rooms</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
-                  <MapPin className="w-3 h-3 text-[#633BF5] dark:text-indigo-400" />
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
                   <span>Local Meetups</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
-                  <Users className="w-3 h-3 text-[#633BF5] dark:text-indigo-400" />
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
                   <span>Speaker Sprints</span>
                 </span>
               </div>
