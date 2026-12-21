@@ -122,7 +122,7 @@ interface ServerViewProps {
   targetChannelNonce?: number;
 }
 
-type MemberFilter = 'all' | 'online' | 'verified' | 'open';
+type MemberFilter = 'all' | 'online' | 'verified';
 
 interface ChannelUsageStats {
   timeMs: number;
@@ -1882,8 +1882,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
       list = list.filter((m) => m.status === 'online');
     } else if (memberFilter === 'verified') {
       list = list.filter((m) => m.verified !== false);
-    } else if (memberFilter === 'open') {
-      list = list.filter((m) => m.openToConnect !== false);
     }
 
     if (memberSearchQuery.trim()) {
@@ -2219,7 +2217,6 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   { id: 'all', label: `All (${serverMembers.length})` },
                   { id: 'online', label: `Online (${onlineMembersCount})` },
                   { id: 'verified', label: 'Verified' },
-                  { id: 'open', label: 'Open to Follow' },
                 ] as const
               ).map((chip) => {
                 const isActive = memberFilter === chip.id;

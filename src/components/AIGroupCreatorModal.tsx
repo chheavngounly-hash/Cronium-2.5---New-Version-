@@ -870,11 +870,6 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
             >
               <ArrowLeft className="w-4.5 h-4.5" />
             </button>
-            {step === 'compose' && (
-              <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
-                <Sparkles className="w-4.5 h-4.5" />
-              </div>
-            )}
             <div className="min-w-0">
               <h2 className="text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight truncate">
                 {step === 'compose' ? 'Create Nest' : 'Review Nest'}
@@ -1024,7 +1019,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     htmlFor="ai-member-location"
                     className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5"
                   >
-                    <MapPin className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                     <span>Member Location</span>
                     <span className="text-[13px] font-normal text-slate-400 dark:text-slate-500">(Optional)</span>
                   </label>
@@ -1125,7 +1120,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <UserPlus className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                      <UserPlus className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                       <span>Auto-invite matched people</span>
                     </div>
                     <p className="text-[13px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">
@@ -1457,7 +1452,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
               <div className="pt-1 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 px-0.5">
                   <h3 className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                    <Users className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                    <Users className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                     <span>
                       {!autoInviteEnabled && hasUsedAutoInviteTrial
                         ? 'Invite Peers'
@@ -1635,7 +1630,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <Globe className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                      <Globe className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                       <span>Continuously invite new peers</span>
                     </div>
                     <p className="text-[13px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">

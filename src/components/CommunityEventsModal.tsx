@@ -13,16 +13,11 @@ import {
   ArrowRight,
   Sparkles,
   Lock,
+  Radio,
   Plus,
 } from 'lucide-react';
 import { CommunityEvent, Community, ServerMember, User, UserPlan } from '../types';
 import { INITIAL_COMMUNITY_EVENTS } from '../data/mockEventsData';
-import {
-  portraitMateoSilva,
-  portraitAstridLindholm,
-  portraitKenjiTakahashi,
-  portraitCamilleLaurent,
-} from '../data/mockData';
 import { notificationService } from '../services/notifications';
 import { EventDetailsModal } from './EventDetailsModal';
 import { CreateEventModal } from './CreateEventModal';
@@ -183,15 +178,15 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
   const visibleEvents = filteredEvents;
 
   const handleToggleRsvp = (eventId: string) => {
+    const targetEvent = events.find((e) => e.id === eventId);
+    if (!targetEvent) return;
+
+    const nextRsvp = !targetEvent.isRsvpd;
     notificationService.playSentChime();
-    setEvents((prev) => {
-      let targetEvent: CommunityEvent | null = null;
-      let willJoin = false;
-      const updated = prev.map((e) => {
+
+    setEvents((prev) =>
+      prev.map((e) => {
         if (e.id === eventId) {
-          targetEvent = e;
-          const nextRsvp = !e.isRsvpd;
-          willJoin = nextRsvp;
           const nextAttendees = nextRsvp
             ? e.attendeesCount + 1
             : Math.max(0, e.attendeesCount - 1);
@@ -202,59 +197,32 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
           };
         }
         return e;
+      })
+    );
+
+    if (nextRsvp) {
+      notificationService.notify({
+        id: `event-attend-${targetEvent.id}-${Date.now()}`,
+        title: `Joined ${targetEvent.title}`,
+        body: `You are attending ${targetEvent.title} (${targetEvent.dateStr}) in ${targetEvent.communityName}. RSVP confirmed!`,
+        avatar: targetEvent.coverImage || targetEvent.communityAvatar,
+        type: 'event',
+        targetTab: 'servers',
+        targetAction: 'events',
+        eventId: targetEvent.id,
       });
-
-      if (targetEvent) {
-        const ev = targetEvent as CommunityEvent;
-        if (willJoin) {
-          setTimeout(() => {
-            notificationService.notify({
-              title: `Joined ${ev.title}`,
-              body: `You are attending ${ev.title} (${ev.dateStr}) in ${ev.communityName}. RSVP confirmed!`,
-              avatar: ev.coverImage || ev.communityAvatar,
-              type: 'event',
-              targetTab: 'servers',
-              targetAction: 'events',
-              eventId: ev.id,
-            });
-          }, 0);
-
-          const otherAttendees = [
-            { name: 'Mateo Silva', avatar: portraitMateoSilva },
-            { name: 'Astrid Lindholm', avatar: portraitAstridLindholm },
-            { name: 'Kenji Takahashi', avatar: portraitKenjiTakahashi },
-            { name: 'Camille Laurent', avatar: portraitCamilleLaurent },
-          ];
-          const randomPeer = otherAttendees[Math.floor(Math.random() * otherAttendees.length)];
-
-          setTimeout(() => {
-            notificationService.notify({
-              title: `${randomPeer.name} joined ${ev.title}`,
-              body: `${randomPeer.name} just registered to attend "${ev.title}" in ${ev.communityName}.`,
-              avatar: randomPeer.avatar,
-              type: 'event',
-              targetTab: 'servers',
-              targetAction: 'events',
-              eventId: ev.id,
-            });
-          }, 2600);
-        } else {
-          setTimeout(() => {
-            notificationService.notify({
-              title: `Removed Attendance`,
-              body: `Removed attendance for "${ev.title}".`,
-              avatar: ev.coverImage || ev.communityAvatar,
-              type: 'event',
-              targetTab: 'servers',
-              targetAction: 'events',
-              eventId: ev.id,
-            });
-          }, 0);
-        }
-      }
-
-      return updated;
-    });
+    } else {
+      notificationService.notify({
+        id: `event-cancel-${targetEvent.id}-${Date.now()}`,
+        title: `Removed Attendance`,
+        body: `Removed attendance for "${targetEvent.title}".`,
+        avatar: targetEvent.coverImage || targetEvent.communityAvatar,
+        type: 'event',
+        targetTab: 'servers',
+        targetAction: 'events',
+        eventId: targetEvent.id,
+      });
+    }
   };
 
   const handleShareEvent = async (evt: CommunityEvent) => {
@@ -327,11 +295,11 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[440px] bg-white dark:bg-slate-900 rounded-[24px] px-4 pt-4 pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
+        className="w-full max-w-[440px] bg-white dark:bg-slate-900 rounded-[24px] px-2 pt-4 pb-4 shadow-[0_24px_60px_-16px_rgba(30,24,72,0.22)] border border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden max-h-[92vh] flex flex-col font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header Row */}
-        <div className="flex items-center justify-between gap-2.5 pb-3.5 shrink-0">
+        <div className="flex items-center justify-between gap-2.5 px-2 pb-3.5 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <button
               type="button"
@@ -362,7 +330,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
 
         {/* Pre-Unlock Interface when user has not prompted & joined communities yet */}
         {!isEventsUnlocked ? (
-          <div className="overflow-y-auto flex-1 min-h-0 pt-2 pb-2">
+          <div className="overflow-y-auto flex-1 min-h-0 px-2 pt-2 pb-2">
             <div className="flex flex-col items-center text-center px-1">
               {/* Custom Calendar + Live Session Lock Emblem */}
               <div className="relative mb-5 mt-1">
@@ -394,13 +362,16 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
 
               {/* Subtle Teaser of What Unlocks */}
               <div className="w-full mt-4 flex items-center justify-center flex-wrap gap-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
+                  <Radio className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
                   <span>Live Rooms</span>
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
+                  <MapPin className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
                   <span>Local Meetups</span>
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
+                  <Users className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
                   <span>Speaker Sprints</span>
                 </span>
               </div>
@@ -433,7 +404,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         ) : (
         <>
         {/* Segmented Pill Tabs: All Events | Joined [count] */}
-        <div className="pb-3.5 shrink-0">
+        <div className="px-2 pb-3.5 shrink-0">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -471,7 +442,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         </div>
 
         {/* Unified Full-Width Search Pill Bar with Inline Filter Button */}
-        <div className="pb-4 shrink-0 space-y-2.5">
+        <div className="px-2 pb-4 shrink-0 space-y-2.5">
           <div className="relative w-full">
             <Search className="w-4 h-4 text-[#8D89A3] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input

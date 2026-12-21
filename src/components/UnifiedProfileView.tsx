@@ -790,7 +790,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 {/* Inline 3-Column Metrics Strip */}
                 <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-200/75 dark:divide-slate-800 border-b border-slate-200/80 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
                   <div className="px-2">
-                    <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
+                    <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.honors}
                     </span>
                     <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
@@ -798,7 +798,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     </span>
                   </div>
                   <div className="px-2">
-                    <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
+                    <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                       {profile.metrics.patentsCount}
                     </span>
                     <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
@@ -806,7 +806,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     </span>
                   </div>
                   <div className="px-2">
-                    <span className="block text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
+                    <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.contributorRank}
                     </span>
                     <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">

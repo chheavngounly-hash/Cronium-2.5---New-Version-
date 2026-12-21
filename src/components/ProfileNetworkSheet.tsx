@@ -1154,7 +1154,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                                 {isCommTab ? 'Hide my communities' : 'Hide my connections'}
                               </span>
                               {isFreePlan ? (
-                                <Lock className="w-3 h-3 text-amber-500 shrink-0" />
+                                <Lock className="w-3 h-3 text-[#5A6577] dark:text-slate-400 shrink-0" />
                               ) : isPrivacyActive && activeHiddenCount > 0 ? (
                                 <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
                                   · {activeHiddenCount} hidden

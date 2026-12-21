@@ -349,10 +349,10 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
         {/* Scrollable Event Content */}
         <div
           ref={scrollContainerRef}
-          className="overflow-y-auto no-scrollbar px-4 pt-3.5 pb-6 flex-1 min-h-0"
+          className="overflow-y-auto no-scrollbar px-2 pt-3 pb-6 flex-1 min-h-0"
         >
-          {/* Event Hero Cover Photo */}
-          <div className="relative h-[208px] w-full rounded-[20px] overflow-hidden bg-slate-100 dark:bg-slate-800 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)]">
+          {/* Event Hero Cover Photo — matched width & outline to Events preview */}
+          <div className="relative h-[196px] w-full rounded-[20px] overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)]">
             <img
               src={event.coverImage}
               alt={event.title}
@@ -370,7 +370,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               <span className="text-[24px] font-extrabold text-[#111827] dark:text-white leading-tight tabular-nums my-0.5">
                 {dateTile.day}
               </span>
-              <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              <span className="text-[11px] font-bold tracking-wider text-[#5B5675] dark:text-slate-400 uppercase">
                 {dateTile.month}
               </span>
             </div>
@@ -386,6 +386,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             </span>
           </div>
 
+          <div className="px-2.5">
           {/* Schedule Date & Main Title (date kept non-purple) */}
           <div className="pt-3.5">
             <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
@@ -394,7 +395,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               </span>
             </div>
 
-            <h2 className="text-[19px] font-bold text-[#111827] dark:text-white leading-[1.26] tracking-tight">
+            <h2 className="text-[16.5px] font-bold text-[#111827] dark:text-white leading-snug tracking-tight">
               {event.title}
             </h2>
           </div>
@@ -510,7 +511,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                       key={idx}
                       className="flex items-start gap-2 text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-800 dark:bg-slate-200 mt-2 shrink-0" />
                       <span>{prereq}</span>
                     </li>
                   ))}
@@ -618,8 +619,8 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           {/* Location / Platform + Calendar Action */}
           <div className="py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 border border-[#ECE5FF] dark:border-indigo-900 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <MapPin className="w-5 h-5" />
+              <div className="w-11 h-11 rounded-full bg-transparent border border-slate-200/90 dark:border-slate-700 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5 stroke-[1.85]" />
               </div>
               <div className="min-w-0">
                 <span className="text-[14.5px] font-bold text-[#111827] dark:text-white block leading-snug">
@@ -700,6 +701,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 </button>
               </span>
             </div>
+          </div>
           </div>
         </div>
 
