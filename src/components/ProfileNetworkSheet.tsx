@@ -576,7 +576,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                 }}
                 className={`py-3.5 px-3 text-[15px] font-bold transition-colors relative cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeTab === 'communities'
-                    ? 'text-indigo-600 dark:text-indigo-400'
+                    ? 'text-emerald-600 dark:text-emerald-400'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
@@ -585,7 +585,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                   ({communitiesCount})
                 </span>
                 {activeTab === 'communities' && (
-                  <span className="absolute bottom-0 inset-x-5 h-[2.5px] rounded-full bg-indigo-600 dark:bg-indigo-400" />
+                  <span className="absolute bottom-0 inset-x-5 h-[2.5px] rounded-full bg-emerald-600 dark:bg-emerald-400" />
                 )}
               </button>
 
