@@ -23,8 +23,8 @@ interface CommunityLimitCardProps {
 
 /**
  * Inline limit card shown directly below matched communities once a user hits:
- * - Cronium Plus cap (10 servers) -> prompts user to unlock Cronium Pro (up to 15)
- * - Cronium Pro cap (15 servers) -> displays the Cronium Pro limitations interface
+ * - Cronium Pro cap (10 servers) -> prompts user to unlock Cronium Ultra (up to 15)
+ * - Cronium Ultra cap (15 servers) -> displays the Cronium Ultra limitations interface
  */
 export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
   plan,
@@ -44,14 +44,14 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <h4 className="text-[13.5px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
-                Cronium Plus Limit Reached
+                Cronium Pro Limit Reached
               </h4>
               <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums">
                 {shownCount}/{maxCount} Nests
               </span>
             </div>
             <p className="text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5">
-              Upgrade to <span className="font-bold text-slate-900 dark:text-white">Cronium Pro</span> for 15 nest matches per prompt, 10 nest joins, and ad-free Seeds.
+              Upgrade to <span className="font-bold text-slate-900 dark:text-white">Cronium Ultra</span> for 15 nest matches per prompt, 15 nest joins, and ad-free Seeds.
             </p>
           </div>
         </div>
@@ -66,7 +66,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
             className="h-9 px-4 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
           >
             <Sparkles className="w-3.5 h-3.5 fill-white" />
-            <span>Unlock Pro</span>
+            <span>Unlock Ultra</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -74,13 +74,13 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
     );
   }
 
-  // Cronium Pro Limitations Interface (inline)
+  // Cronium Ultra Limitations Interface (inline)
   return (
     <div className="mt-2.5 p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs text-left space-y-3 animate-in fade-in duration-200">
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-2">
           <h4 className="text-[15px] font-extrabold text-slate-950 dark:text-white font-display tracking-tight">
-            Cronium Pro Usage
+            Cronium Ultra Usage
           </h4>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800 tabular-nums shrink-0">
             <Lock className="w-3 h-3" />
@@ -132,7 +132,7 @@ interface CroniumProLimitsModalProps {
 }
 
 /**
- * Full modal Cronium Pro Limitations Interface displayed when a Cronium Pro user
+ * Full modal Cronium Ultra Limitations Interface displayed when a Cronium Ultra user
  * hits the 15-server discovery cap in "More communities for you".
  */
 export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
@@ -140,7 +140,7 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
   onClose,
   shownCount,
   joinedCount,
-  maxJoinedSlots = 10,
+  maxJoinedSlots = 15,
   onRefinePrompt,
   onManagePlans,
 }) => {
@@ -152,14 +152,14 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
       value: `${Math.min(shownCount, 15)} / 15 nests max`,
       status: 'Limit Reached',
       statusColor: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800',
-      detail: 'Maximum of 15 matched communities per discovery prompt on Cronium Pro.',
+      detail: 'Maximum of 15 matched communities per discovery prompt on Cronium Ultra.',
     },
     {
       label: 'Curated nests joining',
-      value: typeof joinedCount === 'number' ? `${joinedCount} / ${maxJoinedSlots} nests` : '10 nests allowed',
-      status: 'Pro Cap',
+      value: typeof joinedCount === 'number' ? `${joinedCount} / ${maxJoinedSlots} nests` : '15 nests allowed',
+      status: 'Ultra Cap',
       statusColor: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800',
-      detail: 'Join up to 10 curated nests concurrently under Cronium Pro.',
+      detail: 'Join up to 15 curated nests concurrently under Cronium Ultra.',
     },
     {
       label: 'Seeds time',
@@ -200,11 +200,11 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <h2 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
-                  Cronium Pro Limitations
+                  Cronium Ultra Limitations
                 </h2>
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
                   <CheckCircle2 className="w-3 h-3 text-amber-500" />
-                  Pro Active
+                  Ultra Active
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
@@ -235,7 +235,7 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
             </p>
           </div>
 
-          {/* Full Pro Limitations Breakdown */}
+          {/* Full Ultra Limitations Breakdown */}
           <div className="space-y-2">
             {proLimits.map((item) => (
               <div

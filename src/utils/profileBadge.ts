@@ -23,7 +23,7 @@ const PURPLE_BADGE_STYLE: ProfileBadgeStyle = {
   bgClass: 'bg-[#674DE9]',
   iconClass: 'text-[#674DE9] dark:text-[#A78BFA]',
   fillClass: 'fill-[#F5F2FF] dark:fill-violet-950/60',
-  title: 'Purple badge verification · Cronium Plus',
+  title: 'Purple badge verification · Cronium Pro',
 };
 
 const GOLD_BADGE_STYLE: ProfileBadgeStyle = {
@@ -31,7 +31,7 @@ const GOLD_BADGE_STYLE: ProfileBadgeStyle = {
   bgClass: 'bg-amber-500',
   iconClass: 'text-amber-500 dark:text-amber-400',
   fillClass: 'fill-amber-50 dark:fill-amber-950/60',
-  title: 'Gold badge verification · Cronium Pro',
+  title: 'Gold badge verification · Cronium Ultra',
 };
 
 const BADGE_STYLES: Record<ProfileBadgeTier, ProfileBadgeStyle> = {
@@ -77,7 +77,7 @@ function hashSeed(input: string): number {
 
 /**
  * Returns ONE permanent, deterministic badge style (none for free users without a subscription,
- * purple for Cronium Plus, gold for Cronium Pro) for each person across the entire platform.
+ * purple for Cronium Pro, gold for Cronium Ultra) for each person across the entire platform.
  */
 export function getProfileBadgeStyle(
   name: string,

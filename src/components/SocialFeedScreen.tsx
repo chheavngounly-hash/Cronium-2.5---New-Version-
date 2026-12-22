@@ -1779,7 +1779,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   <>
                     You&apos;ve reached your{' '}
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
-                      Cronium Pro ({FEED_LIMIT} minutes / 6 hours)
+                      Cronium Ultra ({FEED_LIMIT} minutes / 6 hours)
                     </span>{' '}
                     allowance. Earn extra time via Milestones or continue chatting in your nests.
                   </>
@@ -1789,7 +1789,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
                       40 minutes / 6 hours
                     </span>{' '}
-                    with Cronium Pro, plus unlimited connections and zero ads.
+                    with Cronium Ultra, plus unlimited connections and zero ads.
                   </>
                 ) : (
                   <>
@@ -1797,11 +1797,11 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
                       30 minutes / 6 hours
                     </span>{' '}
-                    with Cronium Plus, or{' '}
+                    with Cronium Pro, or{' '}
                     <span className="font-semibold not-italic text-slate-700 dark:text-slate-200">
                       40 minutes / 6 hours
                     </span>{' '}
-                    with Cronium Pro.
+                    with Cronium Ultra.
                   </>
                 )}
               </p>
@@ -1815,15 +1815,15 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-indigo-600 to-violet-600 hover:from-amber-600 hover:to-violet-700 text-white font-bold text-[13.5px] flex items-center gap-2 shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
                 >
                   <Crown className="w-4 h-4 fill-white" />
-                  <span>{userPlan === 'plus' ? 'Upgrade to Cronium Pro' : 'Upgrade Plan'}</span>
+                  <span>{userPlan === 'plus' ? 'Upgrade to Cronium Ultra' : 'Upgrade Plan'}</span>
                 </button>
               )}
 
               <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                 {userPlan === 'pro'
-                  ? 'Pro Seeds time resets in'
+                  ? 'Ultra Seeds time resets in'
                   : userPlan === 'plus'
-                  ? 'Plus Seeds time resets in'
+                  ? 'Pro Seeds time resets in'
                   : 'Free Seeds time resets in'}{' '}
                 {resetCountdown}
               </p>
@@ -2006,9 +2006,9 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
             setShowUpgradeModal(false);
             setToastMessage(
               plan === 'pro'
-                ? 'Cronium Pro Active: Seeds up to 40 minutes / 6 hours!'
+                ? 'Cronium Ultra Active: Seeds up to 40 minutes / 6 hours!'
                 : plan === 'plus'
-                ? 'Cronium Plus Active: Up to 30 minutes Seeds time / 6 hours!'
+                ? 'Cronium Pro Active: Up to 30 minutes Seeds time / 6 hours!'
                 : 'Free tier Active: Only 20 minutes Seeds time / 6 hours'
             );
             setTimeout(() => setToastMessage(null), 1000);

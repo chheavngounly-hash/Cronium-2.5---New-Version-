@@ -1852,8 +1852,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
     };
 
     if (cloneContinuousAutoInvite) {
-      markAutoInviteTrialUsed();
-      setCloneHasUsedAutoInviteTrial(true);
+      const updatedSession = markAutoInviteTrialUsed();
+      setCloneHasUsedAutoInviteTrial(updatedSession.hasUsedAutoInviteTrial);
     }
 
     setShowGroupSettings(false);
@@ -3555,7 +3555,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                 {cloneContinuousAutoInvite
                                   ? 'Auto-invite future matched peers while public. Change in Nest Settings.'
                                   : isCloneAutoInviteLocked
-                                  ? 'Free trial ended. Invite selected peers normally, or unlock Auto-Invite:'
+                                  ? 'Free trial ended (2/2 nests). Invite selected peers normally, or unlock Auto-Invite:'
                                   : 'Invite selected peers only. Turn on anytime in Nest Settings.'}
                               </p>
                             </div>

@@ -100,7 +100,7 @@ const HELP_FAQS = [
   },
   {
     q: 'How are Verified Links and badges checked?',
-    a: 'Work email and social links in your Profile are verified against domain ownership. Cronium Plus and Cronium Pro subscribers receive purple and gold scalloped verification badges.',
+    a: 'Work email and social links in your Profile are verified against domain ownership. Cronium Pro and Cronium Ultra subscribers receive purple and gold scalloped verification badges.',
   },
   {
     q: 'Can I export or reset my workspace data?',

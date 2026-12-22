@@ -295,8 +295,8 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                               {comment.authorName}
                             </span>
                             {isCommentByCreator && (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
-                                <Sparkles className="w-2.5 h-2.5 text-indigo-500 fill-indigo-500" />
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 flex items-center gap-1 shrink-0">
+                                <Sparkles className="w-2.5 h-2.5 text-slate-900 fill-slate-900 dark:text-slate-100 dark:fill-slate-100" />
                                 <span>Creator</span>
                               </span>
                             )}
@@ -549,8 +549,8 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                                         </span>
                                         {/* Creator active engagement badge */}
                                         {isReplyByCreator && (
-                                          <span className="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 flex items-center gap-1 shrink-0">
-                                            <Sparkles className="w-2.5 h-2.5 text-indigo-500 fill-indigo-500" />
+                                          <span className="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 flex items-center gap-1 shrink-0">
+                                            <Sparkles className="w-2.5 h-2.5 text-slate-900 fill-slate-900 dark:text-slate-100 dark:fill-slate-100" />
                                             <span>Creator</span>
                                           </span>
                                         )}

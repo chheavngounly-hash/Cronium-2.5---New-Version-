@@ -75,22 +75,32 @@ type PresetCategoryTab = 'interests' | 'hobbies' | 'goals';
 const INITIAL_BARS_COUNT = 9;
 const EXPAND_STEP = 10;
 export const AUTO_INVITE_POINTS_COST = 250;
+export const AUTO_INVITE_FREE_TRIAL_LIMIT = 2;
 
 // Session-only prototype state (resets cleanly on every page refresh)
-let sessionHasUsedAutoInviteTrial = false;
+let sessionAutoInviteTrialsUsed = 0;
 let sessionCroniumPoints = 80;
 let sessionCompletedPointActivityIds: string[] = [];
 
 export function getAutoInviteSessionState() {
   return {
-    hasUsedAutoInviteTrial: sessionHasUsedAutoInviteTrial,
+    autoInviteTrialsUsed: sessionAutoInviteTrialsUsed,
+    autoInviteTrialsRemaining: Math.max(
+      0,
+      AUTO_INVITE_FREE_TRIAL_LIMIT - sessionAutoInviteTrialsUsed
+    ),
+    hasUsedAutoInviteTrial: sessionAutoInviteTrialsUsed >= AUTO_INVITE_FREE_TRIAL_LIMIT,
     croniumPoints: sessionCroniumPoints,
     completedActivityIds: [...sessionCompletedPointActivityIds],
   };
 }
 
 export function markAutoInviteTrialUsed() {
-  sessionHasUsedAutoInviteTrial = true;
+  sessionAutoInviteTrialsUsed = Math.min(
+    AUTO_INVITE_FREE_TRIAL_LIMIT,
+    sessionAutoInviteTrialsUsed + 1
+  );
+  return getAutoInviteSessionState();
 }
 
 export function completeAutoInvitePointActivity(activityId: string, points: number) {
@@ -160,7 +170,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   });
 
   const [hasUsedAutoInviteTrial, setHasUsedAutoInviteTrial] = useState<boolean>(
-    () => sessionHasUsedAutoInviteTrial
+    () => getAutoInviteSessionState().hasUsedAutoInviteTrial
   );
   const [unlockedAutoInviteWithPoints, setUnlockedAutoInviteWithPoints] = useState(false);
   const [croniumPoints, setCroniumPoints] = useState<number>(() => sessionCroniumPoints);
@@ -173,11 +183,11 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   const [pendingToggleTarget, setPendingToggleTarget] = useState<'compose' | 'review' | null>(null);
 
   const [autoInviteEnabled, setAutoInviteEnabled] = useState<boolean>(
-    () => !sessionHasUsedAutoInviteTrial || userPlan !== 'free'
+    () => !getAutoInviteSessionState().hasUsedAutoInviteTrial || userPlan !== 'free'
   );
   const [accessMode, setAccessMode] = useState<'public' | 'private'>('public');
   const [continuousAutoInvite, setContinuousAutoInvite] = useState<boolean>(
-    () => !sessionHasUsedAutoInviteTrial || userPlan !== 'free'
+    () => !getAutoInviteSessionState().hasUsedAutoInviteTrial || userPlan !== 'free'
   );
 
   const [isGenerating, setIsGenerating] = useState(false);
@@ -274,11 +284,12 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
       setViewingMemberProfile(null);
       return;
     }
-    setHasUsedAutoInviteTrial(sessionHasUsedAutoInviteTrial);
-    setCroniumPoints(sessionCroniumPoints);
-    setCompletedActivityIds([...sessionCompletedPointActivityIds]);
+    const sessionState = getAutoInviteSessionState();
+    setHasUsedAutoInviteTrial(sessionState.hasUsedAutoInviteTrial);
+    setCroniumPoints(sessionState.croniumPoints);
+    setCompletedActivityIds(sessionState.completedActivityIds);
     if (
-      sessionHasUsedAutoInviteTrial &&
+      sessionState.hasUsedAutoInviteTrial &&
       userPlan === 'free' &&
       !unlockedAutoInviteWithPoints &&
       loadActiveCustomAddons().curatedServersQty <= 0
@@ -795,15 +806,15 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
       syncService.saveMessagesToCache(generalChannel.id, seededMessages);
     }
 
-    // After users try Auto-invite / Continuous invite once, turn both off by default next time
+    // Allow users to create 2 nests with Auto-invite / Continuous invite before locking and showing subscription plans
     if (autoInviteEnabled || continuousAutoInvite) {
-      sessionHasUsedAutoInviteTrial = true;
-      setHasUsedAutoInviteTrial(true);
+      const updatedSession = markAutoInviteTrialUsed();
+      setHasUsedAutoInviteTrial(updatedSession.hasUsedAutoInviteTrial);
     }
 
     onCreateServer(newCommunity, invitedMembers, finalInviteNote);
 
-    const nextTrialUsed = sessionHasUsedAutoInviteTrial;
+    const nextTrialUsed = getAutoInviteSessionState().hasUsedAutoInviteTrial;
     const nextLockedByDefault =
       isFreePlan && nextTrialUsed && loadActiveCustomAddons().curatedServersQty <= 0;
 
@@ -1125,7 +1136,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     </div>
                     <p className="text-[13px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">
                       {isAutoInviteLocked
-                        ? 'Free trial ended. Create nests normally, or unlock Auto-Invite:'
+                        ? 'Free trial ended (2/2 nests). Create nests normally, or unlock Auto-Invite:'
                         : 'Automatically match and invite peers sharing your interests, hobbies, and goals.'}
                     </p>
                   </div>
@@ -1463,7 +1474,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     <button
                       type="button"
                       onClick={handleToggleAllInvites}
-                      className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline shrink-0 cursor-pointer"
+                      className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 hover:underline shrink-0 cursor-pointer"
                     >
                       {selectedInviteIds.size === unlockedMatchedRows.length ? 'Unselect all' : 'Select all'}
                     </button>
@@ -1637,7 +1648,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       {continuousAutoInvite
                         ? 'Auto-invite future matched peers while public. Change in Nest Settings.'
                         : isAutoInviteLocked
-                        ? 'Free trial ended. Invite selected peers normally, or unlock Auto-Invite:'
+                        ? 'Free trial ended (2/2 nests). Invite selected peers normally, or unlock Auto-Invite:'
                         : 'Invite selected peers only. Turn on anytime in Nest Settings.'}
                     </p>
                   </div>
@@ -1786,17 +1797,19 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       type="button"
                       onClick={handleGenerateAIInviteNote}
                       disabled={isGeneratingInviteNote}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F2FF] hover:bg-[#EAE3FF] dark:bg-violet-950/60 dark:hover:bg-violet-900/70 text-[#633BF5] dark:text-violet-300 text-[13px] font-semibold transition-colors disabled:opacity-60 cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F2FF] hover:bg-[#EAE3FF] dark:bg-violet-950/60 dark:hover:bg-violet-900/70 transition-colors disabled:opacity-60 cursor-pointer shrink-0"
                     >
                       {isGeneratingInviteNote ? (
                         <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
-                          <span>Writing...</span>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 text-[#633BF5] dark:text-violet-300" />
+                          <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
+                            Writing...
+                          </span>
                         </>
                       ) : (
                         <>
-                          <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                          <span>
+                          <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#633BF5] dark:text-violet-300" />
+                          <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
                             {editableInviteNote.trim() ? 'Regenerate with AI' : 'Generate with AI'}
                           </span>
                         </>

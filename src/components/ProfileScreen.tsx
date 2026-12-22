@@ -2084,28 +2084,28 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
 
           {/* Inline 3-Column Metrics Strip */}
-          <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-200/75 dark:divide-slate-800 border-b border-slate-200/80 dark:border-slate-800 py-5 px-0 text-center bg-white dark:bg-slate-900">
+          <div className="grid grid-cols-[1fr_1.28fr_1fr] divide-x divide-slate-200/75 dark:divide-slate-800 border-b border-slate-200/80 dark:border-slate-800 py-4 px-0 text-center bg-white dark:bg-slate-900">
             <div className="px-2">
-              <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
+              <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.honors}
               </span>
-              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Honor
               </span>
             </div>
             <div className="px-2">
-              <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
+              <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                 {achievementMetrics.patents}
               </span>
-              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Projects &amp; Works
               </span>
             </div>
             <div className="px-2">
-              <span className="block text-[18.5px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
+              <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.contributor}
               </span>
-              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+              <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Contributor
               </span>
             </div>
@@ -2358,9 +2358,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         <span className="text-[12px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
                           @jennies ·{' '}
                           {userPlan === 'pro'
-                            ? 'Pro Executive Plan'
+                            ? 'Ultra Executive Plan'
                             : userPlan === 'plus'
-                            ? 'Plus Executive Plan'
+                            ? 'Pro Executive Plan'
                             : 'Executive Plan'}
                         </span>
                       </div>
@@ -2565,9 +2565,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
                           @jennies ·{' '}
                           {userPlan === 'pro'
-                            ? 'Pro Executive Plan'
+                            ? 'Ultra Executive Plan'
                             : userPlan === 'plus'
-                            ? 'Plus Executive Plan'
+                            ? 'Pro Executive Plan'
                             : 'Executive Plan'}
                         </span>
                       </div>
@@ -3740,16 +3740,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </button>
 
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-[18px] font-bold text-slate-950 dark:text-white tracking-tight leading-tight">
-                      Profile Insights
-                    </h3>
-                    <span className="px-2 py-0.5 rounded-full bg-[#F2ECFF] dark:bg-violet-950/70 text-[#6C2CF6] dark:text-violet-300 text-[11px] font-bold">
-                      {activeOption.id}
-                    </span>
-                  </div>
+                  <h3 className="text-[18px] font-bold text-slate-950 dark:text-white tracking-tight leading-tight">
+                    Profile Insights
+                  </h3>
                   <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                    <span className="font-bold text-[#6C2CF6] dark:text-violet-400">
+                    <span className="font-bold text-slate-900 dark:text-white">
                       {projectedViews.toLocaleString()} views
                     </span>{' '}
                     ({visibilityRange}) ·{' '}
@@ -3786,8 +3781,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           title={
                             isLocked
                               ? opt.id === '3.4x'
-                                ? 'Locked — Subscribe to Cronium Plus to unlock 3.4x Pro Boost'
-                                : 'Locked — Subscribe to Cronium Pro to unlock 5x Spotlight'
+                                ? 'Locked — Subscribe to Cronium Pro to unlock 3.4x Pro Boost'
+                                : 'Locked — Subscribe to Cronium Ultra to unlock 5x Spotlight'
                               : `${opt.id} ${opt.title}`
                           }
                           onClick={() => {

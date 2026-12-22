@@ -396,7 +396,7 @@ export const ChristmasCornerDecor: React.FC<ChristmasCornerDecorProps> = ({ vari
   }
 
   if (variant === 'plus') {
-    // Cronium Plus:
+    // Cronium Pro:
     // - Top spare gap between POPULAR & price: distinct plum-snowflake + mint-snowflake presents
     // - Mid-right: single slightly stylized lit winter Christmas tree pushed comfortably right (clear of text & edge)
     // - Abundant small-to-big crystal snowflakes & twinkling stars in all free open areas
@@ -430,7 +430,7 @@ export const ChristmasCornerDecor: React.FC<ChristmasCornerDecorProps> = ({ vari
           <TwinkleStar x={274} y={196} size={3.6} color="#F59E0B" opacity={0.75} />
         </svg>
 
-        {/* Distinct Cronium Plus presents (plum & mint snowflake boxes) in top spare gap */}
+        {/* Distinct Cronium Pro presents (plum & mint snowflake boxes) in top spare gap */}
         <div className="absolute top-[8px] left-[52%] w-[52px] h-[38px] pointer-events-none select-none flex items-end justify-center">
           <CleanCutoutImage src={presentsSetPlusImg} className="w-full h-full" />
         </div>
@@ -443,7 +443,7 @@ export const ChristmasCornerDecor: React.FC<ChristmasCornerDecorProps> = ({ vari
     );
   }
 
-  // Cronium Pro:
+  // Cronium Ultra:
   // - Mid-right: cute slightly stylized white snowman (replacing the top two trees)
   // - Lower-right: slightly stylized lit winter Christmas tree + distinct ruby/navy/blush presents
   // - Abundant small-to-big crystal snowflakes & twinkling stars in all free open areas

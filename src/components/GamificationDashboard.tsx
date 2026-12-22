@@ -623,7 +623,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       return;
     }
     if (res.success) {
-      const baseSlots = userPlan === 'pro' ? 10 : userPlan === 'plus' ? 5 : 2;
+      const baseSlots = userPlan === 'pro' ? 15 : userPlan === 'plus' ? 10 : 5;
       notificationService.playSentChime();
       notificationService.notify({
         title: `Nest Slot Unlocked!`,
@@ -1278,16 +1278,16 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                   <div className="grid grid-cols-3 gap-2.5">
                     <div className="px-3 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
                       <div className="text-[12px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate">
-                        {mode === 'feed' ? 'Unlocked' : isFreePlan ? 'Base Free' : userPlan === 'pro' ? 'Cronium Pro' : 'Cronium Plus'}
+                        {mode === 'feed' ? 'Unlocked' : isFreePlan ? 'Base Free' : userPlan === 'pro' ? 'Cronium Ultra' : 'Cronium Pro'}
                       </div>
                       <div className="text-[16px] @[440px]:text-[17px] font-bold tracking-tight text-slate-900 dark:text-white tabular-nums mt-1.5 leading-tight">
                         {mode === 'feed'
                           ? `+${bonusFeedMinutes} mins`
                           : userPlan === 'pro'
-                          ? '10 slots'
+                          ? '15 slots'
                           : userPlan === 'plus'
-                          ? '5 slots'
-                          : '2 slots'}
+                          ? '10 slots'
+                          : '5 slots'}
                       </div>
                     </div>
                     <div className="px-3 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
@@ -1310,7 +1310,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                         {mode === 'feed'
                           ? `+${totalPossibleMinutes} mins`
                           : `${
-                              (userPlan === 'pro' ? 10 : userPlan === 'plus' ? 5 : 2) +
+                              (userPlan === 'pro' ? 15 : userPlan === 'plus' ? 10 : 5) +
                               displayedBonusSlots
                             } nests`}
                       </div>

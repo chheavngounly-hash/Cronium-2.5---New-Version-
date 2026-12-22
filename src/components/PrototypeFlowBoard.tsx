@@ -230,7 +230,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
                 <span className="text-[8px] font-bold text-slate-800 dark:text-slate-100">Cronium</span>
               </div>
               <span className="text-[7px] font-semibold px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                0/2 Slots +
+                0/5 Slots +
               </span>
             </div>
             <div className="mt-1">
@@ -341,7 +341,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
           <div className="p-2.5 flex flex-col gap-2 h-full bg-white dark:bg-slate-900">
             <div className="flex items-center justify-between">
               <span className="text-[8.5px] font-bold text-slate-900 dark:text-white">Community Slots</span>
-              <span className="text-[7px] font-mono text-indigo-600 dark:text-indigo-400">0 / 2 Free</span>
+              <span className="text-[7px] font-mono text-indigo-600 dark:text-indigo-400">0 / 5 Free</span>
             </div>
             <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div className="w-1/2 h-full bg-[#633BF5] rounded-full" />
@@ -355,7 +355,7 @@ const MiniScreenPreview: React.FC<{ screen: PrototypeScreenNode }> = ({ screen }
               ))}
             </div>
             <div className="h-6 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[7px] font-bold flex items-center justify-center">
-              Upgrade to Plus · 5 Slots
+              Upgrade to Pro · 10 Slots
             </div>
           </div>
         );

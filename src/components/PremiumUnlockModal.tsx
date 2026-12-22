@@ -138,7 +138,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
     if (totals.weekly > 0) parts.push(`${formatPrice(totals.weekly)}/wk`);
     const priceText = parts.join(' + ');
     const resolvedPlan = resolveUnlockedPlanFromAddons(draftAddons, currentPlan);
-    const planLabel = resolvedPlan === 'pro' ? 'Cronium Pro' : 'Cronium Plus';
+    const planLabel = resolvedPlan === 'pro' ? 'Cronium Ultra' : 'Cronium Pro';
     const summary = `${totals.selectedCount} custom ${
       totals.selectedCount === 1 ? 'dashboard' : 'dashboards'
     } unlocked with ${planLabel} (${priceText}).`;
@@ -247,10 +247,10 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 <span className="text-[11px] text-slate-400 block font-medium">Nests</span>
                 <span className="text-[13px] font-extrabold text-slate-900 dark:text-white">
                   {unlockedPlan === 'pro'
-                    ? '10 curated nests allowed'
+                    ? '15 curated nests allowed'
                     : unlockedPlan === 'plus'
-                    ? 'With 5 curated nests joining'
-                    : '2 default nests'}
+                    ? 'With 10 curated nests joining'
+                    : '5 default nests'}
                 </span>
               </div>
               <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
@@ -275,7 +275,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               </div>
             </div>
 
-            {/* Boost impressions and know who views your profile (Plus & Pro) */}
+            {/* Boost impressions and know who views your profile (Pro & Ultra) */}
             {(unlockedPlan === 'plus' || unlockedPlan === 'pro') && (
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-[#E0E7FF] dark:border-[#312C85]/40 space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -326,7 +326,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               </div>
             )}
 
-            {/* AI-driven Job application (Pro Feature) */}
+            {/* AI-driven Job application (Ultra Feature) */}
             {unlockedPlan === 'pro' && (
               <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#FAF5FF]/90 to-[#EEF2FF]/90 dark:from-[#3C0366]/40 dark:to-[#1E1A4D]/40 border border-[#E9D4FF]/80 dark:border-[#6E11B0]/70 space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -357,7 +357,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               </div>
             )}
 
-            {/* AI-powered profile and post editing (Pro Feature) */}
+            {/* AI-powered profile and post editing (Ultra Feature) */}
             {unlockedPlan === 'pro' && (
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -405,7 +405,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               </span>
             </div>
 
-            {/* Upgrade to Cronium Pro button if user is currently on Cronium Plus */}
+            {/* Upgrade to Cronium Ultra button if user is currently on Cronium Pro */}
             {unlockedPlan === 'plus' && (
               <button
                 onClick={() => {
@@ -414,7 +414,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-[#8200DB] hover:from-[#8200DB] hover:to-[#432DD7] text-white font-extrabold text-[13.5px] flex items-center justify-center gap-2 shadow-lg shadow-[#9810FA]/25 transition-transform active:scale-95 cursor-pointer mt-2"
               >
                 <Sparkles className="w-4 h-4 fill-white" />
-                <span>Upgrade to Cronium Pro — $0 first month, then $9.99 / month</span>
+                <span>Upgrade to Cronium Ultra — $0 first month, then $9.99 / month</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}
@@ -577,7 +577,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 scrollTrigger={addonScrollTrigger}
               />
 
-              {/* 3. Cronium Plus Card */}
+              {/* 3. Cronium Pro Card */}
               <div
                 className={`p-4 rounded-3xl relative overflow-hidden transition-all ${
                   currentPlan === 'plus'
@@ -642,14 +642,14 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                       onClick={() => handleSelectAndUnlock('plus')}
                       className="w-full py-2.5 px-4 rounded-full font-extrabold text-[14px] flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-[#4F39F6] hover:bg-[#432DD7] text-white shadow-md shadow-[#4F39F6]/20"
                     >
-                      <span>Switch to Cronium Plus</span>
+                      <span>Switch to Cronium Pro</span>
                     </button>
                   )}
                 </div>
                 </div>
               </div>
 
-              {/* 4. Cronium Pro Card */}
+              {/* 4. Cronium Ultra Card */}
               <div
                 ref={proCardRef}
                 className={`p-4 rounded-3xl relative overflow-hidden transition-all ${
@@ -720,7 +720,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                       onClick={() => handleSelectAndUnlock('pro')}
                       className="w-full py-2.5 px-4 rounded-full font-extrabold text-[14px] flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-[#8200DB] hover:from-[#8200DB] hover:to-[#432DD7] text-white shadow-md shadow-[#9810FA]/25"
                     >
-                      <span>Switch to Cronium Pro</span>
+                      <span>Switch to Cronium Ultra</span>
                     </button>
                   )}
                 </div>
@@ -739,7 +739,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
         )}
       </div>
 
-      {/* AI Job Application Modal (Pro Feature) */}
+      {/* AI Job Application Modal (Ultra Feature) */}
       {showJobModal && (
         <div className="fixed inset-0 z-60 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
           <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left space-y-4">
@@ -761,7 +761,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     AI-driven Job application
                   </h3>
                   <span className="text-[10px] text-[#9810FA] dark:text-[#C27AFF] font-semibold">
-                    Cronium Pro Verified Pitch Generator
+                    Cronium Ultra Verified Pitch Generator
                   </span>
                 </div>
               </div>

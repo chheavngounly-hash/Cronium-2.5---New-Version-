@@ -119,7 +119,7 @@ export const PROTOTYPE_SCREENS: PrototypeScreenNode[] = [
     interactionNotes: [
       'Eyebrow uses Plus Jakarta Sans 11px uppercase (tracking 0.09em).',
       'Step 1 (Topics) -> Step 2 (Offline & Fun) -> Step 3 (Right Now) before unlocking full community matches.',
-      'Clicking 0/2 Slots pill opens Earn Slots / Gamification directly without requiring an arrow tap.',
+      'Clicking 0/5 Slots pill opens Earn Slots / Gamification directly without requiring an arrow tap.',
     ],
     acceptanceCriteria: [
       'Preserves exact phrase "Welcome jennies, to Cronium" at font-extrabold.',
@@ -168,7 +168,7 @@ export const PROTOTYPE_SCREENS: PrototypeScreenNode[] = [
     summary:
       'AI-curated server match cards generated after all three prompts are submitted, showing match confidence, topic tags, active member counts, and Join/Open actions.',
     interactionNotes: [
-      'Respects user slot quota (2 slots on Free plan, expandable via gamification or upgrade).',
+      'Respects user slot quota (5 slots on Free plan, expandable via gamification or upgrade).',
       'Joining a server adds it immediately to Tab 2 (Nests).',
     ],
     acceptanceCriteria: [
@@ -191,9 +191,9 @@ export const PROTOTYPE_SCREENS: PrototypeScreenNode[] = [
     x: 968,
     y: 120,
     summary:
-      'Direct destination when tapping the "0/2 Slots +" pill in the Home header. Displays slot progress, community quests, and plan upgrade options.',
+      'Direct destination when tapping the "0/5 Slots +" pill in the Home header. Displays slot progress, community quests, and plan upgrade options.',
     interactionNotes: [
-      'Opens directly on Free plan; opens PremiumUnlockModal on Plus/Pro plans.',
+      'Opens directly on Free plan; opens PremiumUnlockModal on Pro/Ultra plans.',
       'Esc key or backdrop tap closes modal cleanly.',
     ],
     acceptanceCriteria: [
@@ -661,7 +661,7 @@ export const PROTOTYPE_EDGES: PrototypeEdge[] = [
     id: 'e-a1-a4',
     from: 'home-onboarding',
     to: 'home-slots',
-    trigger: 'Tap "0/2 Slots +"',
+    trigger: 'Tap "0/5 Slots +"',
     transition: 'Zoom In · 180ms',
   },
   {

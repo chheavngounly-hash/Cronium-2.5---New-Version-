@@ -9,17 +9,17 @@ interface VerificationBadgeProps {
 }
 
 const BADGE_STROKES: Partial<Record<ProfileBadgeTier, string>> = {
-  purple: '#674DE9', // Slightly softer Cronium purple — Cronium Plus verification badge
+  purple: '#674DE9', // Slightly softer Cronium purple — Cronium Pro verification badge
   green: '#674DE9', // Legacy alias -> purple
   blue: '#674DE9', // Legacy alias -> purple
-  gold: '#F59E0B', // Amber gold — Cronium Pro verification badge
+  gold: '#F59E0B', // Amber gold — Cronium Ultra verification badge
 };
 
 /**
  * Outlined scalloped verification tick badge for subscribed members.
  * - `none` / `standard`: Returns null (no badge for users without a subscription plan)
- * - `purple`: Softened Cronium purple (#674DE9) scalloped tick (Cronium Plus)
- * - `gold`: Amber gold (#F59E0B) scalloped tick (Cronium Pro)
+ * - `purple`: Softened Cronium purple (#674DE9) scalloped tick (Cronium Pro)
+ * - `gold`: Amber gold (#F59E0B) scalloped tick (Cronium Ultra)
  */
 export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
   tier = 'purple',

@@ -527,7 +527,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   } | null>(null);
   const [showProLimitsModal, setShowProLimitsModal] = useState(false);
 
-  // Clamp extra loaded communities strictly whenever plan changes (Free: 5, Plus: 10, Pro: 15)
+  // Clamp extra loaded communities strictly whenever plan changes (Free: 5, Pro: 10, Ultra: 15)
   useEffect(() => {
     const maxExtraForPlan = userPlan === 'pro' ? 10 : userPlan === 'plus' ? 5 : 0;
     setExtraMatchedCount((prev) => Math.min(prev, maxExtraForPlan));
@@ -675,10 +675,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       : bonusSlotsState;
   const maxAllowedSlots =
     userPlan === 'pro'
-      ? 10 + effectiveBonusSlots
+      ? 15 + effectiveBonusSlots
       : userPlan === 'plus'
-      ? 5 + effectiveBonusSlots
-      : 2 + effectiveBonusSlots;
+      ? 10 + effectiveBonusSlots
+      : 5 + effectiveBonusSlots;
 
   /**
    * Justifies answers accordingly by changing and re-ranking servers when users enter differently,
@@ -1314,10 +1314,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }, [promptStage, displayCommunities.length]);
 
   const handleJoinCommunity = (community: Community) => {
-    // Free tier: 2 default servers + up to 3 earned slots via Gamification. Plus: 5 + earned. Pro: 10 + earned.
+    // Free tier: 5 default nests + up to 3 earned slots via Gamification. Pro: 10 + earned. Ultra: 15 + earned.
     const bonusSlots = gamificationService.getEffectiveBonusServerSlots(userPlan);
     const maxAllowed =
-      userPlan === 'pro' ? 10 + bonusSlots : userPlan === 'plus' ? 5 + bonusSlots : 2 + bonusSlots;
+      userPlan === 'pro' ? 15 + bonusSlots : userPlan === 'plus' ? 10 + bonusSlots : 5 + bonusSlots;
     if (joinedCount >= maxAllowed) {
       setPendingCommunity(community);
       if (userPlan === 'free' && bonusSlots < MAX_FREE_EARNED_SERVER_SLOTS) {
@@ -1451,7 +1451,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 title="Unlock more nests"
               >
                 <Crown className="w-3.5 h-3.5 shrink-0" />
-                <span>{userPlan === 'plus' ? 'Upgrade Pro' : 'Unlock More'}</span>
+                <span>{userPlan === 'plus' ? 'Upgrade Ultra' : 'Unlock More'}</span>
               </button>
             ) : (
               <button
@@ -1461,10 +1461,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setShowPremiumModal(true);
                 }}
                 className="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 border border-amber-200 dark:border-amber-800/80 text-amber-700 dark:text-amber-300 text-[13px] font-bold shadow-2xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                title="View Cronium Pro limits"
+                title="View Cronium Ultra limits"
               >
                 <Crown className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>Cronium Pro</span>
+                <span>Cronium Ultra</span>
               </button>
             )}
 
@@ -1769,7 +1769,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 title="Unlock more nests"
               >
                 <Crown className="w-3.5 h-3.5 shrink-0" />
-                <span>{userPlan === 'plus' ? 'Upgrade Pro' : 'Unlock More'}</span>
+                <span>{userPlan === 'plus' ? 'Upgrade Ultra' : 'Unlock More'}</span>
               </button>
             ) : (
               <button
@@ -1779,10 +1779,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   setShowPremiumModal(true);
                 }}
                 className="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 border border-amber-200 dark:border-amber-800/80 text-amber-700 dark:text-amber-300 text-[13px] font-bold shadow-2xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                title="View Cronium Pro limits"
+                title="View Cronium Ultra limits"
               >
                 <Crown className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>Cronium Pro</span>
+                <span>Cronium Ultra</span>
               </button>
             )}
 
@@ -2077,7 +2077,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               title="Unlock more nests"
             >
               <Crown className="w-3.5 h-3.5 shrink-0" />
-              <span>{userPlan === 'plus' ? 'Upgrade Pro' : 'Unlock More'}</span>
+              <span>{userPlan === 'plus' ? 'Upgrade Ultra' : 'Unlock More'}</span>
             </button>
           ) : (
             <button
@@ -2087,10 +2087,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 setShowPremiumModal(true);
               }}
               className="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 border border-amber-200 dark:border-amber-800/80 text-amber-700 dark:text-amber-300 text-[13px] font-bold shadow-2xs transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
-              title="View Cronium Pro limits"
+              title="View Cronium Ultra limits"
             >
               <Crown className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              <span>Cronium Pro</span>
+              <span>Cronium Ultra</span>
             </button>
           )}
 
@@ -2744,17 +2744,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <div className="min-w-0">
                         <p className="text-[13px] font-bold text-indigo-950 dark:text-indigo-100">
                           {userPlan === 'pro'
-                            ? `Cronium Pro (${maxAllowedSlots} nests allowed)`
+                            ? `Cronium Ultra (${maxAllowedSlots} nests allowed)`
                             : userPlan === 'plus'
-                            ? `Cronium Plus (${maxAllowedSlots} nests allowed)`
+                            ? `Cronium Pro (${maxAllowedSlots} nests allowed)`
                             : `Free tier (${maxAllowedSlots} nests · ${effectiveBonusSlots}/${MAX_FREE_EARNED_SERVER_SLOTS} earned slots)`}
                         </p>
                         <p className="text-[12px] text-indigo-700 dark:text-indigo-300 font-medium truncate">
                           {userPlan === 'free'
-                            ? '2 default nests · Upgrade for 5 or 10 curated nests allowed'
+                            ? '5 default nests · Upgrade for 10 or 15 curated nests allowed'
                             : userPlan === 'plus'
-                            ? 'Upgrade to Cronium Pro for 10 curated nests allowed and AI-driven Job application'
-                            : '10 curated nests allowed on Cronium Pro'}
+                            ? 'Upgrade to Cronium Ultra for 15 curated nests allowed and AI-driven Job application'
+                            : '15 curated nests allowed on Cronium Ultra'}
                         </p>
                       </div>
                     </div>
@@ -2839,7 +2839,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         setShowPremiumModal(true);
                       }}
                       className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
-                      title="Unlock more communities with Cronium Plus or Pro"
+                      title="Unlock more communities with Cronium Pro or Ultra"
                     >
                       <span>— More communities for you —</span>
                     </button>
@@ -2852,7 +2852,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         notificationService.playSentChime();
                       }}
                       className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
-                      title={`Load 5 more relevant communities (up to ${maxDiscoverableServers} on ${userPlan === 'pro' ? 'Cronium Pro' : 'Cronium Plus'})`}
+                      title={`Load 5 more relevant communities (up to ${maxDiscoverableServers} on ${userPlan === 'pro' ? 'Cronium Ultra' : 'Cronium Pro'})`}
                     >
                       <span>— More communities for you —</span>
                     </button>
@@ -2862,9 +2862,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         type="button"
                         onClick={() => {
                           setPremiumBannerNotice({
-                            title: 'Cronium Plus Limit Reached (10/10 Nests)',
+                            title: 'Cronium Pro Limit Reached (10/10 Nests)',
                             subtitle:
-                              'Unlock Cronium Pro to discover up to 15 matched communities, plus 10 curated nest joins and zero ads.',
+                              'Unlock Cronium Ultra to discover up to 15 matched communities, plus 15 curated nest joins and zero ads.',
                             highlightPlan: 'pro',
                           });
                           setShowPremiumModal(true);
@@ -2879,9 +2879,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         maxCount={10}
                         onUnlockPro={() => {
                           setPremiumBannerNotice({
-                            title: 'Cronium Plus Limit Reached (10/10 Nests)',
+                            title: 'Cronium Pro Limit Reached (10/10 Nests)',
                             subtitle:
-                              'Unlock Cronium Pro to discover up to 15 matched communities, plus 10 curated nest joins and zero ads.',
+                              'Unlock Cronium Ultra to discover up to 15 matched communities, plus 15 curated nest joins and zero ads.',
                             highlightPlan: 'pro',
                           });
                           setShowPremiumModal(true);
@@ -3021,7 +3021,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         bannerNotice={premiumBannerNotice}
       />
 
-      {/* Cronium Pro Limitations Interface Modal */}
+      {/* Cronium Ultra Limitations Interface Modal */}
       <CroniumProLimitsModal
         isOpen={showProLimitsModal}
         onClose={() => setShowProLimitsModal(false)}

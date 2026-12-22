@@ -1210,7 +1210,7 @@ export function App() {
 
   const handleUnlockPlan = (plan: UserPlan) => {
     setUserPlan(plan);
-    const planName = plan === 'pro' ? 'Cronium Pro' : plan === 'plus' ? 'Cronium Plus' : 'Free tier';
+    const planName = plan === 'pro' ? 'Cronium Ultra' : plan === 'plus' ? 'Cronium Pro' : 'Free tier';
     notificationService.notify({
       id: `subscription_${plan}`,
       title: 'Subscription Unlocked',

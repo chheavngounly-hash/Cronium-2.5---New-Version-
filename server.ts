@@ -1563,6 +1563,26 @@ async function startServer() {
     }
   });
 
+  const standaloneHtmlPath = path.resolve(__dirname, 'cronium.html');
+  app.get('/cronium.html', async (_req: Request, res: Response) => {
+    try {
+      await fs.access(standaloneHtmlPath);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.sendFile(standaloneHtmlPath);
+    } catch {
+      res.status(404).type('text/plain').send('Standalone cronium.html has not been built yet.');
+    }
+  });
+
+  app.get('/download/cronium.html', async (_req: Request, res: Response) => {
+    try {
+      await fs.access(standaloneHtmlPath);
+      res.download(standaloneHtmlPath, 'cronium.html');
+    } catch {
+      res.status(404).type('text/plain').send('Standalone cronium.html has not been built yet.');
+    }
+  });
+
   const distDir = path.resolve(__dirname, 'dist');
   const distIndexPath = path.join(distDir, 'index.html');
   let hasDistBuild = false;
