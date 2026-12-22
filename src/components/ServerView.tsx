@@ -3537,9 +3537,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             value={cloneAdditionalDetails}
                             onChange={(e) => setCloneAdditionalDetails(e.target.value)}
                             placeholder="e.g., Weekend robotics builders who love bouldering and want to ship an open-source hardware prototype..."
-                            data-nest-modal-field="14"
-                            data-create-nest-placeholder="14"
-                            className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                            data-nest-modal-field="13"
+                            data-create-nest-placeholder="13"
+                            data-search-bar-font="13"
+                            className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                           />
                         </div>
 
