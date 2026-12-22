@@ -2348,7 +2348,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               rows={4}
               className={`w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl transition-all resize-none leading-relaxed ${
                 activeGuidanceStep === 1
-                  ? 'border-2 border-[#7C86FF] dark:border-[#615FFF] ring-4 ring-[#7C86FF]/35 shadow-xl shadow-[#4F39F6]/15'
+                  ? 'border-2 border-[#7E22FA] dark:border-[#9B5CFF] ring-4 ring-[#9810FA]/15 dark:ring-[#9810FA]/25 shadow-lg shadow-[#7E22FA]/12'
                   : 'border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-md focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60'
               }`}
             />
@@ -2387,7 +2387,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       isStageRecording
                         ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] text-white ring-4 ring-[#2B8EF4]/30 shadow-[0_6px_16px_rgba(43,142,244,0.35)] animate-pulse'
                         : 'bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
-                    } ${activeGuidanceStep === 1 && !isStageRecording ? 'ring-4 ring-[#7C86FF]/45 shadow-md scale-105' : ''}`}
+                    } ${activeGuidanceStep === 1 && !isStageRecording ? 'ring-4 ring-[#9810FA]/25 shadow-md scale-105' : ''}`}
                     title={isStageRecording ? 'Stop voice capture' : 'Tap to speak your prompt'}
                     aria-label={isStageRecording ? 'Stop voice capture' : 'Start voice capture'}
                   >
@@ -2423,13 +2423,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <div
                 className={`space-y-2 rounded-2xl transition-all ${
                   activeGuidanceStep === 2
-                    ? 'p-2.5 border-2 border-[#7C86FF] dark:border-[#615FFF] ring-4 ring-[#7C86FF]/30 bg-[#EEF2FF]/50 dark:bg-[#1E1A4D]/30'
+                    ? 'p-2.5 border-2 border-[#7E22FA] dark:border-[#9B5CFF] ring-4 ring-[#9810FA]/15 dark:ring-[#9810FA]/25 bg-white dark:bg-slate-900 shadow-lg shadow-[#7E22FA]/10'
                     : ''
                 }`}
               >
                 <div className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-600 dark:text-slate-300">
                   <Target className="w-4 h-4 text-[#F43F5E] shrink-0" />
-                  <span className={activeGuidanceStep === 2 ? 'text-indigo-950 dark:text-indigo-100 font-bold' : ''}>
+                  <span className={activeGuidanceStep === 2 ? 'text-slate-900 dark:text-white font-bold' : ''}>
                     Popular right now (Tap to add)
                   </span>
                 </div>
