@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowLeft,
   Ban,
@@ -22,6 +22,7 @@ import {
   UserX,
   Search,
 } from 'lucide-react';
+import { WORLD_LANGUAGES } from '../data/worldLanguages';
 
 export type ProfileUtilityModalId =
   | 'blocked'
@@ -78,33 +79,22 @@ const DEFAULT_BLOCKED_ENTRIES: BlockedEntry[] = [
   },
 ];
 
-const LANGUAGES = [
-  { code: 'en-US', label: 'English (United States)', region: 'United States · UTC-8' },
-  { code: 'en-GB', label: 'English (United Kingdom)', region: 'United Kingdom · UTC+0' },
-  { code: 'es-ES', label: 'Español', region: 'Spain · UTC+1' },
-  { code: 'fr-FR', label: 'Français', region: 'France · UTC+1' },
-  { code: 'de-DE', label: 'Deutsch', region: 'Germany · UTC+1' },
-  { code: 'ja-JP', label: '日本語', region: 'Japan · UTC+9' },
-  { code: 'ko-KR', label: '한국어', region: 'South Korea · UTC+9' },
-  { code: 'zh-CN', label: '中文 (简体)', region: 'China · UTC+8' },
-];
-
 const HELP_FAQS = [
   {
-    q: 'How does end-to-end encryption work on Cronium?',
-    a: 'Direct messages, voice calls, and video calls use per-session cryptographic keys verified via 60-digit safety numbers. Only you and the recipient can read or hear them.',
+    q: 'How does encryption work?',
+    a: 'Messages, voice, and video calls are encrypted per-session. Only you and your recipient can access them.',
   },
   {
     q: 'How do I join or create a Nest?',
     a: 'Describe your interests on the Home tab to get AI-matched Nests, or open the Nests tab and tap Create Nest to launch your own community and invite peers.',
   },
   {
-    q: 'How are Verified Links and badges checked?',
+    q: 'How are verified links checked?',
     a: 'Work email and social links in your Profile are verified against domain ownership. Cronium Pro and Cronium Ultra subscribers receive purple and gold scalloped verification badges.',
   },
   {
-    q: 'Can I export or reset my workspace data?',
-    a: 'Yes. Open Export My Data & Archive from the profile menu to download a JSON copy of your profile, highlights, and joined nests anytime.',
+    q: 'Can I export or reset data?',
+    a: 'Yes. Open Export My Data & Archive from the profile menu to download a JSON copy of your profile, highlights, and joined nests anytime, or tap Reset Demo Workspace below.',
   },
 ];
 
@@ -198,10 +188,12 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
     return 'default';
   });
 
+  const [langQuery, setLangQuery] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [helpQuery, setHelpQuery] = useState('');
   const [supportNote, setSupportNote] = useState('');
   const [supportSent, setSupportSent] = useState(false);
+  const supportInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     try {
@@ -237,6 +229,9 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
     setExportDone(false);
     setSupportSent(false);
     setLangSavedToast(false);
+    setLangQuery('');
+    setHelpQuery('');
+    setOpenFaqIdx(0);
   }, [activeModal]);
 
   if (!activeModal) return null;
@@ -271,8 +266,8 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
       Icon: Lock,
     },
     help: {
-      title: 'Help Center & Support',
-      subtitle: 'Quick answers and direct Cronium support',
+      title: 'Help & Support',
+      subtitle: 'Quick answers & chat support',
       Icon: HelpCircle,
     },
   };
@@ -320,12 +315,26 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
     setExportDone(true);
   };
 
+  const normalizedLangQuery = langQuery.trim().toLowerCase();
+  const filteredLanguages = WORLD_LANGUAGES.filter((lang) => {
+    if (!normalizedLangQuery) return true;
+    return (
+      lang.label.toLowerCase().includes(normalizedLangQuery) ||
+      lang.englishName.toLowerCase().includes(normalizedLangQuery) ||
+      lang.country.toLowerCase().includes(normalizedLangQuery) ||
+      lang.region.toLowerCase().includes(normalizedLangQuery) ||
+      lang.code.toLowerCase().includes(normalizedLangQuery)
+    );
+  });
+
   const filteredFaqs = HELP_FAQS.filter(
     (item) =>
       !helpQuery.trim() ||
       item.q.toLowerCase().includes(helpQuery.toLowerCase()) ||
       item.a.toLowerCase().includes(helpQuery.toLowerCase())
   );
+
+  const isHelpModal = activeModal === 'help';
 
   return (
     <div
@@ -340,22 +349,36 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
+        <div
+          className={`px-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-3 shrink-0 ${
+            isHelpModal ? 'py-4' : 'py-3.5'
+          }`}
+        >
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-95 shrink-0"
+            className="w-9 h-9 -ml-1 rounded-full text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-95 shrink-0"
             aria-label="Back to profile"
             title="Back"
           >
-            <ArrowLeft className="w-4.5 h-4.5" />
+            <ArrowLeft className="w-5 h-5" />
           </button>
-          <HeaderIcon className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
+          {!isHelpModal && (
+            <HeaderIcon className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
+          )}
           <div className="min-w-0 flex-1">
-            <h3 className="text-[16px] font-bold text-slate-900 dark:text-white tracking-tight leading-tight truncate">
+            <h3
+              className={`font-bold text-slate-900 dark:text-white tracking-tight leading-tight truncate ${
+                isHelpModal ? 'text-[18px]' : 'text-[16px]'
+              }`}
+            >
               {title}
             </h3>
-            <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+            <p
+              className={`text-slate-500 dark:text-slate-400 truncate mt-0.5 ${
+                isHelpModal ? 'text-[13.5px]' : 'text-[12px]'
+              }`}
+            >
               {subtitle}
             </p>
           </div>
@@ -529,34 +552,75 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
           {/* 3. Language & Region */}
           {activeModal === 'language' && (
             <>
-              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
-                {LANGUAGES.map((lang) => {
-                  const isSelected = selectedLang === lang.code;
-                  return (
-                    <button
-                      key={lang.code}
-                      type="button"
-                      onClick={() => {
-                        setSelectedLang(lang.code);
-                        setLangSavedToast(true);
-                        window.setTimeout(() => setLangSavedToast(false), 1800);
-                      }}
-                      className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer text-left"
-                    >
-                      <div className="min-w-0">
-                        <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
-                          {lang.label}
-                        </span>
-                        <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
-                          {lang.region}
-                        </span>
-                      </div>
-                      {isSelected && (
-                        <Check className="w-4 h-4 text-[#633BF5] dark:text-violet-400 stroke-[2.5] shrink-0" />
-                      )}
-                    </button>
-                  );
-                })}
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={langQuery}
+                  onChange={(e) => setLangQuery(e.target.value)}
+                  placeholder="Search language or country..."
+                  className="w-full h-10 pl-9.5 pr-4 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                />
+              </div>
+
+              <div className="flex items-center justify-between px-0.5 -mt-1.5">
+                <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+                  {filteredLanguages.length} of {WORLD_LANGUAGES.length} country languages
+                </span>
+                {langQuery.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => setLangQuery('')}
+                    className="text-[11.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+
+              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-y-auto max-h-[340px] bg-white dark:bg-slate-900">
+                {filteredLanguages.length === 0 ? (
+                  <div className="py-8 px-4 text-center">
+                    <p className="text-[13.5px] font-semibold text-slate-700 dark:text-slate-200">
+                      No matching country or language found
+                    </p>
+                    <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      Try another country name or language.
+                    </p>
+                  </div>
+                ) : (
+                  filteredLanguages.map((lang) => {
+                    const isSelected = selectedLang === lang.code;
+                    return (
+                      <button
+                        key={lang.code}
+                        type="button"
+                        onClick={() => {
+                          setSelectedLang(lang.code);
+                          setLangSavedToast(true);
+                          window.setTimeout(() => setLangSavedToast(false), 1800);
+                        }}
+                        className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left ${
+                          isSelected
+                            ? 'bg-violet-50/70 dark:bg-violet-950/30'
+                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block truncate">
+                            {lang.label}
+                          </span>
+                          <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate">
+                            {lang.region}
+                          </span>
+                        </div>
+                        {isSelected && (
+                          <Check className="w-4 h-4 text-[#633BF5] dark:text-violet-400 stroke-[2.5] shrink-0" />
+                        )}
+                      </button>
+                    );
+                  })
+                )}
               </div>
 
               <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3">
@@ -831,79 +895,97 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
             </>
           )}
 
-          {/* 6. Help Center & Support */}
+          {/* 6. Help & Support */}
           {activeModal === 'help' && (
-            <>
+            <div className="space-y-4">
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4.5 h-4.5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={helpQuery}
                   onChange={(e) => setHelpQuery(e.target.value)}
-                  placeholder="Search help articles..."
-                  className="w-full h-10 pl-9.5 pr-4 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                  placeholder="Search help..."
+                  className="w-full h-11 pl-11 pr-4 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7E22FA]"
                 />
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
-                {filteredFaqs.map((faq, idx) => {
-                  const isOpen = openFaqIdx === idx;
-                  return (
-                    <div key={faq.q}>
-                      <button
-                        type="button"
-                        onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                        className="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
-                      >
-                        <span className="text-[13px] font-semibold text-slate-900 dark:text-white leading-snug">
-                          {faq.q}
-                        </span>
-                        <ChevronDown
-                          className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                            isOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </button>
-                      {isOpen && (
-                        <p className="px-3.5 pb-3 text-[12.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                          {faq.a}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
+              <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden bg-white dark:bg-slate-900">
+                {filteredFaqs.length === 0 ? (
+                  <div className="px-4 py-6 text-center text-[13.5px] text-slate-500 dark:text-slate-400">
+                    No help topics matched &ldquo;{helpQuery}&rdquo;. Ask us directly below.
+                  </div>
+                ) : (
+                  filteredFaqs.map((faq, idx) => {
+                    const isOpen = openFaqIdx === idx;
+                    return (
+                      <div key={faq.q}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                          className="w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                        >
+                          <span className="text-[15px] font-bold text-slate-900 dark:text-white leading-snug">
+                            {faq.q}
+                          </span>
+                          <ChevronDown
+                            className={`w-4.5 h-4.5 shrink-0 transition-transform ${
+                              isOpen
+                                ? 'rotate-180 text-[#7E22FA] dark:text-violet-400'
+                                : 'text-slate-400'
+                            }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <p className="px-4 pb-4 -mt-1 text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {faq.a}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
               </div>
 
-              <div className="space-y-2 pt-1">
-                <label className="text-[12.5px] font-semibold text-slate-700 dark:text-slate-300 block">
+              <div className="space-y-2.5 pt-0.5">
+                <label className="text-[14px] font-semibold text-slate-800 dark:text-slate-200 block">
                   Contact Support
                 </label>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <input
+                    ref={supportInputRef}
                     type="text"
                     value={supportNote}
                     onChange={(e) => {
                       setSupportNote(e.target.value);
                       setSupportSent(false);
                     }}
-                    placeholder="Describe your question..."
-                    className="flex-1 h-10 px-3.5 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[13px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && supportNote.trim()) {
+                        setSupportSent(true);
+                        setSupportNote('');
+                      }
+                    }}
+                    placeholder="How can we help?"
+                    className="flex-1 h-11 px-4 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7E22FA]"
                   />
                   <button
                     type="button"
-                    disabled={!supportNote.trim()}
                     onClick={() => {
+                      if (!supportNote.trim()) {
+                        supportInputRef.current?.focus();
+                        return;
+                      }
                       setSupportSent(true);
                       setSupportNote('');
                     }}
-                    className="h-10 px-4 rounded-full bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-45 text-white text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0"
+                    className="h-11 px-5 rounded-full bg-gradient-to-r from-[#8B2CF5] to-[#633BF5] hover:from-[#7C22E8] hover:to-[#552EE8] text-white text-[14px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer active:scale-95 shrink-0"
                   >
-                    <Send className="w-3.5 h-3.5" />
+                    <Send className="w-4 h-4" />
                     <span>Send</span>
                   </button>
                 </div>
                 {supportSent && (
-                  <p className="text-[12px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <p className="text-[12.5px] font-semibold text-emerald-600 dark:text-emerald-400">
                     Support request sent — we will reply to {userEmail}.
                   </p>
                 )}
@@ -916,13 +998,13 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                     onClose();
                     onResetToDefaults();
                   }}
-                  className="w-full py-2.5 px-4 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[12.5px] font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full h-12 px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-[0.99]"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-4 h-4" />
                   <span>Reset Demo Workspace</span>
                 </button>
               )}
-            </>
+            </div>
           )}
         </div>
       </div>
