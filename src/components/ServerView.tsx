@@ -2578,7 +2578,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       shape="circle"
                       className="!w-12 !h-12 shrink-0 shadow-2xs"
                     />
-                    <span className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white group-hover:bg-slate-50 dark:bg-white dark:group-hover:bg-slate-100 text-slate-900 border border-slate-200/80 shadow-sm flex items-center justify-center transition-colors">
+                    <span className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white group-hover:bg-slate-50 dark:bg-white dark:group-hover:bg-slate-100 text-[#5A6577] border border-slate-200/80 shadow-sm flex items-center justify-center transition-colors">
                       <Pencil className="w-3 h-3 stroke-[2.5]" />
                     </span>
                   </button>
@@ -2599,7 +2599,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowServerInfoModal(false)}
-                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                   aria-label="Close Nest Info"
                 >
                   <X className="w-4.5 h-4.5" />
@@ -2744,7 +2744,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-transparent'
                       }`}
                     >
-                      <ImageIcon className="w-4 h-4 shrink-0" />
+                      <ImageIcon className="w-4 h-4 shrink-0 text-[#5A6577] dark:text-slate-400" />
                       <span>Media</span>
                       <span
                         className={`text-[12px] font-semibold tabular-nums ${
@@ -2774,7 +2774,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 border border-transparent'
                       }`}
                     >
-                      <Link2 className="w-4 h-4 shrink-0" />
+                      <Link2 className="w-4 h-4 shrink-0 text-[#5A6577] dark:text-slate-400" />
                       <span>Links</span>
                       <span
                         className={`text-[12px] font-semibold tabular-nums ${
@@ -2878,7 +2878,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             rel="noopener noreferrer"
                             className="py-4 flex items-start gap-3.5 transition-colors group"
                           >
-                            <div className="w-11 h-11 rounded-2xl bg-[#F5F2FF] dark:bg-violet-950/60 border border-[#E6DFFF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 mt-0.5">
                               <Link2 className="w-5 h-5 stroke-[2]" />
                             </div>
                             <div className="flex-1 min-w-0 text-left">
@@ -2898,7 +2898,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                 <span className="truncate">#{linkItem.channelName}</span>
                               </div>
                             </div>
-                            <ExternalLink className="w-[18px] h-[18px] text-slate-400 group-hover:text-[#633BF5] dark:group-hover:text-violet-300 shrink-0 mt-1 transition-colors" />
+                            <ExternalLink className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 shrink-0 mt-1 transition-colors" />
                           </a>
                         ))}
                       </div>
@@ -2938,7 +2938,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
               {/* Copy Link (located directly above Invite People) */}
               <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5">
-                  <Link2 className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
+                  <Link2 className="w-4 h-4 text-[#5A6577] dark:text-slate-400" />
                   <span>Copy Link</span>
                 </div>
                 <div className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 pl-3.5 pr-2 py-2 flex items-center justify-between gap-2.5">
@@ -2956,12 +2956,12 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   >
                     {copiedServerLink ? (
                       <>
-                        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                        <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#5A6577] dark:text-slate-400" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400" />
                         <span>Copy Link</span>
                       </>
                     )}
@@ -2973,7 +2973,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
               <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <div className="px-0.5">
                   <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
-                    <UserPlus className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
+                    <UserPlus className="w-4 h-4 text-[#5A6577] dark:text-slate-400" />
                     <span>Invite People</span>
                   </div>
                   <p className="text-[13.5px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -3052,7 +3052,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   ) && (
                     <div className="py-2.5 px-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <div className="w-12 h-12 rounded-full bg-[#F5F2FF] dark:bg-violet-950/70 border border-[#ECE5FF] dark:border-violet-800/60 text-[#633BF5] dark:text-violet-300 flex items-center justify-center shrink-0">
+                        <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                           <UserPlus className="w-5 h-5" />
                         </div>
                         <div className="min-w-0">
@@ -3067,9 +3067,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       <button
                         type="button"
                         onClick={handleStageCustomInput}
-                        className="px-3.5 py-1.5 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200 text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap transition-colors cursor-pointer"
                       >
-                        <UserPlus className="w-3.5 h-3.5" />
+                        <UserPlus className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400" />
                         <span>Add</span>
                       </button>
                     </div>
@@ -3094,7 +3094,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleRemovePendingInvite(member.id)}
-                            className="hover:text-rose-600 cursor-pointer ml-0.5"
+                            className="text-[#5A6577] dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer ml-0.5"
                             aria-label={`Remove ${member.name}`}
                           >
                             <X className="w-3.5 h-3.5" />
@@ -3113,7 +3113,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         key={name}
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[13px] font-semibold"
                       >
-                        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                        <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#5A6577] dark:text-slate-400" />
                         <span>Invited {name}</span>
                       </span>
                     ))}
@@ -3157,18 +3157,18 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             onClick={() => handleToggleStageProfile(person)}
                             className={`px-3.5 py-1.5 rounded-full text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap transition-colors cursor-pointer ${
                               isAdded
-                                ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                                : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
+                                ? 'bg-slate-200/90 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-200 border border-slate-300/80 dark:border-slate-600'
+                                : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-[#334155] dark:text-slate-200 border border-slate-200/90 dark:border-slate-700'
                             }`}
                           >
                             {isAdded ? (
                               <>
-                                <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                                <Check className="w-3.5 h-3.5 stroke-[2.5] text-[#5A6577] dark:text-slate-400" />
                                 <span>Added</span>
                               </>
                             ) : (
                               <>
-                                <UserPlus className="w-3.5 h-3.5" />
+                                <UserPlus className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400" />
                                 <span>Add</span>
                               </>
                             )}
@@ -3253,7 +3253,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         setIsClonePromptMode(false);
                         setActiveServerSettingsSection(null);
                       }}
-                      className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-95 shrink-0"
+                      className="w-9 h-9 -ml-1 rounded-full text-[#5A6577] dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-95 shrink-0"
                       title="Back to Nest Settings"
                       aria-label="Back to Nest Settings"
                     >
@@ -3272,7 +3272,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 <button
                   type="button"
                   onClick={closeGroupSettings}
-                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                   aria-label="Close Nest Settings"
                 >
                   <X className="w-4.5 h-4.5" />
@@ -3441,7 +3441,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               htmlFor="clone-member-location"
                               className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5"
                             >
-                              <MapPin className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                              <MapPin className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                               <span>Member Location</span>
                               <span className="text-[13px] font-normal text-slate-400 dark:text-slate-500">
                                 (Optional)
@@ -3490,7 +3490,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                   ? 'Show fewer locations'
                                   : 'Show more locations'
                               }
-                              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-[#F5F2FF] dark:hover:bg-violet-950/70 text-slate-600 dark:text-slate-300 hover:text-[#633BF5] dark:hover:text-violet-300 flex items-center justify-center transition-colors cursor-pointer"
+                              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-[#5A6577] dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center justify-center transition-colors cursor-pointer"
                             >
                               <ChevronDown
                                 className={`w-4 h-4 transition-transform duration-200 ${
@@ -3549,7 +3549,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           <div className="flex items-center justify-between gap-3">
                             <div className="min-w-0">
                               <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                                <Globe className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                                <Globe className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                                 <span>Continuously invite new peers</span>
                               </div>
                               <p className="text-[13px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">
@@ -3591,7 +3591,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                   <div className="p-3.5 rounded-2xl border border-[#C4ADFF] dark:border-violet-500/45 bg-[#F8F5FF] dark:bg-violet-950/35 flex flex-col justify-between gap-3">
                                     <div className="space-y-1.5">
                                       <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#522EE8] dark:text-violet-200 leading-tight">
-                                        <Crown className="w-4 h-4 text-[#633BF5] dark:text-violet-300 shrink-0" />
+                                        <Crown className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                                         <span>Subscription Plan</span>
                                       </div>
                                       <p className="text-[13px] text-slate-600 dark:text-slate-300 leading-snug">
@@ -3612,7 +3612,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                     <div className="space-y-1.5">
                                       <div className="flex items-center justify-between gap-1.5">
                                         <span className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-900 dark:text-white leading-tight">
-                                          <Gift className="w-4 h-4 text-[#633BF5] dark:text-violet-300 shrink-0" />
+                                          <Gift className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                                           <span>Save Points</span>
                                         </span>
                                         <span className="text-[12.5px] font-semibold px-2 py-0.5 rounded-full bg-[#F1F5F9] dark:bg-slate-800 text-slate-800 dark:text-slate-200 tabular-nums shrink-0">
@@ -3699,7 +3699,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center justify-between gap-2 px-0.5">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <Hash className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                        <Hash className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                         <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
                           Sections to Clone
                         </span>
@@ -3767,7 +3767,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center justify-between gap-2 px-0.5">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <Users className="w-4 h-4 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                        <Users className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                         <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200">
                           People to Include
                         </span>

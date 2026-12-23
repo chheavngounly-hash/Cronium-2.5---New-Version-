@@ -1223,7 +1223,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                   onClick={handleStartPostClick}
                   className="w-full py-2.5 px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200/80 dark:border-slate-800 flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]"
                 >
-                  <PenSquare className="w-4 h-4 text-[#633BF5] dark:text-indigo-400 stroke-[2.2]" />
+                  <PenSquare className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[2.2]" />
                   <span>Start a post</span>
                 </button>
               </div>

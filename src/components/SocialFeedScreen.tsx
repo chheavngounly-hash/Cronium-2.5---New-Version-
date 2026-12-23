@@ -1257,7 +1257,7 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                     width="52"
                     height="62"
                     rx="11"
-                    className="fill-[#F4F6F9] dark:fill-slate-800/80 stroke-[#D5DCE6] dark:stroke-slate-700"
+                    className="fill-white dark:fill-slate-900 stroke-[#D5DCE6] dark:stroke-slate-700"
                     strokeWidth="2.4"
                   />
 
