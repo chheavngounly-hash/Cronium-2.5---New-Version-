@@ -911,12 +911,6 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
     onSave(nextList, normalizeMetrics(draftMetrics, nextList.length), { silent: true });
   };
 
-  const handleMetricChange = (field: keyof AchievementMetrics, value: string) => {
-    const nextMetrics = { ...draftMetrics, [field]: value };
-    setDraftMetrics(nextMetrics);
-    onSave(draftList, normalizeMetrics(nextMetrics, draftList.length), { silent: true });
-  };
-
   const handleSaveAll = () => {
     const finalList = commitActiveForm(false);
     onSave(finalList, normalizeMetrics(draftMetrics, finalList.length), { silent: false });
@@ -1081,58 +1075,13 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
             </div>
           ) : (
             <>
-              {/* Summary Metrics Editor */}
-              <div className="space-y-2">
-                <span className="text-[13px] font-bold text-slate-900 dark:text-white tracking-tight block">
-                  Highlights Summary
-                </span>
-                <div className="grid grid-cols-3 gap-2">
-                  <div>
-                    <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
-                      Honor
-                    </label>
-                    <input
-                      type="text"
-                      value={draftMetrics.honors}
-                      onChange={(e) => handleMetricChange('honors', e.target.value)}
-                      data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
-                      Projects &amp; Works
-                    </label>
-                    <input
-                      type="text"
-                      value={draftMetrics.patents}
-                      onChange={(e) => handleMetricChange('patents', e.target.value)}
-                      data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
-                      Contributor
-                    </label>
-                    <input
-                      type="text"
-                      value={draftMetrics.contributor}
-                      onChange={(e) => handleMetricChange('contributor', e.target.value)}
-                      data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Add New Achievement Button (matched to interest bar pill styling) */}
+              {/* Add New Highlight Button (outlined slightly darker like Skip) */}
               <button
                 type="button"
                 onClick={startAddItem}
-                className="w-full py-2.5 px-4 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13px] font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-[0.98]"
+                className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900/80 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]"
               >
-                <Plus className="w-4 h-4 text-[#334155] dark:text-slate-300 stroke-[2]" />
+                <Plus className="w-4 h-4 text-slate-700 dark:text-slate-200 stroke-[2.2]" />
                 <span>Add Highlight</span>
               </button>
 

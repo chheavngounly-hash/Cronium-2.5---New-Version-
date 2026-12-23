@@ -319,10 +319,10 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             <button
               type="button"
               onClick={() => setShowCreateEventModal(true)}
-              className="px-4 py-2 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-[#14112C] dark:text-white text-[13.5px] font-semibold inline-flex items-center gap-1 shadow-2xs transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+              className="px-4 py-2 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900/80 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 text-[13px] font-bold inline-flex items-center gap-1 transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
               aria-label="Add new event"
             >
-              <Plus className="w-4 h-4 stroke-[2.5] text-[#14112C] dark:text-white" />
+              <Plus className="w-4 h-4 stroke-[2.2] text-slate-700 dark:text-slate-200" />
               <span>Add</span>
             </button>
           )}
@@ -332,17 +332,17 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
         {!isEventsUnlocked ? (
           <div className="overflow-y-auto flex-1 min-h-0 px-2 pt-2 pb-2">
             <div className="flex flex-col items-center text-center px-1">
-              {/* Custom Calendar + Live Session Lock Emblem */}
+              {/* Custom Calendar + Live Session Lock Emblem (matched to interest bar styling) */}
               <div className="relative mb-5 mt-1">
-                <div className="w-[88px] h-[88px] rounded-[26px] bg-gradient-to-br from-[#F5F2FF] via-[#ECE5FF] to-[#ECE5FF] dark:from-indigo-950 dark:via-violet-950/90 dark:to-slate-900 border border-[#DDD0FF] dark:border-indigo-800/80 shadow-[0_14px_30px_-14px_rgba(91,53,248,0.38)] flex flex-col items-center justify-center relative">
-                  <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-900 shadow-sm border border-[#ECE5FF] dark:border-indigo-900 flex flex-col items-center justify-center leading-none">
+                <div className="w-[88px] h-[88px] rounded-[26px] bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex flex-col items-center justify-center relative">
+                  <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-900 shadow-xs border border-slate-200/80 dark:border-slate-700 flex flex-col items-center justify-center leading-none">
                     <span className="text-[8px] font-extrabold uppercase tracking-wider text-[#633BF5] dark:text-indigo-400">
                       LIVE
                     </span>
                     <Calendar className="w-5 h-5 text-[#14112C] dark:text-white mt-0.5 stroke-[2.1]" />
                   </div>
                 </div>
-                <span className="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full bg-white dark:bg-slate-900 border border-[#ECE5FF] dark:border-indigo-800 shadow-sm flex items-center justify-center text-[#633BF5] dark:text-indigo-400">
+                <span className="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-xs flex items-center justify-center text-[#633BF5] dark:text-indigo-400">
                   <Sparkles className="w-3.5 h-3.5" />
                 </span>
                 <span className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#633BF5] text-white ring-3 ring-white dark:ring-slate-900 shadow-sm flex items-center justify-center">
@@ -360,18 +360,18 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
                 Join or create at least one nest to browse upcoming live rooms, speaker sessions, and local member meetups.
               </p>
 
-              {/* Subtle Teaser of What Unlocks */}
+              {/* Subtle Teaser of What Unlocks (matched to interest bar pill styling) */}
               <div className="w-full mt-4 flex items-center justify-center flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
-                  <Radio className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[12px] font-medium whitespace-nowrap">
+                  <Radio className="w-3 h-3 text-[#5A6577] dark:text-slate-400 shrink-0" />
                   <span>Live Rooms</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
-                  <MapPin className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[12px] font-medium whitespace-nowrap">
+                  <MapPin className="w-3 h-3 text-[#5A6577] dark:text-slate-400 shrink-0" />
                   <span>Local Meetups</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F2FF] dark:bg-slate-800 text-[#524E6B] dark:text-slate-300 text-[11px] font-semibold">
-                  <Users className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[12px] font-medium whitespace-nowrap">
+                  <Users className="w-3 h-3 text-[#5A6577] dark:text-slate-400 shrink-0" />
                   <span>Speaker Sprints</span>
                 </span>
               </div>

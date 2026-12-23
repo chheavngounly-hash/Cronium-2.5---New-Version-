@@ -49,7 +49,7 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
             <button
               type="button"
               onClick={onSkip}
-              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-[#9B84EC]/45 dark:border-[#A78BFA]/45 hover:border-[#9B84EC]"
+              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500"
             >
               Skip
             </button>
@@ -57,7 +57,7 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-[#9B84EC]/45 dark:border-[#A78BFA]/45 hover:border-[#9B84EC]"
+              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
               <span>Back</span>
