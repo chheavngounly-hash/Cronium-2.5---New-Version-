@@ -336,7 +336,7 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
               <div className="relative mb-5 mt-1">
                 <div className="w-[88px] h-[88px] rounded-[26px] bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex flex-col items-center justify-center relative">
                   <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-900 shadow-xs border border-slate-200/80 dark:border-slate-700 flex flex-col items-center justify-center leading-none">
-                    <span className="text-[8px] font-extrabold uppercase tracking-wider text-[#633BF5] dark:text-indigo-400">
+                    <span className="text-[8px] font-extrabold uppercase tracking-wider text-[#14112C] dark:text-white">
                       LIVE
                     </span>
                     <Calendar className="w-5 h-5 text-[#14112C] dark:text-white mt-0.5 stroke-[2.1]" />

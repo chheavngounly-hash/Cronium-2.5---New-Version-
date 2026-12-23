@@ -2356,7 +2356,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
         {/* Interactive Emoji Drawer / Picker */}
         {showInputEmojiPicker && !isRecording && (
           <div className="mb-2 p-2.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-lg animate-in slide-in-from-bottom-2 duration-150">
-            <div className="flex items-center gap-2 pb-1.5 mb-1.5 border-b border-slate-200/80 dark:border-slate-800">
+            <div className="flex items-center pb-1.5 mb-1.5 border-b border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setShowInputEmojiPicker(false)}
@@ -2366,9 +2366,6 @@ export const ChatView: React.FC<ChatViewProps> = ({
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                Select emoji to send with text
-              </span>
             </div>
             <div className="grid grid-cols-8 gap-1 text-2xl p-1 max-h-36 overflow-y-auto">
               {CHAT_INPUT_EMOJIS.map((emoji) => (

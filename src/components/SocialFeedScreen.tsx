@@ -1684,10 +1684,10 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   </div>
                 )}
 
-                {/* Reactions Count & Summary */}
-                <div className="px-4 py-2 flex items-center justify-between text-[12.5px] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
-                  <div className="flex items-center gap-1.5">
-                    <div className="flex -space-x-1">
+                {/* Reactions Count & Summary (3-column grid aligned with Action Bar below) */}
+                <div className="px-3 py-2 grid grid-cols-3 items-center gap-2 text-[12.5px] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
+                  <div className="flex items-center justify-center gap-1.5 min-w-0">
+                    <div className="flex -space-x-1 shrink-0">
                       <span className="w-4 h-4 rounded-full bg-indigo-500 text-white text-[9px] flex items-center justify-center shadow-xs">
                         👍
                       </span>
@@ -1706,25 +1706,27 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                           </span>
                         )}
                     </div>
-                    <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    <span className="font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
                       {totalReactions}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2.5 text-[12.5px]">
+                  <div className="flex items-center justify-center min-w-0">
                     <button
                       onClick={() => setCommentsModalPost(post)}
-                      className="hover:underline hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer font-medium"
+                      className="hover:underline hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer font-medium whitespace-nowrap"
                     >
                       {displayCommentsCount} comments
                     </button>
-                    <span>•</span>
-                    <span>{post.sharesCount} reposts</span>
+                  </div>
+
+                  <div className="flex items-center justify-center min-w-0">
+                    <span className="whitespace-nowrap">{post.sharesCount} reposts</span>
                   </div>
                 </div>
 
-                {/* Action Bar (Celebrate/Like, Comment, Share) */}
-                <div className="px-3 py-2 flex items-center justify-between gap-2 border-t border-slate-200/80 dark:border-slate-800">
+                {/* Action Bar (React, Comment, Share) */}
+                <div className="px-3 py-2 grid grid-cols-3 items-center gap-2 border-t border-slate-200/80 dark:border-slate-800">
                   {/* Reaction Button with Floating Tray + More Emojis Picker */}
                   <PostReactionControl
                     currentReaction={post.userReaction}
@@ -1734,18 +1736,18 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   {/* Comment Button -> Opens Dedicated Comments Interface */}
                   <button
                     onClick={() => setCommentsModalPost(post)}
-                    className="flex-1 py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="w-full py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
-                    <MessageSquare className="w-4 h-4 text-[#334155] dark:text-slate-200" />
+                    <MessageSquare className="w-4 h-4 text-[#334155] dark:text-slate-200 shrink-0" />
                     <span>Comment</span>
                   </button>
 
                   {/* Share / Repost Button */}
                   <button
                     onClick={() => setShareModalPost(post)}
-                    className="flex-1 py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="w-full py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
-                    <Share2 className="w-4 h-4" />
+                    <Share2 className="w-4 h-4 shrink-0" />
                     <span>Share</span>
                   </button>
                 </div>
