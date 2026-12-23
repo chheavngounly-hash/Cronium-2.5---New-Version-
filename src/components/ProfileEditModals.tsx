@@ -8,8 +8,6 @@ import {
   Trash2,
   PencilLine,
   Check,
-  Trophy,
-  Building2,
   BarChart3,
   RotateCcw,
 } from 'lucide-react';
@@ -480,16 +478,10 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
           >
             <ArrowLeft className="w-4 h-4" />
           </TapButton>
-          <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
-            <Building2 className="w-4 h-4" />
-          </div>
           <div className="min-w-0">
             <h3 className="text-[18px] font-bold text-slate-950 dark:text-white tracking-tight leading-tight truncate">
               Edit Verified Links
             </h3>
-            <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-1 leading-snug truncate">
-              Update credentials and add unique social or custom links
-            </p>
           </div>
         </div>
 
@@ -955,14 +947,10 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
           >
             <ArrowLeft className="w-4 h-4" />
           </TapButton>
-          <Trophy className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
           <div className="min-w-0">
             <h3 className="text-[18px] font-bold text-slate-950 dark:text-white tracking-tight leading-tight truncate">
               Edit Highlights
             </h3>
-            <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-1 leading-snug truncate">
-              Changes update your profile immediately
-            </p>
           </div>
         </div>
 
