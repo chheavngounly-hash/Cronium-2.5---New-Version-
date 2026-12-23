@@ -419,7 +419,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               <span className="font-display tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                 Events
               </span>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ChevronRight className="w-4 h-4 text-[#5A6577] dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-all shrink-0" />
             </button>
             <button
               type="button"
@@ -712,7 +712,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
 
           {filteredDirectChats.length === 0 ? (
             <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-2.5 shadow-2xs">
-              <MessageSquare className="w-6 h-6 text-slate-300 dark:text-slate-600 mx-auto" />
+              <MessageSquare className="w-6 h-6 text-[#5A6577] dark:text-slate-400 mx-auto stroke-[1.85]" />
               <p className="text-[13.5px] text-slate-500 dark:text-slate-400 leading-[1.55] max-w-[295px] mx-auto">
                 No active direct messages. Connect with members and start a chat!
               </p>
