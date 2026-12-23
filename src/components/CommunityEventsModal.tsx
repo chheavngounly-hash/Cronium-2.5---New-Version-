@@ -319,10 +319,10 @@ export const CommunityEventsModal: React.FC<CommunityEventsModalProps> = ({
             <button
               type="button"
               onClick={() => setShowCreateEventModal(true)}
-              className="px-4 py-2 rounded-full bg-[#633BF5] hover:bg-[#552EE8] text-white text-[13.5px] font-semibold inline-flex items-center gap-1 shadow-[0_6px_16px_-6px_rgba(91,53,248,0.55)] transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
+              className="px-4 py-2 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-[#14112C] dark:text-white text-[13.5px] font-semibold inline-flex items-center gap-1 shadow-2xs transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
               aria-label="Add new event"
             >
-              <Plus className="w-4 h-4 stroke-[2.5]" />
+              <Plus className="w-4 h-4 stroke-[2.5] text-[#14112C] dark:text-white" />
               <span>Add</span>
             </button>
           )}

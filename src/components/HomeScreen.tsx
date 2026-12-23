@@ -1542,29 +1542,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
 
             <form onSubmit={handleSearchSubmit} className="relative w-full">
-              <div className="rounded-[18px] p-[2px] bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-xs focus-within:ring-4 focus-within:ring-[#ECE5FF] dark:focus-within:ring-[#210F63]/60 transition-all">
-                <textarea
-                  ref={interestStepTextareaRef}
-                  value={interestInput}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setInterestInput(val);
-                    setPromptGuidanceMessage(null);
-                    const parsed = extractTopicsFromPrompt(val);
-                    setSelectedInterests(parsed);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSearchSubmit();
-                    }
-                  }}
-                  data-search-bar-font="13"
-                  placeholder="e.g., AI agents, quantum physics, indie game design..."
-                  rows={4}
-                  className="block w-full h-[122px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-[16px] border-0 focus:outline-none transition-all resize-none leading-relaxed"
-                />
-              </div>
+              <textarea
+                ref={interestStepTextareaRef}
+                value={interestInput}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setInterestInput(val);
+                  setPromptGuidanceMessage(null);
+                  const parsed = extractTopicsFromPrompt(val);
+                  setSelectedInterests(parsed);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSearchSubmit();
+                  }
+                }}
+                data-search-bar-font="13"
+                placeholder="e.g., AI agents, quantum physics, indie game design..."
+                rows={4}
+                className="block w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+              />
               {isRecording && recordingStage === 'interests' && (
                 <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
                   <div className="flex items-center gap-0.5 h-4">
@@ -1862,29 +1860,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
 
             <form onSubmit={handleHobbiesSubmit} className="relative w-full">
-              <div className="rounded-[18px] p-[2px] bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-xs focus-within:ring-4 focus-within:ring-[#ECE5FF] dark:focus-within:ring-[#210F63]/60 transition-all">
-                <textarea
-                  ref={hobbyTextareaRef}
-                  value={hobbyInput}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setHobbyInput(val);
-                    setPromptGuidanceMessage(null);
-                    const parsed = val.split(',').map((s) => s.trim()).filter(Boolean);
-                    setSelectedHobbies(parsed);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleHobbiesSubmit();
-                    }
-                  }}
-                  data-search-bar-font="13"
-                  placeholder="e.g., weekend hiking, mechanical keyboards, street photography..."
-                  rows={4}
-                  className="block w-full h-[122px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-[16px] border-0 focus:outline-none transition-all resize-none leading-relaxed"
-                />
-              </div>
+              <textarea
+                ref={hobbyTextareaRef}
+                value={hobbyInput}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setHobbyInput(val);
+                  setPromptGuidanceMessage(null);
+                  const parsed = val.split(',').map((s) => s.trim()).filter(Boolean);
+                  setSelectedHobbies(parsed);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleHobbiesSubmit();
+                  }
+                }}
+                data-search-bar-font="13"
+                placeholder="e.g., weekend hiking, mechanical keyboards, street photography..."
+                rows={4}
+                className="block w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+              />
               {isRecording && recordingStage === 'hobbies' && (
                 <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
                   <div className="flex items-center gap-0.5 h-4">
@@ -2293,77 +2289,69 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             onSubmit={hasPrompted ? handleLoopSubmit : handleGoalsSubmit}
             className="relative w-full"
           >
-            <div
-              className={`rounded-[18px] transition-all ${
-                activeGuidanceStep === 1
-                  ? 'p-0'
-                  : 'p-[2px] bg-gradient-to-r from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-md focus-within:ring-4 focus-within:ring-[#ECE5FF] dark:focus-within:ring-[#210F63]/60'
-              }`}
-            >
-              <textarea
-                ref={promptTextareaRef}
-                value={
-                  hasPrompted
-                    ? loopStage === 'interests'
-                      ? interestInput
-                      : loopStage === 'hobbies'
-                      ? hobbyInput
-                      : goalInput
+            <textarea
+              ref={promptTextareaRef}
+              value={
+                hasPrompted
+                  ? loopStage === 'interests'
+                    ? interestInput
+                    : loopStage === 'hobbies'
+                    ? hobbyInput
                     : goalInput
-                }
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setPromptGuidanceMessage(null);
-                  const parsed = extractTopicsFromPrompt(val);
+                  : goalInput
+              }
+              onChange={(e) => {
+                const val = e.target.value;
+                setPromptGuidanceMessage(null);
+                const parsed = extractTopicsFromPrompt(val);
 
-                  if (hasPrompted) {
-                    const stage = loopStage || 'goals';
-                    if (!loopStage) {
-                      setLoopStage('goals');
-                    }
-                    if (stage === 'goals') {
-                      setGoalInput(val);
-                      setSelectedGoals(parsed);
-                    } else if (stage === 'interests') {
-                      setInterestInput(val);
-                      setSelectedInterests(parsed);
-                    } else if (stage === 'hobbies') {
-                      setHobbyInput(val);
-                      setSelectedHobbies(parsed);
-                    }
-                  } else {
+                if (hasPrompted) {
+                  const stage = loopStage || 'goals';
+                  if (!loopStage) {
+                    setLoopStage('goals');
+                  }
+                  if (stage === 'goals') {
                     setGoalInput(val);
                     setSelectedGoals(parsed);
+                  } else if (stage === 'interests') {
+                    setInterestInput(val);
+                    setSelectedInterests(parsed);
+                  } else if (stage === 'hobbies') {
+                    setHobbyInput(val);
+                    setSelectedHobbies(parsed);
                   }
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    if (hasPrompted) {
-                      handleLoopSubmit();
-                    } else {
-                      handleGoalsSubmit();
-                    }
-                  }
-                }}
-                placeholder={
-                  hasPrompted
-                    ? loopStage === 'interests'
-                      ? 'e.g., AI agents, quantum physics, indie game design...'
-                      : loopStage === 'hobbies'
-                      ? 'e.g., weekend hiking, mechanical keyboards, street photography...'
-                      : 'e.g., find a hackathon co-founder, join a study group, meet local hikers...'
-                    : 'e.g., find a hackathon co-founder, join a study group, meet local hikers...'
+                } else {
+                  setGoalInput(val);
+                  setSelectedGoals(parsed);
                 }
-                data-search-bar-font="13"
-                rows={4}
-                className={`block w-full py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none transition-all resize-none leading-relaxed ${
-                  activeGuidanceStep === 1
-                    ? 'h-[124px] rounded-2xl border-[3px] border-[#9B84EC] dark:border-[#A78BFA]/80'
-                    : 'h-[120px] rounded-[16px] border-0'
-                }`}
-              />
-            </div>
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  if (hasPrompted) {
+                    handleLoopSubmit();
+                  } else {
+                    handleGoalsSubmit();
+                  }
+                }
+              }}
+              placeholder={
+                hasPrompted
+                  ? loopStage === 'interests'
+                    ? 'e.g., AI agents, quantum physics, indie game design...'
+                    : loopStage === 'hobbies'
+                    ? 'e.g., weekend hiking, mechanical keyboards, street photography...'
+                    : 'e.g., find a hackathon co-founder, join a study group, meet local hikers...'
+                  : 'e.g., find a hackathon co-founder, join a study group, meet local hikers...'
+              }
+              data-search-bar-font="13"
+              rows={4}
+              className={`block w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl focus:outline-none transition-all resize-none leading-relaxed ${
+                activeGuidanceStep === 1
+                  ? 'border-2 border-[#9B84EC] dark:border-[#A78BFA]/80'
+                  : 'border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-md focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60'
+              }`}
+            />
 
             {/* Voice Capture Button inside prompt bar */}
             {(() => {
@@ -2399,7 +2387,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       isStageRecording
                         ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] text-white ring-4 ring-[#2B8EF4]/30 shadow-[0_6px_16px_rgba(43,142,244,0.35)] animate-pulse'
                         : 'bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
-                    } ${activeGuidanceStep === 1 && !isStageRecording ? 'border-[3px] border-[#9B84EC] dark:border-[#A78BFA]/80' : ''}`}
+                    } ${activeGuidanceStep === 1 && !isStageRecording ? 'border-2 border-[#9B84EC] dark:border-[#A78BFA]/80' : ''}`}
                     title={isStageRecording ? 'Stop voice capture' : 'Tap to speak your prompt'}
                     aria-label={isStageRecording ? 'Stop voice capture' : 'Start voice capture'}
                   >
@@ -2435,7 +2423,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <div
                 className={`space-y-2 rounded-2xl transition-all ${
                   activeGuidanceStep === 2
-                    ? 'p-2.5 border-[3px] border-[#9B84EC] dark:border-[#A78BFA]/80'
+                    ? 'p-2.5 border-2 border-[#9B84EC] dark:border-[#A78BFA]/80'
                     : ''
                 }`}
               >

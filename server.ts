@@ -252,10 +252,23 @@ async function startServer() {
             directives: {
               'img-src': ["'self'", 'data:', 'blob:', 'https:'],
               'media-src': ["'self'", 'data:', 'blob:', 'https:'],
-              'connect-src': ["'self'"],
+              'connect-src': [
+                "'self'",
+                'https://firestore.googleapis.com',
+                'https://*.googleapis.com',
+                'https://*.firebaseio.com',
+                'wss://*.firebaseio.com',
+                'https://*.firebaseapp.com',
+                'https://*.gstatic.com',
+              ],
               'font-src': ["'self'", 'data:', 'https:'],
               'style-src': ["'self'", "'unsafe-inline'", 'https:'],
-              'script-src': ["'self'"],
+              'script-src': [
+                "'self'",
+                "'unsafe-inline'",
+                'https://apis.google.com',
+                'https://*.gstatic.com',
+              ],
               'frame-src': ["'self'", 'https:'],
               'frame-ancestors': [
                 "'self'",
@@ -269,6 +282,9 @@ async function startServer() {
           }
         : false,
       crossOriginEmbedderPolicy: false,
+      crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+      referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
       hsts: isProduction,
     })
   );
