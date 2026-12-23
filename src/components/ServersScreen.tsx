@@ -415,7 +415,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] flex items-center justify-center gap-2 transition-all cursor-pointer group active:scale-[0.98] whitespace-nowrap shrink-0"
               title="Explore community events and meetups"
             >
-              <Calendar className="w-4 h-4 text-[#5A6577] dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors shrink-0 stroke-[1.9]" />
+              <Calendar className="w-4 h-4 text-[#633BF5] dark:text-[#A78BFA] group-hover:text-[#552EE8] dark:group-hover:text-[#C4ADFF] transition-colors shrink-0 stroke-[1.9]" />
               <span className="font-display tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                 Events
               </span>
@@ -427,7 +427,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               className="h-[44px] px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-sm text-slate-900 dark:text-white font-semibold text-[13.5px] transition-all active:scale-[0.98] cursor-pointer group flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
               title="Create an AI-powered nest and auto-invite matched people"
             >
-              <Sparkles className="w-4 h-4 text-[#5A6577] dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors shrink-0 stroke-[1.9]" />
+              <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#A78BFA] group-hover:text-[#552EE8] dark:group-hover:text-[#C4ADFF] transition-colors shrink-0 stroke-[1.9]" />
               <span className="font-display tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                 Create Nest
               </span>

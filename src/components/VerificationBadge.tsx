@@ -11,8 +11,8 @@ interface VerificationBadgeProps {
 /**
  * Clean hollow outlined scalloped verification tick badge for subscribed members.
  * - `none` / `standard`: Returns null (no badge for users without a subscription plan)
- * - `purple`: Hollow luminous Cronium purple scalloped tick (Cronium Pro)
- * - `gold`: Hollow metallic amber-gold scalloped tick (Cronium Ultra)
+ * - `purple`: Crisp Cronium purple scalloped tick (Cronium Pro)
+ * - `gold`: Crisp amber-gold scalloped tick (Cronium Ultra)
  */
 export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
   tier = 'purple',
@@ -29,16 +29,12 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
   const isGold = tier === 'gold';
   const strokeGradId = `vb_stroke_${uid}`;
 
-  const glowFilter = isGold
-    ? 'drop-shadow(0 0 2.5px rgba(245, 158, 11, 0.45))'
-    : 'drop-shadow(0 0 2.5px rgba(139, 92, 246, 0.48))';
-
   return (
     <span
       title={title}
       aria-label={title || 'Verified badge'}
       className={`inline-flex items-center justify-center shrink-0 align-middle select-none ${className}`}
-      style={{ width: size, height: size, filter: glowFilter }}
+      style={{ width: size, height: size }}
     >
       <svg
         width={size}
@@ -46,7 +42,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full overflow-visible"
+        className="w-full h-full"
       >
         <defs>
           {isGold ? (
