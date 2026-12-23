@@ -1313,17 +1313,18 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   />
                 </g>
 
-                {/* Bottom-right circular Plus badge matching Verified Links icon color */}
+                {/* Bottom-right circular Plus badge with white fill and grey outline/plus */}
                 <circle
                   cx="67"
                   cy="67"
                   r="14.5"
-                  className="fill-[#5A6577] dark:fill-slate-500"
+                  className="fill-white dark:fill-slate-900 stroke-[#5A6577] dark:stroke-slate-400"
+                  strokeWidth="2.4"
                 />
                 <path
                   d="M67 60.5V73.5M60.5 67H73.5"
-                  stroke="#FFFFFF"
-                  strokeWidth="3"
+                  className="stroke-[#5A6577] dark:stroke-slate-300"
+                  strokeWidth="2.8"
                   strokeLinecap="round"
                 />
               </svg>

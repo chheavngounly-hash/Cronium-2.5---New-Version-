@@ -21,12 +21,12 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
       aria-label={`Onboarding guidance step ${step}`}
       className={`w-full animate-in fade-in slide-in-from-top-2 duration-300 z-30 ${className}`}
     >
-      {/* Guidance Card with Jennies/Cronium Purple Outline and Speech-Bubble Pointer */}
-      <div className="relative rounded-2xl bg-white dark:bg-slate-900 border-[3px] border-[#7C3AED] dark:border-[#A855F7] text-slate-900 dark:text-slate-100 p-4 text-left transition-all duration-300">
+      {/* Guidance Card with Softer Purple Outline and Speech-Bubble Pointer */}
+      <div className="relative rounded-2xl bg-white dark:bg-slate-900 border-[3px] border-[#9B84EC] dark:border-[#A78BFA]/80 text-slate-900 dark:text-slate-100 p-4 text-left transition-all duration-300">
         {/* Top Header Badge */}
         <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
-          <span className="text-[14px] font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900/90 px-2.5 py-0.5 rounded-full border border-[#7C3AED]/35 dark:border-[#A855F7]/50 inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#7C3AED] dark:text-[#C084FC] fill-[#7C3AED] dark:fill-[#C084FC] shrink-0" />
+          <span className="text-[14px] font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900/90 px-2.5 py-0.5 rounded-full border border-[#9B84EC]/45 dark:border-[#A78BFA]/45 inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#9B84EC] dark:text-[#A78BFA] fill-[#9B84EC] dark:fill-[#A78BFA] shrink-0" />
             <span>Step {step} of 2</span>
           </span>
         </div>
@@ -44,12 +44,12 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
         </div>
 
         {/* Action Buttons (Skip on Step 1, Back on Step 2) — matched to Join bar dimensions */}
-        <div className="flex items-center justify-between gap-2.5 pt-3 mt-3 border-t border-[#7C3AED]/15 dark:border-[#A855F7]/20 relative z-10">
+        <div className="flex items-center justify-between gap-2.5 pt-3 mt-3 border-t border-[#9B84EC]/20 dark:border-[#A78BFA]/20 relative z-10">
           {step === 1 ? (
             <button
               type="button"
               onClick={onSkip}
-              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-slate-400/80 dark:border-slate-500 hover:border-[#7C3AED]"
+              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-slate-400/80 dark:border-slate-500 hover:border-[#9B84EC]"
             >
               Skip
             </button>
@@ -57,7 +57,7 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-slate-400/80 dark:border-slate-500 hover:border-[#7C3AED]"
+              className="h-9 min-w-[82px] px-4 rounded-full text-[13px] font-bold bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-[#6D28D9] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 border border-slate-400/80 dark:border-slate-500 hover:border-[#9B84EC]"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
               <span>Back</span>
@@ -74,10 +74,10 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
           </button>
         </div>
 
-        {/* Pointer Arrow with matching 3px Cronium purple outline */}
+        {/* Pointer Arrow with matching 3px softer purple outline */}
         <div
           aria-hidden="true"
-          className="absolute -bottom-[8.5px] left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white dark:bg-slate-900 border-r-[3px] border-b-[3px] border-[#7C3AED] dark:border-[#A855F7] rotate-45 transform z-10"
+          className="absolute -bottom-[8.5px] left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white dark:bg-slate-900 border-r-[3px] border-b-[3px] border-[#9B84EC] dark:border-[#A78BFA]/80 rotate-45 transform z-10"
         />
       </div>
     </aside>

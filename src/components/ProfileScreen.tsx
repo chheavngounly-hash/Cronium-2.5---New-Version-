@@ -1420,7 +1420,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 min-[410px]:gap-2">
-                  <h2 className="text-[21px] min-[410px]:text-[24px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
+                  <h2 className="text-[19.5px] min-[410px]:text-[22.5px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
                     {userName}
                   </h2>
                   {(() => {
@@ -1429,7 +1429,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       userPlan,
                     });
                     return (
-                      <VerificationBadge tier={badge.tier} size={22} title={badge.title} />
+                      <VerificationBadge tier={badge.tier} size={21} title={badge.title} />
                     );
                   })()}
                 </div>

@@ -224,7 +224,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
 
             <div className="mt-3 flex items-center justify-center gap-1.5 max-w-full px-2">
               <h3
-                className={`text-[21px] min-[410px]:text-[24px] font-bold tracking-[-0.025em] leading-tight truncate ${
+                className={`text-[19.5px] min-[410px]:text-[22.5px] font-bold tracking-[-0.025em] leading-tight truncate ${
                   maxBrightness ? 'text-slate-950' : 'text-slate-950 dark:text-white'
                 }`}
               >
@@ -233,7 +233,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
               {(() => {
                 const badge = getProfileBadgeStyle(name, { isCurrentUser, userPlan });
                 return (
-                  <VerificationBadge tier={badge.tier} size={22} title={badge.title} />
+                  <VerificationBadge tier={badge.tier} size={21} title={badge.title} />
                 );
               })()}
             </div>

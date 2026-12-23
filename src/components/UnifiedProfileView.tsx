@@ -466,10 +466,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 min-[410px]:gap-2">
-                      <h2 className="text-[21px] min-[410px]:text-[24px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
+                      <h2 className="text-[19.5px] min-[410px]:text-[22.5px] font-bold text-slate-950 dark:text-white tracking-[-0.025em] leading-tight truncate">
                         {profile.name}
                       </h2>
-                      <VerificationBadge tier={badgeStyle.tier} size={22} title={badgeStyle.title} />
+                      <VerificationBadge tier={badgeStyle.tier} size={21} title={badgeStyle.title} />
                     </div>
                     <span className="text-[13.5px] min-[410px]:text-[14px] text-slate-500 dark:text-slate-400 font-normal block mt-0.5">
                       {normalizedHandle}
