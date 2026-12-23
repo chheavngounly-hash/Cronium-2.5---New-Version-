@@ -889,6 +889,8 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               <UserPostsSection
                 authorName={profile.name}
                 posts={posts}
+                isAuthorFollowing={showFollowButton ? isFollowing : undefined}
+                onToggleAuthorFollow={showFollowButton ? onToggleFollow : undefined}
                 onOpenAllPosts={(postId) => {
                   setTargetPostId(postId || null);
                   setShowAllPostsScreen(true);
@@ -1016,6 +1018,8 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
             organization: profile.organization,
           }}
           posts={posts}
+          isAuthorFollowing={showFollowButton ? isFollowing : undefined}
+          onToggleAuthorFollow={showFollowButton ? onToggleFollow : undefined}
           isOpen={showAllPostsScreen}
           onClose={() => {
             setShowAllPostsScreen(false);

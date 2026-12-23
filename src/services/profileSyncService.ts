@@ -14,12 +14,11 @@ import {
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { CURRENT_USER } from '../data/mockData';
-import profileCoverSkyscrapers from '../assets/images/profile_cover_skyscrapers_1795793589966.jpg';
-import coverSantoriniSunrise from '../assets/images/cover_santorini_sunrise_1797153920514.jpg';
-import coverIcelandAurora from '../assets/images/cover_iceland_aurora_1797153922199.jpg';
-import coverSakuraCanal from '../assets/images/cover_sakura_canal_1797153919993.jpg';
-import coverSwissLake from '../assets/images/cover_swiss_lake_1797153919930.jpg';
-import coverRiadCourtyard from '../assets/images/cover_riad_courtyard_1797153923557.jpg';
+import coverDolomitesAlpenglow from '../assets/images/cover_dolomites_alpenglow_1798066851088.jpg';
+import coverBigsurMist from '../assets/images/cover_bigsur_mist_1798066854359.jpg';
+import coverHighlandDawn from '../assets/images/cover_highland_dawn_1798066852022.jpg';
+import coverPatagoniaDusk from '../assets/images/cover_patagonia_dusk_1798066854739.jpg';
+import coverTuscanHills from '../assets/images/cover_tuscan_hills_1798066854146.jpg';
 import type {
   SocialProfileLink,
   AchievementItem,
@@ -60,10 +59,16 @@ const PRESET_SAKURA_CANAL_TOKEN = 'preset:sakura_canal';
 const PRESET_SWISS_LAKE_TOKEN = 'preset:swiss_lake';
 const PRESET_RIAD_COURTYARD_TOKEN = 'preset:riad_courtyard';
 
+const PRESET_DOLOMITES_ALPENGLOW_TOKEN = 'preset:dolomites_alpenglow';
+const PRESET_BIGSUR_MIST_TOKEN = 'preset:bigsur_mist';
+const PRESET_HIGHLAND_DAWN_TOKEN = 'preset:highland_dawn';
+const PRESET_PATAGONIA_DUSK_TOKEN = 'preset:patagonia_dusk';
+const PRESET_TUSCAN_HILLS_TOKEN = 'preset:tuscan_hills';
+
 const LEGACY_NORDIC_VALLEY_URL =
   'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=1200&auto=format&fit=crop&q=80';
 
-export const DEFAULT_COVER_URL = coverSakuraCanal;
+export const DEFAULT_COVER_URL = coverDolomitesAlpenglow;
 export const DEFAULT_WORK_EMAIL = 'jennies.vance@cronium.network';
 export const DEFAULT_LINKEDIN_URL = 'linkedin.com/in/jennies-vance';
 export const DEFAULT_GITHUB_URL = 'github.com/jennies-vance';
@@ -271,12 +276,11 @@ function encodeAssetForStorage(url: string, kind: 'avatar' | 'cover'): string {
     return PRESET_DEFAULT_AVATAR_TOKEN;
   }
   if (kind === 'cover') {
-    if (url === profileCoverSkyscrapers) return PRESET_GLASS_TOWER_COVER_TOKEN;
-    if (url === coverSantoriniSunrise) return PRESET_SANTORINI_SUNRISE_TOKEN;
-    if (url === coverIcelandAurora) return PRESET_ICELAND_AURORA_TOKEN;
-    if (url === coverSakuraCanal) return PRESET_SAKURA_CANAL_TOKEN;
-    if (url === coverSwissLake) return PRESET_SWISS_LAKE_TOKEN;
-    if (url === coverRiadCourtyard) return PRESET_RIAD_COURTYARD_TOKEN;
+    if (url === coverDolomitesAlpenglow) return PRESET_DOLOMITES_ALPENGLOW_TOKEN;
+    if (url === coverBigsurMist) return PRESET_BIGSUR_MIST_TOKEN;
+    if (url === coverHighlandDawn) return PRESET_HIGHLAND_DAWN_TOKEN;
+    if (url === coverPatagoniaDusk) return PRESET_PATAGONIA_DUSK_TOKEN;
+    if (url === coverTuscanHills) return PRESET_TUSCAN_HILLS_TOKEN;
   }
   return url;
 }
@@ -288,57 +292,80 @@ function decodeAssetFromStorage(url: string, kind: 'avatar' | 'cover'): string {
   if (url === PRESET_DEFAULT_AVATAR_TOKEN) {
     return CURRENT_USER.avatar;
   }
-  if (url === PRESET_GLASS_TOWER_COVER_TOKEN) {
-    return profileCoverSkyscrapers;
+  if (
+    url === PRESET_DOLOMITES_ALPENGLOW_TOKEN ||
+    url === PRESET_SAKURA_CANAL_TOKEN ||
+    url === PRESET_KYOTO_BAMBOO_TOKEN ||
+    url === PRESET_GLASS_TOWER_COVER_TOKEN
+  ) {
+    return coverDolomitesAlpenglow;
   }
-  if (url === PRESET_SAKURA_CANAL_TOKEN || url === PRESET_KYOTO_BAMBOO_TOKEN) {
-    return coverSakuraCanal;
+  if (
+    url === PRESET_BIGSUR_MIST_TOKEN ||
+    url === PRESET_ICELAND_AURORA_TOKEN ||
+    url === PRESET_AMALFI_DUSK_TOKEN
+  ) {
+    return coverBigsurMist;
   }
-  if (url === PRESET_ICELAND_AURORA_TOKEN || url === PRESET_AMALFI_DUSK_TOKEN) {
-    return coverIcelandAurora;
+  if (
+    url === PRESET_HIGHLAND_DAWN_TOKEN ||
+    url === PRESET_SANTORINI_SUNRISE_TOKEN ||
+    url === PRESET_RAINFOREST_FALLS_TOKEN
+  ) {
+    return coverHighlandDawn;
   }
-  if (url === PRESET_SANTORINI_SUNRISE_TOKEN || url === PRESET_RAINFOREST_FALLS_TOKEN) {
-    return coverSantoriniSunrise;
+  if (
+    url === PRESET_PATAGONIA_DUSK_TOKEN ||
+    url === PRESET_SWISS_LAKE_TOKEN ||
+    url === PRESET_NORDIC_VALLEY_TOKEN
+  ) {
+    return coverPatagoniaDusk;
   }
-  if (url === PRESET_SWISS_LAKE_TOKEN || url === PRESET_NORDIC_VALLEY_TOKEN) {
-    return coverSwissLake;
-  }
-  if (url === PRESET_RIAD_COURTYARD_TOKEN || url === PRESET_DESERT_CANYON_TOKEN) {
-    return coverRiadCourtyard;
+  if (
+    url === PRESET_TUSCAN_HILLS_TOKEN ||
+    url === PRESET_RIAD_COURTYARD_TOKEN ||
+    url === PRESET_DESERT_CANYON_TOKEN
+  ) {
+    return coverTuscanHills;
   }
   if (kind === 'cover' && url === LEGACY_NORDIC_VALLEY_URL) {
-    return coverSakuraCanal;
+    return coverDolomitesAlpenglow;
   }
   // Guard against stale cross-environment dev asset paths (e.g. /src/assets/...)
-  if (url.startsWith('/src/assets/images/profile_cover_skyscrapers')) {
-    return profileCoverSkyscrapers;
-  }
   if (
+    url.startsWith('/src/assets/images/cover_dolomites_alpenglow') ||
     url.startsWith('/src/assets/images/cover_sakura_canal') ||
-    url.startsWith('/src/assets/images/cover_kyoto_bamboo')
+    url.startsWith('/src/assets/images/cover_kyoto_bamboo') ||
+    url.startsWith('/src/assets/images/profile_cover_skyscrapers')
   ) {
-    return coverSakuraCanal;
+    return coverDolomitesAlpenglow;
   }
   if (
+    url.startsWith('/src/assets/images/cover_bigsur_mist') ||
     url.startsWith('/src/assets/images/cover_iceland_aurora') ||
     url.startsWith('/src/assets/images/cover_amalfi_dusk')
   ) {
-    return coverIcelandAurora;
+    return coverBigsurMist;
   }
   if (
+    url.startsWith('/src/assets/images/cover_highland_dawn') ||
     url.startsWith('/src/assets/images/cover_santorini_sunrise') ||
     url.startsWith('/src/assets/images/cover_rainforest_falls')
   ) {
-    return coverSantoriniSunrise;
-  }
-  if (url.startsWith('/src/assets/images/cover_swiss_lake')) {
-    return coverSwissLake;
+    return coverHighlandDawn;
   }
   if (
+    url.startsWith('/src/assets/images/cover_patagonia_dusk') ||
+    url.startsWith('/src/assets/images/cover_swiss_lake')
+  ) {
+    return coverPatagoniaDusk;
+  }
+  if (
+    url.startsWith('/src/assets/images/cover_tuscan_hills') ||
     url.startsWith('/src/assets/images/cover_riad_courtyard') ||
     url.startsWith('/src/assets/images/cover_desert_canyon')
   ) {
-    return coverRiadCourtyard;
+    return coverTuscanHills;
   }
   if (url.startsWith('/src/assets/images/jennies_vance_avatar')) {
     return CURRENT_USER.avatar;

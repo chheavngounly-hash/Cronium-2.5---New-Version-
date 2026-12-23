@@ -22,7 +22,7 @@ import {
 import { findRosterMemberByName } from './uniqueServerRoster';
 import { allocateUniqueBioForPerson, registerReservedBio } from './uniqueProfileBios';
 import profileCoverSkyscrapers from '../assets/images/profile_cover_skyscrapers_1795793589966.jpg';
-import coverSakuraCanal from '../assets/images/cover_sakura_canal_1797153919993.jpg';
+import coverDolomitesAlpenglow from '../assets/images/cover_dolomites_alpenglow_1798066851088.jpg';
 
 export interface MemberProfileDetail {
   id: string;
@@ -72,7 +72,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     name: 'Jennies Vance',
     username: '@jennies',
     avatar: jenniesPortrait,
-    coverUrl: coverSakuraCanal,
+    coverUrl: coverDolomitesAlpenglow,
     badge: 'Founding Member',
     title: 'Head of AI Product & Systems Architecture • Founder',
     bio: 'Product architect & systems researcher building zero-knowledge mesh messaging, autonomous agents, and resilient everyday AI tools.',

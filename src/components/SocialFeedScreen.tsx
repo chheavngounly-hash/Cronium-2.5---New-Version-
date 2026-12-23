@@ -17,7 +17,6 @@ import {
   Maximize2,
   Copy,
   Repeat2,
-  UserCheck,
   UserPlus,
   Smile,
   X,
@@ -1460,15 +1459,15 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                         ) : (
                           <button
                             onClick={() => handleToggleFollow(post.authorId, post.authorName)}
-                            className={`flex items-center gap-1 text-[14px] font-semibold px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
+                            className={
                               isFollowing
-                                ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
-                                : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60'
-                            }`}
+                                ? 'px-2.5 min-[380px]:px-3 min-[410px]:px-3.5 py-[5px] min-[410px]:py-1.5 rounded-full text-[12px] min-[410px]:text-[13px] font-semibold inline-flex items-center gap-1 min-[410px]:gap-1.5 whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)] bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-[#334155] dark:text-slate-200 transition-colors cursor-pointer active:scale-95'
+                                : 'flex items-center gap-1 text-[14px] font-semibold px-2.5 py-0.5 rounded-full text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer'
+                            }
                           >
                             {isFollowing ? (
                               <>
-                                <UserCheck className="w-4 h-4 text-[#334155] dark:text-slate-200" />
+                                <Check className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 stroke-[2.4] shrink-0" />
                                 <span>Following</span>
                               </>
                             ) : (

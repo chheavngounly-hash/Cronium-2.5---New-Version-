@@ -45,6 +45,8 @@ interface UserPostsScreenProps {
   onStartDirectMessage?: (member: { id: string; name: string; avatar: string; role?: string }) => void;
   onDeletePost?: (postId: string) => void;
   onRepostPost?: (post: Post, thoughts: string) => void;
+  isAuthorFollowing?: boolean;
+  onToggleAuthorFollow?: () => void;
   userPlan?: UserPlan;
   onUnlockPlan?: (plan: UserPlan) => void;
 }
@@ -58,6 +60,8 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
   onStartDirectMessage,
   onDeletePost,
   onRepostPost,
+  isAuthorFollowing,
+  onToggleAuthorFollow,
   userPlan = 'free',
   onUnlockPlan,
 }) => {
@@ -248,6 +252,8 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
                 <FeedPostCard
                   key={post.id}
                   post={displayPost}
+                  isFollowingOverride={isAuthorFollowing}
+                  onToggleFollowOverride={onToggleAuthorFollow}
                   onOpenMedia={(p) => setSelectedMediaPost(p)}
                   onOpenComments={(p) => setSelectedCommentsPost(p)}
                   onOpenHashtag={(tag) => setActiveHashtag(tag)}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   MoreHorizontal,
   ChevronDown,
@@ -7,7 +7,6 @@ import {
   Play,
   MessageSquare,
   Share2,
-  UserCheck,
   UserPlus,
   Copy,
   Check,
@@ -24,6 +23,8 @@ import { FeedVideoPlayer } from './FeedVideoPlayer';
 interface FeedPostCardProps {
   post: Post;
   currentUserId?: string;
+  isFollowingOverride?: boolean;
+  onToggleFollowOverride?: () => void;
   onOpenMedia?: (post: Post) => void;
   onOpenComments?: (post: Post) => void;
   onOpenProfile?: (authorId: string, authorName: string, authorAvatar: string, authorHeadline: string) => void;
@@ -36,6 +37,8 @@ interface FeedPostCardProps {
 export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
   post,
   currentUserId = CURRENT_USER.id,
+  isFollowingOverride,
+  onToggleFollowOverride,
   onOpenMedia,
   onOpenComments,
   onOpenProfile,
@@ -53,6 +56,16 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
   const [isFollowing, setIsFollowing] = useState<boolean>(() =>
     followService.isFollowing(post.authorId)
   );
+
+  useEffect(() => {
+    const unsub = followService.subscribe((ids) => {
+      setIsFollowing(ids.has(post.authorId));
+    });
+    return unsub;
+  }, [post.authorId]);
+
+  const effectiveIsFollowing =
+    typeof isFollowingOverride === 'boolean' ? isFollowingOverride : isFollowing;
 
   const isMyPost =
     post.authorId === currentUserId ||
@@ -93,6 +106,10 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
 
   const handleToggleFollow = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (onToggleFollowOverride) {
+      onToggleFollowOverride();
+      return;
+    }
     const nextVal = followService.toggleFollow(post.authorId, post.authorName);
     setIsFollowing(nextVal);
   };
@@ -180,15 +197,15 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                 <button
                   type="button"
                   onClick={handleToggleFollow}
-                  className={`flex items-center gap-1 text-[14px] font-semibold px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
-                    isFollowing
-                      ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
-                      : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60'
-                  }`}
+                  className={
+                    effectiveIsFollowing
+                      ? 'px-2.5 min-[380px]:px-3 min-[410px]:px-3.5 py-[5px] min-[410px]:py-1.5 rounded-full text-[12px] min-[410px]:text-[13px] font-semibold inline-flex items-center gap-1 min-[410px]:gap-1.5 whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)] bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-[#334155] dark:text-slate-200 transition-colors cursor-pointer active:scale-95'
+                      : 'flex items-center gap-1 text-[14px] font-semibold px-2.5 py-0.5 rounded-full text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer'
+                  }
                 >
-                  {isFollowing ? (
+                  {effectiveIsFollowing ? (
                     <>
-                      <UserCheck className="w-4 h-4 text-[#334155] dark:text-slate-200" />
+                      <Check className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200 stroke-[2.4] shrink-0" />
                       <span>Following</span>
                     </>
                   ) : (

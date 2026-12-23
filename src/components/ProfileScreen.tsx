@@ -74,11 +74,11 @@ import { useProfileSync } from '../contexts/ProfileSyncContext';
 import { sortAchievementsByYearDesc } from '../services/profileSyncService';
 import { compressImageFileToDataUrl } from '../utils/imageCompressor';
 import { TapButton } from '../utils/mobileTap';
-import coverSantoriniSunrise from '../assets/images/cover_santorini_sunrise_1797153920514.jpg';
-import coverIcelandAurora from '../assets/images/cover_iceland_aurora_1797153922199.jpg';
-import coverSakuraCanal from '../assets/images/cover_sakura_canal_1797153919993.jpg';
-import coverSwissLake from '../assets/images/cover_swiss_lake_1797153919930.jpg';
-import coverRiadCourtyard from '../assets/images/cover_riad_courtyard_1797153923557.jpg';
+import coverDolomitesAlpenglow from '../assets/images/cover_dolomites_alpenglow_1798066851088.jpg';
+import coverBigsurMist from '../assets/images/cover_bigsur_mist_1798066854359.jpg';
+import coverHighlandDawn from '../assets/images/cover_highland_dawn_1798066852022.jpg';
+import coverPatagoniaDusk from '../assets/images/cover_patagonia_dusk_1798066854739.jpg';
+import coverTuscanHills from '../assets/images/cover_tuscan_hills_1798066854146.jpg';
 import {
   CURRENT_USER,
   PLAN_CONFIGS,
@@ -164,34 +164,34 @@ const CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS: Record<string, string> = {
 
 export const CURATED_COVER_BACKGROUNDS = [
   {
-    id: 'sakura_canal',
-    name: 'Sakura Canal Twilight',
+    id: 'dolomites_alpenglow',
+    name: 'Dolomites Alpenglow',
     tag: 'Default Scene',
-    url: coverSakuraCanal,
+    url: coverDolomitesAlpenglow,
   },
   {
-    id: 'iceland_aurora',
-    name: 'Icelandic Aurora Fjord',
-    tag: 'Northern Lights',
-    url: coverIcelandAurora,
+    id: 'bigsur_mist',
+    name: 'Big Sur Coastal Mist',
+    tag: 'Ocean Horizon',
+    url: coverBigsurMist,
   },
   {
-    id: 'santorini_sunrise',
-    name: 'Santorini Caldera Sunrise',
-    tag: 'Golden Sunrise',
-    url: coverSantoriniSunrise,
+    id: 'highland_dawn',
+    name: 'Highland Glen Dawn',
+    tag: 'Emerald Valley',
+    url: coverHighlandDawn,
   },
   {
-    id: 'swiss_lake',
-    name: 'Swiss Alpine Lake',
-    tag: 'Morning Mist',
-    url: coverSwissLake,
+    id: 'patagonia_dusk',
+    name: 'Patagonia Granite Peaks',
+    tag: 'Crystal Dusk',
+    url: coverPatagoniaDusk,
   },
   {
-    id: 'riad_courtyard',
-    name: 'Marrakech Riad Courtyard',
-    tag: 'Warm Oasis',
-    url: coverRiadCourtyard,
+    id: 'tuscan_hills',
+    name: 'Tuscan Golden Hills',
+    tag: 'Warm Sunset',
+    url: coverTuscanHills,
   },
 ];
 
@@ -3303,6 +3303,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <img
                       src={bg.url}
                       alt={bg.name}
+                      referrerPolicy="no-referrer"
                       className="w-20 h-14 rounded-xl object-cover shrink-0 shadow-2xs"
                     />
                     <div className="min-w-0 flex-1">

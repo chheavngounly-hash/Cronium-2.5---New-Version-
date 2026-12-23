@@ -24,6 +24,8 @@ import { notificationService } from '../services/notifications';
 interface UserPostsSectionProps {
   authorName: string;
   posts: Post[];
+  isAuthorFollowing?: boolean;
+  onToggleAuthorFollow?: () => void;
   onOpenAllPosts: (targetPostId?: string) => void;
   onOpenProfile?: (authorId: string, authorName: string, authorAvatar: string, authorHeadline: string) => void;
   onStartDirectMessage?: (member: { id: string; name: string; avatar: string; role?: string }) => void;
@@ -37,6 +39,8 @@ interface UserPostsSectionProps {
 export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
   authorName: _authorName,
   posts,
+  isAuthorFollowing,
+  onToggleAuthorFollow,
   onOpenAllPosts,
   onOpenProfile,
   onStartDirectMessage,
@@ -169,6 +173,8 @@ export const UserPostsSection: React.FC<UserPostsSectionProps> = ({
           <FeedPostCard
             key={post.id}
             post={post}
+            isFollowingOverride={isAuthorFollowing}
+            onToggleFollowOverride={onToggleAuthorFollow}
             onOpenMedia={(p) => setSelectedMediaPost(p)}
             onOpenComments={(p) => setSelectedCommentsPost(p)}
             onOpenProfile={onOpenProfile || handleOpenLocalProfile}
