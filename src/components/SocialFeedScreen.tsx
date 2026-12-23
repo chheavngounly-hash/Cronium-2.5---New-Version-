@@ -1313,17 +1313,17 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
                   />
                 </g>
 
-                {/* Bottom-right circular Plus badge with white fill and lighter grey outline/plus */}
+                {/* Bottom-right circular Plus badge slightly darker than checklist bars */}
                 <circle
                   cx="67"
                   cy="67"
                   r="14.5"
-                  className="fill-white dark:fill-slate-900 stroke-[#828D9F] dark:stroke-slate-400"
+                  className="fill-white dark:fill-slate-900 stroke-[#AEB8C8] dark:stroke-slate-600"
                   strokeWidth="2.4"
                 />
                 <path
                   d="M67 60.5V73.5M60.5 67H73.5"
-                  className="stroke-[#828D9F] dark:stroke-slate-400"
+                  className="stroke-[#96A2B4] dark:stroke-slate-400"
                   strokeWidth="2.8"
                   strokeLinecap="round"
                 />

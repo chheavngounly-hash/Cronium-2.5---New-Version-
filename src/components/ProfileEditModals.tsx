@@ -999,9 +999,9 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       onClick={() => setFormIcon(opt.value)}
                       title={opt.label}
                       aria-label={opt.label}
-                      className={`p-0.5 rounded-[14px] border-2 transition-all cursor-pointer ${
+                      className={`p-0.5 rounded-[14px] border-2 focus:outline-none transition-all cursor-pointer ${
                         formIcon === opt.value
-                          ? 'border-[#5B35F8] ring-2 ring-[#5B35F8]/20 scale-[1.03]'
+                          ? 'border-[#5B35F8] scale-[1.03]'
                           : 'border-transparent hover:border-[#5B35F8]/30'
                       }`}
                     >

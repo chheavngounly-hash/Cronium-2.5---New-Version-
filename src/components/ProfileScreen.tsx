@@ -60,7 +60,16 @@ import {
   Globe,
   HelpCircle,
 } from 'lucide-react';
-import { ProfileUtilityModal, ProfileUtilityModalId } from './ProfileUtilityModal';
+import {
+  BlockedMutedSettingsPanel,
+  DataExportSettingsPanel,
+  LanguageRegionSettingsPanel,
+  AccessibilitySettingsCard,
+  HelpSupportSettingsPanel,
+  getBlockedEntriesCount,
+  getLanguageRegionSummary,
+  getAccessibilitySummary,
+} from './ProfileUtilityModal';
 import { useProfileSync } from '../contexts/ProfileSyncContext';
 import { sortAchievementsByYearDesc } from '../services/profileSyncService';
 import { compressImageFileToDataUrl } from '../utils/imageCompressor';
@@ -544,11 +553,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [showAllPostsScreen, setShowAllPostsScreen] = useState(false);
   const [targetPostId, setTargetPostId] = useState<string | null>(null);
   const [showSettingsMenu, setShowSettingsMenu] = useState(false);
-  const [showProfileMoreMenu, setShowProfileMoreMenu] = useState(false);
-  const [activeUtilityModal, setActiveUtilityModal] = useState<ProfileUtilityModalId | null>(null);
   const [activeSettingsSection, setActiveSettingsSection] = useState<
-    'account' | 'security' | 'devices' | 'vault' | 'notifications' | 'appearance' | null
+    | 'account'
+    | 'security'
+    | 'devices'
+    | 'blocked'
+    | 'vault'
+    | 'export'
+    | 'notifications'
+    | 'appearance'
+    | 'language'
+    | 'help'
+    | null
   >(null);
+  const [blockedCount, setBlockedCount] = useState<number>(() => getBlockedEntriesCount());
+  const [languageSummary, setLanguageSummary] = useState<string>(() => getLanguageRegionSummary());
+  const [a11ySummary, setA11ySummary] = useState<string>(() => getAccessibilitySummary());
   const [dmAlertsEnabled, setDmAlertsEnabled] = useState(true);
   const [communityAlertsEnabled, setCommunityAlertsEnabled] = useState(true);
   const [connectionAlertsEnabled, setConnectionAlertsEnabled] = useState(true);
@@ -1253,25 +1273,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <div className="absolute inset-0 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-950/25 pointer-events-none" />
         </div>
 
-        {/* Click-away backdrop when three-dots popover menu is open */}
-        {showProfileMoreMenu && (
-          <div
-            aria-hidden="true"
-            onClick={(e) => {
-              e.stopPropagation();
-              setShowProfileMoreMenu(false);
-            }}
-            className="fixed inset-0 z-30"
-          />
-        )}
-
-        {/* Floating Top-Right Share Profile & Three Vertical Dots Menu */}
+        {/* Floating Top-Right Share Profile & Settings Button */}
         <div className="absolute right-4 top-4 z-40 flex items-center gap-2">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              setShowProfileMoreMenu(false);
               handleShareProfile();
             }}
             className={`w-9 h-9 rounded-full backdrop-blur-md text-white flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer ${
@@ -1289,57 +1296,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             )}
           </button>
 
-          <div className="relative">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowProfileMoreMenu((prev) => !prev);
-              }}
-              aria-expanded={showProfileMoreMenu}
-              aria-haspopup="menu"
-              className="w-9 h-9 rounded-full bg-slate-700/65 hover:bg-slate-800/85 backdrop-blur-md text-white flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer"
-              title="More profile options"
-              aria-label="Open profile options menu"
-            >
-              <MoreVertical className="w-5 h-5 stroke-[2.1]" />
-            </button>
-
-            {showProfileMoreMenu && (
-              <div
-                role="menu"
-                aria-label="Profile options"
-                onClick={(e) => e.stopPropagation()}
-                className="absolute right-0 top-11 z-40 w-[252px] bg-white dark:bg-slate-900 rounded-[22px] shadow-[0_14px_40px_-8px_rgba(15,23,42,0.22)] border border-slate-200/75 dark:border-slate-800 py-2.5 px-2 text-left animate-in fade-in zoom-in-95 duration-150 origin-top-right"
-              >
-                {(
-                  [
-                    { id: 'blocked', label: 'Blocked & Muted Users', Icon: Ban },
-                    { id: 'export', label: 'Export My Data & Archive', Icon: Download },
-                    { id: 'language', label: 'Language & Region', Icon: Globe },
-                    { id: 'accessibility', label: 'Accessibility & Display', Icon: Eye },
-                    { id: 'security', label: 'Session & Device Security', Icon: Lock },
-                    { id: 'help', label: 'Help Center & Support', Icon: HelpCircle },
-                  ] as const
-                ).map(({ id, label, Icon }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    role="menuitem"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowProfileMoreMenu(false);
-                      setActiveUtilityModal(id);
-                    }}
-                    className="w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3.5 text-left text-[14px] font-medium text-[#111827] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/80 active:scale-[0.99] transition-colors cursor-pointer"
-                  >
-                    <Icon className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
-                    <span className="truncate">{label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveSettingsSection(null);
+              setShowSettingsMenu(true);
+            }}
+            className="w-9 h-9 rounded-full bg-slate-700/65 hover:bg-slate-800/85 backdrop-blur-md text-white flex items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer"
+            title="Settings & Account Controls"
+            aria-label="Open profile settings menu"
+          >
+            <MoreVertical className="w-5 h-5 stroke-[2.1]" />
+          </button>
         </div>
       </div>
 
@@ -2195,44 +2164,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         />
       </div>
 
-      {/* Interactive Modal for Three-Dots Menu Items */}
-      <ProfileUtilityModal
-        activeModal={activeUtilityModal}
-        onClose={() => setActiveUtilityModal(null)}
-        userName={userName}
-        userEmail={workEmail}
-        userTitle={userTitle}
-        userBio={userBio}
-        darkMode={darkMode}
-        onToggleDarkMode={onToggleDarkMode}
-        soundEnabled={soundEnabled}
-        onToggleSound={handleToggleSound}
-        biometricsEnabled={biometricsEnabled}
-        onToggleBiometrics={handleToggleBiometrics}
-        onLockApp={onLockApp}
-        onOpenDeviceSync={onOpenDeviceSync}
-        isOfflineMode={isOfflineMode}
-        onToggleOfflineMode={onToggleOfflineMode}
-        onResetToDefaults={onResetToDefaults}
-        onOpenFullSettings={() => {
-          setActiveSettingsSection(null);
-          setShowSettingsMenu(true);
-        }}
-        exportPayload={{
-          userName,
-          userTitle,
-          userBio,
-          userOrganization,
-          workEmail,
-          linkedinUrl,
-          githubUrl,
-          socialLinks,
-          achievements,
-          communitiesCount: displayedCommunitiesCount,
-          connectionsCount: displayedConnectionsCount,
-        }}
-      />
-
       {/* Profile Settings Menu & Section Detail Modal */}
       {showSettingsMenu && (
         <div
@@ -2294,10 +2225,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         ? 'Security & Authentication'
                         : activeSettingsSection === 'devices'
                         ? 'Connected Devices'
+                        : activeSettingsSection === 'blocked'
+                        ? 'Blocked & Muted Users'
                         : activeSettingsSection === 'vault'
                         ? 'Offline Storage'
+                        : activeSettingsSection === 'export'
+                        ? 'Export My Data & Archive'
                         : activeSettingsSection === 'notifications'
                         ? 'Notifications'
+                        : activeSettingsSection === 'language'
+                        ? 'Language & Region'
+                        : activeSettingsSection === 'help'
+                        ? 'Help Center & Support'
                         : 'Interface Appearance'}
                     </h3>
                     <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5 leading-snug">
@@ -2307,11 +2246,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         ? 'Face ID, Touch ID & screen lock'
                         : activeSettingsSection === 'devices'
                         ? 'Your signed-in devices & sync'
+                        : activeSettingsSection === 'blocked'
+                        ? 'Manage accounts hidden from your feed and DMs'
                         : activeSettingsSection === 'vault'
                         ? 'Offline access & saved data'
+                        : activeSettingsSection === 'export'
+                        ? 'Download a portable JSON copy of your data'
                         : activeSettingsSection === 'notifications'
                         ? 'Push alerts, channels & audio preferences'
-                        : 'Light & dark workspace display theme'}
+                        : activeSettingsSection === 'language'
+                        ? 'Display language, region & clock format'
+                        : activeSettingsSection === 'help'
+                        ? 'Quick answers & support'
+                        : 'Theme, text size, contrast & motion'}
                     </p>
                   </div>
                 </div>
@@ -2319,7 +2266,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
 
             {/* Modal Content */}
-            <div className="px-4 pt-1.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto space-y-4">
+            <div className="px-4 pt-1.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto no-scrollbar space-y-4">
               {activeSettingsSection === null ? (
                 <>
                   {/* User Profile Summary Card (Tappable) */}
@@ -2427,7 +2374,31 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
 
-                      {/* 3. Offline Storage */}
+                      {/* 3. Blocked & Muted Users */}
+                      <button
+                        type="button"
+                        onClick={() => setActiveSettingsSection('blocked')}
+                        className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                            <Ban className="w-[18px] h-[18px] stroke-[2]" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                              Blocked &amp; Muted Users
+                            </span>
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
+                              {blockedCount > 0
+                                ? `${blockedCount} ${blockedCount === 1 ? 'account' : 'accounts'} restricted`
+                                : 'No blocked or muted accounts'}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      </button>
+
+                      {/* 4. Offline Storage */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('vault')}
@@ -2442,7 +2413,29 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               Offline Storage
                             </span>
                             <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              {isOfflineMode ? 'Offline' : 'Online'} · 32.4 MB saved
+                              {isOfflineMode ? 'Offline' : 'Online'} · {cacheCleared ? '0.0 MB' : '32.4 MB'} saved
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      </button>
+
+                      {/* 5. Export My Data & Archive */}
+                      <button
+                        type="button"
+                        onClick={() => setActiveSettingsSection('export')}
+                        className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                            <Download className="w-[18px] h-[18px] stroke-[2]" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                              Export My Data &amp; Archive
+                            </span>
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
+                              Download JSON copy of profile &amp; nests
                             </span>
                           </div>
                         </div>
@@ -2457,7 +2450,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       Preferences
                     </p>
                     <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
-                      {/* 4. Notifications */}
+                      {/* 6. Notifications */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('notifications')}
@@ -2481,7 +2474,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
 
-                      {/* 5. Interface Appearance */}
+                      {/* 7. Interface Appearance & Display */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('appearance')}
@@ -2501,6 +2494,59 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             </span>
                             <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                               {darkMode ? 'Dark Obsidian Theme' : 'Light Executive Theme'}
+                              {a11ySummary ? ` · ${a11ySummary}` : ''}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      </button>
+
+                      {/* 8. Language & Region */}
+                      <button
+                        type="button"
+                        onClick={() => setActiveSettingsSection('language')}
+                        className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                            <Globe className="w-[18px] h-[18px] stroke-[2]" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                              Language &amp; Region
+                            </span>
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
+                              {languageSummary}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Section 3: Support */}
+                  <div>
+                    <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
+                      Support
+                    </p>
+                    <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
+                      {/* 9. Help Center & Support */}
+                      <button
+                        type="button"
+                        onClick={() => setActiveSettingsSection('help')}
+                        className="w-full px-3.5 py-3 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                            <HelpCircle className="w-[18px] h-[18px] stroke-[2]" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                              Help Center &amp; Support
+                            </span>
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
+                              FAQs, contact support &amp; workspace reset
                             </span>
                           </div>
                         </div>
@@ -2758,6 +2804,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     )}
                   </div>
                 </div>
+              ) : activeSettingsSection === 'blocked' ? (
+                <BlockedMutedSettingsPanel onCountChange={setBlockedCount} />
               ) : activeSettingsSection === 'vault' ? (
                 <div className="space-y-3">
                   <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
@@ -2838,6 +2886,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </div>
                   </div>
                 </div>
+              ) : activeSettingsSection === 'export' ? (
+                <DataExportSettingsPanel
+                  userName={userName}
+                  userEmail={workEmail}
+                  exportPayload={{
+                    userName,
+                    userTitle,
+                    userBio,
+                    userOrganization,
+                    workEmail,
+                    linkedinUrl,
+                    githubUrl,
+                    socialLinks,
+                    achievements,
+                    communitiesCount: displayedCommunitiesCount,
+                    connectionsCount: displayedConnectionsCount,
+                  }}
+                />
               ) : activeSettingsSection === 'notifications' ? (
                 <div className="space-y-3">
                   <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
@@ -2903,14 +2969,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => setDmAlertsEnabled((v) => !v)}
-                        className={`w-10 h-5.5 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
+                        className={`w-11 h-6 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
                           dmAlertsEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         aria-label="Toggle Direct Messages notifications"
                       >
                         <div
-                          className={`w-4.5 h-4.5 rounded-full bg-white shadow-xs transition-transform ${
-                            dmAlertsEnabled ? 'translate-x-4.5' : 'translate-x-0'
+                          className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                            dmAlertsEnabled ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
                       </button>
@@ -2928,14 +2994,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => setCommunityAlertsEnabled((v) => !v)}
-                        className={`w-10 h-5.5 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
+                        className={`w-11 h-6 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
                           communityAlertsEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         aria-label="Toggle Community Mentions notifications"
                       >
                         <div
-                          className={`w-4.5 h-4.5 rounded-full bg-white shadow-xs transition-transform ${
-                            communityAlertsEnabled ? 'translate-x-4.5' : 'translate-x-0'
+                          className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                            communityAlertsEnabled ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
                       </button>
@@ -2953,20 +3019,35 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => setConnectionAlertsEnabled((v) => !v)}
-                        className={`w-10 h-5.5 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
+                        className={`w-11 h-6 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
                           connectionAlertsEnabled ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         aria-label="Toggle Network Connections notifications"
                       >
                         <div
-                          className={`w-4.5 h-4.5 rounded-full bg-white shadow-xs transition-transform ${
-                            connectionAlertsEnabled ? 'translate-x-4.5' : 'translate-x-0'
+                          className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                            connectionAlertsEnabled ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
                       </button>
                     </div>
                   </div>
                 </div>
+              ) : activeSettingsSection === 'language' ? (
+                <LanguageRegionSettingsPanel onSummaryChange={setLanguageSummary} />
+              ) : activeSettingsSection === 'help' ? (
+                <HelpSupportSettingsPanel
+                  userEmail={workEmail}
+                  onResetToDefaults={
+                    onResetToDefaults
+                      ? () => {
+                          setShowSettingsMenu(false);
+                          setActiveSettingsSection(null);
+                          onResetToDefaults();
+                        }
+                      : undefined
+                  }
+                />
               ) : (
                 <div className="space-y-3">
                   {/* Visual Theme Picker */}
@@ -2979,7 +3060,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       className={`p-3.5 rounded-2xl border text-left transition-colors cursor-pointer space-y-2 ${
                         !darkMode
                           ? 'bg-[#F5F2FF]/80 dark:bg-violet-950/50 border-[#633BF5] ring-2 ring-[#633BF5]/20'
-                          : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
+                          : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -3006,7 +3087,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       className={`p-3.5 rounded-2xl border text-left transition-colors cursor-pointer space-y-2 ${
                         darkMode
                           ? 'bg-violet-950/60 border-[#633BF5] ring-2 ring-[#633BF5]/20'
-                          : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
+                          : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -3025,6 +3106,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                     </button>
                   </div>
+
+                  {/* Display & Accessibility Controls */}
+                  <AccessibilitySettingsCard onSummaryChange={setA11ySummary} />
                 </div>
               )}
             </div>
@@ -4041,7 +4125,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <div className="flex items-center gap-3 min-w-0">
                 <TalentShowcaseIcon icon={selectedAchievement.icon} size="md" />
                 <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F2EFFF] dark:bg-violet-950/70 text-[#5B35F8] dark:text-[#9D78FF] text-[10.5px] font-semibold mb-1">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[10.5px] font-semibold mb-1">
                     {selectedAchievement.badge}
                   </span>
                   <h3 className="text-[15px] font-bold text-slate-900 dark:text-white leading-snug">
@@ -4054,7 +4138,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <div className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#FAFBFD] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800">
                 <span className="text-slate-500 dark:text-slate-400 font-medium">Issuing Organization</span>
-                <span className="font-semibold text-[#5B35F8] dark:text-[#9D78FF] text-right max-w-[190px]">
+                <span className="font-semibold text-slate-700 dark:text-slate-200 text-right max-w-[190px]">
                   {selectedAchievement.organization}
                 </span>
               </div>
@@ -4079,9 +4163,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   setEditingAchievementId(targetId);
                   setShowEditAchievementsModal(true);
                 }}
-                className="flex-1 py-2.5 bg-[#F2EFFF] dark:bg-violet-950/60 hover:bg-[#E7E1FF] dark:hover:bg-violet-900/70 text-[13px] font-semibold text-[#5B35F8] dark:text-[#9D78FF] rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[13px] font-semibold text-[#334155] dark:text-slate-200 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
-                <PencilLine className="w-3.5 h-3.5 stroke-[2]" />
+                <PencilLine className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 stroke-[2] shrink-0" />
                 <span>Edit</span>
               </button>
               <button

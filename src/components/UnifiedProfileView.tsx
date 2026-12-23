@@ -959,7 +959,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               <div className="flex items-center gap-3 min-w-0">
                 <TalentShowcaseIcon icon={selectedAchievement.icon} size="md" />
                 <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F2EFFF] dark:bg-violet-950/70 text-[#5B35F8] dark:text-[#9D78FF] text-[11.5px] font-semibold mb-1">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[11.5px] font-semibold mb-1">
                     Verified Honor
                   </span>
                   <h3 className="text-[16px] font-bold text-slate-900 dark:text-white leading-snug">
@@ -974,7 +974,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 <span className="text-slate-500 dark:text-slate-400 font-medium">
                   Issuing Organization
                 </span>
-                <span className="font-semibold text-[#5B35F8] dark:text-[#9D78FF] text-right max-w-[190px]">
+                <span className="font-semibold text-slate-700 dark:text-slate-200 text-right max-w-[190px]">
                   {selectedAchievement.organization}
                 </span>
               </div>
