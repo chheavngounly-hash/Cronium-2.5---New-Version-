@@ -2058,7 +2058,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.honors}
               </span>
-              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+              <span className="block text-[12.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Honor
               </span>
             </div>
@@ -2066,7 +2066,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                 {achievementMetrics.patents}
               </span>
-              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+              <span className="block text-[12.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Projects &amp; Works
               </span>
             </div>
@@ -2074,7 +2074,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.contributor}
               </span>
-              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+              <span className="block text-[12.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Contributor
               </span>
             </div>
@@ -2093,19 +2093,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-[14px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
+                      <h4 className="text-[14.5px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
                         {item.title}
                       </h4>
                       <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
                         {item.year.replace(/\s*–\s*/g, '–')}
                       </span>
                     </div>
-                    <p className="text-[12px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
+                    <p className="text-[12.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
                       {item.organization}
                     </p>
                   </div>
                 </div>
-                <p className="text-[13px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2.5">
+                <p className="text-[13.5px] font-normal text-slate-600 dark:text-slate-400 leading-[1.55] mt-2.5">
                   {item.description.length > 96 && CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     ? CONCISE_LEGACY_ACHIEVEMENT_DESCRIPTIONS[item.title]
                     : item.description}
