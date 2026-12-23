@@ -2348,7 +2348,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               rows={4}
               className={`w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl transition-all resize-none leading-relaxed ${
                 activeGuidanceStep === 1
-                  ? 'border-[1.5px] border-[#7C3AED] dark:border-[#A855F7] focus:outline-none'
+                  ? 'border-[3px] border-[#7C3AED] dark:border-[#A855F7] focus:outline-none'
                   : 'border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-md focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60'
               }`}
             />
@@ -2387,7 +2387,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       isStageRecording
                         ? 'bg-gradient-to-r from-[#5549F6] via-[#2B8EF4] to-[#08B6DF] text-white ring-4 ring-[#2B8EF4]/30 shadow-[0_6px_16px_rgba(43,142,244,0.35)] animate-pulse'
                         : 'bg-[#F4F6F9] hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
-                    } ${activeGuidanceStep === 1 && !isStageRecording ? 'border-[1.5px] border-[#7C3AED] dark:border-[#A855F7]' : ''}`}
+                    } ${activeGuidanceStep === 1 && !isStageRecording ? 'border-[3px] border-[#7C3AED] dark:border-[#A855F7]' : ''}`}
                     title={isStageRecording ? 'Stop voice capture' : 'Tap to speak your prompt'}
                     aria-label={isStageRecording ? 'Stop voice capture' : 'Start voice capture'}
                   >
@@ -2423,7 +2423,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <div
                 className={`space-y-2 rounded-2xl transition-all ${
                   activeGuidanceStep === 2
-                    ? 'p-2.5 border-[1.5px] border-[#7C3AED] dark:border-[#A855F7]'
+                    ? 'p-2.5 border-[3px] border-[#7C3AED] dark:border-[#A855F7]'
                     : ''
                 }`}
               >

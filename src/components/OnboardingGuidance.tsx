@@ -22,7 +22,7 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
       className={`w-full animate-in fade-in slide-in-from-top-2 duration-300 z-30 ${className}`}
     >
       {/* Guidance Card with Jennies/Cronium Purple Outline and Speech-Bubble Pointer */}
-      <div className="relative rounded-2xl bg-white dark:bg-slate-900 border-[1.5px] border-[#7C3AED] dark:border-[#A855F7] text-slate-900 dark:text-slate-100 p-4 text-left transition-all duration-300">
+      <div className="relative rounded-2xl bg-white dark:bg-slate-900 border-[3px] border-[#7C3AED] dark:border-[#A855F7] text-slate-900 dark:text-slate-100 p-4 text-left transition-all duration-300">
         {/* Top Header Badge */}
         <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
           <span className="text-[14px] font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900/90 px-2.5 py-0.5 rounded-full border border-[#7C3AED]/35 dark:border-[#A855F7]/50 inline-flex items-center gap-1.5">
@@ -74,10 +74,10 @@ export const OnboardingGuidance: React.FC<OnboardingGuidanceProps> = ({
           </button>
         </div>
 
-        {/* Pointer Arrow with matching 1.5px Cronium purple outline */}
+        {/* Pointer Arrow with matching 3px Cronium purple outline */}
         <div
           aria-hidden="true"
-          className="absolute -bottom-[7px] left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white dark:bg-slate-900 border-r-[1.5px] border-b-[1.5px] border-[#7C3AED] dark:border-[#A855F7] rotate-45 transform z-10"
+          className="absolute -bottom-[8.5px] left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white dark:bg-slate-900 border-r-[3px] border-b-[3px] border-[#7C3AED] dark:border-[#A855F7] rotate-45 transform z-10"
         />
       </div>
     </aside>
