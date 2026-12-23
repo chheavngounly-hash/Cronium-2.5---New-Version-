@@ -1017,7 +1017,9 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                               <div className="flex items-start @[460px]:items-center gap-3 min-w-0 flex-1">
                                 <div
                                   className={`w-6 h-6 flex items-center justify-center shrink-0 transition-colors mt-0.5 @[460px]:mt-0 ${
-                                    isClaimed || status.isReady
+                                    isClaimed
+                                      ? 'text-slate-400 dark:text-slate-500'
+                                      : status.isReady
                                       ? 'text-emerald-600 dark:text-emerald-400'
                                       : 'text-[#5A6577] dark:text-slate-400'
                                   }`}
@@ -1056,7 +1058,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                 </span>
 
                                 {isClaimed ? (
-                                  <span className="h-9 w-[112px] px-3 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
+                                  <span className="h-9 w-[112px] px-3 rounded-full bg-slate-100/75 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500 border border-slate-200/70 dark:border-slate-700/60 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
                                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                                     <span>Claimed</span>
                                   </span>
@@ -1131,7 +1133,9 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                               <div className="flex items-start @[460px]:items-center gap-3 min-w-0 flex-1">
                                 <div
                                   className={`w-6 h-6 flex items-center justify-center shrink-0 transition-colors mt-0.5 @[460px]:mt-0 ${
-                                    isClaimed || status.isReady
+                                    isClaimed
+                                      ? 'text-slate-400 dark:text-slate-500'
+                                      : status.isReady
                                       ? 'text-emerald-600 dark:text-emerald-400'
                                       : 'text-[#5A6577] dark:text-slate-400'
                                   }`}
@@ -1175,7 +1179,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                                 </span>
 
                                 {isClaimed ? (
-                                  <span className="h-9 w-[112px] px-3 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
+                                  <span className="h-9 w-[112px] px-3 rounded-full bg-slate-100/75 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500 border border-slate-200/70 dark:border-slate-700/60 text-xs font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap">
                                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                                     <span>Claimed</span>
                                   </span>

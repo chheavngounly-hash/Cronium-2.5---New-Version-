@@ -344,32 +344,24 @@ export const DataExportSettingsPanel: React.FC<DataExportSettingsPanelProps> = (
         })}
       </div>
 
-      <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
-        <div className="flex items-center justify-between gap-2 text-[13px]">
-          <span className="text-slate-500 dark:text-slate-400">Export Format</span>
-          <span className="font-semibold text-slate-800 dark:text-slate-200">
-            Portable JSON · {selectedCount} {selectedCount === 1 ? 'section' : 'sections'}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={handleDownloadArchive}
-          disabled={selectedCount === 0}
-          className="w-full py-2.5 px-4 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-45 text-white text-[14px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] cursor-pointer"
-        >
-          {exportDone ? (
-            <>
-              <Check className="w-4 h-4 stroke-[2.5]" />
-              <span>JSON Archive Downloaded</span>
-            </>
-          ) : (
-            <>
-              <Download className="w-4 h-4" />
-              <span>Download JSON Archive</span>
-            </>
-          )}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={handleDownloadArchive}
+        disabled={selectedCount === 0}
+        className="w-full py-2.5 px-4 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-45 text-white text-[14px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] cursor-pointer"
+      >
+        {exportDone ? (
+          <>
+            <Check className="w-4 h-4 stroke-[2.5]" />
+            <span>JSON Archive Downloaded</span>
+          </>
+        ) : (
+          <>
+            <Download className="w-4 h-4" />
+            <span>Download JSON Archive</span>
+          </>
+        )}
+      </button>
     </div>
   );
 };

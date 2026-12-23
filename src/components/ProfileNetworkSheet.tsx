@@ -754,12 +754,6 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                             <h4 className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
                               {community.name}
                             </h4>
-                            {(() => {
-                              const badge = getProfileBadgeStyle(community.name);
-                              return (
-                                <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
-                              );
-                            })()}
                           </div>
 
                           {/* Status — ALWAYS visible and crisp */}
@@ -1520,12 +1514,6 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                               <p className="text-[14px] font-bold text-slate-900 dark:text-white truncate">
                                 {community.name}
                               </p>
-                              {(() => {
-                                const badge = getProfileBadgeStyle(community.name);
-                                return (
-                                  <VerificationBadge tier={badge.tier} size={16} title={badge.title} />
-                                );
-                              })()}
                             </div>
                             <p
                               className={`text-[12px] font-semibold mt-0.5 truncate ${

@@ -636,9 +636,9 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
               <div className="px-4 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
-                  <span className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] truncate leading-tight">
+                  <h3 className="text-[16.5px] font-bold tracking-[-0.015em] text-slate-950 dark:text-white truncate leading-tight">
                     Verified Links
-                  </span>
+                  </h3>
                 </div>
               </div>
 
@@ -651,7 +651,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                       <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                         Work Email
                       </span>
-                      <span className="text-[14px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
+                      <span className="text-[14px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
                         {profile.email}
                       </span>
                     </div>
@@ -692,7 +692,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                           href={normalizeExternalUrl(linkedinDisplay)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                          className="text-[14px] font-semibold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                         >
                           {linkedinDisplay}
                         </a>
@@ -737,7 +737,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                           href={normalizeExternalUrl(githubDisplay)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                          className="text-[14px] font-semibold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                         >
                           {githubDisplay}
                         </a>
@@ -793,7 +793,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.honors}
                     </span>
-                    <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                    <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                       Honor
                     </span>
                   </div>
@@ -801,7 +801,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                       {profile.metrics.patentsCount}
                     </span>
-                    <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                    <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                       Projects &amp; Works
                     </span>
                   </div>
@@ -809,7 +809,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                       {profile.metrics.contributorRank}
                     </span>
-                    <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                    <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                       Contributor
                     </span>
                   </div>
@@ -841,14 +841,14 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                         <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <h4 className="text-[14.5px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
+                            <h4 className="text-[14px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
                               {item.title}
                             </h4>
                             <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
                               {String(item.year || '').replace(/\s*–\s*/g, '–')}
                             </span>
                           </div>
-                          <p className="text-[12.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
+                          <p className="text-[12px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
                             {item.organization}
                           </p>
                         </div>

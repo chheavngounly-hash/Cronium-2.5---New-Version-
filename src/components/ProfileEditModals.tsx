@@ -1000,7 +1000,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
               </div>
 
               <div>
-                <label className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">
+                <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                   Highlight Title
                 </label>
                 <input
@@ -1008,13 +1008,13 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="e.g. Self-Watering Balcony Herb Box"
-                  data-nest-modal-field="12.5"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  data-nest-modal-field="13.5"
+                  className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">
+                <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                   Group or Event
                 </label>
                 <input
@@ -1022,14 +1022,14 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   value={formOrg}
                   onChange={(e) => setFormOrg(e.target.value)}
                   placeholder="e.g. Weekend Home Project"
-                  data-nest-modal-field="12.5"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  data-nest-modal-field="13.5"
+                  className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">
+                  <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                     Year / Period
                   </label>
                   <input
@@ -1037,12 +1037,12 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                     value={formYear}
                     onChange={(e) => setFormYear(e.target.value)}
                     placeholder="2025"
-                    data-nest-modal-field="12.5"
-                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    data-nest-modal-field="13.5"
+                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">
+                  <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                     Category Tag
                   </label>
                   <input
@@ -1050,14 +1050,14 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                     value={formBadge}
                     onChange={(e) => setFormBadge(e.target.value)}
                     placeholder="Featured Project"
-                    data-nest-modal-field="12.5"
-                    className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                    data-nest-modal-field="13.5"
+                    className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">
+                <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                   Description
                 </label>
                 <textarea
@@ -1065,8 +1065,8 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   value={formDesc}
                   onChange={(e) => setFormDesc(e.target.value)}
                   placeholder="Share what you built or why this moment stood out..."
-                  data-nest-modal-field="12.5"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5 text-[12.5px] text-slate-900 dark:text-white placeholder:text-[12px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-snug transition-colors"
+                  data-nest-modal-field="13.5"
+                  className="w-full rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 px-3 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[12.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-snug transition-colors"
                 />
               </div>
 
@@ -1088,7 +1088,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">
+                    <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                       Honor
                     </label>
                     <input
@@ -1096,11 +1096,11 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       value={draftMetrics.honors}
                       onChange={(e) => handleMetricChange('honors', e.target.value)}
                       data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
+                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">
+                    <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                       Projects &amp; Works
                     </label>
                     <input
@@ -1108,11 +1108,11 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       value={draftMetrics.patents}
                       onChange={(e) => handleMetricChange('patents', e.target.value)}
                       data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
+                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">
+                    <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                       Contributor
                     </label>
                     <input
@@ -1120,7 +1120,7 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                       value={draftMetrics.contributor}
                       onChange={(e) => handleMetricChange('contributor', e.target.value)}
                       data-nest-modal-field="13.5"
-                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-[#F8FAFC] dark:bg-slate-800/70 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
+                      className="w-full text-[13.5px] font-bold text-center px-2 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 text-slate-900 dark:text-white transition-colors"
                     />
                   </div>
                 </div>

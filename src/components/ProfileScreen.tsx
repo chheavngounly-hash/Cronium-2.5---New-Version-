@@ -1811,9 +1811,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <div className="px-4 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <Building2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
-              <span className="text-[16.5px] font-bold text-slate-950 dark:text-white tracking-[-0.015em] truncate leading-tight">
+              <h3 className="text-[16.5px] font-bold tracking-[-0.015em] text-slate-950 dark:text-white truncate leading-tight">
                 Verified Links
-              </span>
+              </h3>
             </div>
             <button
               type="button"
@@ -1836,7 +1836,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                     Work Email
                   </span>
-                  <span className="text-[14px] font-medium text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
+                  <span className="text-[14px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
                     {workEmail}
                   </span>
                 </div>
@@ -1877,7 +1877,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       href={normalizeExternalHref(linkedinUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                      className="text-[14px] font-semibold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                     >
                       {formatDisplayUrl(linkedinUrl)}
                     </a>
@@ -1922,7 +1922,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       href={normalizeExternalHref(githubUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                      className="text-[14px] font-semibold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                     >
                       {formatDisplayUrl(githubUrl)}
                     </a>
@@ -1972,7 +1972,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[14px] font-medium text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                        className="text-[14px] font-semibold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
                       >
                         {formatDisplayUrl(link.url)}
                       </a>
@@ -2058,7 +2058,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.honors}
               </span>
-              <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Honor
               </span>
             </div>
@@ -2066,7 +2066,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight tabular-nums whitespace-nowrap">
                 {achievementMetrics.patents}
               </span>
-              <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Projects &amp; Works
               </span>
             </div>
@@ -2074,7 +2074,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="block text-[17px] font-bold text-slate-950 dark:text-white tracking-[-0.02em] leading-tight whitespace-nowrap">
                 {achievementMetrics.contributor}
               </span>
-              <span className="block text-[11.5px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+              <span className="block text-[12px] font-normal text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
                 Contributor
               </span>
             </div>
@@ -2093,14 +2093,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <TalentShowcaseIcon icon={item.icon} size="sm" className="mt-0.5 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-[14.5px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
+                      <h4 className="text-[14px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] truncate">
                         {item.title}
                       </h4>
                       <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 shrink-0 tabular-nums leading-snug">
                         {item.year.replace(/\s*–\s*/g, '–')}
                       </span>
                     </div>
-                    <p className="text-[12.5px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
+                    <p className="text-[12px] font-medium text-[#5B4CE6] dark:text-[#9D78FF] leading-snug mt-0.5 truncate">
                       {item.organization}
                     </p>
                   </div>
@@ -2852,9 +2852,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <button
                         type="button"
                         onClick={handleClearCache}
-                        className="px-3 py-1.5 text-[13px] text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-xl font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-rose-200 dark:border-rose-900 shrink-0"
+                        className="px-3 py-1.5 text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200/80 dark:border-slate-700 shrink-0"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                         <span>{cacheCleared ? 'Cleared!' : 'Clear Storage'}</span>
                       </button>
                     </div>
