@@ -2271,7 +2271,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
-                  <h3 className="text-[20px] font-extrabold text-slate-900 dark:text-white font-display tracking-[-0.02em] leading-tight">
+                  <h3 className="text-[19px] font-bold text-slate-900 dark:text-white font-display tracking-tight leading-tight">
                     Settings
                   </h3>
                 </>
@@ -2287,7 +2287,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <ArrowLeft className="w-4 h-4" />
                   </button>
                   <div className="min-w-0">
-                    <h3 className="text-[15.5px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
+                    <h3 className="text-[19px] font-bold text-slate-900 dark:text-white font-display tracking-tight leading-tight truncate">
                       {activeSettingsSection === 'account'
                         ? userName
                         : activeSettingsSection === 'security'
@@ -2300,7 +2300,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         ? 'Notifications'
                         : 'Interface Appearance'}
                     </h3>
-                    <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate">
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5 leading-snug">
                       {activeSettingsSection === 'account'
                         ? 'Account details & workspace reset'
                         : activeSettingsSection === 'security'
@@ -2342,7 +2342,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-[15px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white truncate leading-snug">
                             {userName}
                           </span>
                           {(() => {
@@ -2355,7 +2355,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             );
                           })()}
                         </div>
-                        <span className="text-[12px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 block truncate mt-0.5 leading-snug">
                           @jennies ·{' '}
                           {userPlan === 'pro'
                             ? 'Ultra Executive Plan'
@@ -2366,7 +2366,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[12px] font-semibold">
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[12.5px] font-semibold">
                         Verified
                       </span>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -2375,7 +2375,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   {/* Section 1: Account & Privacy */}
                   <div>
-                    <p className="text-[12px] font-medium text-slate-500 dark:text-slate-400 px-1 mb-2">
+                    <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Account &amp; Privacy
                     </p>
                     <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
@@ -2390,10 +2390,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             <ShieldCheck className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0">
-                            <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
                               Security &amp; Authentication
                             </span>
-                            <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                               {biometricsEnabled
                                 ? 'Face ID & Touch ID active'
                                 : 'Screen lock off · PIN ready'}
@@ -2414,10 +2414,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             <Laptop className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
                               Connected Devices
                             </span>
-                            <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                               {authUser
                                 ? `${syncedDevices.length || 1} synced · ${authUser.email || 'Cloud Sync active'}`
                                 : 'Sign in with Google to sync across devices'}
@@ -2438,10 +2438,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             <Database className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0">
-                            <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
                               Offline Storage
                             </span>
-                            <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                               {isOfflineMode ? 'Offline' : 'Online'} · 32.4 MB saved
                             </span>
                           </div>
@@ -2453,7 +2453,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                   {/* Section 2: Preferences */}
                   <div>
-                    <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 px-1 mb-2">
+                    <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Preferences
                     </p>
                     <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
@@ -2468,10 +2468,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             <Bell className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
                           <div className="min-w-0">
-                            <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
                               Notifications
                             </span>
-                            <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                               {soundEnabled
                                 ? 'Push alerts & audio active'
                                 : 'Push alerts active · Audio muted'}
@@ -2496,10 +2496,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             )}
                           </div>
                           <div className="min-w-0">
-                            <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
                               Interface Appearance
                             </span>
-                            <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                               {darkMode ? 'Dark Obsidian Theme' : 'Light Executive Theme'}
                             </span>
                           </div>
@@ -2522,11 +2522,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           window.location.reload();
                         }
                       }}
-                      className="px-4 py-1.5 rounded-xl text-[13.5px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                      className="px-4 py-1.5 rounded-xl text-[14px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
                     >
                       Sign Out
                     </button>
-                    <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                    <p className="text-[12.5px] text-slate-400 dark:text-slate-500">
                       Cronium v2.4 · Private &amp; Protected
                     </p>
                   </div>
@@ -2549,7 +2549,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-[14.5px] font-bold text-slate-900 dark:text-white truncate leading-tight">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white truncate leading-snug">
                             {userName}
                           </span>
                           {(() => {
@@ -2562,7 +2562,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                             );
                           })()}
                         </div>
-                        <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 block truncate mt-0.5 leading-snug">
                           @jennies ·{' '}
                           {userPlan === 'pro'
                             ? 'Ultra Executive Plan'
@@ -2572,7 +2572,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold shrink-0">
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[12.5px] font-semibold shrink-0">
                       Verified
                     </span>
                   </div>
@@ -2585,10 +2585,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <RotateCcw className="w-[18px] h-[18px] stroke-[2]" />
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[14.5px] font-bold text-slate-900 dark:text-white leading-snug block">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                             Reset to Default
                           </span>
-                          <span className="text-[12.5px] text-slate-500 dark:text-slate-400 block mt-1 leading-snug">
+                          <span className="text-[13px] text-slate-500 dark:text-slate-400 block mt-0.5 leading-snug">
                             Restore workspace, communities, and preferences.
                           </span>
                         </div>
@@ -2616,10 +2616,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Fingerprint className="w-5 h-5 text-[#5A6577] dark:text-slate-400 shrink-0" />
                         <div className="min-w-0">
-                          <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                             Face ID &amp; Touch ID Sign-In
                           </span>
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                          <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                             Quick, secure sign-in with Touch ID or Face ID
                           </span>
                         </div>
@@ -2641,11 +2641,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between gap-3 border-t border-slate-200/80 dark:border-slate-800 pt-3">
-                      <div className="text-xs text-slate-600 dark:text-slate-300 min-w-0">
-                        <span className="font-semibold block text-slate-900 dark:text-white">
+                      <div className="min-w-0">
+                        <span className="text-[14.5px] font-semibold block text-slate-900 dark:text-white leading-snug">
                           Lock Session Immediately
                         </span>
-                        <span className="text-[11px] text-slate-400 block">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                           Requires Face ID or PIN to unlock
                         </span>
                       </div>
@@ -2656,7 +2656,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           setActiveSettingsSection(null);
                           onLockApp();
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13px] font-medium whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 text-[13.5px] font-semibold whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0"
                       >
                         <Lock className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.9]" />
                         <span>Lock Now</span>
@@ -2665,24 +2665,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   </div>
 
                   {/* Account Protection Details */}
-                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs">
-                    <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold uppercase tracking-wider text-[11px]">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-[13px]">
+                    <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-semibold text-[14.5px]">
                       <ShieldCheck className="w-4 h-4 text-[#5A6577] dark:text-slate-400" />
                       <span>Account Protection</span>
                     </div>
-                    <div className="flex items-center justify-between py-1 border-t border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <span className="text-slate-500 dark:text-slate-400">Sign-in Protection</span>
                       <span className="font-semibold text-slate-900 dark:text-white">
                         {biometricsEnabled ? 'Active & Ready' : 'Not Enabled'}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between py-1 border-t border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <span className="text-slate-500 dark:text-slate-400">Message Privacy</span>
                       <span className="font-semibold text-slate-800 dark:text-slate-200">
                         Private &amp; Encrypted
                       </span>
                     </div>
-                    <div className="flex items-center justify-between py-1 border-t border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <span className="text-slate-500 dark:text-slate-400">Privacy Mode</span>
                       <span className="font-semibold text-slate-800 dark:text-slate-200">
                         Private · No activity logs
@@ -2694,19 +2694,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <div className="space-y-3">
                   <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
+                      <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 truncate">
                         {authUser ? authUser.email || 'Cloud Sync Active' : 'Cross-Device Cloud Sync'}
                       </span>
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[11.5px] font-medium whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[12.5px] font-semibold whitespace-nowrap shrink-0">
                         {authUser ? `${syncedDevices.length} Synced` : 'Local Only'}
                       </span>
                     </div>
 
-                    <div className="space-y-2 text-xs">
+                    <div className="space-y-2">
                       {syncedDevices.map((device) => (
                         <div
                           key={device.id}
-                          className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2"
+                          className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             {device.type === 'desktop' ? (
@@ -2717,15 +2717,15 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               <Smartphone className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                             )}
                             <div className="min-w-0">
-                              <span className="font-semibold text-slate-800 dark:text-slate-200 block truncate">
+                              <span className="text-[14px] font-semibold text-slate-800 dark:text-slate-200 leading-snug block truncate">
                                 {device.name}
                               </span>
-                              <span className="text-[10.5px] text-slate-400 block truncate">
+                              <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                                 {device.os}
                               </span>
                             </div>
                           </div>
-                          <span className={`text-[12px] font-normal shrink-0 ${device.isCurrent ? 'text-slate-500 dark:text-slate-400' : 'text-slate-400'}`}>
+                          <span className={`text-[13px] font-normal shrink-0 ${device.isCurrent ? 'text-slate-500 dark:text-slate-400' : 'text-slate-400'}`}>
                             {device.isCurrent ? 'This Device' : device.lastSync}
                           </span>
                         </div>
@@ -2737,9 +2737,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         type="button"
                         onClick={() => void signInWithGoogle()}
                         disabled={isSigningIn}
-                        className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#522CD6] disabled:opacity-60 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs touch-manipulation"
+                        className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#522CD6] disabled:opacity-60 text-white text-[14px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs touch-manipulation"
                       >
-                        {isSigningIn ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Cloud className="w-3.5 h-3.5" />}
+                        {isSigningIn ? <Loader2 className="w-4 h-4 animate-spin" /> : <Cloud className="w-4 h-4" />}
                         <span>{isSigningIn ? 'Signing in...' : 'Sign in with Google to Sync Devices'}</span>
                       </button>
                     ) : (
@@ -2750,9 +2750,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           setActiveSettingsSection(null);
                           onOpenDeviceSync();
                         }}
-                        className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs touch-manipulation"
+                        className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[14px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs touch-manipulation"
                       >
-                        <RefreshCw className="w-3.5 h-3.5" />
+                        <RefreshCw className="w-4 h-4" />
                         <span>Manage Cross-Device Sync</span>
                       </button>
                     )}
@@ -2763,10 +2763,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                        <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Connection Status
                         </span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                           {isOfflineMode
                             ? 'Working offline — updates will sync once reconnected'
                             : 'Connected and syncing live'}
@@ -2775,7 +2775,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <button
                         type="button"
                         onClick={onToggleOfflineMode}
-                        className={`px-3 py-1 text-xs font-semibold rounded-full flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
+                        className={`px-3 py-1.5 text-[13px] font-semibold rounded-full flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
                           isOfflineMode
                             ? 'bg-[#633BF5] text-white'
                             : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800'
@@ -2792,10 +2792,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                     <div className="flex items-center justify-between gap-3 border-t border-slate-200/80 dark:border-slate-800 pt-3">
                       <div className="min-w-0">
-                        <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                        <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Saved Offline Data
                         </span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                           {cacheCleared
                             ? '0.0 MB saved · Storage cleared'
                             : '32.4 MB of messages saved for offline viewing'}
@@ -2804,7 +2804,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <button
                         type="button"
                         onClick={handleClearCache}
-                        className="px-3 py-1.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-xl font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-rose-200 dark:border-rose-900 shrink-0"
+                        className="px-3 py-1.5 text-[13px] text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-xl font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-rose-200 dark:border-rose-900 shrink-0"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>{cacheCleared ? 'Cleared!' : 'Clear Storage'}</span>
@@ -2813,24 +2813,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   </div>
 
                   {/* Storage Breakdown */}
-                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs">
-                    <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold uppercase tracking-wider text-[11px]">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-[13px]">
+                    <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-semibold text-[14.5px]">
                       <Database className="w-4 h-4 text-[#5A6577] dark:text-slate-400" />
                       <span>Storage Breakdown</span>
                     </div>
-                    <div className="flex items-center justify-between py-1 border-t border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <span className="text-slate-500 dark:text-slate-400">Saved Messages</span>
                       <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                         {cacheCleared ? '0.0 MB' : '18.6 MB'}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between py-1 border-t border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <span className="text-slate-500 dark:text-slate-400">Saved Photos &amp; Previews</span>
                       <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                         {cacheCleared ? '0.0 MB' : '11.2 MB'}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between py-1 border-t border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <span className="text-slate-500 dark:text-slate-400">Sync Data</span>
                       <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                         {cacheCleared ? '0.0 MB' : '2.6 MB'}
@@ -2849,10 +2849,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <VolumeX className="w-5 h-5 text-[#5A6577] dark:text-slate-400 shrink-0" />
                         )}
                         <div className="min-w-0">
-                          <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                             Notification Audio
                           </span>
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                          <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                             {soundEnabled
                               ? 'Play audio tone on incoming alerts'
                               : 'Audio alerts currently muted'}
@@ -2878,25 +2878,25 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <button
                       type="button"
                       onClick={onTriggerTestPush}
-                      className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                      className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[14px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                     >
-                      <Bell className="w-3.5 h-3.5" />
+                      <Bell className="w-4 h-4" />
                       <span>Simulate Incoming Push Notification</span>
                     </button>
                   </div>
 
                   {/* Notification Channels */}
                   <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                    <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 block">
                       Alert Categories
                     </span>
 
                     <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <div className="min-w-0 pr-2">
-                        <span className="text-xs font-semibold text-slate-900 dark:text-white block">
+                        <span className="text-[14px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Direct Messages
                         </span>
-                        <span className="text-[11px] text-slate-400 block">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                           Encrypted 1-on-1 message alerts
                         </span>
                       </div>
@@ -2918,10 +2918,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                     <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <div className="min-w-0 pr-2">
-                        <span className="text-xs font-semibold text-slate-900 dark:text-white block">
+                        <span className="text-[14px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Community Mentions
                         </span>
-                        <span className="text-[11px] text-slate-400 block">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                           Replies &amp; highlights in joined nests
                         </span>
                       </div>
@@ -2943,10 +2943,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                     <div className="flex items-center justify-between py-1.5 border-t border-slate-200/80 dark:border-slate-800">
                       <div className="min-w-0 pr-2">
-                        <span className="text-xs font-semibold text-slate-900 dark:text-white block">
+                        <span className="text-[14px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Network Connections
                         </span>
-                        <span className="text-[11px] text-slate-400 block">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                           New verified connection requests
                         </span>
                       </div>
@@ -2989,10 +2989,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         {!darkMode && <CheckCircle2 className="w-4 h-4 text-[#633BF5]" />}
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                        <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Light Executive
                         </span>
-                        <span className="text-[10.5px] text-slate-500 dark:text-slate-400 block">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                           Crisp high-contrast default
                         </span>
                       </div>
@@ -3016,10 +3016,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         {darkMode && <CheckCircle2 className="w-4 h-4 text-[#9D78FF]" />}
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                        <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Dark Obsidian
                         </span>
-                        <span className="text-[10.5px] text-slate-500 dark:text-slate-400 block">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                           Low-glare night mode
                         </span>
                       </div>

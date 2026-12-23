@@ -801,7 +801,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
         aria-hidden={!showJumpArrow}
         tabIndex={showJumpArrow ? 0 : -1}
         title="Go to Direct Messages"
-        className={`absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 w-11 h-11 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-indigo-200/90 dark:border-indigo-500/40 text-[#633BF5] dark:text-indigo-300 shadow-[0_8px_22px_rgba(99,59,245,0.22)] hover:shadow-[0_10px_26px_rgba(99,59,245,0.3)] hover:bg-indigo-50/95 dark:hover:bg-slate-800 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer touch-manipulation ${
+        className={`absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 w-11 h-11 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-300/90 dark:border-slate-700 text-[#5A6577] dark:text-slate-400 shadow-[0_8px_22px_rgba(15,23,42,0.12)] hover:shadow-[0_10px_26px_rgba(15,23,42,0.18)] hover:bg-slate-100/95 dark:hover:bg-slate-800 flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer touch-manipulation ${
           showJumpArrow
             ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 scale-90 translate-y-1 pointer-events-none'

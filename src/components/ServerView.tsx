@@ -2035,9 +2035,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       setShowServerMenu(false);
                       openGroupSettings();
                     }}
-                    className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2.5 cursor-pointer transition-colors"
+                    className="w-full px-3.5 py-2.5 text-left text-[14px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2.5 cursor-pointer transition-colors"
                   >
-                    <Settings className="w-4 h-4 text-[#633BF5] dark:text-violet-400" />
+                    <Settings className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                     <span>Nest Settings</span>
                   </button>
                   <div className="my-1 border-t border-slate-200/80 dark:border-slate-800" />
@@ -2057,7 +2057,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         });
                         onBack();
                       }}
-                      className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
+                      className="w-full px-3.5 py-2.5 text-left text-[14px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
                     >
                       <Trash2 className="w-4 h-4 text-rose-500" />
                       <span>Leave Nest</span>
@@ -3233,8 +3233,8 @@ export const ServerView: React.FC<ServerViewProps> = ({
               <div className="flex items-center justify-between gap-3 px-0.5">
                 {activeServerSettingsSection === null ? (
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
-                      <Settings className="w-4.5 h-4.5" />
+                    <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                      <Settings className="w-4.5 h-4.5 stroke-[1.85]" />
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-[19px] font-bold tracking-tight text-[#14112C] dark:text-white leading-tight truncate">
@@ -3291,36 +3291,36 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
-                        <GitBranch className="w-[18px] h-[18px] stroke-[2]" />
+                      <div className="w-10 h-10 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <GitBranch className="w-[18px] h-[18px] stroke-[1.85]" />
                       </div>
                       <div className="min-w-0">
                         <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Create Sub-Nest
                         </span>
-                        <span className="text-[12.5px] text-slate-500 dark:text-slate-400 block mt-0.5 leading-snug">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 block mt-0.5 leading-snug">
                           Spin off a focused group or project from this nest
                         </span>
                       </div>
                     </div>
-                    <ArrowRight className="w-4.5 h-4.5 text-[#633BF5] dark:text-violet-400 shrink-0" />
+                    <ArrowRight className="w-4.5 h-4.5 text-[#5A6577] dark:text-slate-400 shrink-0" />
                   </button>
 
                   {/* Public Continuous Auto-Invite Control Card */}
                   <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3.5 flex items-center justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-10 h-10 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 mt-0.5">
                         {continuousAutoInvite ? (
-                          <Globe className="w-[18px] h-[18px] stroke-[2]" />
+                          <Globe className="w-[18px] h-[18px] stroke-[1.85]" />
                         ) : (
-                          <Lock className="w-[18px] h-[18px] text-slate-500 dark:text-slate-400 stroke-[2]" />
+                          <Lock className="w-[18px] h-[18px] stroke-[1.85]" />
                         )}
                       </div>
                       <div className="min-w-0">
                         <div className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug">
                           Continuously invite new peers
                         </div>
-                        <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                        <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                           {continuousAutoInvite
                             ? 'Auto-invite newly matched peers while this nest stays open to the public.'
                             : 'Paused. Only existing members or direct invites can join.'}

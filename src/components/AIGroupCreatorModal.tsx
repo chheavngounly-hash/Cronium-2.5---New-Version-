@@ -925,8 +925,8 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   </span>
                 </div>
 
-                {/* Segmented Category Switcher */}
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+                {/* Clean Category Switcher without background layout */}
+                <div className="grid grid-cols-3 border-b border-slate-200/80 dark:border-slate-800">
                   {(
                     [
                       { key: 'interests', label: 'Interests', count: selectedInterests.length },
@@ -940,10 +940,10 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                         key={tab.key}
                         type="button"
                         onClick={() => setActiveBarTab(tab.key)}
-                        className={`py-2 px-2 rounded-lg text-[13.5px] font-semibold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap ${
+                        className={`py-2 px-2 text-[13.5px] font-semibold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap border-b-2 -mb-px ${
                           isActive
-                            ? 'bg-white dark:bg-slate-900 text-[#633BF5] dark:text-violet-300 shadow-xs'
-                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                            ? 'border-[#633BF5] dark:border-violet-400 text-[#633BF5] dark:text-violet-300'
+                            : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         <span>{tab.label}</span>
@@ -1798,7 +1798,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       type="button"
                       onClick={handleGenerateAIInviteNote}
                       disabled={isGeneratingInviteNote}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F2FF] hover:bg-[#EAE3FF] dark:bg-violet-950/60 dark:hover:bg-violet-900/70 transition-colors disabled:opacity-60 cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700 transition-colors disabled:opacity-60 cursor-pointer shrink-0"
                     >
                       {isGeneratingInviteNote ? (
                         <>

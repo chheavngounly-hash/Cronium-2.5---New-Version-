@@ -43,9 +43,47 @@ const BADGE_STYLES: Record<ProfileBadgeTier, ProfileBadgeStyle> = {
   gold: GOLD_BADGE_STYLE,
 };
 
-const TIER_CYCLE: ProfileBadgeTier[] = ['purple', 'gold', 'purple'];
+/**
+ * Exact 10-slot distribution matching:
+ * - 3.5 / 5 (70% = 7/10) without badge ('none')
+ * - 1.0 / 5 (20% = 2/10) with Cronium Pro badge ('purple')
+ * - 0.5 / 5 (10% = 1/10) with Cronium Ultra badge ('gold')
+ */
+const BADGE_DISTRIBUTION_BUCKET: ProfileBadgeTier[] = [
+  'none',
+  'none',
+  'none',
+  'none',
+  'none',
+  'none',
+  'none',
+  'purple',
+  'purple',
+  'gold',
+];
 
 let activeCurrentUserPlan: UserPlan = 'free';
+
+// Shuffled deck + per-profile cache so badge assignments are randomly varied across profiles
+// while staying consistent for the same person across lists, search, posts, and profile views.
+const assignedTierByPerson = new Map<string, ProfileBadgeTier>();
+let remainingShuffledDeck: ProfileBadgeTier[] = [];
+
+function createShuffledDeck(): ProfileBadgeTier[] {
+  const deck = [...BADGE_DISTRIBUTION_BUCKET];
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+
+function drawNextRandomTier(): ProfileBadgeTier {
+  if (remainingShuffledDeck.length === 0) {
+    remainingShuffledDeck = createShuffledDeck();
+  }
+  return remainingShuffledDeck.pop() ?? 'none';
+}
 
 /**
  * Normalizes a person's display name (stripping honorifics like Dr./Prof. and punctuation)
@@ -60,24 +98,12 @@ function canonicalPersonKey(name: string): string {
     .trim();
 }
 
-function hashSeed(input: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  // Murmur3 avalanche finalizer for balanced distribution
-  h ^= h >>> 16;
-  h = Math.imul(h, 0x85ebca6b);
-  h ^= h >>> 13;
-  h = Math.imul(h, 0xc2b2ae35);
-  h ^= h >>> 16;
-  return h >>> 0;
-}
-
 /**
- * Returns ONE permanent, deterministic badge style (none for free users without a subscription,
- * purple for Cronium Pro, gold for Cronium Ultra) for each person across the entire platform.
+ * Returns a profile's verification badge style:
+ * - For the current user (Jennies): follows their active subscription plan (`free` -> none, `plus` -> Pro purple, `pro` -> Ultra gold).
+ * - For other profiles across the platform: randomly varied using a shuffled balanced distribution
+ *   (3.5/5 without badge, 1/5 Cronium Pro purple, 0.5/5 Cronium Ultra gold), cached per profile
+ *   so each person keeps a consistent badge everywhere they appear.
  */
 export function getProfileBadgeStyle(
   name: string,
@@ -98,6 +124,10 @@ export function getProfileBadgeStyle(
     return BADGE_STYLES.none;
   }
 
-  const tier = TIER_CYCLE[hashSeed(`badge_s3:${canonical}`) % TIER_CYCLE.length];
+  let tier = assignedTierByPerson.get(canonical);
+  if (!tier) {
+    tier = drawNextRandomTier();
+    assignedTierByPerson.set(canonical, tier);
+  }
   return BADGE_STYLES[tier];
 }

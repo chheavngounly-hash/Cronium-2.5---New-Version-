@@ -349,11 +349,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div
-          className={`px-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-3 shrink-0 ${
-            isHelpModal ? 'py-4' : 'py-3.5'
-          }`}
-        >
+        <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={onClose}
@@ -367,18 +363,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
             <HeaderIcon className="w-[18px] h-[18px] text-[#5A6577] dark:text-slate-400 shrink-0" />
           )}
           <div className="min-w-0 flex-1">
-            <h3
-              className={`font-bold text-slate-900 dark:text-white tracking-tight leading-tight truncate ${
-                isHelpModal ? 'text-[18px]' : 'text-[16px]'
-              }`}
-            >
+            <h3 className="text-[19px] font-bold font-display text-slate-900 dark:text-white tracking-tight leading-tight truncate">
               {title}
             </h3>
-            <p
-              className={`text-slate-500 dark:text-slate-400 truncate mt-0.5 ${
-                isHelpModal ? 'text-[13.5px]' : 'text-[12px]'
-              }`}
-            >
+            <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5 leading-snug">
               {subtitle}
             </p>
           </div>
@@ -398,13 +386,13 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                     if (e.key === 'Enter') handleAddMuted();
                   }}
                   placeholder="Mute a @handle..."
-                  className="flex-1 h-10 px-3.5 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                  className="flex-1 h-10 px-3.5 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                 />
                 <button
                   type="button"
                   onClick={handleAddMuted}
                   disabled={!newHandleInput.trim()}
-                  className="h-10 px-4 rounded-full bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-45 text-white text-[13px] font-semibold transition-all cursor-pointer active:scale-95 shrink-0"
+                  className="h-10 px-4 rounded-full bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-45 text-white text-[13.5px] font-semibold transition-all cursor-pointer active:scale-95 shrink-0"
                 >
                   Mute
                 </button>
@@ -413,10 +401,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
               {blockedEntries.length === 0 ? (
                 <div className="py-10 px-4 text-center rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 space-y-2">
                   <UserX className="w-7 h-7 text-[#5A6577] dark:text-slate-400 mx-auto" />
-                  <p className="text-[14px] font-semibold text-slate-900 dark:text-white">
+                  <p className="text-[14.5px] font-semibold text-slate-900 dark:text-white">
                     No blocked or muted accounts
                   </p>
-                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug">
                     Accounts you block or mute will appear here.
                   </p>
                 </div>
@@ -429,14 +417,14 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white truncate">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white truncate leading-snug">
                             {entry.name}
                           </span>
-                          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">
+                          <span className="text-[12.5px] font-semibold text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 shrink-0">
                             {entry.kind === 'blocked' ? 'Blocked' : 'Muted'}
                           </span>
                         </div>
-                        <p className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5 leading-snug">
                           {entry.handle} · {entry.date}
                         </p>
                       </div>
@@ -445,7 +433,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                         onClick={() =>
                           setBlockedEntries((prev) => prev.filter((item) => item.id !== entry.id))
                         }
-                        className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[12px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
+                        className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[13px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
                       >
                         {entry.kind === 'blocked' ? 'Unblock' : 'Unmute'}
                       </button>
@@ -479,10 +467,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                       className="w-full px-3.5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer text-left"
                     >
                       <div className="min-w-0">
-                        <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
+                        <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           {item.label}
                         </span>
-                        <span className="text-[12px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                           {item.desc}
                         </span>
                       </div>
@@ -504,10 +492,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                 <div className="flex items-center gap-2.5 min-w-0">
                   <WifiOff className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                   <div className="min-w-0">
-                    <span className="text-[13px] font-semibold text-slate-900 dark:text-white block">
+                    <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                       Offline Local Cache
                     </span>
-                    <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
+                    <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                       {isOfflineMode ? 'Offline mode active' : 'Online · 32.4 MB cached locally'}
                     </span>
                   </div>
@@ -559,19 +547,19 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                   value={langQuery}
                   onChange={(e) => setLangQuery(e.target.value)}
                   placeholder="Search language or country..."
-                  className="w-full h-10 pl-9.5 pr-4 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+                  className="w-full h-10 pl-9.5 pr-4 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
                 />
               </div>
 
               <div className="flex items-center justify-between px-0.5 -mt-1.5">
-                <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400">
                   {filteredLanguages.length} of {WORLD_LANGUAGES.length} country languages
                 </span>
                 {langQuery.trim() && (
                   <button
                     type="button"
                     onClick={() => setLangQuery('')}
-                    className="text-[11.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer"
+                    className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer"
                   >
                     Clear
                   </button>
@@ -581,10 +569,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
               <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-y-auto max-h-[340px] bg-white dark:bg-slate-900">
                 {filteredLanguages.length === 0 ? (
                   <div className="py-8 px-4 text-center">
-                    <p className="text-[13.5px] font-semibold text-slate-700 dark:text-slate-200">
+                    <p className="text-[14.5px] font-semibold text-slate-700 dark:text-slate-200">
                       No matching country or language found
                     </p>
-                    <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
                       Try another country name or language.
                     </p>
                   </div>
@@ -607,10 +595,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                         }`}
                       >
                         <div className="min-w-0">
-                          <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block truncate">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
                             {lang.label}
                           </span>
-                          <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block truncate">
+                          <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
                             {lang.region}
                           </span>
                         </div>
@@ -625,10 +613,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
 
               <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
+                  <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                     24-Hour Time Format
                   </span>
-                  <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
+                  <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                     {use24Hour ? 'Example: 18:30' : 'Example: 6:30 PM'}
                   </span>
                 </div>
@@ -650,7 +638,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
               </div>
 
               {langSavedToast && (
-                <p className="text-center text-[12px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <p className="text-center text-[13px] font-semibold text-emerald-600 dark:text-emerald-400">
                   Language &amp; region preference saved
                 </p>
               )}
@@ -670,10 +658,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                       <Sun className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                     )}
                     <div className="min-w-0">
-                      <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
+                      <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                         Dark Appearance
                       </span>
-                      <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
+                      <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                         {darkMode ? 'Dark Obsidian theme enabled' : 'Light workspace theme enabled'}
                       </span>
                     </div>
@@ -704,10 +692,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                       <VolumeX className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                     )}
                     <div className="min-w-0">
-                      <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
+                      <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                         Sound &amp; Chimes
                       </span>
-                      <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
+                      <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                         {soundEnabled ? 'Notification chimes active' : 'Audio chimes muted'}
                       </span>
                     </div>
@@ -732,10 +720,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                 {/* Reduced Motion */}
                 <div className="px-3.5 py-3 flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
+                    <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                       Reduce Motion
                     </span>
-                    <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
+                    <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                       Minimize transitions and animated effects
                     </span>
                   </div>
@@ -759,10 +747,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                 {/* High Contrast */}
                 <div className="px-3.5 py-3 flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
+                    <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                       Higher Text Contrast
                     </span>
-                    <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
+                    <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                       Sharpen borders and secondary label contrast
                     </span>
                   </div>
@@ -786,7 +774,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
 
               {/* Text Scale */}
               <div className="space-y-2">
-                <span className="text-[12.5px] font-semibold text-slate-700 dark:text-slate-300 px-0.5 block">
+                <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 px-0.5 block">
                   Reading Text Size
                 </span>
                 <div className="grid grid-cols-3 gap-2">
@@ -795,7 +783,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                       key={scale}
                       type="button"
                       onClick={() => setTextScale(scale)}
-                      className={`py-2 rounded-xl border text-[13px] font-semibold capitalize transition-colors cursor-pointer ${
+                      className={`py-2 rounded-xl border text-[13.5px] font-semibold capitalize transition-colors cursor-pointer ${
                         textScale === scale
                           ? 'bg-[#633BF5] border-[#633BF5] text-white'
                           : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -817,10 +805,10 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Fingerprint className="w-4.5 h-4.5 text-[#5A6577] dark:text-slate-400 shrink-0" />
                     <div className="min-w-0">
-                      <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
+                      <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                         Biometric App Lock
                       </span>
-                      <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
+                      <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                         {biometricsEnabled ? 'Face ID & Touch ID active' : 'Require Face ID or PIN to unlock'}
                       </span>
                     </div>
@@ -853,15 +841,15 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Laptop className="w-4.5 h-4.5 text-[#5A6577] dark:text-slate-400 shrink-0" />
                     <div className="min-w-0">
-                      <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white block">
+                      <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                         Active Sessions &amp; Devices
                       </span>
-                      <span className="text-[11.5px] text-slate-500 dark:text-slate-400 block">
+                      <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
                         Manage signed-in devices &amp; cloud sync
                       </span>
                     </div>
                   </div>
-                  <span className="text-[12px] font-semibold text-[#633BF5] dark:text-violet-400 shrink-0">
+                  <span className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-400 shrink-0">
                     Manage
                   </span>
                 </button>
@@ -886,7 +874,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                       onClose();
                       onOpenFullSettings();
                     }}
-                    className="py-2.5 px-4 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[13px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
+                    className="py-2.5 px-4 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[13.5px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
                   >
                     All Settings
                   </button>
@@ -905,13 +893,13 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                   value={helpQuery}
                   onChange={(e) => setHelpQuery(e.target.value)}
                   placeholder="Search help..."
-                  className="w-full h-11 pl-11 pr-4 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[14.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7E22FA]"
+                  className="w-full h-11 pl-11 pr-4 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7E22FA]"
                 />
               </div>
 
               <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden bg-white dark:bg-slate-900">
                 {filteredFaqs.length === 0 ? (
-                  <div className="px-4 py-6 text-center text-[13.5px] text-slate-500 dark:text-slate-400">
+                  <div className="px-4 py-6 text-center text-[13px] text-slate-500 dark:text-slate-400">
                     No help topics matched &ldquo;{helpQuery}&rdquo;. Ask us directly below.
                   </div>
                 ) : (
@@ -922,9 +910,9 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                         <button
                           type="button"
                           onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                          className="w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                          className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
                         >
-                          <span className="text-[15px] font-bold text-slate-900 dark:text-white leading-snug">
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug">
                             {faq.q}
                           </span>
                           <ChevronDown
@@ -936,7 +924,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                           />
                         </button>
                         {isOpen && (
-                          <p className="px-4 pb-4 -mt-1 text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                          <p className="px-4 pb-3.5 -mt-0.5 text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
                             {faq.a}
                           </p>
                         )}
@@ -947,7 +935,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
               </div>
 
               <div className="space-y-2.5 pt-0.5">
-                <label className="text-[14px] font-semibold text-slate-800 dark:text-slate-200 block">
+                <label className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 block">
                   Contact Support
                 </label>
                 <div className="flex items-center gap-2.5">
@@ -966,7 +954,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                       }
                     }}
                     placeholder="How can we help?"
-                    className="flex-1 h-11 px-4 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7E22FA]"
+                    className="flex-1 h-11 px-4 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7E22FA]"
                   />
                   <button
                     type="button"
@@ -985,7 +973,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                   </button>
                 </div>
                 {supportSent && (
-                  <p className="text-[12.5px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <p className="text-[13px] font-semibold text-emerald-600 dark:text-emerald-400">
                     Support request sent — we will reply to {userEmail}.
                   </p>
                 )}
@@ -998,7 +986,7 @@ export const ProfileUtilityModal: React.FC<ProfileUtilityModalProps> = ({
                     onClose();
                     onResetToDefaults();
                   }}
-                  className="w-full h-12 px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-[0.99]"
+                  className="w-full h-12 px-4 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[14px] font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-[0.99]"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Reset Demo Workspace</span>

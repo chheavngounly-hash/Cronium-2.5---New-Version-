@@ -553,9 +553,7 @@ export const PromptPersonCard: React.FC<PromptPersonCardProps> = ({
               <h4 className="text-[15px] font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                 {person.name}
               </h4>
-              {person.verified && (
-                <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
-              )}
+              <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
             </div>
           </div>
 

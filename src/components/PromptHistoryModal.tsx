@@ -375,7 +375,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                   {/* Card Top Row: Stage Pill + Timestamp + Delete */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="text-[12px] font-semibold px-3 py-1 rounded-full leading-none shrink-0 bg-[#F2ECFF] dark:bg-indigo-950/70 text-[#6432F5] dark:text-indigo-300">
+                      <span className="text-[12px] font-semibold leading-none shrink-0 text-[#6432F5] dark:text-indigo-300">
                         {stageLabel}
                       </span>
                       <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 truncate">

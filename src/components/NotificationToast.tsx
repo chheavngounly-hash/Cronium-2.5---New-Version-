@@ -88,7 +88,7 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({
                 <MessageSquare className="w-2.5 h-2.5" /> Comment
               </span>
             ) : toast.type === 'event' ? (
-              <span className="text-[10px] text-[#334155] dark:text-slate-200 font-medium flex items-center gap-0.5 shrink-0 bg-[#EFF3F8] dark:bg-slate-800 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium flex items-center gap-0.5 shrink-0">
                 <Calendar className="w-2.5 h-2.5" /> Event
               </span>
             ) : (
