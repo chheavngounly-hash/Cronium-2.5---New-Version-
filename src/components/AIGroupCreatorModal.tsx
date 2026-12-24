@@ -50,6 +50,8 @@ interface AIGroupCreatorModalProps {
   savedGoals?: string[];
   userPlan?: UserPlan;
   onUnlockPlan?: (plan: UserPlan) => void;
+  currentNestCount?: number;
+  maxAllowedNests?: number;
 }
 
 interface MatchedInviteBlueprint {
@@ -152,6 +154,8 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   onCreateServer,
   userPlan = 'free',
   onUnlockPlan,
+  currentNestCount,
+  maxAllowedNests,
 }) => {
   const [step, setStep] = useState<'compose' | 'review'>('compose');
   const [prompt, setPrompt] = useState('');
@@ -203,7 +207,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   const [selectedInviteIds, setSelectedInviteIds] = useState<Set<string>>(new Set());
   const [showAllPeers, setShowAllPeers] = useState(false);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
-  const [subscriptionNoticeMode, setSubscriptionNoticeMode] = useState<'peers' | 'autoinvite'>('peers');
+  const [subscriptionNoticeMode, setSubscriptionNoticeMode] = useState<
+    'peers' | 'autoinvite' | 'nestlimit'
+  >('peers');
   const [viewingMemberProfile, setViewingMemberProfile] = useState<ServerMember | null>(null);
 
   const scrollBodyRef = useRef<HTMLDivElement | null>(null);
@@ -213,6 +219,10 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   const pointsChallengesRef = useRef<HTMLDivElement | null>(null);
 
   const isFreePlan = userPlan === 'free';
+  const effectiveMaxNests =
+    maxAllowedNests ?? (userPlan === 'pro' ? 50 : userPlan === 'plus' ? 30 : 20);
+  const hasReachedNestLimit =
+    typeof currentNestCount === 'number' && currentNestCount >= effectiveMaxNests;
   const hasCuratedNestAddon = loadActiveCustomAddons().curatedServersQty > 0;
   const isAutoInviteLocked =
     isFreePlan &&
@@ -681,6 +691,17 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
 
   const handleLaunchServer = () => {
     if (!blueprint) return;
+    if (hasReachedNestLimit) {
+      if (userPlan !== 'pro') {
+        setSubscriptionNoticeMode('nestlimit');
+        setShowSubscriptionModal(true);
+      } else {
+        setErrorMessage(
+          `You've reached your ${effectiveMaxNests}-nest limit (joined & created). Leave an existing nest to create a new one.`
+        );
+      }
+      return;
+    }
     const finalName = editableServerName.trim() || blueprint.serverName;
     const finalDescription = editableDescription.trim() || blueprint.description;
     const finalInviteNote = editableInviteNote.trim();
@@ -1906,7 +1927,16 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         currentPlan={userPlan}
         zIndexClassName="z-[70]"
         bannerNotice={
-          subscriptionNoticeMode === 'autoinvite'
+          subscriptionNoticeMode === 'nestlimit'
+            ? {
+                title: `Nest Limit Reached (${currentNestCount ?? effectiveMaxNests}/${effectiveMaxNests} Nests)`,
+                subtitle:
+                  userPlan === 'plus'
+                    ? 'Your 30 total nests (joined & created) are full. Upgrade to Cronium Ultra for up to 50 total nests.'
+                    : 'Your 20 total nests (joined & created) are full. Upgrade to Cronium Pro (30 nests) or Cronium Ultra (50 nests).',
+                highlightPlan: userPlan === 'plus' ? 'pro' : undefined,
+              }
+            : subscriptionNoticeMode === 'autoinvite'
             ? {
                 title: 'Unlock Auto-Invite & Curated Nests',
                 subtitle:

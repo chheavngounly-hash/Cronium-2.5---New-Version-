@@ -495,12 +495,12 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
 
           {/* Primary Credentials */}
           <div className="space-y-3">
-            <span className="text-[13px] font-bold text-slate-900 dark:text-white tracking-tight block">
+            <span className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight block">
               Verified credentials
             </span>
 
             <div>
-              <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-1">
+              <label className="text-[13.5px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-1">
                 <RealisticBrandIcon kind="email" size="xs" />
                 <span>Work Email</span>
               </label>
@@ -515,7 +515,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
             </div>
 
             <div>
-              <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-1">
+              <label className="text-[13.5px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-1">
                 <RealisticBrandIcon kind="linkedin" size="xs" />
                 <span>LinkedIn Profile</span>
               </label>
@@ -530,7 +530,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
             </div>
 
             <div>
-              <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-1">
+              <label className="text-[13.5px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-1">
                 <RealisticBrandIcon kind="github" size="xs" />
                 <span>GitHub Profile</span>
               </label>
@@ -549,7 +549,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
           {draftLinks.length > 0 && (
             <div className="space-y-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-bold text-slate-900 dark:text-white tracking-tight">
+                <span className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight">
                   Active social &amp; other links ({draftLinks.length})
                 </span>
               </div>
@@ -619,7 +619,7 @@ export const EditIdentityModal: React.FC<EditIdentityModalProps> = ({
           {availablePlatforms.length > 0 ? (
             <div className="space-y-3 pt-3 border-t border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-bold text-slate-900 dark:text-white tracking-tight">
+                <span className="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight">
                   Add social media or other links
                 </span>
                 {pendingDrafts.length > 0 && (

@@ -2174,7 +2174,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           }}
         >
           <div
-            className="w-full max-w-[420px] bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 max-h-[88dvh] flex flex-col overflow-hidden text-left"
+            className="w-full max-w-[436px] bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 max-h-[88dvh] flex flex-col overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Grab Handle */}
@@ -2266,7 +2266,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
 
             {/* Modal Content */}
-            <div className="px-4 pt-1.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto no-scrollbar space-y-4">
+            <div
+              className={`${
+                activeSettingsSection === null ? 'px-2.5' : 'px-4'
+              } pt-1.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto no-scrollbar space-y-4`}
+            >
               {activeSettingsSection === null ? (
                 <>
                   {/* User Profile Summary Card (Tappable) */}

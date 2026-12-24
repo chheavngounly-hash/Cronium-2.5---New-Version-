@@ -30,6 +30,7 @@ import {
 } from '../utils/peoplePromptMatcher';
 import { MemberProfileDetail } from '../data/mockMemberProfiles';
 import { followService } from '../utils/followService';
+import { gamificationService } from '../utils/gamificationService';
 
 interface ServersScreenProps {
   communities: Community[];
@@ -114,11 +115,24 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
   const programmaticScrollTimerRef = useRef<number | null>(null);
   const isProgrammaticScrollRef = useRef<boolean>(false);
 
-  // ONLY my joined servers should display on Servers & DMs
+  // ONLY my joined servers (including created nests) should display on Servers & DMs
   const joinedCommunities = useMemo(
     () => ensureUniqueServers(communities.filter((c) => c.joined)),
     [communities]
   );
+
+  const [bonusNestSlots, setBonusNestSlots] = useState<number>(() =>
+    gamificationService.getEffectiveBonusServerSlots(userPlan)
+  );
+  useEffect(() => {
+    setBonusNestSlots(gamificationService.getEffectiveBonusServerSlots(userPlan));
+    return gamificationService.subscribe(() => {
+      setBonusNestSlots(gamificationService.getEffectiveBonusServerSlots(userPlan));
+    });
+  }, [userPlan]);
+
+  const maxAllowedNests =
+    (userPlan === 'pro' ? 50 : userPlan === 'plus' ? 30 : 20) + bonusNestSlots;
 
   const normalizedSearchQuery = searchQuery.trim().toLowerCase();
 
@@ -819,6 +833,8 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
         savedGoals={userGoals}
         userPlan={userPlan}
         onUnlockPlan={onUnlockPlan}
+        currentNestCount={joinedCommunities.length}
+        maxAllowedNests={maxAllowedNests}
         onCreateServer={(community, invitedMembers, inviteNote) => {
           if (onCreateServer) {
             onCreateServer(community, invitedMembers, inviteNote);

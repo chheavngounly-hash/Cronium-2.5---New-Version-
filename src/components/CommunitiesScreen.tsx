@@ -32,7 +32,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
   const [showProLimitsModal, setShowProLimitsModal] = useState<boolean>(false);
   const [visibleCount, setVisibleCount] = useState<number>(5);
 
-  const maxDiscoverableServers = userPlan === 'pro' ? 25 : userPlan === 'plus' ? 15 : 10;
+  const maxDiscoverableServers = userPlan === 'pro' ? 50 : userPlan === 'plus' ? 30 : 20;
   const effectiveVisibleCount = Math.min(visibleCount, maxDiscoverableServers);
   const joinedCount = communities.filter((c) => c.joined).length;
 
@@ -59,16 +59,16 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
   });
 
   const shownCommunities = filteredCommunities.slice(0, effectiveVisibleCount);
-  const hasReachedPlusLimit = userPlan === 'plus' && effectiveVisibleCount >= 15;
-  const hasReachedProLimit = userPlan === 'pro' && effectiveVisibleCount >= 25;
+  const hasReachedPlusLimit = userPlan === 'plus' && effectiveVisibleCount >= 30;
+  const hasReachedProLimit = userPlan === 'pro' && effectiveVisibleCount >= 50;
   const canLoadMoreWithinPlan =
     effectiveVisibleCount < maxDiscoverableServers &&
     filteredCommunities.length > shownCommunities.length;
 
   const openUnlockProForLimit = () => {
     setPremiumBannerNotice({
-      title: 'Cronium Pro Limit Reached (15/15 Nests)',
-      subtitle: 'Unlock Cronium Ultra to discover up to 25 matched communities, plus 25 curated nest joins and zero ads.',
+      title: 'Cronium Pro Limit Reached (30/30 Nests)',
+      subtitle: 'Unlock Cronium Ultra to discover up to 50 matched communities, plus 50 total nests (joined & created) and zero ads.',
       highlightPlan: 'pro',
     });
     setShowPremiumModal(true);
@@ -235,7 +235,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
               <CommunityLimitCard
                 plan="plus"
                 shownCount={shownCommunities.length}
-                maxCount={15}
+                maxCount={30}
                 onUnlockPro={openUnlockProForLimit}
               />
             </div>
@@ -251,7 +251,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
               <CommunityLimitCard
                 plan="pro"
                 shownCount={shownCommunities.length}
-                maxCount={25}
+                maxCount={50}
                 joinedCount={joinedCount}
                 onOpenProLimits={() => setShowProLimitsModal(true)}
                 onRefinePrompt={() => {

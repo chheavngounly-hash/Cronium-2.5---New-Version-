@@ -527,9 +527,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   } | null>(null);
   const [showProLimitsModal, setShowProLimitsModal] = useState(false);
 
-  // Clamp extra loaded communities strictly whenever plan changes (Free: 10, Pro: 15, Ultra: 25)
+  // Clamp extra loaded communities strictly whenever plan changes (Free: 20, Pro: 30, Ultra: 50)
   useEffect(() => {
-    const maxExtraForPlan = userPlan === 'pro' ? 20 : userPlan === 'plus' ? 10 : 5;
+    const maxExtraForPlan = userPlan === 'pro' ? 45 : userPlan === 'plus' ? 25 : 15;
     setExtraMatchedCount((prev) => Math.min(prev, maxExtraForPlan));
   }, [userPlan]);
 
@@ -675,10 +675,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       : bonusSlotsState;
   const maxAllowedSlots =
     userPlan === 'pro'
-      ? 25 + effectiveBonusSlots
+      ? 50 + effectiveBonusSlots
       : userPlan === 'plus'
-      ? 15 + effectiveBonusSlots
-      : 10 + effectiveBonusSlots;
+      ? 30 + effectiveBonusSlots
+      : 20 + effectiveBonusSlots;
 
   /**
    * Justifies answers accordingly by changing and re-ranking servers when users enter differently,
@@ -1227,7 +1227,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       (c) => !c.joined && !jIds.has(c.id) && !jNames.has(c.name.trim().toLowerCase())
     );
 
-    const maxForPlan = userPlan === 'pro' ? 25 : userPlan === 'plus' ? 15 : 10;
+    const maxForPlan = userPlan === 'pro' ? 50 : userPlan === 'plus' ? 30 : 20;
     const effectiveExtra = Math.min(extraMatchedCount, Math.max(0, maxForPlan - 5));
 
     const rankedAll = getRelevantServersRanked(
@@ -1267,8 +1267,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       canLoadMoreWithinPlan:
         targetLimit < maxForPlan &&
         fullCandidatePool.length > filtered.length,
-      hasReachedPlusLimit: userPlan === 'plus' && targetLimit >= 15,
-      hasReachedProLimit: userPlan === 'pro' && targetLimit >= 25,
+      hasReachedPlusLimit: userPlan === 'plus' && targetLimit >= 30,
+      hasReachedProLimit: userPlan === 'pro' && targetLimit >= 50,
     };
   }, [
     communities,
@@ -1310,10 +1310,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }, [promptStage, displayCommunities.length]);
 
   const handleJoinCommunity = (community: Community) => {
-    // Free tier: 10 default nests + up to 3 earned slots via Gamification. Pro: 15 + earned. Ultra: 25 + earned.
+    // Free tier: 20 default nests + up to 3 earned slots via Gamification. Pro: 30 + earned. Ultra: 50 + earned.
     const bonusSlots = gamificationService.getEffectiveBonusServerSlots(userPlan);
     const maxAllowed =
-      userPlan === 'pro' ? 25 + bonusSlots : userPlan === 'plus' ? 15 + bonusSlots : 10 + bonusSlots;
+      userPlan === 'pro' ? 50 + bonusSlots : userPlan === 'plus' ? 30 + bonusSlots : 20 + bonusSlots;
     if (joinedCount >= maxAllowed) {
       setPendingCommunity(community);
       if (userPlan === 'free' && bonusSlots < MAX_FREE_EARNED_SERVER_SLOTS) {
@@ -2747,10 +2747,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         </p>
                         <p className="text-[12px] text-indigo-700 dark:text-indigo-300 font-medium truncate">
                           {userPlan === 'free'
-                            ? '10 default nests · Upgrade for 15 or 25 curated nests allowed'
+                            ? '20 total nests (joined & created) · Upgrade for 30 or 50 nests'
                             : userPlan === 'plus'
-                            ? 'Upgrade to Cronium Ultra for 25 curated nests allowed and AI-driven Job application'
-                            : '25 curated nests allowed on Cronium Ultra'}
+                            ? 'Upgrade to Cronium Ultra for 50 total nests (joined & created) and AI-driven Job application'
+                            : '50 total nests (joined & created) on Cronium Ultra'}
                         </p>
                       </div>
                     </div>
@@ -2858,9 +2858,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         type="button"
                         onClick={() => {
                           setPremiumBannerNotice({
-                            title: 'Cronium Pro Limit Reached (15/15 Nests)',
+                            title: 'Cronium Pro Limit Reached (30/30 Nests)',
                             subtitle:
-                              'Unlock Cronium Ultra to discover up to 25 matched communities, plus 25 curated nest joins and zero ads.',
+                              'Unlock Cronium Ultra to discover up to 50 matched communities, plus 50 total nests (joined & created) and zero ads.',
                             highlightPlan: 'pro',
                           });
                           setShowPremiumModal(true);
@@ -2872,12 +2872,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <CommunityLimitCard
                         plan="plus"
                         shownCount={displayCommunities.length}
-                        maxCount={15}
+                        maxCount={30}
                         onUnlockPro={() => {
                           setPremiumBannerNotice({
-                            title: 'Cronium Pro Limit Reached (15/15 Nests)',
+                            title: 'Cronium Pro Limit Reached (30/30 Nests)',
                             subtitle:
-                              'Unlock Cronium Ultra to discover up to 25 matched communities, plus 25 curated nest joins and zero ads.',
+                              'Unlock Cronium Ultra to discover up to 50 matched communities, plus 50 total nests (joined & created) and zero ads.',
                             highlightPlan: 'pro',
                           });
                           setShowPremiumModal(true);
@@ -2896,7 +2896,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <CommunityLimitCard
                         plan="pro"
                         shownCount={displayCommunities.length}
-                        maxCount={25}
+                        maxCount={50}
                         joinedCount={joinedCount}
                         maxJoinedSlots={maxAllowedSlots}
                         onOpenProLimits={() => setShowProLimitsModal(true)}
