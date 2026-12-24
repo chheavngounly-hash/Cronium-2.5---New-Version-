@@ -1807,17 +1807,13 @@ export function App() {
                   <ArrowLeft className="w-[19px] h-[19px] stroke-[2]" />
                 </button>
                 <Bell className="w-[20px] h-[20px] text-[#334155] dark:text-slate-200 stroke-[1.9] shrink-0" />
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="min-w-0">
                   <h3 className="text-[19px] font-bold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
                     Notifications
                   </h3>
-                  <span className="inline-flex items-center gap-1.5 text-[12.5px] text-slate-500 dark:text-slate-400 shrink-0 whitespace-nowrap">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{unreadNotificationsCount} unread</span>
-                  </span>
+                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    {unreadNotificationsCount} unread
+                  </p>
                 </div>
               </div>
               {unreadNotificationsCount > 0 && (
@@ -1836,8 +1832,8 @@ export function App() {
             <div className="px-4 py-3.5 space-y-2.5 overflow-y-auto flex-1">
               {notifications.length === 0 ? (
                 <div className="text-center py-12 px-4 flex flex-col items-center justify-center">
-                  <div className="w-16 h-16 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs text-[#334155] dark:text-slate-200 flex items-center justify-center mb-3.5">
-                    <Bell className="w-8 h-8 text-[#334155] dark:text-slate-200 stroke-[1.7]" />
+                  <div className="w-13 h-13 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs text-[#334155] dark:text-slate-200 flex items-center justify-center mb-3">
+                    <Bell className="w-6 h-6 text-[#334155] dark:text-slate-200 stroke-[1.7]" />
                   </div>
                   <h4 className="text-[16px] font-bold text-slate-800 dark:text-slate-100 font-display">
                     No notifications yet

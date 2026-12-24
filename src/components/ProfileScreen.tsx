@@ -3362,9 +3362,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => avatarFileInputRef.current?.click()}
-                      className="px-4 py-2 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] text-white text-sm font-semibold flex items-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+                      className="px-4 py-2 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
                     >
-                      <Upload className="w-3.5 h-3.5" />
+                      <Upload className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                       <span>Upload New Photo</span>
                     </button>
                     {draftAvatarUrl !== INITIAL_DEFAULT_AVATAR && (
@@ -3576,9 +3576,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <h3 className="text-[18px] font-bold text-slate-950 dark:text-white tracking-tight leading-tight truncate">
                     Edit Profile
                   </h3>
-                  <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-1 leading-snug truncate">
-                    Updates apply immediately to your card
-                  </p>
                 </div>
               </div>
 
