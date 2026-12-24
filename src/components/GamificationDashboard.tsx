@@ -623,7 +623,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
       return;
     }
     if (res.success) {
-      const baseSlots = userPlan === 'pro' ? 15 : userPlan === 'plus' ? 10 : 5;
+      const baseSlots = userPlan === 'pro' ? 25 : userPlan === 'plus' ? 15 : 10;
       notificationService.playSentChime();
       notificationService.notify({
         title: `Nest Slot Unlocked!`,
@@ -1288,10 +1288,10 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                         {mode === 'feed'
                           ? `+${bonusFeedMinutes} mins`
                           : userPlan === 'pro'
-                          ? '15 slots'
+                          ? '25 slots'
                           : userPlan === 'plus'
-                          ? '10 slots'
-                          : '5 slots'}
+                          ? '15 slots'
+                          : '10 slots'}
                       </div>
                     </div>
                     <div className="px-3 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
@@ -1314,7 +1314,7 @@ export const GamificationDashboard: React.FC<GamificationDashboardProps> = ({
                         {mode === 'feed'
                           ? `+${totalPossibleMinutes} mins`
                           : `${
-                              (userPlan === 'pro' ? 15 : userPlan === 'plus' ? 10 : 5) +
+                              (userPlan === 'pro' ? 25 : userPlan === 'plus' ? 15 : 10) +
                               displayedBonusSlots
                             } nests`}
                       </div>

@@ -527,9 +527,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   } | null>(null);
   const [showProLimitsModal, setShowProLimitsModal] = useState(false);
 
-  // Clamp extra loaded communities strictly whenever plan changes (Free: 5, Pro: 10, Ultra: 15)
+  // Clamp extra loaded communities strictly whenever plan changes (Free: 10, Pro: 15, Ultra: 25)
   useEffect(() => {
-    const maxExtraForPlan = userPlan === 'pro' ? 10 : userPlan === 'plus' ? 5 : 0;
+    const maxExtraForPlan = userPlan === 'pro' ? 20 : userPlan === 'plus' ? 10 : 5;
     setExtraMatchedCount((prev) => Math.min(prev, maxExtraForPlan));
   }, [userPlan]);
 
@@ -675,10 +675,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       : bonusSlotsState;
   const maxAllowedSlots =
     userPlan === 'pro'
-      ? 15 + effectiveBonusSlots
+      ? 25 + effectiveBonusSlots
       : userPlan === 'plus'
-      ? 10 + effectiveBonusSlots
-      : 5 + effectiveBonusSlots;
+      ? 15 + effectiveBonusSlots
+      : 10 + effectiveBonusSlots;
 
   /**
    * Justifies answers accordingly by changing and re-ranking servers when users enter differently,
@@ -1227,11 +1227,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       (c) => !c.joined && !jIds.has(c.id) && !jNames.has(c.name.trim().toLowerCase())
     );
 
-    const isPaidPlan = userPlan === 'plus' || userPlan === 'pro';
-    const maxForPlan = userPlan === 'pro' ? 15 : userPlan === 'plus' ? 10 : 5;
-    const effectiveExtra = isPaidPlan
-      ? Math.min(extraMatchedCount, Math.max(0, maxForPlan - 5))
-      : 0;
+    const maxForPlan = userPlan === 'pro' ? 25 : userPlan === 'plus' ? 15 : 10;
+    const effectiveExtra = Math.min(extraMatchedCount, Math.max(0, maxForPlan - 5));
 
     const rankedAll = getRelevantServersRanked(
       unjoined,
@@ -1268,11 +1265,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       displayCommunities: filtered,
       maxDiscoverableServers: maxForPlan,
       canLoadMoreWithinPlan:
-        isPaidPlan &&
         targetLimit < maxForPlan &&
         fullCandidatePool.length > filtered.length,
-      hasReachedPlusLimit: userPlan === 'plus' && targetLimit >= 10,
-      hasReachedProLimit: userPlan === 'pro' && targetLimit >= 15,
+      hasReachedPlusLimit: userPlan === 'plus' && targetLimit >= 15,
+      hasReachedProLimit: userPlan === 'pro' && targetLimit >= 25,
     };
   }, [
     communities,
@@ -1314,10 +1310,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }, [promptStage, displayCommunities.length]);
 
   const handleJoinCommunity = (community: Community) => {
-    // Free tier: 5 default nests + up to 3 earned slots via Gamification. Pro: 10 + earned. Ultra: 15 + earned.
+    // Free tier: 10 default nests + up to 3 earned slots via Gamification. Pro: 15 + earned. Ultra: 25 + earned.
     const bonusSlots = gamificationService.getEffectiveBonusServerSlots(userPlan);
     const maxAllowed =
-      userPlan === 'pro' ? 15 + bonusSlots : userPlan === 'plus' ? 10 + bonusSlots : 5 + bonusSlots;
+      userPlan === 'pro' ? 25 + bonusSlots : userPlan === 'plus' ? 15 + bonusSlots : 10 + bonusSlots;
     if (joinedCount >= maxAllowed) {
       setPendingCommunity(community);
       if (userPlan === 'free' && bonusSlots < MAX_FREE_EARNED_SERVER_SLOTS) {
@@ -2751,10 +2747,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         </p>
                         <p className="text-[12px] text-indigo-700 dark:text-indigo-300 font-medium truncate">
                           {userPlan === 'free'
-                            ? '5 default nests · Upgrade for 10 or 15 curated nests allowed'
+                            ? '10 default nests · Upgrade for 15 or 25 curated nests allowed'
                             : userPlan === 'plus'
-                            ? 'Upgrade to Cronium Ultra for 15 curated nests allowed and AI-driven Job application'
-                            : '15 curated nests allowed on Cronium Ultra'}
+                            ? 'Upgrade to Cronium Ultra for 25 curated nests allowed and AI-driven Job application'
+                            : '25 curated nests allowed on Cronium Ultra'}
                         </p>
                       </div>
                     </div>
@@ -2831,7 +2827,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </div>
 
                 <div className="pt-1 pb-0.5 text-center">
-                  {userPlan === 'free' ? (
+                  {canLoadMoreWithinPlan ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const maxExtra = Math.max(0, maxDiscoverableServers - 5);
+                        setExtraMatchedCount((prev) => Math.min(prev + 5, maxExtra));
+                        notificationService.playSentChime();
+                      }}
+                      className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
+                      title={`Load 5 more relevant communities (up to ${maxDiscoverableServers} on ${userPlan === 'pro' ? 'Cronium Ultra' : userPlan === 'plus' ? 'Cronium Pro' : 'Free tier'})`}
+                    >
+                      <span>— More communities for you —</span>
+                    </button>
+                  ) : userPlan === 'free' ? (
                     <button
                       type="button"
                       onClick={() => {
@@ -2843,28 +2852,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     >
                       <span>— More communities for you —</span>
                     </button>
-                  ) : canLoadMoreWithinPlan ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const maxExtra = Math.max(0, maxDiscoverableServers - 5);
-                        setExtraMatchedCount((prev) => Math.min(prev + 5, maxExtra));
-                        notificationService.playSentChime();
-                      }}
-                      className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors py-1 select-none active:scale-95"
-                      title={`Load 5 more relevant communities (up to ${maxDiscoverableServers} on ${userPlan === 'pro' ? 'Cronium Ultra' : 'Cronium Pro'})`}
-                    >
-                      <span>— More communities for you —</span>
-                    </button>
                   ) : hasReachedPlusLimit ? (
                     <div className="space-y-1">
                       <button
                         type="button"
                         onClick={() => {
                           setPremiumBannerNotice({
-                            title: 'Cronium Pro Limit Reached (10/10 Nests)',
+                            title: 'Cronium Pro Limit Reached (15/15 Nests)',
                             subtitle:
-                              'Unlock Cronium Ultra to discover up to 15 matched communities, plus 15 curated nest joins and zero ads.',
+                              'Unlock Cronium Ultra to discover up to 25 matched communities, plus 25 curated nest joins and zero ads.',
                             highlightPlan: 'pro',
                           });
                           setShowPremiumModal(true);
@@ -2876,12 +2872,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <CommunityLimitCard
                         plan="plus"
                         shownCount={displayCommunities.length}
-                        maxCount={10}
+                        maxCount={15}
                         onUnlockPro={() => {
                           setPremiumBannerNotice({
-                            title: 'Cronium Pro Limit Reached (10/10 Nests)',
+                            title: 'Cronium Pro Limit Reached (15/15 Nests)',
                             subtitle:
-                              'Unlock Cronium Ultra to discover up to 15 matched communities, plus 15 curated nest joins and zero ads.',
+                              'Unlock Cronium Ultra to discover up to 25 matched communities, plus 25 curated nest joins and zero ads.',
                             highlightPlan: 'pro',
                           });
                           setShowPremiumModal(true);
@@ -2900,7 +2896,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <CommunityLimitCard
                         plan="pro"
                         shownCount={displayCommunities.length}
-                        maxCount={15}
+                        maxCount={25}
                         joinedCount={joinedCount}
                         maxJoinedSlots={maxAllowedSlots}
                         onOpenProLimits={() => setShowProLimitsModal(true)}

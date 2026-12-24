@@ -23,8 +23,8 @@ interface CommunityLimitCardProps {
 
 /**
  * Inline limit card shown directly below matched communities once a user hits:
- * - Cronium Pro cap (10 servers) -> prompts user to unlock Cronium Ultra (up to 15)
- * - Cronium Ultra cap (15 servers) -> displays the Cronium Ultra limitations interface
+ * - Cronium Pro cap (15 servers) -> prompts user to unlock Cronium Ultra (up to 25)
+ * - Cronium Ultra cap (25 servers) -> displays the Cronium Ultra limitations interface
  */
 export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
   plan,
@@ -51,7 +51,7 @@ export const CommunityLimitCard: React.FC<CommunityLimitCardProps> = ({
               </span>
             </div>
             <p className="text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5">
-              Upgrade to <span className="font-bold text-slate-900 dark:text-white">Cronium Ultra</span> for 15 nest matches per prompt, 15 nest joins, and ad-free Seeds.
+              Upgrade to <span className="font-bold text-slate-900 dark:text-white">Cronium Ultra</span> for 25 nest matches per prompt, 25 nest joins, and ad-free Seeds.
             </p>
           </div>
         </div>
@@ -133,14 +133,14 @@ interface CroniumProLimitsModalProps {
 
 /**
  * Full modal Cronium Ultra Limitations Interface displayed when a Cronium Ultra user
- * hits the 15-server discovery cap in "More communities for you".
+ * hits the 25-server discovery cap in "More communities for you".
  */
 export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
   isOpen,
   onClose,
   shownCount,
   joinedCount,
-  maxJoinedSlots = 15,
+  maxJoinedSlots = 25,
   onRefinePrompt,
   onManagePlans,
 }) => {
@@ -149,17 +149,17 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
   const proLimits = [
     {
       label: 'More communities for you',
-      value: `${Math.min(shownCount, 15)} / 15 nests max`,
+      value: `${Math.min(shownCount, 25)} / 25 nests max`,
       status: 'Limit Reached',
       statusColor: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800',
-      detail: 'Maximum of 15 matched communities per discovery prompt on Cronium Ultra.',
+      detail: 'Maximum of 25 matched communities per discovery prompt on Cronium Ultra.',
     },
     {
       label: 'Curated nests joining',
-      value: typeof joinedCount === 'number' ? `${joinedCount} / ${maxJoinedSlots} nests` : '15 nests allowed',
+      value: typeof joinedCount === 'number' ? `${joinedCount} / ${maxJoinedSlots} nests` : '25 nests allowed',
       status: 'Ultra Cap',
       statusColor: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800',
-      detail: 'Join up to 15 curated nests concurrently under Cronium Ultra.',
+      detail: 'Join up to 25 curated nests concurrently under Cronium Ultra.',
     },
     {
       label: 'Seeds time',
@@ -208,7 +208,7 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                You&apos;ve viewed all 15 matches for this prompt. Start a new prompt to explore more.
+                You&apos;ve viewed all 25 matches for this prompt. Start a new prompt to explore more.
               </p>
             </div>
           </div>
@@ -224,14 +224,14 @@ export const CroniumProLimitsModal: React.FC<CroniumProLimitsModalProps> = ({
                 <span>Matched Communities Cap</span>
               </span>
               <span className="text-[#8200DB] dark:text-[#DAB2FF] tabular-nums">
-                {Math.min(shownCount, 15)} / 15 Nests
+                {Math.min(shownCount, 25)} / 25 Nests
               </span>
             </div>
             <div className="w-full h-2 rounded-full bg-white/90 dark:bg-slate-800 overflow-hidden border border-[#E9D4FF]/60 dark:border-slate-800">
               <div className="h-full w-full rounded-full bg-gradient-to-r from-[#9810FA] via-[#4F39F6] to-amber-500" />
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
-              To explore a different set of up to 15 relevant nests, start a fresh prompt or refine your interests.
+              To explore a different set of up to 25 relevant nests, start a fresh prompt or refine your interests.
             </p>
           </div>
 

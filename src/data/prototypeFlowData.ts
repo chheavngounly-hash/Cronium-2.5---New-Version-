@@ -168,7 +168,7 @@ export const PROTOTYPE_SCREENS: PrototypeScreenNode[] = [
     summary:
       'AI-curated server match cards generated after all three prompts are submitted, showing match confidence, topic tags, active member counts, and Join/Open actions.',
     interactionNotes: [
-      'Respects user slot quota (5 slots on Free plan, expandable via gamification or upgrade).',
+      'Respects user slot quota (10 slots on Free plan, expandable via gamification or upgrade).',
       'Joining a server adds it immediately to Tab 2 (Nests).',
     ],
     acceptanceCriteria: [

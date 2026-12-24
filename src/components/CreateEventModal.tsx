@@ -738,7 +738,7 @@ export const CreateEventModal: React.FC<CreateEventModalProps> = ({
               <button
                 type="button"
                 onClick={handleAddScheduleRow}
-                className="text-[13px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[13px] font-semibold text-slate-900 dark:text-white hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400" />
                 <span>Add Session</span>

@@ -247,10 +247,10 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 <span className="text-[11px] text-slate-400 block font-medium">Nests</span>
                 <span className="text-[13px] font-extrabold text-slate-900 dark:text-white">
                   {unlockedPlan === 'pro'
-                    ? '15 curated nests allowed'
+                    ? '25 curated nests allowed'
                     : unlockedPlan === 'plus'
-                    ? 'With 10 curated nests joining'
-                    : '5 default nests'}
+                    ? 'With 15 curated nests joining'
+                    : '10 default nests'}
                 </span>
               </div>
               <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">

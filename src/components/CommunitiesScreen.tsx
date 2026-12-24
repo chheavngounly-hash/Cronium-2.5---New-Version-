@@ -32,7 +32,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
   const [showProLimitsModal, setShowProLimitsModal] = useState<boolean>(false);
   const [visibleCount, setVisibleCount] = useState<number>(5);
 
-  const maxDiscoverableServers = userPlan === 'pro' ? 15 : userPlan === 'plus' ? 10 : 5;
+  const maxDiscoverableServers = userPlan === 'pro' ? 25 : userPlan === 'plus' ? 15 : 10;
   const effectiveVisibleCount = Math.min(visibleCount, maxDiscoverableServers);
   const joinedCount = communities.filter((c) => c.joined).length;
 
@@ -59,17 +59,16 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
   });
 
   const shownCommunities = filteredCommunities.slice(0, effectiveVisibleCount);
-  const hasReachedPlusLimit = userPlan === 'plus' && effectiveVisibleCount >= 10;
-  const hasReachedProLimit = userPlan === 'pro' && effectiveVisibleCount >= 15;
+  const hasReachedPlusLimit = userPlan === 'plus' && effectiveVisibleCount >= 15;
+  const hasReachedProLimit = userPlan === 'pro' && effectiveVisibleCount >= 25;
   const canLoadMoreWithinPlan =
-    (userPlan === 'plus' || userPlan === 'pro') &&
     effectiveVisibleCount < maxDiscoverableServers &&
     filteredCommunities.length > shownCommunities.length;
 
   const openUnlockProForLimit = () => {
     setPremiumBannerNotice({
-      title: 'Cronium Pro Limit Reached (10/10 Nests)',
-      subtitle: 'Unlock Cronium Ultra to discover up to 15 matched communities, plus 15 curated nest joins and zero ads.',
+      title: 'Cronium Pro Limit Reached (15/15 Nests)',
+      subtitle: 'Unlock Cronium Ultra to discover up to 25 matched communities, plus 25 curated nest joins and zero ads.',
       highlightPlan: 'pro',
     });
     setShowPremiumModal(true);
@@ -116,7 +115,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
         </div>
       </div>
 
-      {/* Community Cards Feed (Starts at 5; Plus max 10, Pro max 15) */}
+      {/* Community Cards Feed (Starts at 5; Free max 10, Pro max 15, Ultra max 25) */}
       <div className="px-5 pb-6 space-y-3 max-w-lg mx-auto w-full">
         {shownCommunities.map((community, idx) => {
           return (
@@ -201,7 +200,18 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
 
         {/* More communities footer link & tier limit UI */}
         <div className="pt-2 text-center">
-          {userPlan === 'free' ? (
+          {canLoadMoreWithinPlan ? (
+            <button
+              type="button"
+              onClick={() =>
+                setVisibleCount((prev) => Math.min(prev + 5, maxDiscoverableServers))
+              }
+              className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              title="Load 5 more relevant communities"
+            >
+              <span>— More communities for you —</span>
+            </button>
+          ) : userPlan === 'free' ? (
             <button
               type="button"
               onClick={() => {
@@ -210,17 +220,6 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
               }}
               className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
               title="Unlock more communities with a subscription"
-            >
-              <span>— More communities for you —</span>
-            </button>
-          ) : canLoadMoreWithinPlan ? (
-            <button
-              type="button"
-              onClick={() =>
-                setVisibleCount((prev) => Math.min(prev + 5, maxDiscoverableServers))
-              }
-              className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline inline-flex items-center gap-1 cursor-pointer active:scale-95"
-              title="Load 5 more relevant communities"
             >
               <span>— More communities for you —</span>
             </button>
@@ -236,7 +235,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
               <CommunityLimitCard
                 plan="plus"
                 shownCount={shownCommunities.length}
-                maxCount={10}
+                maxCount={15}
                 onUnlockPro={openUnlockProForLimit}
               />
             </div>
@@ -252,7 +251,7 @@ export const CommunitiesScreen: React.FC<CommunitiesScreenProps> = ({
               <CommunityLimitCard
                 plan="pro"
                 shownCount={shownCommunities.length}
-                maxCount={15}
+                maxCount={25}
                 joinedCount={joinedCount}
                 onOpenProLimits={() => setShowProLimitsModal(true)}
                 onRefinePrompt={() => {
