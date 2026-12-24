@@ -1806,9 +1806,7 @@ export function App() {
                 >
                   <ArrowLeft className="w-[19px] h-[19px] stroke-[2]" />
                 </button>
-                <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0">
-                  <Bell className="w-[18px] h-[18px] stroke-[1.9]" />
-                </div>
+                <Bell className="w-[20px] h-[20px] text-[#334155] dark:text-slate-200 stroke-[1.9] shrink-0" />
                 <div className="min-w-0">
                   <h3 className="text-[19px] font-bold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
                     Notifications
@@ -1834,7 +1832,7 @@ export function App() {
             <div className="px-4 py-3.5 space-y-2.5 overflow-y-auto flex-1">
               {notifications.length === 0 ? (
                 <div className="text-center py-12 px-4 flex flex-col items-center justify-center">
-                  <div className="w-16 h-16 rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center mb-3.5">
+                  <div className="w-16 h-16 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs text-[#334155] dark:text-slate-200 flex items-center justify-center mb-3.5">
                     <Bell className="w-8 h-8 text-[#334155] dark:text-slate-200 stroke-[1.7]" />
                   </div>
                   <h4 className="text-[16px] font-bold text-slate-800 dark:text-slate-100 font-display">

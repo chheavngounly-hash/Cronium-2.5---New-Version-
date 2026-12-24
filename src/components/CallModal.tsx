@@ -32,15 +32,33 @@ interface CallModalProps {
 type AudioRoute = 'airpods' | 'speaker' | 'earpiece';
 
 const WAVEFORM_BARS = [
-  { heightClass: 'h-[12px]', colorClass: 'bg-white/70', delay: '0ms' },
-  { heightClass: 'h-[18px]', colorClass: 'bg-white/85', delay: '130ms' },
+  { heightClass: 'h-[3px]', colorClass: 'bg-white/30', delay: '0ms' },
+  { heightClass: 'h-[3px]', colorClass: 'bg-white/35', delay: '60ms' },
+  { heightClass: 'h-[4px]', colorClass: 'bg-white/45', delay: '120ms' },
+  { heightClass: 'h-[8px]', colorClass: 'bg-white/55', delay: '180ms' },
+  { heightClass: 'h-[12px]', colorClass: 'bg-white/65', delay: '240ms' },
+  { heightClass: 'h-[16px]', colorClass: 'bg-white/75', delay: '300ms' },
+  { heightClass: 'h-[10px]', colorClass: 'bg-white/60', delay: '140ms' },
+  { heightClass: 'h-[14px]', colorClass: 'bg-white/75', delay: '80ms' },
+  { heightClass: 'h-[9px]', colorClass: 'bg-white/70', delay: '210ms' },
+  { heightClass: 'h-[20px]', colorClass: 'bg-white/85', delay: '40ms' },
+  { heightClass: 'h-[28px]', colorClass: 'bg-white/95', delay: '110ms' },
   {
-    heightClass: 'h-[26px]',
-    colorClass: 'bg-white shadow-[0_0_12px_rgba(255,255,255,0.45)]',
-    delay: '65ms',
+    heightClass: 'h-[34px]',
+    colorClass: 'bg-white shadow-[0_0_12px_rgba(255,255,255,0.4)]',
+    delay: '20ms',
   },
-  { heightClass: 'h-[16px]', colorClass: 'bg-white/85', delay: '195ms' },
-  { heightClass: 'h-[11px]', colorClass: 'bg-white/70', delay: '105ms' },
+  { heightClass: 'h-[26px]', colorClass: 'bg-white/95', delay: '150ms' },
+  { heightClass: 'h-[16px]', colorClass: 'bg-white/85', delay: '90ms' },
+  { heightClass: 'h-[11px]', colorClass: 'bg-white/70', delay: '220ms' },
+  { heightClass: 'h-[8px]', colorClass: 'bg-white/65', delay: '170ms' },
+  { heightClass: 'h-[12px]', colorClass: 'bg-white/75', delay: '70ms' },
+  { heightClass: 'h-[16px]', colorClass: 'bg-white/75', delay: '260ms' },
+  { heightClass: 'h-[10px]', colorClass: 'bg-white/60', delay: '130ms' },
+  { heightClass: 'h-[6px]', colorClass: 'bg-white/50', delay: '190ms' },
+  { heightClass: 'h-[4px]', colorClass: 'bg-white/40', delay: '250ms' },
+  { heightClass: 'h-[3px]', colorClass: 'bg-white/35', delay: '50ms' },
+  { heightClass: 'h-[3px]', colorClass: 'bg-white/30', delay: '100ms' },
 ];
 
 const HangUpHandsetIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
@@ -193,21 +211,14 @@ export const CallModal: React.FC<CallModalProps> = ({
           </>
         ) : (
           <>
-            {/* Parallel Atmospheric Blurred Portrait Backdrop for Voice Call */}
-            <img
-              src={peerAvatar}
-              alt=""
+            {/* Matte Charcoal-Slate Voice Call Backdrop with Centered Soft Mist Glow */}
+            <div
               aria-hidden="true"
-              referrerPolicy="no-referrer"
-              className="absolute inset-0 w-full h-full object-cover object-top scale-110 blur-3xl opacity-50 pointer-events-none"
+              className="absolute inset-0 bg-[#171B24] pointer-events-none"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#161B2B]/70 via-[#1C2234]/55 to-[#141928]/80 pointer-events-none"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.12)_0%,rgba(22,27,43,0)_60%)] pointer-events-none"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(120,118,136,0.44)_0%,rgba(62,66,82,0.28)_44%,rgba(21,25,35,0.96)_84%)] pointer-events-none"
             />
           </>
         )}
@@ -284,39 +295,41 @@ export const CallModal: React.FC<CallModalProps> = ({
           </div>
         ) : (
           <div className="relative z-10 flex-1 flex flex-col items-center px-6 text-center">
-            {/* Centered Caller Portrait, Identity & Audio Waveform */}
-            <div className="flex-1 flex flex-col items-center justify-center pb-4">
-              <div className="p-2.5 rounded-full bg-white/[0.11] backdrop-blur-md ring-1 ring-white/20 shadow-[0_20px_54px_rgba(15,23,42,0.38)]">
-                <div className="p-1.5 rounded-full bg-white/[0.14] ring-1 ring-white/25">
-                  <img
-                    src={peerAvatar}
-                    alt={peerName}
-                    referrerPolicy="no-referrer"
-                    className="w-[132px] h-[132px] rounded-full object-cover object-top block bg-[#23283A]"
-                  />
+            {/* Centered Caller Portrait with Concentric Frosted-Grey Rings, Identity & Symmetrical Waveform */}
+            <div className="flex-1 flex flex-col items-center justify-center pb-6">
+              <div className="p-[16px] rounded-full bg-white/[0.11] ring-1 ring-white/[0.18] shadow-[0_20px_56px_rgba(0,0,0,0.34)]">
+                <div className="p-[11px] rounded-full bg-white/[0.15] ring-1 ring-white/[0.24]">
+                  <div className="w-[128px] h-[128px] rounded-full overflow-hidden ring-[2px] ring-white/55 bg-[#23283A]">
+                    <img
+                      src={peerAvatar}
+                      alt={peerName}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top block"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <h3 className="mt-5 text-[24px] font-bold text-white tracking-tight leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+              <h3 className="mt-6 text-[25px] font-bold text-white tracking-[-0.02em] leading-tight">
                 {peerName}
               </h3>
 
-              <p className="mt-1 text-[13.5px] font-normal text-white/80 leading-snug max-w-[290px] truncate">
+              <p className="mt-1.5 text-[13.5px] font-normal text-white/75 leading-snug max-w-[290px] truncate">
                 {displaySubtitle}
               </p>
 
-              {/* 5-Bar Centered Voice Waveform */}
+              {/* 23-Bar Tapering Voice Waveform */}
               <div
-                className="mt-5 flex items-center justify-center gap-[6px] h-7"
+                className="mt-6 flex items-center justify-center gap-[5px] h-9"
                 aria-label={isMuted ? 'Microphone muted' : 'Voice audio active'}
               >
                 {WAVEFORM_BARS.map((bar, idx) => (
                   <span
                     key={idx}
                     style={{ animationDelay: bar.delay }}
-                    className={`w-[3.5px] rounded-full transition-all duration-300 ${
+                    className={`w-[3px] rounded-full transition-all duration-300 ${
                       isMuted
-                        ? 'h-1.5 bg-white/40'
+                        ? 'h-[3px] bg-white/35'
                         : `${bar.heightClass} ${bar.colorClass} animate-pulse`
                     }`}
                   />

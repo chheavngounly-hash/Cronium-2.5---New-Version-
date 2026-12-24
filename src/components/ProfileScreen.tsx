@@ -2339,16 +2339,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                             <ShieldCheck className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
-                          <div className="min-w-0">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Security &amp; Authentication
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              {biometricsEnabled
-                                ? 'Face ID & Touch ID active'
-                                : 'Screen lock off · PIN ready'}
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Security &amp; Authentication
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2363,16 +2356,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                             <Laptop className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
-                          <div className="min-w-0 flex-1">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Connected Devices
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              {authUser
-                                ? `${syncedDevices.length || 1} synced · ${authUser.email || 'Cloud Sync active'}`
-                                : 'Sign in with Google to sync across devices'}
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Connected Devices
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2387,16 +2373,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                             <Ban className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
-                          <div className="min-w-0">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Blocked &amp; Muted Users
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              {blockedCount > 0
-                                ? `${blockedCount} ${blockedCount === 1 ? 'account' : 'accounts'} restricted`
-                                : 'No blocked or muted accounts'}
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Blocked &amp; Muted Users
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2411,14 +2390,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                             <Database className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
-                          <div className="min-w-0">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Offline Storage
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              {isOfflineMode ? 'Offline' : 'Online'} · {cacheCleared ? '0.0 MB' : '32.4 MB'} saved
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Offline Storage
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2433,14 +2407,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                             <Download className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
-                          <div className="min-w-0">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Export My Data &amp; Archive
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              Download JSON copy of profile &amp; nests
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Export My Data &amp; Archive
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2463,16 +2432,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                             <Bell className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
-                          <div className="min-w-0">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Notifications
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              {soundEnabled
-                                ? 'Push alerts & audio active'
-                                : 'Push alerts active · Audio muted'}
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Notifications
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2491,15 +2453,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               <Sun className="w-[18px] h-[18px] stroke-[2]" />
                             )}
                           </div>
-                          <div className="min-w-0">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Interface Appearance
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              {darkMode ? 'Dark Obsidian Theme' : 'Light Executive Theme'}
-                              {a11ySummary ? ` · ${a11ySummary}` : ''}
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Interface Appearance
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2514,14 +2470,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                             <Globe className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
-                          <div className="min-w-0">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Language &amp; Region
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              {languageSummary}
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Language &amp; Region
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2544,14 +2495,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           <div className="w-9 h-9 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                             <HelpCircle className="w-[18px] h-[18px] stroke-[2]" />
                           </div>
-                          <div className="min-w-0">
-                            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
-                              Help Center &amp; Support
-                            </span>
-                            <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block truncate mt-0.5">
-                              FAQs, contact support &amp; workspace reset
-                            </span>
-                          </div>
+                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                            Help Center &amp; Support
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
@@ -2576,7 +2522,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       Sign Out
                     </button>
                     <p className="text-[12.5px] text-slate-400 dark:text-slate-500">
-                      Cronium v2.4 · Private &amp; Protected
+                      Cronium v2.5 · Private &amp; Protected
                     </p>
                   </div>
                 </>
@@ -3345,7 +3291,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {showAvatarModal &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-3 animate-in fade-in duration-150"
+            className="fixed inset-0 z-[100] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 animate-in fade-in duration-200"
             onClick={(e) => {
               if (e.target === e.currentTarget) setShowAvatarModal(false);
             }}
@@ -3367,8 +3313,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700" />
               </div>
 
-              {/* Header (Matching Edit Profile Screen) */}
-              <div className="px-5 pt-1 pb-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
+              {/* Header (Parallel to Profile Cover Background) */}
+              <div className="px-5 pt-1.5 pb-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
                 <TapButton
                   onAction={() => setShowAvatarModal(false)}
                   className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
@@ -3377,221 +3323,221 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <ArrowLeft className="w-4 h-4 stroke-[2.2]" />
                 </TapButton>
                 <div className="min-w-0">
-                  <h3 className="text-[18px] font-bold text-slate-950 dark:text-white tracking-tight leading-tight">
+                  <h3 className="text-[17px] font-bold text-slate-900 dark:text-white font-display leading-tight">
                     Professional Photo &amp; Frames
                   </h3>
-                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Upload a new photo, choose a frame, or customize with AI
                   </p>
                 </div>
               </div>
 
               {/* Scrollable Body */}
-              <div className="px-5 py-4 space-y-4 overflow-y-auto overscroll-contain flex-1 min-h-0">
-              {/* Live Circular Preview + Upload Actions */}
-              <div className="pb-4 flex flex-col items-center gap-3 border-b border-slate-200/80 dark:border-slate-800">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setZoomedProfileMedia({
-                      src: draftAvatarUrl,
-                      alt: userName,
-                      label: `${userName}'s Profile Photo`,
-                      circular: true,
-                    })
-                  }
-                  title="Tap to zoom profile photo"
-                  className="relative w-28 h-28 rounded-full overflow-hidden border-[4px] border-slate-200/80 dark:border-slate-800 shadow-lg bg-slate-100 dark:bg-slate-800 cursor-zoom-in group active:scale-95 transition-transform"
-                >
-                  <img
-                    src={draftAvatarUrl}
-                    alt={userName}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <AvatarFrameOverlay frameId={draftAvatarFrame} uid="preview" />
-                </button>
-
-                <div className="flex items-center gap-2">
+              <div className="px-5 py-4 space-y-3.5 overflow-y-auto overscroll-contain flex-1 min-h-0">
+                {/* Live Circular Preview + Upload Actions */}
+                <div className="pb-3.5 flex flex-col items-center gap-3 border-b border-slate-200/80 dark:border-slate-800">
                   <button
                     type="button"
-                    onClick={() => avatarFileInputRef.current?.click()}
-                    className="px-4 py-2 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+                    onClick={() =>
+                      setZoomedProfileMedia({
+                        src: draftAvatarUrl,
+                        alt: userName,
+                        label: `${userName}'s Profile Photo`,
+                        circular: true,
+                      })
+                    }
+                    title="Tap to zoom profile photo"
+                    className="relative w-24 h-24 rounded-full overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-800 shadow-xs bg-slate-100 dark:bg-slate-800 cursor-zoom-in group active:scale-95 transition-transform"
                   >
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>Upload New Photo</span>
+                    <img
+                      src={draftAvatarUrl}
+                      alt={userName}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top"
+                    />
+                    <AvatarFrameOverlay frameId={draftAvatarFrame} uid="preview" />
                   </button>
-                  {draftAvatarUrl !== INITIAL_DEFAULT_AVATAR && (
-                    <button
-                      type="button"
-                      onClick={() => setDraftAvatarUrl(INITIAL_DEFAULT_AVATAR)}
-                      className="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-                      title="Reset to default portrait"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Reset</span>
-                    </button>
-                  )}
-                </div>
-              </div>
 
-              {/* AI-Powered Profile Customizer */}
-              <div className="p-4 rounded-[22px] bg-[#F7F4FF] dark:bg-indigo-950/55 border border-[#DFD4FF] dark:border-indigo-800/70 space-y-3">
-                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-[9px] bg-gradient-to-br from-[#8569FF] to-[#6B3BF6] text-white flex items-center justify-center shadow-xs shrink-0">
-                      <Sparkles className="w-4 h-4" />
-                    </div>
-                    <span className="text-[14px] font-bold text-slate-900 dark:text-white tracking-tight">
-                      AI Profile Customizer
-                    </span>
-                  </div>
-                  <span className="text-[11.5px] font-medium text-[#8B6EF7] dark:text-indigo-300 whitespace-nowrap shrink-0">
-                    Prompt-powered
-                  </span>
-                </div>
-
-                <textarea
-                  rows={2}
-                  value={aiProfilePrompt}
-                  onChange={(e) => setAiProfilePrompt(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleRunAiProfileEdit();
-                    }
-                  }}
-                  placeholder="Describe how you want to customize your profile (role, tone, bio, frame, or backdrop)..."
-                  className="w-full px-3.5 py-3 rounded-[16px] bg-white dark:bg-slate-900 border border-[#E5DEFA] dark:border-indigo-800/80 shadow-[0_1px_3px_rgba(99,59,245,0.05)] text-[13px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#7B4BFF] transition-colors resize-none leading-relaxed"
-                />
-
-                {/* Quick Prompt Ideas */}
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                  {AI_PROFILE_PROMPT_SUGGESTIONS.map((suggestion) => (
                     <button
-                      key={suggestion}
                       type="button"
-                      onClick={() => {
-                        setAiProfilePrompt(suggestion);
-                        handleRunAiProfileEdit(suggestion);
-                      }}
-                      disabled={isAiEditingProfile}
-                      className="px-3.5 py-2 rounded-full bg-[#EFE9FF] hover:bg-[#E6DCFF] dark:bg-indigo-900/50 dark:hover:bg-indigo-900/75 border border-[#DFD3FF] dark:border-indigo-700/70 text-[11.5px] font-medium text-[#6B3BF6] dark:text-indigo-200 whitespace-nowrap shrink-0 cursor-pointer transition-colors disabled:opacity-50"
+                      onClick={() => avatarFileInputRef.current?.click()}
+                      className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-semibold flex items-center gap-2 transition-colors active:scale-[0.99] cursor-pointer"
                     >
-                      Try: &ldquo;{suggestion}&rdquo;
+                      <Upload className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                      <span>Upload New Photo</span>
                     </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const trimmed = aiProfilePrompt.trim();
-                    if (!trimmed) {
-                      const fallback = AI_PROFILE_PROMPT_SUGGESTIONS[0];
-                      setAiProfilePrompt(fallback);
-                      handleRunAiProfileEdit(fallback);
-                      return;
-                    }
-                    handleRunAiProfileEdit();
-                  }}
-                  disabled={isAiEditingProfile}
-                  className="w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#6D42FF] via-[#7535FF] to-[#7C2BF7] hover:from-[#5F34F5] hover:to-[#6E20EB] disabled:opacity-60 text-white text-[13px] font-bold flex items-center justify-center gap-2 shadow-[0_6px_16px_-4px_rgba(115,53,255,0.45)] transition-all active:scale-[0.99] cursor-pointer"
-                >
-                  {isAiEditingProfile ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Customizing profile...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Wand2 className="w-4 h-4" />
-                      <span>Customize with AI</span>
-                    </>
-                  )}
-                </button>
-
-                {aiEditSummary && (
-                  <div className="px-2.5 py-2 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 text-[11px] font-medium text-emerald-800 dark:text-emerald-200 space-y-1">
-                    <div className="flex items-start gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{aiEditSummary}</span>
-                    </div>
-                    {aiDraftUpdates?.roleTitle && (
-                      <p className="text-[10.5px] text-emerald-700/90 dark:text-emerald-300/90 pl-5 truncate">
-                        Role: {aiDraftUpdates.roleTitle}
-                      </p>
+                    {draftAvatarUrl !== INITIAL_DEFAULT_AVATAR && (
+                      <button
+                        type="button"
+                        onClick={() => setDraftAvatarUrl(INITIAL_DEFAULT_AVATAR)}
+                        className="px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                        title="Reset to default portrait"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+                        <span>Reset</span>
+                      </button>
                     )}
                   </div>
-                )}
+                </div>
 
-                {aiEditError && (
-                  <div className="px-2.5 py-2 rounded-xl bg-rose-50/90 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/70 text-[11px] font-medium text-rose-700 dark:text-rose-300">
-                    {aiEditError}
+                {/* AI-Powered Profile Customizer */}
+                <div className="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Sparkles className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
+                      <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                        AI Profile Customizer
+                      </span>
+                    </div>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
+                      Prompt-powered
+                    </span>
                   </div>
-                )}
-              </div>
 
-              {/* Visual Cronium Frame Previews */}
-              <div className="space-y-2">
-                {PROFILE_AVATAR_FRAMES.map((frame) => {
-                  const isSelected = draftAvatarFrame === frame.id;
-                  return (
-                    <button
-                      key={frame.id}
-                      type="button"
-                      onClick={() => setDraftAvatarFrame(frame.id)}
-                      className={`w-full p-2.5 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 text-left ${
-                        isSelected
-                          ? 'border-[#6C2CF6] bg-[#FAF7FF] dark:bg-indigo-950/50 shadow-xs'
-                          : 'border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
-                      }`}
-                    >
-                      <div className="relative w-11 h-11 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 bg-slate-100 dark:bg-slate-800">
-                        <img
-                          src={draftAvatarUrl}
-                          alt={frame.name}
-                          className="w-full h-full object-cover object-top"
-                        />
-                        <AvatarFrameOverlay frameId={frame.id} uid={`opt-${frame.id}`} />
+                  <textarea
+                    rows={2}
+                    value={aiProfilePrompt}
+                    onChange={(e) => setAiProfilePrompt(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleRunAiProfileEdit();
+                      }
+                    }}
+                    data-nest-modal-field="14"
+                    data-create-nest-placeholder="14"
+                    placeholder="Describe how you want to customize your profile (role, tone, bio, frame, or backdrop)..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:border-slate-400 dark:focus:border-slate-500 transition-colors resize-none leading-relaxed"
+                  />
+
+                  {/* Quick Prompt Ideas */}
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    {AI_PROFILE_PROMPT_SUGGESTIONS.map((suggestion) => (
+                      <button
+                        key={suggestion}
+                        type="button"
+                        onClick={() => {
+                          setAiProfilePrompt(suggestion);
+                          handleRunAiProfileEdit(suggestion);
+                        }}
+                        disabled={isAiEditingProfile}
+                        className="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0 cursor-pointer transition-colors disabled:opacity-50"
+                      >
+                        Try: &ldquo;{suggestion}&rdquo;
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const trimmed = aiProfilePrompt.trim();
+                      if (!trimmed) {
+                        const fallback = AI_PROFILE_PROMPT_SUGGESTIONS[0];
+                        setAiProfilePrompt(fallback);
+                        handleRunAiProfileEdit(fallback);
+                        return;
+                      }
+                      handleRunAiProfileEdit();
+                    }}
+                    disabled={isAiEditingProfile}
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 disabled:opacity-60 text-white dark:text-slate-900 text-sm font-semibold flex items-center justify-center gap-2 transition-colors active:scale-[0.99] cursor-pointer"
+                  >
+                    {isAiEditingProfile ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Customizing profile...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Wand2 className="w-4 h-4" />
+                        <span>Customize with AI</span>
+                      </>
+                    )}
+                  </button>
+
+                  {aiEditSummary && (
+                    <div className="px-3 py-2 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 text-xs font-medium text-emerald-800 dark:text-emerald-200 space-y-1">
+                      <div className="flex items-start gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{aiEditSummary}</span>
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                            {frame.name}
-                          </span>
-                          {isSelected && (
-                            <CheckCircle2 className="w-4 h-4 text-[#6C2CF6] dark:text-indigo-400 shrink-0" />
-                          )}
+                      {aiDraftUpdates?.roleTitle && (
+                        <p className="text-xs text-emerald-700/90 dark:text-emerald-300/90 pl-5 truncate">
+                          Role: {aiDraftUpdates.roleTitle}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {aiEditError && (
+                    <div className="px-3 py-2 rounded-xl bg-rose-50/90 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/70 text-xs font-medium text-rose-700 dark:text-rose-300">
+                      {aiEditError}
+                    </div>
+                  )}
+                </div>
+
+                {/* Visual Cronium Frame Previews */}
+                <div className="space-y-2.5">
+                  {PROFILE_AVATAR_FRAMES.map((frame) => {
+                    const isSelected = draftAvatarFrame === frame.id;
+                    return (
+                      <button
+                        key={frame.id}
+                        type="button"
+                        onClick={() => setDraftAvatarFrame(frame.id)}
+                        className={`w-full p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3.5 text-left ${
+                          isSelected
+                            ? 'border-slate-900/25 dark:border-slate-500 bg-slate-50 dark:bg-slate-800/80 shadow-2xs'
+                            : 'border-slate-200/80 dark:border-slate-800 hover:bg-slate-50/70 dark:hover:bg-slate-800/50'
+                        }`}
+                      >
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 bg-slate-100 dark:bg-slate-800">
+                          <img
+                            src={draftAvatarUrl}
+                            alt={frame.name}
+                            className="w-full h-full object-cover object-top"
+                          />
+                          <AvatarFrameOverlay frameId={frame.id} uid={`opt-${frame.id}`} />
                         </div>
-                        <span className="text-[10.5px] text-slate-500 dark:text-slate-400 block mt-0.5 truncate">
-                          {frame.subtitle}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                              {frame.name}
+                            </span>
+                            {isSelected && (
+                              <CheckCircle2 className="w-5 h-5 text-slate-900 dark:text-white shrink-0" />
+                            )}
+                          </div>
+                          <span className="text-xs text-slate-500 dark:text-slate-400 block mt-0.5 truncate">
+                            {frame.subtitle}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Footer Actions (Parallel to Profile Cover Background) */}
+              <div className="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2.5 shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <TapButton
+                  onAction={() => setShowAvatarModal(false)}
+                  className="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer touch-manipulation"
+                >
+                  Cancel
+                </TapButton>
+                <TapButton
+                  onAction={() => void handleSaveAvatarAndFrame()}
+                  disabled={isSavingProfile || isUploadingImage}
+                  className="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 disabled:opacity-60 active:scale-[0.99] text-white dark:text-slate-900 text-sm font-semibold transition-all cursor-pointer touch-manipulation"
+                >
+                  {isSavingProfile ? 'Saving...' : isUploadingImage ? 'Optimizing...' : 'Save'}
+                </TapButton>
               </div>
             </div>
-
-            {/* Footer Actions (Always pinned & responsive on smartphones) */}
-            <div className="px-5 pt-3 pb-[max(1.1rem,env(safe-area-inset-bottom))] border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-end gap-2.5 shrink-0">
-              <TapButton
-                onAction={() => setShowAvatarModal(false)}
-                className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[13.5px] font-semibold transition-colors cursor-pointer touch-manipulation"
-              >
-                Cancel
-              </TapButton>
-              <TapButton
-                onAction={() => void handleSaveAvatarAndFrame()}
-                disabled={isSavingProfile || isUploadingImage}
-                className="px-6 py-2.5 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] disabled:opacity-60 active:scale-[0.98] text-white text-[13.5px] font-semibold shadow-sm transition-all cursor-pointer touch-manipulation"
-              >
-                {isSavingProfile ? 'Saving...' : isUploadingImage ? 'Optimizing...' : 'Save'}
-              </TapButton>
-            </div>
-          </div>
-        </div>,
+          </div>,
           document.body
         )}
 
