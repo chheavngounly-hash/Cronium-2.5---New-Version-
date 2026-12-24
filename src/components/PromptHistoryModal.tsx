@@ -312,7 +312,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 <button
                   type="button"
                   onClick={onClearHistory}
-                  className="text-[12.5px] font-semibold text-rose-500 hover:text-rose-600 px-1.5 py-1 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                  className="text-[12.5px] font-semibold text-slate-900 hover:text-slate-700 dark:text-slate-100 dark:hover:text-white px-1.5 py-1 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   Clear all
                 </button>

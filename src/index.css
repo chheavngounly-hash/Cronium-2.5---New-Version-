@@ -160,7 +160,7 @@
   }
 
   textarea[data-review-nest-about="true"] {
-    font-size: 14px !important;
+    font-size: 13.5px !important;
   }
 
   input[data-create-nest-placeholder="13"]::placeholder,
@@ -168,13 +168,19 @@
     font-size: 13px !important;
   }
 
+  input[data-create-nest-placeholder="13.5"]::placeholder,
+  textarea[data-create-nest-placeholder="13.5"]::placeholder {
+    font-size: 13.5px !important;
+  }
+
   input[data-create-nest-placeholder="14"]::placeholder,
   textarea[data-create-nest-placeholder="14"]::placeholder {
     font-size: 14px !important;
   }
 
+  textarea[data-share-commentary="true"],
   textarea[data-share-commentary="true"]::placeholder {
-    font-size: 13.5px !important;
+    font-size: 13px !important;
   }
 
   input[data-search-bar-font="12.5"],

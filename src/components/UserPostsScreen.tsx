@@ -273,6 +273,7 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
         onClose={() => setShareModalPost(null)}
         onRepost={handleExecuteRepost}
         onCopyLink={() => showToast('Post link copied to clipboard!')}
+        onHashtagClick={(tag) => setActiveHashtag(tag)}
       />
 
       {/* LinkedIn-Style Hashtag Topic Page */}
@@ -305,44 +306,44 @@ export const UserPostsScreen: React.FC<UserPostsScreenProps> = ({
           role="dialog"
           aria-modal="true"
           onClick={() => setPostToDelete(null)}
-          className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-4 text-left"
+            className="bg-white dark:bg-slate-900 rounded-[24px] w-full max-w-[390px] p-6 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-5 text-left"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-                <Trash2 className="w-5 h-5" />
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#475569] dark:text-slate-300 flex items-center justify-center shrink-0">
+                <Trash2 className="w-5 h-5 stroke-[1.8]" />
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Delete this post?
+              <div className="min-w-0 flex-1">
+                <h3 className="text-[18px] font-bold text-[#0F172A] dark:text-white tracking-[-0.015em] leading-snug">
+                  Delete post?
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  This post will be permanently removed from your profile and network feed.
+                <p className="text-[14px] text-[#64748B] dark:text-slate-400 leading-[1.5] mt-1.5">
+                  This will permanently remove this post from your profile and feed. This action cannot be undone.
                 </p>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
+            <div className="px-4 py-3.5 rounded-[14px] bg-white dark:bg-slate-800/50 border border-slate-200/90 dark:border-slate-700/80 text-[14px] text-[#0F172A] dark:text-slate-100 leading-snug truncate">
               &ldquo;{postToDelete.content}&rdquo;
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-1">
+            <div className="flex items-center justify-end gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => setPostToDelete(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="px-3.5 py-2.5 rounded-xl text-[14.5px] font-semibold text-[#5A6577] hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md transition-colors active:scale-95 cursor-pointer"
+                className="px-5 py-2.5 rounded-[14px] bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300/90 dark:border-slate-600 text-[#0F172A] dark:text-white text-[14.5px] font-semibold transition-colors active:scale-95 cursor-pointer"
               >
-                Delete Permanently
+                Delete permanently
               </button>
             </div>
           </div>

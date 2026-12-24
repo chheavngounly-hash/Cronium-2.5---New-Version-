@@ -2,6 +2,7 @@ import { Post } from '../types/social';
 import { INITIAL_SOCIAL_POSTS } from '../data/mockSocialPosts';
 import { COMPREHENSIVE_FRESH_POSTS } from '../data/freshFeedPostsData';
 import { DEDICATED_USER_POSTS } from '../data/userPostsData';
+import { BRAND_PAGE_POSTS } from '../data/brandPagePosts';
 import {
   portraitAlexanderPatrick,
   portraitAnnaSan,
@@ -15,6 +16,16 @@ import {
   portraitAmaraOkafor,
   portraitGeorgeAllan,
   portraitClassieWilley,
+  portraitMacRoseville,
+  portraitAstridLindholm,
+  portraitCamilleLaurent,
+  portraitEvelynFoster,
+  portraitMayaLin,
+  portraitNadiaChernova,
+  portraitKiraHalvorsen,
+  portraitKenjiTakahashi,
+  portraitMalikWashington,
+  portraitMateoSilva,
   jenniesPortrait,
 } from '../data/mockData';
 
@@ -3866,6 +3877,7 @@ const buildDynamicFallbackPosts = (displayTag: string, cleanTag: string, needed:
   const key = normalizeHashtagKey(cleanTag);
   const seed = hashString(key);
   const meta = getHashtagMetadata(cleanTag);
+  const readableTopic = cleanTag.replace(/([a-z])([A-Z])/g, '$1 $2').trim() || cleanTag;
   const extraTags = meta.relatedTags.slice(0, 2);
   const postTags = [cleanTag, ...extraTags].filter(
     (t, idx, arr) => arr.findIndex((x) => normalizeHashtagKey(x) === normalizeHashtagKey(t)) === idx
@@ -3882,39 +3894,149 @@ const buildDynamicFallbackPosts = (displayTag: string, cleanTag: string, needed:
       id: 'user_hiroshi',
       name: 'Dr. Hiroshi Tanaka',
       avatar: portraitHiroshiTanaka,
-      headline: 'Principal Scientist & Interdisciplinary Fellow',
+      headline: 'Principal Systems Architect & Fellow',
     },
     {
       id: 'user_zoe',
       name: 'Zoe Kim',
       avatar: portraitZoeKim,
-      headline: 'Independent Designer & Field Researcher',
+      headline: 'Industrial Designer & Field Researcher',
     },
     {
       id: 'user_marcus',
       name: 'Dr. Marcus Vance',
       avatar: portraitMarcusVance,
-      headline: 'Applied Researcher & Essayist',
+      headline: 'Applied Scientist & Technical Author',
     },
     {
       id: 'user_amara',
       name: 'Amara Okafor',
       avatar: portraitAmaraOkafor,
-      headline: 'Protocol Architect & Seminar Host',
+      headline: 'Climate Grid & Infrastructure Architect',
+    },
+    {
+      id: 'user_anna',
+      name: 'Anna San',
+      avatar: portraitAnnaSan,
+      headline: 'Product Strategist & Design Systems Lead',
+    },
+    {
+      id: 'user_liam',
+      name: 'Liam Chen',
+      avatar: portraitLiamChen,
+      headline: 'Kernel & Distributed Systems Engineer',
+    },
+    {
+      id: 'user_priya',
+      name: 'Priya Patel',
+      avatar: portraitPriyaPatel,
+      headline: 'Founder & Robotics Hardware Engineer',
+    },
+    {
+      id: 'user_tariq',
+      name: 'Tariq Al-Mansoor',
+      avatar: portraitTariqAlmansoor,
+      headline: 'Cryptography & Security Protocol Lead',
+    },
+    {
+      id: 'user_george',
+      name: 'George Allan',
+      avatar: portraitGeorgeAllan,
+      headline: 'Acoustic Engineer & Sound Designer',
+    },
+    {
+      id: 'user_astrid',
+      name: 'Astrid Lindholm',
+      avatar: portraitAstridLindholm,
+      headline: 'Neurotechnology & Open Science Researcher',
+    },
+    {
+      id: 'user_camille',
+      name: 'Camille Laurent',
+      avatar: portraitCamilleLaurent,
+      headline: 'Culinary Scientist & Sensory Lead',
+    },
+    {
+      id: 'user_evelyn',
+      name: 'Evelyn Foster',
+      avatar: portraitEvelynFoster,
+      headline: 'Organizational Psychologist & Work Strategist',
+    },
+    {
+      id: 'user_maya',
+      name: 'Maya Lin',
+      avatar: portraitMayaLin,
+      headline: 'Graphics Programmer & Creative Technologist',
+    },
+    {
+      id: 'user_nadia',
+      name: 'Nadia Chernova',
+      avatar: portraitNadiaChernova,
+      headline: 'Aerospace Mission & Guidance Engineer',
+    },
+    {
+      id: 'user_kira',
+      name: 'Kira Halvorsen',
+      avatar: portraitKiraHalvorsen,
+      headline: 'Compiler Infrastructure & Silicon Lead',
+    },
+    {
+      id: 'user_kenji',
+      name: 'Kenji Takahashi',
+      avatar: portraitKenjiTakahashi,
+      headline: 'Embedded Firmware & Mechatronics Lead',
+    },
+    {
+      id: 'user_malik',
+      name: 'Malik Washington',
+      avatar: portraitMalikWashington,
+      headline: 'Open-Source Maintainer & Policy Advocate',
+    },
+    {
+      id: 'user_mateo',
+      name: 'Mateo Silva',
+      avatar: portraitMateoSilva,
+      headline: 'Observational Astronomer & Instrument Designer',
+    },
+    {
+      id: 'user_mac',
+      name: 'Mac Roseville',
+      avatar: portraitMacRoseville,
+      headline: 'Alpine Conservationist & Trail Cartographer',
     },
   ];
 
+  const primaryRel = extraTags[0] ? `#${extraTags[0]}` : 'adjacent disciplines';
+  const secondaryRel = extraTags[1] ? `#${extraTags[1]}` : 'hands-on workshops';
+
   const templates = [
-    `Notes from this week's community salon on ${displayTag}. Comparing lived field experiences and primary references—rather than recycled hot takes—made every thread worth bookmarking. What's the single best resource on ${displayTag} you've read lately?`,
-    `Curating a living reading list for newcomers exploring ${displayTag}. Looking for essays, foundational books, or real-world case studies that hold up five years later—drop your favorites below!`,
-    `One pattern I keep noticing across conversations in ${displayTag}: the practitioners who stay curious about neighboring disciplines always surface the sharpest insights.`,
+    `Just wrapped a deep teardown on ${readableTopic} with three practitioners in our Nest. Comparing real failure logs—instead of polished slide decks—surfaced two practical shortcuts we hadn’t seen documented anywhere in ${displayTag}.`,
+    `Putting together a starter syllabus for folks entering ${readableTopic} this quarter. Which single paper, book chapter, or benchmark repo changed how you think about ${displayTag}?`,
+    `Biggest shift I’ve noticed in ${readableTopic} over the past twelve months: small independent teams are outshipping legacy labs by borrowing tooling directly from ${primaryRel}.`,
+    `Weekend experiment log for ${displayTag}: stripped our setup back to bare fundamentals, logged every bottleneck before optimizing, and got a cleaner baseline than our complex v2 stack.`,
+    `Unpopular opinion inside ${readableTopic}—most beginners over-index on shiny tools when 80% of durable craft comes from repeatable measurement and tight feedback loops.`,
+    `Spent Sunday afternoon tracing the early history of ${readableTopic}. Seeing which design trade-offs survived thirty years of real-world pressure makes modern debates around ${displayTag} click immediately.`,
+    `Hosting a quiet peer-review thread for anyone building in ${displayTag} right now. Share a screenshot, rough draft, or tricky edge case—constructive critiques only.`,
+    `Cross-pollination win: an idea we lifted from ${secondaryRel} solved a stubborn edge case we’d been wrestling with in ${readableTopic} for weeks.`,
+    `Three tiny habits that leveled up my daily work in ${readableTopic}: keeping a dated decision journal, writing one-page postmortems, and pairing with someone outside ${displayTag} once a month.`,
+    `Fresh benchmark notes from testing two competing workflows in ${readableTopic}. The simpler architecture ran cooler, stayed easier to audit, and onboarding a teammate took half an hour.`,
+    `Whenever ${displayTag} starts feeling noisy, I go back to primary field data and talk to people using these ideas under real constraints. Clarity always lives close to the metal.`,
+    `Compiled our Nest’s favorite open tools and reference guides for ${readableTopic}—especially resources that pair cleanly with ${primaryRel}. Drop anything we missed below.`,
+    `One question that unlocked our entire ${readableTopic} roadmap this week: what would this look like if it had to stay reliable for five years with zero maintenance drama?`,
+    `Loved the candid roundtable on ${displayTag} tonight. Hearing practitioners share what broke in production taught everyone in the room more than ten keynote talks combined.`,
+    `Sketching a weekend side project at the intersection of ${displayTag} and ${primaryRel}. Aiming for one small, verifiable milestone before Sunday evening.`,
+    `Surprising lesson from mentoring newcomers in ${readableTopic}: the fastest learners ask "why did the original designers reject the obvious option?" before touching any defaults.`,
+    `Annotated a dense classic monograph on ${readableTopic} over morning coffee. Half the "new" breakthroughs trending in ${displayTag} were sketched in footnotes decades ago.`,
+    `Looking for collaborators who care deeply about craft and reproducibility in ${readableTopic}. Let’s trade notes and compare benchmarks this week.`,
   ];
 
-  const timestamps = ['4h ago', '11h ago', '1d ago'];
+  const timestamps = ['2h ago', '5h ago', '8h ago', '11h ago', '16h ago', '1d ago', '2d ago'];
   const results: Post[] = [];
 
   for (let i = 0; i < needed; i++) {
-    const author = authors[(seed + i) % authors.length];
+    const authorIdx = (seed + i * 7) % authors.length;
+    const templateIdx = (seed + i * 5) % templates.length;
+    const author = authors[authorIdx];
     results.push({
       id: `hashtag_curated_${key}_${i}`,
       authorId: author.id,
@@ -3922,10 +4044,10 @@ const buildDynamicFallbackPosts = (displayTag: string, cleanTag: string, needed:
       authorAvatar: author.avatar,
       authorHeadline: author.headline,
       communityId: key || 'community',
-      communityName: meta.isSpecificBrand && meta.brand ? meta.brand.name : cleanTag,
-      communityColor: i % 2 === 0 ? 'indigo' : 'violet',
-      timestamp: timestamps[i % timestamps.length],
-      content: templates[(seed + i) % templates.length],
+      communityName: meta.isSpecificBrand && meta.brand ? meta.brand.name : readableTopic,
+      communityColor: (seed + i) % 2 === 0 ? 'indigo' : 'violet',
+      timestamp: timestamps[(seed + i * 2) % timestamps.length],
+      content: templates[templateIdx],
       tags: postTags,
       reactions: {
         like: 48 + ((seed + i * 19) % 75),
@@ -3933,8 +4055,8 @@ const buildDynamicFallbackPosts = (displayTag: string, cleanTag: string, needed:
         brilliant: 14 + ((seed + i * 7) % 24),
       },
       userReaction: null,
-      totalCommentsCount: 24 + ((seed + i * 11) % 40),
-      sharesCount: 10 + ((seed + i * 5) % 18),
+      totalCommentsCount: 16 + ((seed + i * 11) % 34),
+      sharesCount: 8 + ((seed + i * 5) % 18),
       comments: [],
     });
   }
@@ -3947,7 +4069,34 @@ export const getPostsForHashtag = (rawTag: string, extraPosts: Post[] = []): Pos
   const targetKey = normalizeHashtagKey(cleaned);
   if (!targetKey) return [];
 
-  // Pool all posts across active feed + catalogs and deduplicate by id
+  // Dedicated Brand Pages always return their own exclusive, unique post set
+  // so no two pages ever share duplicate posts or identical templates.
+  const matchedBrandKey = BRAND_ALIAS_MAP[targetKey];
+  if (matchedBrandKey && BRAND_PAGE_POSTS[matchedBrandKey]) {
+    const brandExclusivePosts = BRAND_PAGE_POSTS[matchedBrandKey];
+    const seenIds = new Set<string>(brandExclusivePosts.map((p) => p.id));
+    const seenContent = new Set<string>(
+      brandExclusivePosts.map((p) => (p.content || '').trim().toLowerCase().slice(0, 90))
+    );
+
+    // Include any brand-specific posts created live by the user during this session
+    const userCreatedForBrand = extraPosts.filter((post) => {
+      if (!post?.id || seenIds.has(post.id)) return false;
+      const contentKey = (post.content || '').trim().toLowerCase().slice(0, 90);
+      if (contentKey && seenContent.has(contentKey)) return false;
+      const isUserCreated =
+        post.id.startsWith('post_user_') ||
+        post.id.startsWith('post_repost_') ||
+        post.authorId === 'current_user';
+      if (!isUserCreated) return false;
+      const tagKeys = (post.tags || []).map((t) => normalizeHashtagKey(t));
+      return tagKeys.includes(targetKey) || tagKeys.includes(matchedBrandKey);
+    });
+
+    return [...userCreatedForBrand, ...brandExclusivePosts];
+  }
+
+  // Pool all posts across active feed + catalogs and deduplicate by both id and content
   const pool: Post[] = [
     ...extraPosts,
     ...INITIAL_SOCIAL_POSTS,
@@ -3957,10 +4106,14 @@ export const getPostsForHashtag = (rawTag: string, extraPosts: Post[] = []): Pos
   ];
 
   const seenIds = new Set<string>();
+  const seenContent = new Set<string>();
   const uniquePool: Post[] = [];
   for (const post of pool) {
     if (!post?.id || seenIds.has(post.id)) continue;
+    const contentSig = (post.content || '').trim().toLowerCase().slice(0, 90);
+    if (contentSig && seenContent.has(contentSig)) continue;
     seenIds.add(post.id);
+    if (contentSig) seenContent.add(contentSig);
     uniquePool.push(post);
   }
 

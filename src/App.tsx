@@ -1786,31 +1786,34 @@ export function App() {
       {/* Notifications Drawer */}
       {showNotificationsModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 bg-slate-950/60 backdrop-blur-[2px] animate-in fade-in duration-150"
           onClick={() => setShowNotificationsModal(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[460px] bg-white dark:bg-slate-900 rounded-[28px] p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left flex flex-col max-h-[88vh] min-h-[380px]"
+            className="w-full max-w-[440px] min-h-[78dvh] max-h-[90dvh] bg-white dark:bg-slate-900 rounded-[30px] shadow-2xl border border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden flex flex-col"
           >
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-slate-800 shrink-0 gap-2">
-              <div className="flex items-center gap-3 min-w-0">
+            {/* Top Grab Handle */}
+            <div className="w-10 h-[3.5px] rounded-full bg-slate-200/90 dark:bg-slate-700 mx-auto mt-2.5 shrink-0" />
+
+            <div className="px-4 pt-3 pb-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between shrink-0 gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <button
                   type="button"
                   onClick={() => setShowNotificationsModal(false)}
-                  className="w-10 h-10 rounded-xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  className="w-9 h-9 -ml-1 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   aria-label="Back"
                 >
-                  <ArrowLeft className="w-4.5 h-4.5 stroke-[2.2]" />
+                  <ArrowLeft className="w-[19px] h-[19px] stroke-[2]" />
                 </button>
-                <div className="w-10 h-10 rounded-full bg-[#F2EFFF] dark:bg-violet-950/70 text-[#633BF5] dark:text-violet-400 flex items-center justify-center shrink-0">
-                  <Bell className="w-5 h-5 stroke-[2]" />
+                <div className="w-9 h-9 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0">
+                  <Bell className="w-[18px] h-[18px] stroke-[1.9]" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-[18px] font-bold text-slate-950 dark:text-white font-display leading-tight truncate">
+                  <h3 className="text-[19px] font-bold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
                     Notifications
                   </h3>
-                  <p className="text-[13px] text-slate-400 dark:text-slate-400 mt-0.5">
+                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">
                     {unreadNotificationsCount} unread
                   </p>
                 </div>
@@ -1821,18 +1824,18 @@ export function App() {
                   onClick={() =>
                     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })))
                   }
-                  className="text-[13.5px] text-[#633BF5] dark:text-violet-400 font-semibold hover:underline px-2 py-1 rounded-lg cursor-pointer shrink-0 whitespace-nowrap"
+                  className="text-[13px] text-[#334155] hover:text-slate-950 dark:text-slate-200 dark:hover:text-white font-semibold hover:underline px-2 py-1 rounded-lg cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   Mark all as read
                 </button>
               )}
             </div>
 
-            <div className="py-4 space-y-3 overflow-y-auto flex-1 pr-0.5">
+            <div className="px-4 py-3.5 space-y-2.5 overflow-y-auto flex-1">
               {notifications.length === 0 ? (
                 <div className="text-center py-12 px-4 flex flex-col items-center justify-center">
-                  <div className="w-16 h-16 rounded-2xl bg-[#F2EFFF] dark:bg-violet-950/50 text-[#633BF5] dark:text-violet-400 flex items-center justify-center mb-3.5 shadow-inner">
-                    <Bell className="w-8 h-8 text-[#633BF5] dark:text-violet-400 stroke-[1.6]" />
+                  <div className="w-16 h-16 rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center mb-3.5">
+                    <Bell className="w-8 h-8 text-[#334155] dark:text-slate-200 stroke-[1.7]" />
                   </div>
                   <h4 className="text-[16px] font-bold text-slate-800 dark:text-slate-100 font-display">
                     No notifications yet
@@ -1841,16 +1844,16 @@ export function App() {
                     You'll see alerts here when you unlock new features, join nests, receive messages, or participate in events.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2 justify-center">
-                    <span className="text-[12px] px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
+                    <span className="text-[12px] px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 font-medium">
                       ✨ Unlocks
                     </span>
-                    <span className="text-[12px] px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
+                    <span className="text-[12px] px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 font-medium">
                       💬 Messages
                     </span>
-                    <span className="text-[12px] px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
+                    <span className="text-[12px] px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 font-medium">
                       👑 Subscriptions
                     </span>
-                    <span className="text-[12px] px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
+                    <span className="text-[12px] px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 font-medium">
                       📅 Events
                     </span>
                   </div>
@@ -1866,30 +1869,30 @@ export function App() {
                       setShowNotificationsModal(false);
                       handleOpenNotification(n);
                     }}
-                    className={`px-4 py-4 rounded-[20px] transition-all cursor-pointer relative ${
+                    className={`px-3.5 py-3.5 rounded-[20px] transition-all cursor-pointer relative border ${
                       !n.isRead
-                        ? 'bg-[#EFF3F8] hover:bg-[#E4EBF3] dark:bg-slate-800/90 dark:hover:bg-slate-800'
-                        : 'bg-[#F8FAFC] hover:bg-[#EFF3F8] dark:bg-slate-800/45 dark:hover:bg-slate-800/75'
+                        ? 'bg-[#F8FAFC] hover:bg-[#EFF3F8] dark:bg-slate-800/80 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700/80'
+                        : 'bg-white hover:bg-[#F8FAFC] dark:bg-slate-900 dark:hover:bg-slate-800/60 border-slate-200/60 dark:border-slate-800'
                     }`}
                   >
-                    <div className="flex items-start gap-3.5">
+                    <div className="flex items-start gap-3">
                       <div className="shrink-0 mt-0.5">
                         {n.avatar ? (
                           <img
                             src={n.avatar}
                             alt={n.title}
-                            className="w-11 h-11 rounded-full object-cover"
+                            className="w-10 h-10 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="w-11 h-11 rounded-full bg-[#ECE8FF] dark:bg-violet-950/75 text-[#633BF5] dark:text-violet-400 flex items-center justify-center">
+                          <div className="w-10 h-10 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center">
                             {n.type === 'comment' ? (
-                              <MessageSquare className="w-5 h-5 stroke-[1.9]" />
+                              <MessageSquare className="w-[18px] h-[18px] stroke-[1.9]" />
                             ) : n.type === 'event' ? (
-                              <Calendar className="w-5 h-5 stroke-[1.9]" />
+                              <Calendar className="w-[18px] h-[18px] stroke-[1.9]" />
                             ) : n.type === 'message' ? (
-                              <ShieldCheck className="w-5 h-5 stroke-[1.9]" />
+                              <ShieldCheck className="w-[18px] h-[18px] stroke-[1.9]" />
                             ) : (
-                              <Sparkles className="w-5 h-5 text-[#633BF5] dark:text-violet-400 stroke-[1.9]" />
+                              <Sparkles className="w-[18px] h-[18px] text-[#334155] dark:text-slate-200 stroke-[1.9]" />
                             )}
                           </div>
                         )}
@@ -1897,20 +1900,20 @@ export function App() {
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-[14.5px] font-bold text-slate-950 dark:text-white leading-snug truncate">
+                          <span className="text-[14px] font-bold text-slate-950 dark:text-white leading-snug truncate">
                             {n.title}
                           </span>
-                          <span className="text-[12.5px] text-slate-400 dark:text-slate-400 tabular-nums shrink-0">
+                          <span className="text-[12px] text-slate-400 dark:text-slate-400 tabular-nums shrink-0">
                             {n.time}
                           </span>
                         </div>
-                        <p className="text-[13.5px] text-slate-600 dark:text-slate-300 line-clamp-2 mt-1 leading-relaxed">
+                        <p className="text-[13px] text-slate-600 dark:text-slate-300 line-clamp-2 mt-1 leading-relaxed">
                           {n.text}
                         </p>
                       </div>
 
                       {!n.isRead && (
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#633BF5] dark:bg-violet-400 shrink-0 self-center ml-1" />
+                        <div className="w-2 h-2 rounded-full bg-[#334155] dark:bg-slate-300 shrink-0 self-center ml-1" />
                       )}
                     </div>
                   </div>
@@ -1918,13 +1921,15 @@ export function App() {
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowNotificationsModal(false)}
-              className="w-full mt-2 py-3 bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[15px] font-semibold text-slate-900 dark:text-slate-100 rounded-2xl transition-colors shrink-0 cursor-pointer"
-            >
-              Close
-            </button>
+            <div className="px-4 pb-4 pt-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowNotificationsModal(false)}
+                className="w-full py-3 bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[14.5px] font-semibold text-[#334155] dark:text-slate-200 rounded-2xl transition-colors cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}

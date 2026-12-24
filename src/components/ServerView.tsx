@@ -3320,7 +3320,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         <div className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug">
                           Continuously invite new peers
                         </div>
-                        <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                        <p className="text-[13.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                           {continuousAutoInvite
                             ? 'Auto-invite newly matched peers while this nest stays open to the public.'
                             : 'Paused. Only existing members or direct invites can join.'}
@@ -3384,10 +3384,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       onChange={(e) => setCloneServerDescription(e.target.value)}
                       maxLength={240}
                       rows={3}
-                      data-nest-modal-field="14"
-                      data-create-nest-placeholder="14"
+                      data-nest-modal-field="13.5"
+                      data-create-nest-placeholder="13.5"
                       placeholder="Optional details about the new nest..."
-                      className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                      className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                     />
                   </div>
 
@@ -3514,9 +3514,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             }}
                             placeholder="Or type a city, region, or country (e.g., Chicago, Vancouver)..."
                             maxLength={100}
-                            data-nest-modal-field="14"
-                            data-create-nest-placeholder="14"
-                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[14px] text-slate-900 dark:text-white placeholder:text-[14px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                            data-nest-modal-field="13.5"
+                            data-create-nest-placeholder="13.5"
+                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                           />
                         </div>
 
@@ -3537,10 +3537,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             value={cloneAdditionalDetails}
                             onChange={(e) => setCloneAdditionalDetails(e.target.value)}
                             placeholder="e.g., Weekend robotics builders who love bouldering and want to ship an open-source hardware prototype..."
-                            data-nest-modal-field="13"
-                            data-create-nest-placeholder="13"
-                            data-search-bar-font="13"
-                            className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3 text-[13px] text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                            data-nest-modal-field="13.5"
+                            data-create-nest-placeholder="13.5"
+                            className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
                           />
                         </div>
 
@@ -3552,7 +3551,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                 <Globe className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                                 <span>Continuously invite new peers</span>
                               </div>
-                              <p className="text-[13px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">
+                              <p className="text-[13.5px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">
                                 {cloneContinuousAutoInvite
                                   ? 'Auto-invite future matched peers while public. Change in Nest Settings.'
                                   : isCloneAutoInviteLocked

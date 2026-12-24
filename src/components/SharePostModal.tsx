@@ -19,6 +19,7 @@ interface SharePostModalProps {
   onClose: () => void;
   onRepost?: (post: Post, thoughts: string) => void;
   onCopyLink?: (post: Post) => void;
+  onHashtagClick?: (tag: string) => void;
 }
 
 type ShareAudience = 'anyone' | 'connections' | 'community';
@@ -116,12 +117,14 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
   post,
   onClose,
   onCopyLink,
+  onHashtagClick,
 }) => {
   const [thoughts, setThoughts] = useState('');
   const [copied, setCopied] = useState(false);
   const [audience, setAudience] = useState<ShareAudience>('anyone');
   const [showAudienceMenu, setShowAudienceMenu] = useState(false);
   const [sentPeopleIds, setSentPeopleIds] = useState<string[]>([]);
+  const [sentAppIds, setSentAppIds] = useState<string[]>([]);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
 
   useEffect(() => {
@@ -131,6 +134,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
       setAudience('anyone');
       setShowAudienceMenu(false);
       setSentPeopleIds([]);
+      setSentAppIds([]);
       setShareFeedback(null);
     }
   }, [post]);
@@ -175,26 +179,39 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
   };
 
   const handleCopy = () => {
+    if (copied) {
+      setCopied(false);
+      showTempFeedback('Removed copied link');
+      return;
+    }
     copyPostText(false);
     setCopied(true);
     onCopyLink?.(post);
     showTempFeedback('Link copied to clipboard');
-    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleApplySuggestion = (snippet: string) => {
     setThoughts((prev) => {
       const trimmed = prev.trim();
       if (!trimmed) return snippet.slice(0, 280);
-      if (trimmed.includes(snippet)) return prev;
+      if (trimmed.includes(snippet)) {
+        return trimmed
+          .replace(snippet, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
       return `${trimmed} ${snippet}`.slice(0, 280);
     });
   };
 
   const handleSendToPerson = (person: SharePerson) => {
-    setSentPeopleIds((prev) =>
-      prev.includes(person.id) ? prev : [...prev, person.id]
-    );
+    const alreadySent = sentPeopleIds.includes(person.id);
+    if (alreadySent) {
+      setSentPeopleIds((prev) => prev.filter((id) => id !== person.id));
+      showTempFeedback(`Removed ${person.name}`);
+      return;
+    }
+    setSentPeopleIds((prev) => [...prev, person.id]);
     showTempFeedback(`Sent to ${person.name}`);
   };
 
@@ -203,8 +220,42 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
       handleCopy();
       return;
     }
+    const alreadySent = sentAppIds.includes(app.id);
+    if (alreadySent) {
+      setSentAppIds((prev) => prev.filter((id) => id !== app.id));
+      showTempFeedback(`Removed ${app.label}`);
+      return;
+    }
+    setSentAppIds((prev) => [...prev, app.id]);
     copyPostText(true);
-    showTempFeedback(`Ready to share via ${app.label} — link copied`);
+    showTempFeedback(`Sent via ${app.label}`);
+  };
+
+  const handleClickHashtag = (rawTag: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const cleaned = rawTag.replace(/^#+/, '').trim();
+    if (!cleaned) return;
+    onClose();
+    onHashtagClick?.(cleaned);
+  };
+
+  const renderPreviewContentWithHashtags = (content: string) => {
+    const parts = content.split(/(#[A-Za-z0-9_]+)/g);
+    return parts.map((part, idx) => {
+      if (/^#[A-Za-z0-9_]+$/.test(part)) {
+        return (
+          <button
+            key={`${part}-${idx}`}
+            type="button"
+            onClick={(e) => handleClickHashtag(part, e)}
+            className="text-[13px] font-semibold text-[#633BF5] dark:text-[#9D78FF] hover:underline cursor-pointer inline"
+          >
+            {part}
+          </button>
+        );
+      }
+      return <React.Fragment key={idx}>{part}</React.Fragment>;
+    });
   };
 
   const renderAudienceIcon = (id: ShareAudience) => {
@@ -217,7 +268,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
     if (app.kind === 'copy') {
       return (
         <span
-          className={`w-[38px] h-[38px] rounded-[11px] inline-flex items-center justify-center border transition-colors shrink-0 ${
+          className={`w-11 h-11 rounded-[13px] inline-flex items-center justify-center border transition-colors shrink-0 ${
             copied
               ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400'
               : 'bg-[#EFF3F8] dark:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-[#334155] dark:text-slate-200'
@@ -225,9 +276,9 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
           aria-hidden="true"
         >
           {copied ? (
-            <Check className="w-[17px] h-[17px] stroke-[2.3]" />
+            <Check className="w-5 h-5 stroke-[2.3]" />
           ) : (
-            <Copy className="w-[17px] h-[17px] stroke-[1.9]" />
+            <Copy className="w-5 h-5 stroke-[1.9]" />
           )}
         </span>
       );
@@ -236,7 +287,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
     if (app.kind === 'messages') {
       return (
         <span
-          className="w-[38px] h-[38px] rounded-[11px] inline-flex items-center justify-center bg-gradient-to-b from-[#4ADE80] to-[#16A34A] shadow-[0_2px_6px_rgba(22,163,74,0.28)] shrink-0 overflow-hidden"
+          className="w-11 h-11 rounded-[13px] inline-flex items-center justify-center bg-gradient-to-b from-[#4ADE80] to-[#16A34A] shadow-[0_2px_6px_rgba(22,163,74,0.28)] shrink-0 overflow-hidden"
           aria-hidden="true"
         >
           <svg viewBox="0 0 24 24" className="w-[62%] h-[62%]" fill="#FFFFFF">
@@ -249,7 +300,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
     if (app.kind === 'whatsapp') {
       return (
         <span
-          className="w-[38px] h-[38px] rounded-[11px] inline-flex items-center justify-center bg-[#25D366] shadow-[0_2px_6px_rgba(37,211,102,0.3)] shrink-0 overflow-hidden"
+          className="w-11 h-11 rounded-[13px] inline-flex items-center justify-center bg-[#25D366] shadow-[0_2px_6px_rgba(37,211,102,0.3)] shrink-0 overflow-hidden"
           aria-hidden="true"
         >
           <svg viewBox="0 0 24 24" className="w-[62%] h-[62%]" fill="#FFFFFF">
@@ -259,7 +310,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
       );
     }
 
-    return <RealisticBrandIcon kind={app.kind} size="md" className="!w-[38px] !h-[38px] !rounded-[11px]" />;
+    return <RealisticBrandIcon kind={app.kind} size="md" className="!w-11 !h-11 !rounded-[13px]" />;
   };
 
   return (
@@ -371,22 +422,29 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
             data-share-commentary="true"
             rows={2}
             maxLength={280}
-            className="w-full min-h-[60px] text-[12.5px] placeholder:text-[12.5px] leading-relaxed bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none resize-none"
+            className="w-full min-h-[60px] text-[13px] placeholder:text-[13px] font-normal leading-relaxed bg-transparent text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none resize-none"
           />
 
           {/* Quick Suggestion Chips & Character Count */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar min-w-0">
-              {quickSuggestions.map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() => handleApplySuggestion(chip)}
-                  className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[11.5px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap transition-colors cursor-pointer active:scale-95 shrink-0"
-                >
-                  {chip}
-                </button>
-              ))}
+              {quickSuggestions.map((chip) => {
+                const isApplied = thoughts.includes(chip);
+                return (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => handleApplySuggestion(chip)}
+                    className={`px-3 py-1.5 rounded-full border text-[11.5px] font-medium whitespace-nowrap transition-colors cursor-pointer active:scale-95 shrink-0 ${
+                      isApplied
+                        ? 'bg-[#EFF3F8] dark:bg-slate-700 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-semibold'
+                        : 'bg-white dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+                    }`}
+                  >
+                    {chip}
+                  </button>
+                );
+              })}
             </div>
             <span className="text-[11.5px] font-medium text-slate-400 dark:text-slate-500 tabular-nums shrink-0 pl-1">
               {thoughts.length} / 280
@@ -414,18 +472,20 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
             </div>
 
             <p className="text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-2">
-              {post.content}
+              {renderPreviewContentWithHashtags(post.content)}
             </p>
 
             {postHashtags.length > 0 && (
               <div className="pt-0.5 flex items-center gap-1.5 flex-wrap">
                 {postHashtags.map((tag) => (
-                  <span
+                  <button
                     key={tag}
-                    className="text-[12.5px] font-semibold text-[#633BF5] dark:text-[#9D78FF] leading-snug"
+                    type="button"
+                    onClick={(e) => handleClickHashtag(tag, e)}
+                    className="text-[12.5px] font-semibold text-[#633BF5] dark:text-[#9D78FF] hover:underline leading-snug cursor-pointer"
                   >
                     {tag}
-                  </span>
+                  </button>
                 ))}
               </div>
             )}
@@ -440,19 +500,19 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
           )}
 
           {/* Share to People List */}
-          <div className="pt-1 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
+          <div className="pt-1 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold text-slate-900 dark:text-white tracking-tight">
+              <span className="text-[12.5px] font-bold text-slate-900 dark:text-white tracking-tight">
                 Send to people
               </span>
               {sentPeopleIds.length > 0 && (
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
                   Sent to {sentPeopleIds.length}
                 </span>
               )}
             </div>
 
-            <div className="flex items-start gap-2.5 overflow-x-auto no-scrollbar pb-0.5">
+            <div className="flex items-start gap-3 overflow-x-auto no-scrollbar pb-0.5">
               {shareablePeople.map((person) => {
                 const isSent = sentPeopleIds.includes(person.id);
                 return (
@@ -460,7 +520,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                     key={person.id}
                     type="button"
                     onClick={() => handleSendToPerson(person)}
-                    className="flex flex-col items-center gap-1 w-[54px] shrink-0 group cursor-pointer active:scale-95 transition-transform"
+                    className="flex flex-col items-center gap-1.5 w-[62px] shrink-0 group cursor-pointer active:scale-95 transition-transform"
                     title={isSent ? `Sent to ${person.name}` : `Send to ${person.name}`}
                   >
                     <div className="relative">
@@ -468,20 +528,20 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                         src={person.avatar}
                         alt={person.name}
                         referrerPolicy="no-referrer"
-                        className={`w-10 h-10 rounded-full object-cover transition-all ${
+                        className={`w-12 h-12 rounded-full object-cover transition-all ${
                           isSent
                             ? 'ring-2 ring-emerald-500 dark:ring-emerald-400 opacity-90'
                             : 'ring-1 ring-slate-200 dark:ring-slate-700 group-hover:ring-2 group-hover:ring-slate-400 dark:group-hover:ring-slate-500'
                         }`}
                       />
                       {isSent && (
-                        <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-emerald-500 text-white border-2 border-white dark:border-slate-900 flex items-center justify-center shadow-xs">
+                        <span className="absolute -bottom-0.5 -right-0.5 w-4.5 h-4.5 rounded-full bg-emerald-500 text-white border-2 border-white dark:border-slate-900 flex items-center justify-center shadow-xs">
                           <Check className="w-2.5 h-2.5 stroke-[3]" />
                         </span>
                       )}
                     </div>
                     <span
-                      className={`text-[11px] leading-tight text-center truncate w-full ${
+                      className={`text-[11.5px] leading-tight text-center truncate w-full ${
                         isSent
                           ? 'font-semibold text-emerald-600 dark:text-emerald-400'
                           : 'font-medium text-slate-700 dark:text-slate-300'
@@ -496,26 +556,71 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
           </div>
 
           {/* Share to Other Apps */}
-          <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-2 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
-            <span className="text-[12px] font-bold text-slate-900 dark:text-white tracking-tight block">
-              Share to other apps
-            </span>
+          <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
+            <div className="flex items-center justify-between">
+              <span className="text-[12.5px] font-bold text-slate-900 dark:text-white tracking-tight">
+                Share to other apps
+              </span>
+              {sentAppIds.length > 0 && (
+                <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+                  Sent to {sentAppIds.length}
+                </span>
+              )}
+            </div>
 
-            <div className="flex items-start gap-2.5 overflow-x-auto no-scrollbar pb-0.5">
-              {SHARE_APPS.map((app) => (
-                <button
-                  key={app.id}
-                  type="button"
-                  onClick={() => handleShareViaApp(app)}
-                  className="flex flex-col items-center gap-1 w-[54px] shrink-0 group cursor-pointer active:scale-95 transition-transform"
-                  title={`Share via ${app.label}`}
-                >
-                  {renderAppIcon(app)}
-                  <span className="text-[11px] font-medium text-slate-700 dark:text-slate-300 leading-tight text-center truncate w-full">
-                    {app.kind === 'copy' && copied ? 'Copied!' : app.label}
-                  </span>
-                </button>
-              ))}
+            <div className="flex items-start gap-3 overflow-x-auto no-scrollbar pb-0.5">
+              {SHARE_APPS.map((app) => {
+                const isAppSent = app.kind === 'copy' ? copied : sentAppIds.includes(app.id);
+                return (
+                  <button
+                    key={app.id}
+                    type="button"
+                    onClick={() => handleShareViaApp(app)}
+                    className="flex flex-col items-center gap-1.5 w-[62px] shrink-0 group cursor-pointer active:scale-95 transition-transform"
+                    title={
+                      app.kind === 'copy'
+                        ? copied
+                          ? 'Remove copied link'
+                          : 'Copy Link'
+                        : isAppSent
+                        ? `Remove share via ${app.label}`
+                        : `Share via ${app.label}`
+                    }
+                  >
+                    <div className="relative">
+                      <div
+                        className={`rounded-[13px] transition-all ${
+                          isAppSent && app.kind !== 'copy'
+                            ? 'ring-2 ring-emerald-500 dark:ring-emerald-400 opacity-90'
+                            : ''
+                        }`}
+                      >
+                        {renderAppIcon(app)}
+                      </div>
+                      {isAppSent && app.kind !== 'copy' && (
+                        <span className="absolute -bottom-0.5 -right-0.5 w-4.5 h-4.5 rounded-full bg-emerald-500 text-white border-2 border-white dark:border-slate-900 flex items-center justify-center shadow-xs">
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      className={`text-[11.5px] leading-tight text-center truncate w-full ${
+                        isAppSent
+                          ? 'font-semibold text-emerald-600 dark:text-emerald-400'
+                          : 'font-medium text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {app.kind === 'copy'
+                        ? copied
+                          ? 'Copied!'
+                          : app.label
+                        : isAppSent
+                        ? 'Sent'
+                        : app.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

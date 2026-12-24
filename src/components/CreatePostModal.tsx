@@ -487,7 +487,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       : VIDEO_STUDIO_CLIPS.slice(0, 4);
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
         <div className="absolute inset-0" onClick={onClose} />
 
         <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
@@ -866,7 +866,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       : PHOTO_GALLERY_PRESETS.slice(0, 4);
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
         <div className="absolute inset-0" onClick={onClose} />
 
         <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
@@ -1175,7 +1175,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       : STORY_COVER_PRESETS.slice(0, 4);
 
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 animate-in fade-in duration-150">
         <div className="absolute inset-0" onClick={onClose} />
 
         <div className="relative z-10 w-full max-w-[426px] bg-white dark:bg-slate-900 rounded-[24px] shadow-2xl border border-indigo-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[93vh]">
@@ -1509,7 +1509,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   // 4. STANDARD TEXT POST COMPOSER (Quick Thought + Mode Switchers)
   // =========================================================================
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 animate-in fade-in duration-150">
       <div className="absolute inset-0" onClick={onClose} />
 
       <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col font-sans">
@@ -1523,14 +1523,9 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <h2 className="text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight">
-              Create a Post
-            </h2>
-          </div>
+          <h2 className="text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-display leading-tight">
+            Create a Post
+          </h2>
         </div>
 
         {/* Modal Body */}
@@ -1596,19 +1591,19 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <button
                 type="button"
                 onClick={() => setMode('photo')}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 title="Switch to Photo composer"
               >
-                <ImageIcon className="w-4 h-4 text-sky-500" />
+                <ImageIcon className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>Photo</span>
               </button>
               <button
                 type="button"
                 onClick={() => setMode('video')}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13.5px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 title="Switch to Video composer"
               >
-                <Video className="w-4 h-4 text-emerald-500" />
+                <Video className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>Video</span>
               </button>
             </div>

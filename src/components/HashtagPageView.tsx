@@ -12,7 +12,6 @@ import {
   Sparkles,
   ChevronRight,
   Building2,
-  Send,
 } from 'lucide-react';
 import { Post } from '../types/social';
 import {
@@ -35,6 +34,7 @@ import {
   deleteReplyInPost,
 } from '../utils/commentsManager';
 import { SharePostModal } from './SharePostModal';
+import { CreatePostModal } from './CreatePostModal';
 import { gamificationService } from '../utils/gamificationService';
 import { UserProfileModal } from './UserProfileModal';
 import { MemberProfileDetail, getMemberProfile } from '../data/mockMemberProfiles';
@@ -47,6 +47,7 @@ interface HashtagPageViewProps {
   allPosts?: Post[];
   onClose: () => void;
   onStartPostWithTag?: (tag: string) => void;
+  onPublishPost?: (post: Post) => void;
   onRepostPost?: (post: Post, thoughts: string) => void;
   onStartDirectChatWithUser?: (user: User) => void;
   userPlan?: UserPlan;
@@ -875,7 +876,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
   initialHashtag,
   allPosts = [],
   onClose,
-  onStartPostWithTag,
+  onPublishPost,
   onRepostPost,
   onStartDirectChatWithUser,
   userPlan = 'free',
@@ -889,9 +890,8 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
   const [copiedLink, setCopiedLink] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Inline quick composer fallback when HashtagPageView is opened outside SocialFeedScreen
-  const [showInlineComposer, setShowInlineComposer] = useState(false);
-  const [inlinePostText, setInlinePostText] = useState('');
+  // Full Create a Post modal opened from "Start a post" on any page
+  const [showCreatePostModal, setShowCreatePostModal] = useState(false);
   const [sessionPublishedPosts, setSessionPublishedPosts] = useState<Post[]>([]);
 
   const [selectedMediaPost, setSelectedMediaPost] = useState<Post | null>(null);
@@ -910,8 +910,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
       tagScrollMapRef.current = {};
       setTagHistory([cleanHashtag(initialHashtag)]);
       setSortBy('top');
-      setShowInlineComposer(false);
-      setInlinePostText('');
+      setShowCreatePostModal(false);
     } else {
       setTagHistory([]);
     }
@@ -922,7 +921,7 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
   useEffect(() => {
     if (!currentTag) return;
     setIsFollowingTag(hashtagFollowService.isFollowing(currentTag));
-    setShowInlineComposer(false);
+    setShowCreatePostModal(false);
     const savedScroll = tagScrollMapRef.current[normalizeHashtagKey(currentTag)] ?? 0;
     requestAnimationFrame(() => {
       if (scrollContainerRef.current) {
@@ -1009,42 +1008,24 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
   };
 
   const handleStartPostClick = () => {
-    if (onStartPostWithTag) {
-      const tagToPass = currentTag;
-      onClose();
-      onStartPostWithTag(tagToPass);
-    } else {
-      setShowInlineComposer((prev) => !prev);
-    }
+    setShowCreatePostModal(true);
   };
 
-  const handlePublishInlinePost = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = inlinePostText.trim();
-    if (!trimmed) return;
-    const newPost: Post = {
-      id: `tag_post_${Date.now()}`,
-      authorId: CURRENT_USER.id,
-      authorName: CURRENT_USER.name,
-      authorAvatar: CURRENT_USER.avatar,
-      authorHeadline: CURRENT_USER.customStatus || 'Head of AI Product & Systems Architecture',
-      communityId: 'machine-learning',
-      communityName: pageTitle,
-      communityColor: 'indigo',
-      timestamp: 'Just now',
-      content: trimmed,
-      tags: [currentTag],
-      reactions: { like: 1 },
-      userReaction: 'like',
-      totalCommentsCount: 0,
-      sharesCount: 0,
-      comments: [],
+  const handlePublishFromCreateModal = (newPost: Post) => {
+    const existingTags = newPost.tags || [];
+    const hasCurrentTag = existingTags.some(
+      (t) => normalizeHashtagKey(t) === normalizeHashtagKey(currentTag)
+    );
+    const enrichedPost: Post = {
+      ...newPost,
+      id: newPost.id.startsWith('post_user_') ? newPost.id : `post_user_${Date.now()}`,
+      tags: hasCurrentTag ? existingTags : [currentTag, ...existingTags],
     };
-    setSessionPublishedPosts((prev) => [newPost, ...prev]);
-    setInlinePostText('');
-    setShowInlineComposer(false);
+    setSessionPublishedPosts((prev) => [enrichedPost, ...prev]);
+    onPublishPost?.(enrichedPost);
+    setShowCreatePostModal(false);
     setSortBy('recent');
-    const unlockedPost = gamificationService.recordTechnicalPostPublished(trimmed);
+    const unlockedPost = gamificationService.recordTechnicalPostPublished(enrichedPost.content);
     showToast(
       unlockedPost
         ? `Published to ${pageTitle} · Mission Ready to Claim in Earn Nests!`
@@ -1227,45 +1208,6 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
                   <span>Start a post</span>
                 </button>
               </div>
-
-              {/* Inline quick composer when triggered outside main Feed */}
-              {showInlineComposer && (
-                <form
-                  onSubmit={handlePublishInlinePost}
-                  className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-2 animate-in fade-in duration-150"
-                >
-                  <textarea
-                    rows={2}
-                    value={inlinePostText}
-                    onChange={(e) => setInlinePostText(e.target.value)}
-                    data-search-bar-font="13"
-                    placeholder={`Share an update with ${pageTitle}...`}
-                    className="w-full text-[13px] placeholder:text-[13px] p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-none"
-                  />
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
-                      {meta.displayTag}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setShowInlineComposer(false)}
-                        className="px-3 py-1.5 rounded-full text-xs font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={!inlinePostText.trim()}
-                        className="px-3.5 py-1.5 rounded-full bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
-                      >
-                        <Send className="w-3 h-3" />
-                        <span>Post</span>
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              )}
 
               {/* Related Hashtags */}
               {meta.relatedTags.length > 0 && (
@@ -1473,6 +1415,15 @@ export const HashtagPageView: React.FC<HashtagPageViewProps> = ({
           showToast('Reposted to your network!');
         }}
         onCopyLink={() => showToast('Post link copied to clipboard!')}
+        onHashtagClick={(tag) => handleNavigateToTag(tag)}
+      />
+
+      <CreatePostModal
+        isOpen={showCreatePostModal}
+        initialMode="post"
+        initialTag={currentTag}
+        onClose={() => setShowCreatePostModal(false)}
+        onPublishPost={handlePublishFromCreateModal}
       />
 
       {selectedProfile && (
