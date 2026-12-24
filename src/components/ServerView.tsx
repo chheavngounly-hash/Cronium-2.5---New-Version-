@@ -2165,9 +2165,9 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         });
                         onBack();
                       }}
-                      className="w-full px-3.5 py-2.5 text-left text-[14px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
+                      className="w-full px-3.5 py-2.5 text-left text-[14px] font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer transition-colors"
                     >
-                      <Trash2 className="w-4 h-4 text-rose-500" />
+                      <Trash2 className="w-4 h-4 text-slate-900 dark:text-slate-100" />
                       <span>Leave Nest</span>
                     </button>
                   ) : (

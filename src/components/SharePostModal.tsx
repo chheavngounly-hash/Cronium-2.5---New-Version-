@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ArrowLeft, Copy, Check, Globe, ChevronDown, Users, Lock } from 'lucide-react';
+import { ArrowLeft, Copy, Check, Globe, ChevronDown, Users, Lock, Share2 } from 'lucide-react';
 import { Post } from '../types/social';
 import {
   CURRENT_USER,
@@ -45,12 +45,14 @@ const SHARE_PEOPLE: SharePerson[] = [
 
 type ShareAppOption =
   | { id: 'copy'; label: string; kind: 'copy' }
+  | { id: 'share_via'; label: string; kind: 'share_via' }
   | { id: 'messages'; label: string; kind: 'messages' }
   | { id: 'whatsapp'; label: string; kind: 'whatsapp' }
   | { id: string; label: string; kind: BrandIconKind };
 
 const SHARE_APPS: ShareAppOption[] = [
   { id: 'copy', label: 'Copy Link', kind: 'copy' },
+  { id: 'share_via', label: 'Share via', kind: 'share_via' },
   { id: 'messages', label: 'Messages', kind: 'messages' },
   { id: 'whatsapp', label: 'WhatsApp', kind: 'whatsapp' },
   { id: 'x', label: 'X', kind: 'x' },
@@ -215,9 +217,41 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
     showTempFeedback(`Sent to ${person.name}`);
   };
 
+  const handleShareViaSystem = async () => {
+    const shareUrl = `${window.location.origin}/?post=${encodeURIComponent(post.id)}`;
+    const shareText = thoughts.trim()
+      ? `${thoughts.trim()}\n\n${post.authorName}: ${post.content}`
+      : `${post.authorName}: ${post.content}`;
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${post.authorName} on Cronium`,
+          text: shareText.slice(0, 280),
+          url: shareUrl,
+        });
+        setSentAppIds((prev) => (prev.includes('share_via') ? prev : [...prev, 'share_via']));
+        showTempFeedback('Shared via device share sheet');
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    copyPostText(true);
+    setSentAppIds((prev) => (prev.includes('share_via') ? prev : [...prev, 'share_via']));
+    showTempFeedback('Share link copied — ready to share anywhere');
+  };
+
   const handleShareViaApp = (app: ShareAppOption) => {
     if (app.kind === 'copy') {
       handleCopy();
+      return;
+    }
+    if (app.kind === 'share_via') {
+      void handleShareViaSystem();
       return;
     }
     const alreadySent = sentAppIds.includes(app.id);
@@ -280,6 +314,22 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
           ) : (
             <Copy className="w-5 h-5 stroke-[1.9]" />
           )}
+        </span>
+      );
+    }
+
+    if (app.kind === 'share_via') {
+      const isSharedVia = sentAppIds.includes('share_via');
+      return (
+        <span
+          className={`w-11 h-11 rounded-[13px] inline-flex items-center justify-center border transition-colors shrink-0 ${
+            isSharedVia
+              ? 'bg-[#E2E8F0] dark:bg-slate-700 border-slate-300/90 dark:border-slate-600 text-slate-900 dark:text-white'
+              : 'bg-[#EFF3F8] dark:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-[#334155] dark:text-slate-200'
+          }`}
+          aria-hidden="true"
+        >
+          <Share2 className="w-5 h-5 stroke-[1.9]" />
         </span>
       );
     }
@@ -582,6 +632,8 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                         ? copied
                           ? 'Remove copied link'
                           : 'Copy Link'
+                        : app.kind === 'share_via'
+                        ? 'Share via device apps'
                         : isAppSent
                         ? `Remove share via ${app.label}`
                         : `Share via ${app.label}`
@@ -590,14 +642,14 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                     <div className="relative">
                       <div
                         className={`rounded-[13px] transition-all ${
-                          isAppSent && app.kind !== 'copy'
+                          isAppSent && app.kind !== 'copy' && app.kind !== 'share_via'
                             ? 'ring-2 ring-emerald-500 dark:ring-emerald-400 opacity-90'
                             : ''
                         }`}
                       >
                         {renderAppIcon(app)}
                       </div>
-                      {isAppSent && app.kind !== 'copy' && (
+                      {isAppSent && app.kind !== 'copy' && app.kind !== 'share_via' && (
                         <span className="absolute -bottom-0.5 -right-0.5 w-4.5 h-4.5 rounded-full bg-emerald-500 text-white border-2 border-white dark:border-slate-900 flex items-center justify-center shadow-xs">
                           <Check className="w-2.5 h-2.5 stroke-[3]" />
                         </span>
@@ -605,7 +657,7 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                     </div>
                     <span
                       className={`text-[11.5px] leading-tight text-center truncate w-full ${
-                        isAppSent
+                        isAppSent && app.kind !== 'share_via'
                           ? 'font-semibold text-emerald-600 dark:text-emerald-400'
                           : 'font-medium text-slate-700 dark:text-slate-300'
                       }`}
@@ -614,6 +666,8 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                         ? copied
                           ? 'Copied!'
                           : app.label
+                        : app.kind === 'share_via'
+                        ? app.label
                         : isAppSent
                         ? 'Sent'
                         : app.label}

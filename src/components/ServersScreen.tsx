@@ -522,7 +522,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
             <>
               <div className="flex items-center justify-between px-[17px] pt-1">
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
-                  <Users className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+                  <Users className="w-5 h-5 text-slate-400 dark:text-slate-400 stroke-[1.85] shrink-0" />
                   <h2 className="text-[15px] font-bold tracking-tight font-display">
                     Your Nests
                   </h2>
@@ -537,7 +537,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
               {joinedCommunities.length === 0 && !normalizedSearchQuery ? (
                 /* Empty State when no servers joined yet */
                 <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-3 shadow-2xs">
-                  <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center mx-auto text-[#5A6577] dark:text-slate-400">
+                  <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center mx-auto text-slate-400 dark:text-slate-400">
                     <Users className="w-6 h-6 stroke-[1.85]" />
                   </div>
                   <div className="space-y-1.5 pt-0.5">
@@ -619,7 +619,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
 
                         {/* Right: Clean Chevron Arrow */}
                         <div className="shrink-0 flex items-center">
-                          <ChevronRight className="w-5 h-5 text-[#633BF5] dark:text-indigo-400 stroke-[2.2] group-hover:translate-x-0.5 transition-transform" />
+                          <ChevronRight className="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 stroke-[2.2] group-hover:translate-x-0.5 transition-all" />
                         </div>
                       </div>
 
@@ -699,7 +699,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
         <div ref={directMessagesRef} className="space-y-3 text-left pt-1">
           <div className="flex items-center justify-between px-[17px]">
             <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
-              <MessageSquare className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+              <MessageSquare className="w-5 h-5 text-slate-400 dark:text-slate-400 stroke-[1.85] shrink-0" />
               <h2 className="text-[15px] font-bold tracking-tight font-display">
                 Direct Messages
               </h2>
@@ -708,7 +708,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
 
           {filteredDirectChats.length === 0 ? (
             <div className="p-5 rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-2.5 shadow-2xs">
-              <MessageSquare className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] mx-auto" />
+              <MessageSquare className="w-5 h-5 text-slate-400 dark:text-slate-400 stroke-[1.85] mx-auto" />
               <p className="text-[13.5px] text-slate-500 dark:text-slate-400 leading-[1.55] max-w-[295px] mx-auto">
                 No active direct messages. Connect with members and start a chat!
               </p>
@@ -777,7 +777,7 @@ export const ServersScreen: React.FC<ServersScreenProps> = ({
                         {chat.unreadCount}
                       </span>
                     )}
-                    <ChevronRight className="w-4.5 h-4.5 text-slate-400 group-hover:text-[#633BF5] group-hover:translate-x-0.5 transition-all" />
+                    <ChevronRight className="w-4.5 h-4.5 text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 group-hover:translate-x-0.5 transition-all" />
                   </div>
                 </div>
               ))}
