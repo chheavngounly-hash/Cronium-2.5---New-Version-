@@ -1807,13 +1807,17 @@ export function App() {
                   <ArrowLeft className="w-[19px] h-[19px] stroke-[2]" />
                 </button>
                 <Bell className="w-[20px] h-[20px] text-[#334155] dark:text-slate-200 stroke-[1.9] shrink-0" />
-                <div className="min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
                   <h3 className="text-[19px] font-bold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
                     Notifications
                   </h3>
-                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    {unreadNotificationsCount} unread
-                  </p>
+                  <span className="inline-flex items-center gap-1.5 text-[12.5px] text-slate-500 dark:text-slate-400 shrink-0 whitespace-nowrap">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{unreadNotificationsCount} unread</span>
+                  </span>
                 </div>
               </div>
               {unreadNotificationsCount > 0 && (
@@ -1911,7 +1915,7 @@ export function App() {
                       </div>
 
                       {!n.isRead && (
-                        <div className="w-2 h-2 rounded-full bg-[#334155] dark:bg-slate-300 shrink-0 self-center ml-1" />
+                        <div className="w-2 h-2 rounded-full bg-[#6C2CF6] dark:bg-indigo-400 shrink-0 self-center ml-1" />
                       )}
                     </div>
                   </div>

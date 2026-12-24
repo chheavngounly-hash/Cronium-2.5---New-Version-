@@ -327,7 +327,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
         type="button"
         onClick={handleBarClick}
         aria-expanded={isExpanded}
-        className="w-full relative overflow-hidden text-left p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-[#633BF5] dark:hover:border-[#8B5CF6] shadow-2xs transition-all cursor-pointer active:scale-[0.99] group"
+        className="w-full relative overflow-hidden text-left p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-[#633BF5] dark:hover:border-[#8B5CF6] shadow-2xs transition-all cursor-pointer active:scale-[0.99] group"
       >
         <div className="relative z-10">
           <div className="flex items-start justify-between gap-3">
@@ -482,7 +482,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
                       Create or Join 1 Curated Nest
                     </h4>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border border-slate-900 dark:border-slate-200">
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700">
                       1+1 Early Bonus
                     </span>
                   </div>
@@ -540,7 +540,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'servers'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'servers'
@@ -618,7 +618,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'feed'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'feed'
@@ -698,7 +698,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'connections'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'connections'
@@ -821,7 +821,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'adsBadge'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'adsBadge'
@@ -952,7 +952,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'impressions'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'impressions'
@@ -1082,7 +1082,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'algorithm'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'algorithm'
@@ -1273,7 +1273,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'aiJob'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'aiJob'
@@ -1338,7 +1338,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'aiEditing'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'aiEditing' ? 'Purchased ✓' : 'Buy $1.49/mo'}
@@ -1402,7 +1402,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'linksShowcases'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'linksShowcases' ? 'Purchased ✓' : 'Buy $0.99/mo'}
@@ -1471,7 +1471,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'hidePrivacy'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-2xs'
+                    : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
                 }`}
               >
                 {recentlyBoughtKey === 'hidePrivacy' ? 'Purchased ✓' : 'Buy $0.49/mo'}

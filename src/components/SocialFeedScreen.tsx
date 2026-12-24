@@ -1225,14 +1225,14 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
         <div className="max-w-lg mx-auto w-full px-2 pt-14 pb-6 flex-1 flex items-center justify-center">
           <div className="w-full bg-white dark:bg-slate-900 rounded-[26px] border border-slate-200/80 dark:border-slate-800 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] dark:shadow-2xl px-7 py-9 text-center flex flex-col items-center">
             {/* Custom Checklist + Plus Badge Illustration */}
-            <div className="mb-4 select-none" aria-hidden="true">
+            <div className="mb-3.5 select-none" aria-hidden="true">
               <svg
-                width="84"
-                height="84"
+                width="68"
+                height="68"
                 viewBox="0 0 96 96"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="w-[84px] h-[84px]"
+                className="w-[68px] h-[68px]"
               >
                 {/* Playful sparkle accent ticks top-right */}
                 <path

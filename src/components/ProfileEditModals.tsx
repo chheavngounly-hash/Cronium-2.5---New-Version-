@@ -1075,21 +1075,11 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
             </div>
           ) : (
             <>
-              {/* Add New Highlight Button (outlined slightly darker like Skip) */}
-              <button
-                type="button"
-                onClick={startAddItem}
-                className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900/80 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]"
-              >
-                <Plus className="w-4 h-4 text-slate-700 dark:text-slate-200 stroke-[2.2]" />
-                <span>Add Highlight</span>
-              </button>
-
               {/* Highlights List */}
               <div className="space-y-2.5">
                 {draftList.length === 0 ? (
                   <p className="text-center text-[12px] text-slate-400 py-6">
-                    No highlights yet. Tap Add Highlight above to add one.
+                    No highlights yet. Tap Add Highlight below to add one.
                   </p>
                 ) : (
                   draftList.map((item) => (
@@ -1135,6 +1125,16 @@ export const EditAchievementsModal: React.FC<EditAchievementsModalProps> = ({
                   ))
                 )}
               </div>
+
+              {/* Add New Highlight Button (positioned at bottom below list) */}
+              <button
+                type="button"
+                onClick={startAddItem}
+                className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900/80 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]"
+              >
+                <Plus className="w-4 h-4 text-slate-700 dark:text-slate-200 stroke-[2.2]" />
+                <span>Add Highlight</span>
+              </button>
             </>
           )}
         </div>

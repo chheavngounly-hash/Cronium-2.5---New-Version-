@@ -2276,7 +2276,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveSettingsSection('account')}
-                    className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                    className="w-full rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative shrink-0">
@@ -2328,7 +2328,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Account &amp; Privacy
                     </p>
-                    <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
+                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
                       {/* 1. Security & Authentication */}
                       <button
                         type="button"
@@ -2421,7 +2421,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Preferences
                     </p>
-                    <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
+                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
                       {/* 6. Notifications */}
                       <button
                         type="button"
@@ -2484,7 +2484,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Support
                     </p>
-                    <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
+                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
                       {/* 9. Help Center & Support */}
                       <button
                         type="button"
@@ -2529,7 +2529,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               ) : activeSettingsSection === 'account' ? (
                 <div className="space-y-3">
                   {/* Profile Identity Card */}
-                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3">
+                  <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative shrink-0">
                         <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800">
@@ -2606,7 +2606,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               ) : activeSettingsSection === 'security' ? (
                 <div className="space-y-3">
                   {/* Biometric Login */}
-                  <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Fingerprint className="w-5 h-5 text-[#5A6577] dark:text-slate-400 shrink-0" />
@@ -2687,7 +2687,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </div>
               ) : activeSettingsSection === 'devices' ? (
                 <div className="space-y-3">
-                  <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 truncate">
                         {authUser ? authUser.email || 'Cloud Sync Active' : 'Cross-Device Cloud Sync'}
@@ -2757,7 +2757,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <BlockedMutedSettingsPanel onCountChange={setBlockedCount} />
               ) : activeSettingsSection === 'vault' ? (
                 <div className="space-y-3">
-                  <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
@@ -2855,7 +2855,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 />
               ) : activeSettingsSection === 'notifications' ? (
                 <div className="space-y-3">
-                  <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
                         {soundEnabled ? (
@@ -3197,7 +3197,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <Upload className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="text-sm font-bold text-indigo-700 dark:text-indigo-300 block truncate">
+                  <span className="text-sm font-bold text-slate-900 dark:text-white block truncate">
                     Upload Background Image
                   </span>
                   <span className="text-xs text-slate-500 dark:text-slate-400 block mt-0.5 truncate">
@@ -3362,19 +3362,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => avatarFileInputRef.current?.click()}
-                      className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-semibold flex items-center gap-2 transition-colors active:scale-[0.99] cursor-pointer"
+                      className="px-4 py-2 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] text-white text-sm font-semibold flex items-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
                     >
-                      <Upload className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                      <Upload className="w-3.5 h-3.5" />
                       <span>Upload New Photo</span>
                     </button>
                     {draftAvatarUrl !== INITIAL_DEFAULT_AVATAR && (
                       <button
                         type="button"
                         onClick={() => setDraftAvatarUrl(INITIAL_DEFAULT_AVATAR)}
-                        className="px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                         title="Reset to default portrait"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+                        <RotateCcw className="w-3.5 h-3.5" />
                         <span>Reset</span>
                       </button>
                     )}
@@ -3385,7 +3385,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <div className="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <Sparkles className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
+                      <Sparkles className="w-4 h-4 text-[#6C2CF6] dark:text-indigo-400 shrink-0" />
                       <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
                         AI Profile Customizer
                       </span>
@@ -3442,7 +3442,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       handleRunAiProfileEdit();
                     }}
                     disabled={isAiEditingProfile}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 disabled:opacity-60 text-white dark:text-slate-900 text-sm font-semibold flex items-center justify-center gap-2 transition-colors active:scale-[0.99] cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#6D42FF] via-[#7535FF] to-[#7C2BF7] hover:from-[#5F34F5] hover:to-[#6E20EB] disabled:opacity-60 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-[0_6px_16px_-4px_rgba(115,53,255,0.45)] transition-all active:scale-[0.99] cursor-pointer"
                   >
                     {isAiEditingProfile ? (
                       <>
@@ -3489,11 +3489,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onClick={() => setDraftAvatarFrame(frame.id)}
                         className={`w-full p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3.5 text-left ${
                           isSelected
-                            ? 'border-slate-900/25 dark:border-slate-500 bg-slate-50 dark:bg-slate-800/80 shadow-2xs'
-                            : 'border-slate-200/80 dark:border-slate-800 hover:bg-slate-50/70 dark:hover:bg-slate-800/50'
+                            ? 'border-[#6C2CF6] bg-[#FAF7FF] dark:bg-indigo-950/50 shadow-xs'
+                            : 'border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                         }`}
                       >
-                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 bg-slate-100 dark:bg-slate-800">
+                        <div className="relative w-14 h-14 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 bg-slate-100 dark:bg-slate-800">
                           <img
                             src={draftAvatarUrl}
                             alt={frame.name}
@@ -3507,7 +3507,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                               {frame.name}
                             </span>
                             {isSelected && (
-                              <CheckCircle2 className="w-5 h-5 text-slate-900 dark:text-white shrink-0" />
+                              <CheckCircle2 className="w-5 h-5 text-[#6C2CF6] dark:text-indigo-400 shrink-0" />
                             )}
                           </div>
                           <span className="text-xs text-slate-500 dark:text-slate-400 block mt-0.5 truncate">
@@ -3520,18 +3520,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </div>
               </div>
 
-              {/* Footer Actions (Parallel to Profile Cover Background) */}
-              <div className="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2.5 shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              {/* Footer Actions (Always pinned & responsive on smartphones) */}
+              <div className="px-5 pt-3 pb-[max(1.1rem,env(safe-area-inset-bottom))] border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-end gap-2.5 shrink-0">
                 <TapButton
                   onAction={() => setShowAvatarModal(false)}
-                  className="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer touch-manipulation"
+                  className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors cursor-pointer touch-manipulation"
                 >
                   Cancel
                 </TapButton>
                 <TapButton
                   onAction={() => void handleSaveAvatarAndFrame()}
                   disabled={isSavingProfile || isUploadingImage}
-                  className="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 disabled:opacity-60 active:scale-[0.99] text-white dark:text-slate-900 text-sm font-semibold transition-all cursor-pointer touch-manipulation"
+                  className="px-6 py-2.5 rounded-full bg-[#6C2CF6] hover:bg-[#5A1EE0] disabled:opacity-60 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer touch-manipulation"
                 >
                   {isSavingProfile ? 'Saving...' : isUploadingImage ? 'Optimizing...' : 'Save'}
                 </TapButton>
