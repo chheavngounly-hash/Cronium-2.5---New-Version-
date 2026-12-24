@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { UserProfile, UserPlan } from '../types';
 import { getUserPosts } from '../data/userPostsData';
-import { getUniqueCoverUrl } from '../data/mockMemberProfiles';
+import { getUniqueCoverUrl, getUniqueProfileCounts } from '../data/mockMemberProfiles';
 import { UnifiedProfileView, UnifiedProfileData } from './UnifiedProfileView';
 
 interface ProfileModalProps {
@@ -49,8 +49,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
     linkedinUrl: user.linkedin || `linkedin.com/in/${user.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`,
     githubUrl: user.github || `github.com/${handle}`,
     status: 'online',
-    communitiesCount: user.stats.communitiesCount ?? 8,
-    connectionsCount: user.stats.connectionsCount,
+    ...getUniqueProfileCounts(user.name),
     achievementsCount: user.stats.achievementsCount || achievements.length || 5,
     metrics: {
       honors: String(user.stats.honors ?? '1st'),

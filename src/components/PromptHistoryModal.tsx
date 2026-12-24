@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   X,
   Search,
-  History,
   Trash2,
   RotateCcw,
   SlidersHorizontal,
@@ -187,10 +186,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
             <ArrowLeft className="w-[19px] h-[19px] stroke-[2]" />
           </button>
 
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-full bg-[#F1F3F6] dark:bg-slate-800 text-[#525D6F] dark:text-slate-300 flex items-center justify-center shrink-0">
-              <History className="w-[18px] h-[18px] stroke-[1.9]" />
-            </div>
+          <div className="flex items-center min-w-0">
             <h3 className="text-[20px] font-bold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
               Prompt History
             </h3>

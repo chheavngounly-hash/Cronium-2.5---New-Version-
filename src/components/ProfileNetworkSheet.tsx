@@ -14,21 +14,11 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { UserPlan, Community, User } from '../types';
-import {
-  aiNexusAvatar,
-  cosmicOrbitalAvatar,
-  bipedalRoboticsAvatar,
-  quantumTopologyAvatar,
-  gameEngineAvatar,
-  alpineExplorersAvatar,
-  analogSynthAvatar,
-  creativeCanvasAvatar,
-  ventureBuildersAvatar,
-  roboticsServerAvatar,
-  startupServerAvatar,
-  researchServerAvatar,
-} from '../data/mockData';
 import { getUniqueConnectionsForProfile } from '../data/uniqueServerRoster';
+import {
+  getUniqueCommunitiesForProfile,
+  NetworkCommunityItem,
+} from '../data/uniqueProfileCommunities';
 import { PremiumUnlockModal } from './PremiumUnlockModal';
 import { getProfileBadgeStyle } from '../utils/profileBadge';
 import { TapButton } from '../utils/mobileTap';
@@ -59,17 +49,6 @@ interface ProfileNetworkSheetProps {
   zIndexClass?: string;
 }
 
-interface NetworkCommunityItem {
-  id: string;
-  name: string;
-  avatar: string;
-  category: string;
-  membersLabel: string;
-  status: string;
-  isOnlineStatus: boolean;
-  mutualLabel: string;
-}
-
 interface NetworkConnectionItem {
   id: string;
   name: string;
@@ -81,189 +60,6 @@ interface NetworkConnectionItem {
   mutualLabel: string;
   degree: '1st' | '2nd';
 }
-
-const NETWORK_COMMUNITIES_POOL: NetworkCommunityItem[] = [
-  {
-    id: 'nc_ai_nexus',
-    name: 'AI & Machine Learning Hub',
-    avatar: aiNexusAvatar,
-    category: 'Artificial Intelligence · Systems',
-    membersLabel: '842 members',
-    status: 'Active · 194 Online',
-    isOnlineStatus: true,
-    mutualLabel: '19 mutual connections',
-  },
-  {
-    id: 'nc_quantum_topo',
-    name: 'Quantum Systems Collective',
-    avatar: quantumTopologyAvatar,
-    category: 'Quantum Computing · Cryptography',
-    membersLabel: '618 members',
-    status: 'Verified · 128 Online',
-    isOnlineStatus: true,
-    mutualLabel: '11 mutual connections',
-  },
-  {
-    id: 'nc_robotics_guild',
-    name: 'Autonomous Robotics Guild',
-    avatar: bipedalRoboticsAvatar,
-    category: 'Robotics · Edge Perception',
-    membersLabel: '764 members',
-    status: 'Active · 162 Online',
-    isOnlineStatus: true,
-    mutualLabel: '14 mutual connections',
-  },
-  {
-    id: 'nc_venture_builders',
-    name: 'Founders & Venture Builders',
-    avatar: ventureBuildersAvatar,
-    category: 'Startups · Deep Tech Capital',
-    membersLabel: '912 members',
-    status: 'Host · Live Discussion',
-    isOnlineStatus: true,
-    mutualLabel: '27 mutual connections',
-  },
-  {
-    id: 'nc_cosmic_orbital',
-    name: 'Beyond Earth Explorers',
-    avatar: cosmicOrbitalAvatar,
-    category: 'Aerospace · Orbital Telemetry',
-    membersLabel: '536 members',
-    status: 'Active · 109 Online',
-    isOnlineStatus: true,
-    mutualLabel: '9 mutual connections',
-  },
-  {
-    id: 'nc_research_fellows',
-    name: 'Frontier Research Fellows',
-    avatar: researchServerAvatar,
-    category: 'Peer Review · Open Science',
-    membersLabel: '684 members',
-    status: 'Core Member · Active',
-    isOnlineStatus: true,
-    mutualLabel: '16 mutual connections',
-  },
-  {
-    id: 'nc_startup_founders',
-    name: 'Zero-to-One Product Leaders',
-    avatar: startupServerAvatar,
-    category: 'Product Architecture · Scale',
-    membersLabel: '828 members',
-    status: 'Active · 174 Online',
-    isOnlineStatus: true,
-    mutualLabel: '22 mutual connections',
-  },
-  {
-    id: 'nc_creative_canvas',
-    name: 'Spatial Design & HCI Lab',
-    avatar: creativeCanvasAvatar,
-    category: 'Interaction Design · Interfaces',
-    membersLabel: '592 members',
-    status: 'Verified · 98 Online',
-    isOnlineStatus: true,
-    mutualLabel: '8 mutual connections',
-  },
-  {
-    id: 'nc_analog_synth',
-    name: 'Acoustic DSP & Audio Craft',
-    avatar: analogSynthAvatar,
-    category: 'Audio Engineering · Signal Lab',
-    membersLabel: '418 members',
-    status: 'Quiet · 42 Online',
-    isOnlineStatus: false,
-    mutualLabel: '6 mutual connections',
-  },
-  {
-    id: 'nc_game_engine',
-    name: 'Real-Time Simulation Engines',
-    avatar: gameEngineAvatar,
-    category: 'Graphics · Physics Compute',
-    membersLabel: '746 members',
-    status: 'Active · 148 Online',
-    isOnlineStatus: true,
-    mutualLabel: '13 mutual connections',
-  },
-  {
-    id: 'nc_alpine_explorers',
-    name: 'Executive Alpine & Trail Guild',
-    avatar: alpineExplorersAvatar,
-    category: 'Endurance · Outdoor Leadership',
-    membersLabel: '384 members',
-    status: 'Weekend Sync · 61 Online',
-    isOnlineStatus: false,
-    mutualLabel: '5 mutual connections',
-  },
-  {
-    id: 'nc_robotics_core',
-    name: 'Hardware Enclave & Silicon Core',
-    avatar: roboticsServerAvatar,
-    category: 'Semiconductors · Security',
-    membersLabel: '654 members',
-    status: 'Verified · 115 Online',
-    isOnlineStatus: true,
-    mutualLabel: '12 mutual connections',
-  },
-  {
-    id: 'nc_bio_compute',
-    name: 'Computational Biology Circle',
-    avatar: researchServerAvatar,
-    category: 'Protein Folding · Genomics',
-    membersLabel: '472 members',
-    status: 'Active · 89 Online',
-    isOnlineStatus: true,
-    mutualLabel: '10 mutual connections',
-  },
-  {
-    id: 'nc_zk_protocols',
-    name: 'Zero-Knowledge & Mesh Core',
-    avatar: quantumTopologyAvatar,
-    category: 'Cryptography · Formal Proofs',
-    membersLabel: '528 members',
-    status: 'Verified · 112 Online',
-    isOnlineStatus: true,
-    mutualLabel: '15 mutual connections',
-  },
-  {
-    id: 'nc_climate_grids',
-    name: 'Grid-Scale CleanTech Lab',
-    avatar: alpineExplorersAvatar,
-    category: 'Microgrids · Storage Systems',
-    membersLabel: '496 members',
-    status: 'Active · 84 Online',
-    isOnlineStatus: true,
-    mutualLabel: '7 mutual connections',
-  },
-  {
-    id: 'nc_rust_systems',
-    name: 'Deterministic Systems Guild',
-    avatar: aiNexusAvatar,
-    category: 'Compilers · Embedded Rust',
-    membersLabel: '712 members',
-    status: 'Active · 156 Online',
-    isOnlineStatus: true,
-    mutualLabel: '18 mutual connections',
-  },
-  {
-    id: 'nc_indie_shaders',
-    name: 'Procedural Graphics Collective',
-    avatar: creativeCanvasAvatar,
-    category: 'WebGPU · Real-Time Shaders',
-    membersLabel: '364 members',
-    status: 'Active · 74 Online',
-    isOnlineStatus: true,
-    mutualLabel: '9 mutual connections',
-  },
-  {
-    id: 'nc_orbital_comms',
-    name: 'Deep Space Telemetry Network',
-    avatar: cosmicOrbitalAvatar,
-    category: 'RF Links · Constellation Ops',
-    membersLabel: '294 members',
-    status: 'Quiet · 38 Online',
-    isOnlineStatus: false,
-    mutualLabel: '6 mutual connections',
-  },
-];
 
 function computeHash(input: string): number {
   let hash = 0;
@@ -398,19 +194,16 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         });
     }
 
-    const count = Math.max(6, Math.min(9, communitiesCount || 9));
-    const shuffled = [...NETWORK_COMMUNITIES_POOL];
-    let s = hash || 1;
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-      const j = s % (i + 1);
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled.slice(0, count);
-  }, [isOwnProfile, ownCommunities, hash, communitiesCount]);
+    const targetCount = Math.max(1, Math.min(64, communitiesCount || 8));
+    return getUniqueCommunitiesForProfile(profileId, profileName, targetCount);
+  }, [isOwnProfile, ownCommunities, profileId, profileName, communitiesCount]);
 
   const connectionsList = useMemo<NetworkConnectionItem[]>(() => {
-    const uniquePeers = getUniqueConnectionsForProfile(profileId, profileName, 12);
+    const desiredRows = Math.max(
+      1,
+      Math.min(connectionsCount || 12, 9 + (hash % 7))
+    );
+    const uniquePeers = getUniqueConnectionsForProfile(profileId, profileName, desiredRows);
     return uniquePeers.map((peer, idx) => {
       const isOnline = peer.status === 'online';
       const statusText = isOnline
@@ -418,7 +211,8 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         : peer.status === 'away'
         ? 'Just Away'
         : 'Offline';
-      const mutualCount = 7 + ((hash + idx * 7) % 29);
+      const mutualCount = 5 + ((hash + idx * 7) % 31);
+      const firstDegreeCutoff = 3 + (hash % 3);
       return {
         id: peer.id,
         name: peer.name,
@@ -428,10 +222,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         status: statusText,
         isOnline,
         mutualLabel: `${mutualCount} mutual connections`,
-        degree: idx < 4 ? '1st' : '2nd',
+        degree: idx < firstDegreeCutoff ? '1st' : '2nd',
       };
     });
-  }, [hash, profileId, profileName]);
+  }, [hash, profileId, profileName, connectionsCount]);
 
   if (!isOpen) return null;
 
@@ -1033,10 +827,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           e.stopPropagation();
                           toggleFollow(person.id);
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer transition-colors ${
+                        className={`px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer text-[#334155] dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 transition-colors ${
                           isFollowing
-                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border border-slate-200/80 dark:border-slate-800'
-                            : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
+                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700'
+                            : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
                         }`}
                       >
                         {isFollowing ? (

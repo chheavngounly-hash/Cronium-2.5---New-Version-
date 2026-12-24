@@ -2761,21 +2761,25 @@ export function getUniqueConnectionsForProfile(
   profileName: string,
   count = 12
 ): Array<ServerMember & { almaMater: string; badge: string; domain: RosterDomain }> {
-  const key = `${(profileId || '').trim().toLowerCase()}::${(profileName || '').trim().toLowerCase()}`;
-  const cached = connectionsByProfileKey.get(key);
-  if (cached) return cached;
-
   const ownerCanon = (profileName || '')
     .trim()
     .toLowerCase()
     .replace(/^(dr\.?|prof\.?|chef|gm|grandmaster|mr\.?|ms\.?|mrs\.?)\s+/i, '')
     .replace(/\s+/g, ' ');
+  const key = ownerCanon || (profileId || '').trim().toLowerCase() || 'member';
+
+  const existing = connectionsByProfileKey.get(key) ?? [];
+  if (existing.length >= count) {
+    return existing.slice(0, count);
+  }
 
   const cohortSeed = stableHash(`connections::${key}`);
-  const usedAvatars = new Set<string>();
-  const peers: Array<ServerMember & { almaMater: string; badge: string; domain: RosterDomain }> = [];
+  const usedAvatars = new Set<string>(existing.map((p) => p.avatar));
+  const peers: Array<ServerMember & { almaMater: string; badge: string; domain: RosterDomain }> = [
+    ...existing,
+  ];
 
-  for (let i = 0; i < count; i++) {
+  for (let i = existing.length; i < count; i++) {
     let identity = claimNextIdentity(true);
     if (identity.canonicalName === ownerCanon) {
       identity = claimNextIdentity(true);

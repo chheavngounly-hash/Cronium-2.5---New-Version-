@@ -212,11 +212,11 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
 
             {/* Header Badge */}
             <div className="text-center">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#AD46FF] via-[#4F39F6] to-amber-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-[#AD46FF]/25 mb-3">
+              <div className="w-14 h-14 rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[#5A6577] dark:text-slate-300 flex items-center justify-center mx-auto mb-3">
                 <Crown className="w-7 h-7" />
               </div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400" />
                 <span>{PLAN_CONFIGS[unlockedPlan].name} Active</span>
               </div>
               <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
@@ -280,7 +280,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-[#E0E7FF] dark:border-[#312C85]/40 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-[#4F39F6] text-white flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-lg bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center">
                       <Eye className="w-4 h-4" />
                     </div>
                     <div>
@@ -288,7 +288,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                         Boost impressions and know who views your profile
                       </h4>
                       <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                        <TrendingUp className="w-3 h-3" /> +340% Impressions Boost Active
+                        <TrendingUp className="w-3 h-3 text-[#5A6577] dark:text-slate-400" /> +340% Impressions Boost Active
                       </span>
                     </div>
                   </div>
@@ -331,7 +331,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#FAF5FF]/90 to-[#EEF2FF]/90 dark:from-[#3C0366]/40 dark:to-[#1E1A4D]/40 border border-[#E9D4FF]/80 dark:border-[#6E11B0]/70 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-[#9810FA] text-white flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-lg bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center">
                       <Briefcase className="w-4 h-4" />
                     </div>
                     <div>
@@ -362,7 +362,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-[#4F39F6] text-white flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-lg bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center">
                       <Wand2 className="w-4 h-4" />
                     </div>
                     <div>
@@ -377,7 +377,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   <button
                     onClick={handleRegenerateAi}
                     disabled={isRegeneratingAi}
-                    className="p-1.5 rounded-lg text-[#4F39F6] dark:text-[#7C86FF] hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg text-[#5A6577] dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     title="Regenerate Bio with AI"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isRegeneratingAi ? 'animate-spin' : ''}`} />
@@ -387,7 +387,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 <div className="p-3 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-[#E0E7FF] dark:border-[#312C85]/60 text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
                   {isRegeneratingAi ? (
                     <div className="py-2 text-center text-slate-400 flex items-center justify-center gap-2">
-                      <Wand2 className="w-3.5 h-3.5 animate-pulse text-[#615FFF]" />
+                      <Wand2 className="w-3.5 h-3.5 animate-pulse text-[#5A6577] dark:text-slate-400" />
                       <span>Cronium AI is synthesizing your achievements...</span>
                     </div>
                   ) : (
@@ -494,8 +494,8 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     bannerNotice.focusAddon ? 'cursor-pointer hover:border-[#633BF5] transition-colors' : ''
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#9810FA] to-[#4F39F6] text-white flex items-center justify-center shrink-0">
-                    <Sparkles className="w-4 h-4 fill-white" />
+                  <div className="w-8 h-8 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[13.5px] font-extrabold text-[#3C0366] dark:text-white leading-snug">
@@ -528,14 +528,14 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                     </div>
                     <div className="text-right shrink-0 whitespace-nowrap">
                       <span className="text-[17px] font-black text-slate-900 dark:text-white">$ 0</span>
-                      <span className="text-[13px] font-semibold text-slate-500 dark:text-slate-400"> / Month</span>
+                      <span className="text-[13px] font-semibold text-slate-900 dark:text-slate-200"> / Month</span>
                     </div>
                   </div>
 
                   <ul className="space-y-2.5 text-[13.5px] text-slate-700 dark:text-slate-300 mt-3.5">
                     {PLAN_CONFIGS.free.statements.map((statement, idx) => (
                       <li key={idx} className="flex items-start gap-2 font-medium leading-snug">
-                        <Check className="w-4 h-4 text-slate-500 dark:text-slate-400 mt-0.5 shrink-0 stroke-[2.5]" />
+                        <Check className="w-4 h-4 text-[#5A6577] dark:text-slate-400 mt-0.5 shrink-0 stroke-[2.5]" />
                         <span className="flex items-center gap-1.5 flex-wrap">
                           <span>{statement}</span>
                         </span>
@@ -603,12 +603,12 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   </div>
                   <div className="text-right shrink-0 whitespace-nowrap leading-tight">
                     <div className="flex items-baseline justify-end gap-1">
-                      <span className="text-[19px] font-black text-[#1E1A4D] dark:text-white">$0</span>
-                      <span className="text-[12px] font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="text-[19px] font-black text-slate-900 dark:text-white">$0</span>
+                      <span className="text-[12px] font-bold text-slate-900 dark:text-slate-100">
                         1st mo
                       </span>
                     </div>
-                    <span className="text-[12px] font-semibold text-[#432DD7] dark:text-[#A3B3FF] block mt-0.5">
+                    <span className="text-[12px] font-semibold text-slate-900 dark:text-slate-100 block mt-0.5">
                       then $4.99 / month
                     </span>
                   </div>
@@ -617,7 +617,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 <ul className="space-y-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 mt-3.5">
                   {PLAN_CONFIGS.plus.statements.map((statement, idx) => (
                     <li key={idx} className="flex items-start gap-2 font-medium leading-snug">
-                      <Check className="w-4 h-4 text-[#4F39F6] dark:text-[#7C86FF] mt-0.5 shrink-0 stroke-[2.5]" />
+                      <Check className="w-4 h-4 text-[#5A6577] dark:text-slate-400 mt-0.5 shrink-0 stroke-[2.5]" />
                       <span className="flex items-center gap-1.5 flex-wrap">
                         <span>{statement}</span>
                         {statement.toLowerCase().includes('purple badge') && (
@@ -678,12 +678,12 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   </div>
                   <div className="text-right shrink-0 whitespace-nowrap leading-tight">
                     <div className="flex items-baseline justify-end gap-1">
-                      <span className="text-[19px] font-black text-[#3C0366] dark:text-white">$0</span>
-                      <span className="text-[12px] font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="text-[19px] font-black text-slate-900 dark:text-white">$0</span>
+                      <span className="text-[12px] font-bold text-slate-900 dark:text-slate-100">
                         1st mo
                       </span>
                     </div>
-                    <span className="text-[12px] font-semibold text-[#8200DB] dark:text-[#DAB2FF] block mt-0.5">
+                    <span className="text-[12px] font-semibold text-slate-900 dark:text-slate-100 block mt-0.5">
                       then $9.99 / month
                     </span>
                   </div>
@@ -692,11 +692,11 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 <ul className="space-y-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 mt-3.5">
                   {PLAN_CONFIGS.pro.statements.map((statement, idx) => (
                     <li key={idx} className="flex items-start gap-2 font-medium leading-snug">
-                      <Check className="w-4 h-4 text-[#9810FA] dark:text-[#C27AFF] mt-0.5 shrink-0 stroke-[2.5]" />
+                      <Check className="w-4 h-4 text-[#5A6577] dark:text-slate-400 mt-0.5 shrink-0 stroke-[2.5]" />
                       <span className="flex items-center gap-1.5 flex-wrap">
                         <span>{statement}</span>
                         {statement.toLowerCase().includes('job application') && (
-                          <Briefcase className="w-4 h-4 text-[#9810FA] dark:text-[#C27AFF] shrink-0" />
+                          <Briefcase className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                         )}
                         {statement.toLowerCase().includes('gold badge') && (
                           <VerificationBadge tier="gold" size={16} title="Gold badge verification" />
@@ -753,7 +753,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-[#9810FA] text-white flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0">
                   <Briefcase className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -795,7 +795,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
             <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-sans min-h-[110px] flex items-center">
               {isGeneratingJob ? (
                 <div className="flex items-center justify-center gap-2 w-full text-slate-400">
-                  <Wand2 className="w-4 h-4 animate-spin text-[#9810FA]" />
+                  <Wand2 className="w-4 h-4 animate-spin text-[#5A6577] dark:text-slate-400" />
                   <span>Synthesizing application pitch with verified credentials...</span>
                 </div>
               ) : (

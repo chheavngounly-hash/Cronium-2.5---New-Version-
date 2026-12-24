@@ -397,10 +397,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                     <button
                       type="button"
                       onClick={onToggleFollow}
-                      className={`px-2.5 min-[380px]:px-3 min-[410px]:px-3.5 py-[7px] min-[410px]:py-2 rounded-full text-[12px] min-[410px]:text-[13px] font-semibold flex items-center gap-1 min-[410px]:gap-1.5 whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 ${
+                      className={`px-2.5 min-[380px]:px-3 min-[410px]:px-3.5 py-[7px] min-[410px]:py-2 rounded-full text-[12px] min-[410px]:text-[13px] font-semibold flex items-center gap-1 min-[410px]:gap-1.5 whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-[#334155] dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 transition-colors cursor-pointer active:scale-95 ${
                         isFollowing
-                          ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-[#334155] dark:text-slate-200'
-                          : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white'
+                          ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700'
+                          : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80'
                       }`}
                     >
                       {isFollowing ? (
