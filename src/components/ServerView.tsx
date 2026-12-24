@@ -2519,7 +2519,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           className={`py-2.5 px-3 rounded-full text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
                             isRequested
                               ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-800 text-[#334155] dark:text-slate-200'
-                              : 'bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+                              : 'bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-700/80'
                           }`}
                           title={isRequested ? `Following ${member.name}` : `Follow ${member.name}`}
                         >
@@ -2530,7 +2530,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             </>
                           ) : (
                             <>
-                              <UserPlus className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                              <UserPlus className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                               <span>Follow</span>
                             </>
                           )}

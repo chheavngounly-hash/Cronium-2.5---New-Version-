@@ -2937,17 +2937,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             {/* Feedback Bar directly below "— More communities for you —" (Only visible after 3 prompts) */}
             <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs text-left space-y-2.5">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-7 h-7 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-3.5 h-3.5 text-[#334155] dark:text-slate-200" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-[14.5px] font-bold text-slate-900 dark:text-white font-display leading-tight">
-                    Feedback &amp; Comments
-                  </h3>
-                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 truncate">
-                    Share your feedback or comments
-                  </p>
-                </div>
+                <MessageSquare className="w-[18px] h-[18px] text-[#334155] dark:text-slate-200 shrink-0" />
+                <h3 className="text-[14.5px] font-bold text-slate-900 dark:text-white font-display leading-tight truncate">
+                  Feedback &amp; Comments
+                </h3>
               </div>
 
               {/* Compact Feedback Bar + Send Button */}

@@ -1414,7 +1414,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
 
             {/* Role Title & Description */}
-            <p className="text-[15px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-3 min-[410px]:mt-4">
+            <p
+              className="text-[15px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-3 min-[410px]:mt-4 truncate"
+              title={userTitle}
+            >
               {userTitle}
             </p>
             <p className="text-[14.5px] min-[410px]:text-[15px] text-[#475569] dark:text-slate-300 leading-[1.55] tracking-[-0.005em] mt-1.5 font-normal">

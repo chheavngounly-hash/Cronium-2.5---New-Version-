@@ -353,7 +353,6 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 (sum, srv) => sum + (srv.activeMembers || 0),
                 0
               );
-              const topServer = item.matchedServers[0];
               const stageLabel =
                 item.stage === 'interests'
                   ? 'Interests'
@@ -499,32 +498,14 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                     )}
                   </div>
 
-                  {/* Card Footer: Top Nest + Active / Restore CTA */}
+                  {/* Card Footer: Active / Restore CTA */}
                   <div
-                    className={`flex items-center justify-between gap-3 ${
+                    className={`flex items-center justify-end gap-3 ${
                       isServersExpanded
                         ? 'mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-800'
                         : 'mt-3.5'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      {topServer && (
-                        <>
-                          <ServerAvatar
-                            community={topServer}
-                            size="sm"
-                            shape="rounded"
-                            className="rounded-[9px] ring-1 ring-slate-200/85 dark:ring-slate-700 shrink-0"
-                          />
-                          <p className="text-[13px] leading-[1.32] text-slate-500 dark:text-slate-400 line-clamp-2">
-                            Top:{' '}
-                            <span className="font-semibold text-slate-950 dark:text-white">
-                              {topServer.name}
-                            </span>
-                          </p>
-                        </>
-                      )}
-                    </div>
 
                     {isActiveOnHome ? (
                       <button

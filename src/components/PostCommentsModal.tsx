@@ -829,12 +829,14 @@ export const PostCommentsModal: React.FC<PostCommentsModalProps> = ({
                 type="text"
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
+                data-nest-modal-field="14"
+                data-create-nest-placeholder="14"
                 placeholder={
                   replyTarget
                     ? `Reply to @${replyTarget.authorName}...`
                     : 'Add a thoughtful comment (1-3 sentences)...'
                 }
-                className="w-full bg-slate-100 dark:bg-slate-800 text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-full pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 border border-slate-200/80 dark:border-slate-800"
+                className="w-full bg-slate-100 dark:bg-slate-800 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-full pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 border border-slate-200/80 dark:border-slate-800"
               />
               <button
                 type="button"

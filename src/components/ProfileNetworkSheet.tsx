@@ -842,10 +842,10 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           e.stopPropagation();
                           toggleFollow(person.id);
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer text-[#334155] dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 transition-colors ${
+                        className={`px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 shrink-0 cursor-pointer border border-slate-200/80 dark:border-slate-800 transition-colors ${
                           isFollowing
-                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700'
-                            : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
+                            ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
+                            : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]'
                         }`}
                       >
                         {isFollowing ? (
@@ -855,7 +855,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           </>
                         ) : (
                           <>
-                            <UserPlus className="w-3.5 h-3.5 text-[#633BF5] dark:text-[#818CF8]" />
+                            <UserPlus className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                             <span>Follow</span>
                           </>
                         )}
