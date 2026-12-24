@@ -388,7 +388,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                   {isRegeneratingAi ? (
                     <div className="py-2 text-center text-slate-400 flex items-center justify-center gap-2">
                       <Wand2 className="w-3.5 h-3.5 animate-pulse text-[#5A6577] dark:text-slate-400" />
-                      <span>Cronium AI is synthesizing your achievements...</span>
+                      <span>Rust AI is synthesizing your achievements...</span>
                     </div>
                   ) : (
                     <p>"{aiSummary}"</p>

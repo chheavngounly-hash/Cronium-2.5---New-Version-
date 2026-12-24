@@ -29,7 +29,7 @@ export const HashtagText: React.FC<HashtagTextProps> = ({
                 e.stopPropagation();
                 onHashtagClick?.(cleanTag);
               }}
-              className="inline font-semibold text-[#633BF5] dark:text-[#9D78FF] hover:text-[#552EE8] dark:hover:text-[#C4ADFF] hover:underline cursor-pointer"
+              className="inline text-[length:inherit] leading-[inherit] p-0 m-0 bg-transparent border-0 font-semibold text-[#633BF5] dark:text-[#9D78FF] hover:text-[#552EE8] dark:hover:text-[#C4ADFF] hover:underline cursor-pointer"
             >
               {part}
             </button>

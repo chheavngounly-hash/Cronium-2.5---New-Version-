@@ -1092,11 +1092,11 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                       commitCustomLocationInput();
                     }
                   }}
-                  placeholder="Or type a city, region, or country (e.g., Chicago, Vancouver)..."
+                  placeholder="e.g., Chicago, Vancouver, or any city, region, or country..."
                   maxLength={100}
                   data-nest-modal-field="13.5"
                   data-create-nest-placeholder="13.5"
-                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                  className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
 

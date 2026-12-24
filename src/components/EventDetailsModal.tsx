@@ -299,9 +299,6 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
   };
 
   const hostGuest = event.guests?.find((g) => g.isHost);
-  const locationSubtext = event.onlineJoinUrl
-    ? formatDisplayUrl(event.onlineJoinUrl)
-    : event.city || event.communityName;
 
   return (
     <div
@@ -388,8 +385,8 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
 
           <div className="px-2.5">
           {/* Schedule Date & Main Title (date kept non-purple) */}
-          <div className="pt-3.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
+          <div className="pt-5">
+            <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
               <span className="text-[14px] font-semibold text-[#5B5675] dark:text-slate-400">
                 {event.dateStr}
               </span>
@@ -423,7 +420,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 ))}
               </div>
               <div className="min-w-0">
-                <span className="text-[14.5px] font-semibold text-[#111827] dark:text-white block leading-tight tabular-nums">
+                <span className="text-[14.5px] font-semibold text-[#5D5876] dark:text-slate-400 block leading-tight tabular-nums">
                   {event.attendeesCount.toLocaleString()} attending
                 </span>
               </div>
@@ -432,12 +429,16 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[13px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0"
+              className={`px-4 py-2 rounded-full border text-[13px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0 ${
+                copiedLink
+                  ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 border-slate-200/90 dark:border-slate-700'
+                  : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700'
+              }`}
             >
               {copiedLink ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[2.5]" />
-                  <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                  <Check className="w-3.5 h-3.5 text-slate-800 dark:text-slate-200 stroke-[2.5]" />
+                  <span>Copied</span>
                 </>
               ) : (
                 <>
@@ -626,21 +627,22 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 <span className="text-[14.5px] font-bold text-[#111827] dark:text-white block leading-snug">
                   {event.venueOrPlatform}
                 </span>
-                <span className="text-[13px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">
-                  {locationSubtext}
-                </span>
               </div>
             </div>
 
             <button
               type="button"
               onClick={handleAddToCalendar}
-              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[13px] font-semibold text-slate-800 dark:text-slate-200 transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-1"
+              className={`px-4 py-2 rounded-full border text-[13px] font-semibold text-slate-800 dark:text-slate-200 transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-1 ${
+                addedToCalendar
+                  ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 border-slate-200/90 dark:border-slate-700'
+                  : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700'
+              }`}
             >
               {addedToCalendar ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[2.5]" />
-                  <span className="text-emerald-600 dark:text-emerald-400">Added</span>
+                  <Check className="w-3.5 h-3.5 text-slate-800 dark:text-slate-200 stroke-[2.5]" />
+                  <span>Added</span>
                 </>
               ) : (
                 <span>+ Calendar</span>

@@ -886,6 +886,11 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const [isInvitePromptMode, setIsInvitePromptMode] = useState(false);
   const [pendingInviteMembers, setPendingInviteMembers] = useState<ServerMember[]>([]);
   const [recentlyInvitedNames, setRecentlyInvitedNames] = useState<string[]>([]);
+  const [showInfoFilterMore, setShowInfoFilterMore] = useState<boolean>(false);
+  const [infoSelectedLocations, setInfoSelectedLocations] = useState<string[]>([]);
+  const [infoCustomLocationInput, setInfoCustomLocationInput] = useState<string>('');
+  const [showAllInfoLocations, setShowAllInfoLocations] = useState<boolean>(false);
+  const [infoAdditionalDetails, setInfoAdditionalDetails] = useState<string>('');
   const [cloneServerName, setCloneServerName] = useState<string>(`${community.name} Copy`);
   const [cloneServerDescription, setCloneServerDescription] = useState<string>(
     community.description || ''
@@ -1265,6 +1270,11 @@ export const ServerView: React.FC<ServerViewProps> = ({
     setNestInfoSectionTab('media');
     setVisibleLinksCount(4);
     setIsInvitePromptMode(false);
+    setShowInfoFilterMore(false);
+    setInfoSelectedLocations([]);
+    setInfoCustomLocationInput('');
+    setShowAllInfoLocations(false);
+    setInfoAdditionalDetails('');
     setShowServerInfoModal(true);
   };
 
@@ -1315,10 +1325,76 @@ export const ServerView: React.FC<ServerViewProps> = ({
     [pendingInviteMembers]
   );
 
+  const effectiveInfoLocations = useMemo(() => {
+    const typedLocations = infoCustomLocationInput
+      .split(/[,;]+/)
+      .map((loc) => loc.trim())
+      .filter(Boolean);
+    const seen = new Set<string>();
+    const merged: string[] = [];
+    for (const loc of [...infoSelectedLocations, ...typedLocations]) {
+      const key = loc.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(loc);
+      }
+    }
+    return merged;
+  }, [infoSelectedLocations, infoCustomLocationInput]);
+
+  const displayedInfoLocationPills = useMemo(() => {
+    const presetLower = new Set(PRESET_LOCATIONS.map((l) => l.toLowerCase()));
+    const customSelected = infoSelectedLocations.filter(
+      (loc) => !presetLower.has(loc.toLowerCase())
+    );
+    const visiblePresets = showAllInfoLocations
+      ? PRESET_LOCATIONS
+      : PRESET_LOCATIONS.slice(0, 8);
+    return [...customSelected, ...visiblePresets];
+  }, [infoSelectedLocations, showAllInfoLocations]);
+
+  const toggleInfoLocationItem = (location: string) => {
+    setInfoSelectedLocations((prev) =>
+      prev.some((x) => x.toLowerCase() === location.toLowerCase())
+        ? prev.filter((x) => x.toLowerCase() !== location.toLowerCase())
+        : [...prev, location]
+    );
+  };
+
+  const commitInfoCustomLocationInput = () => {
+    const entries = infoCustomLocationInput
+      .split(/[,;]+/)
+      .map((loc) => loc.trim())
+      .filter(Boolean);
+    if (entries.length === 0) return;
+    setInfoSelectedLocations((prev) => {
+      const existingLower = new Set(prev.map((x) => x.toLowerCase()));
+      const additions = entries.filter((entry) => !existingLower.has(entry.toLowerCase()));
+      return [...prev, ...additions];
+    });
+    setInfoCustomLocationInput('');
+  };
+
+  const infoDetailKeywords = useMemo(
+    () => extractDetailKeywords(infoAdditionalDetails),
+    [infoAdditionalDetails]
+  );
+
+  const hasSpecificInfoLocationFilter = useMemo(
+    () =>
+      effectiveInfoLocations.some(
+        (loc) => !/^(remote|global|anywhere|worldwide|remote\s*\/\s*global)$/i.test(loc)
+      ),
+    [effectiveInfoLocations]
+  );
+
+  const activeInfoFilterMoreCount =
+    effectiveInfoLocations.length + (infoAdditionalDetails.trim() ? 1 : 0);
+
   const crossInterestInviteCandidates = useMemo(() => {
     const q = serverInviteQuery.trim().toLowerCase();
     const seen = new Set<string>();
-    const allProfiles = Object.values(MEMBER_PROFILES).filter((profile) => {
+    let allProfiles = Object.values(MEMBER_PROFILES).filter((profile) => {
       const idKey = profile.id.toLowerCase();
       const nameKey = profile.name.trim().toLowerCase();
       if (existingMemberKeys.has(idKey) || existingMemberKeys.has(nameKey) || seen.has(nameKey)) {
@@ -1328,8 +1404,33 @@ export const ServerView: React.FC<ServerViewProps> = ({
       return true;
     });
 
+    if (hasSpecificInfoLocationFilter) {
+      allProfiles = allProfiles.filter((profile) =>
+        matchesMemberLocations(profile.location || '', effectiveInfoLocations)
+      );
+    }
+
+    if (infoDetailKeywords.length > 0) {
+      const lowerKeywords = infoDetailKeywords.map((kw) => kw.toLowerCase());
+      allProfiles = allProfiles.filter((profile) => {
+        const haystack = [
+          profile.name,
+          profile.username,
+          profile.title,
+          profile.organization,
+          profile.bio,
+          profile.location,
+          ...(profile.recentTopics || []),
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return lowerKeywords.some((kw) => haystack.includes(kw));
+      });
+    }
+
     if (!q) {
-      return allProfiles.slice(0, 6);
+      return allProfiles.slice(0, hasSpecificInfoLocationFilter || infoDetailKeywords.length > 0 ? 12 : 6);
     }
 
     return allProfiles
@@ -1340,10 +1441,17 @@ export const ServerView: React.FC<ServerViewProps> = ({
           profile.title.toLowerCase().includes(q) ||
           profile.organization.toLowerCase().includes(q) ||
           profile.email.toLowerCase().includes(q) ||
+          (profile.location || '').toLowerCase().includes(q) ||
           profile.recentTopics.some((t) => t.toLowerCase().includes(q))
       )
       .slice(0, 8);
-  }, [existingMemberKeys, serverInviteQuery]);
+  }, [
+    existingMemberKeys,
+    serverInviteQuery,
+    hasSpecificInfoLocationFilter,
+    effectiveInfoLocations,
+    infoDetailKeywords,
+  ]);
 
   const profileToServerMember = (profile: MemberProfileDetail): ServerMember => ({
     id: `invited_${profile.id}`,
@@ -2724,6 +2832,196 @@ export const ServerView: React.FC<ServerViewProps> = ({
                 />
               </div>
 
+              {/* Filter more collapsible trigger (same style & function as Create Sub-Nest) */}
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowInfoFilterMore((prev) => !prev)}
+                    aria-expanded={showInfoFilterMore}
+                    className={`inline-flex items-center justify-center gap-2 min-w-[144px] px-5 py-2 rounded-full text-[13px] whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+                      showInfoFilterMore || activeInfoFilterMoreCount > 0
+                        ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white font-semibold shadow-xs'
+                        : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 font-medium'
+                    }`}
+                  >
+                    <span>Filter more</span>
+                    {activeInfoFilterMoreCount > 0 && (
+                      <span className="tabular-nums opacity-95">
+                        ({activeInfoFilterMoreCount})
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 stroke-[2.2] transition-transform duration-200 ${
+                        showInfoFilterMore ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {activeInfoFilterMoreCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInfoSelectedLocations([]);
+                        setInfoCustomLocationInput('');
+                        setInfoAdditionalDetails('');
+                      }}
+                      className="text-[12.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer shrink-0"
+                    >
+                      Clear filters
+                    </button>
+                  )}
+                </div>
+
+                {showInfoFilterMore && (
+                  <div className="space-y-4 pt-2 animate-in fade-in duration-150">
+                    {/* Member Location Section (same structure & functionality as Create Sub-Nest) */}
+                    <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+                      <div className="flex items-center justify-between gap-2 px-0.5">
+                        <label
+                          htmlFor="info-member-location"
+                          className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5"
+                        >
+                          <MapPin className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
+                          <span>Member Location</span>
+                          <span className="text-[13px] font-normal text-slate-400 dark:text-slate-500">
+                            (Optional)
+                          </span>
+                        </label>
+                      </div>
+
+                      {/* Multi-select Location Pills */}
+                      <div className="flex flex-wrap gap-2 pt-0.5">
+                        {displayedInfoLocationPills.map((location) => {
+                          const isSelected = infoSelectedLocations.some(
+                            (x) => x.toLowerCase() === location.toLowerCase()
+                          );
+                          return (
+                            <button
+                              key={location}
+                              type="button"
+                              onClick={() => toggleInfoLocationItem(location)}
+                              className={`px-3 py-1.5 rounded-full text-[13px] transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 ${
+                                isSelected
+                                  ? 'bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white font-semibold shadow-xs'
+                                  : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 font-medium'
+                              }`}
+                            >
+                              {isSelected && (
+                                <Check className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
+                              )}
+                              <span>{location}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Centered Expand/Collapse Toggle for Location Pills */}
+                      <div className="flex justify-center pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => setShowAllInfoLocations((prev) => !prev)}
+                          aria-label={
+                            showAllInfoLocations
+                              ? 'Show fewer locations'
+                              : 'Show more locations'
+                          }
+                          title={
+                            showAllInfoLocations
+                              ? 'Show fewer locations'
+                              : 'Show more locations'
+                          }
+                          className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-[#5A6577] dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              showAllInfoLocations ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      </div>
+
+                      {/* Custom Location Typing Bar */}
+                      <input
+                        id="info-member-location"
+                        type="text"
+                        value={infoCustomLocationInput}
+                        onChange={(e) => setInfoCustomLocationInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            commitInfoCustomLocationInput();
+                          }
+                        }}
+                        placeholder="e.g., Chicago, Vancouver, or any city, region, or country..."
+                        maxLength={100}
+                        data-nest-modal-field="13.5"
+                        data-create-nest-placeholder="13.5"
+                        className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                      />
+                    </div>
+
+                    {/* Additional Details Section (same structure & functionality as Create Sub-Nest) */}
+                    <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+                      <div className="flex items-center justify-between gap-2 px-0.5">
+                        <label
+                          htmlFor="info-additional-details"
+                          className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200"
+                        >
+                          Additional Details
+                        </label>
+                      </div>
+
+                      <textarea
+                        id="info-additional-details"
+                        rows={4}
+                        value={infoAdditionalDetails}
+                        onChange={(e) => setInfoAdditionalDetails(e.target.value)}
+                        placeholder="e.g., Weekend robotics builders who love bouldering and want to ship an open-source hardware prototype..."
+                        data-nest-modal-field="13.5"
+                        data-create-nest-placeholder="13.5"
+                        className="w-full rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-3 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 resize-none leading-relaxed transition-colors"
+                      />
+                    </div>
+
+                    {/* Continuous Public Auto-Invite Toggle */}
+                    <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                            <Globe className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
+                            <span>Continuously invite new peers</span>
+                          </div>
+                          <p className="text-[13.5px] text-slate-600 dark:text-slate-400 mt-1 leading-snug">
+                            {continuousAutoInvite
+                              ? 'Auto-invite future matched peers while public. Change in Nest Settings.'
+                              : 'Invite selected peers only. Turn on anytime in Nest Settings.'}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={continuousAutoInvite}
+                          aria-label="Continuously invite new peers"
+                          onClick={handleToggleContinuousAutoInvite}
+                          className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
+                            continuousAutoInvite
+                              ? 'bg-[#633BF5]'
+                              : 'bg-[#CBD5E1] dark:bg-slate-700'
+                          }`}
+                        >
+                          <span
+                            className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                              continuousAutoInvite ? 'translate-x-5' : 'translate-x-0'
+                            }`}
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {/* Member Media & Links Switcher with Separating Bar */}
               {(nestMediaItems.length > 0 || nestSharedLinks.length > 0) && (
                 <div className="space-y-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
@@ -2948,10 +3246,10 @@ export const ServerView: React.FC<ServerViewProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyServerLink}
-                    className={`px-3.5 py-1.5 rounded-full text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-[13.5px] font-medium text-[#334155] dark:text-slate-200 inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap transition-colors cursor-pointer ${
                       copiedServerLink
-                        ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400'
-                        : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
+                        ? 'bg-[#E2E8F0] dark:bg-slate-700'
+                        : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700'
                     }`}
                   >
                     {copiedServerLink ? (
@@ -3178,6 +3476,27 @@ export const ServerView: React.FC<ServerViewProps> = ({
                     })}
                   </div>
                 )}
+
+                {!isInvitePromptMode &&
+                  crossInterestInviteCandidates.length === 0 &&
+                  activeInfoFilterMoreCount > 0 && (
+                    <div className="px-4 py-5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-center space-y-1.5">
+                      <p className="text-[13.5px] font-semibold text-slate-700 dark:text-slate-200">
+                        No matching people found for your filters
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setInfoSelectedLocations([]);
+                          setInfoCustomLocationInput('');
+                          setInfoAdditionalDetails('');
+                        }}
+                        className="text-[12.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer"
+                      >
+                        Clear filters
+                      </button>
+                    </div>
+                  )}
 
                 {/* Invite Action Bar (enabled once users add people) */}
                 <button
@@ -3512,11 +3831,11 @@ export const ServerView: React.FC<ServerViewProps> = ({
                                 commitCloneCustomLocationInput();
                               }
                             }}
-                            placeholder="Or type a city, region, or country (e.g., Chicago, Vancouver)..."
+                            placeholder="e.g., Chicago, Vancouver, or any city, region, or country..."
                             maxLength={100}
                             data-nest-modal-field="13.5"
                             data-create-nest-placeholder="13.5"
-                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
+                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                           />
                         </div>
 

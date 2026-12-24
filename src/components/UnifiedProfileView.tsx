@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { parseZIndex, pickZIndexClass } from '../utils/modalZIndex';
 import {
   ArrowLeft,
   X,
@@ -242,30 +244,19 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
     userPlan,
   });
 
-  const networkSheetZIndexClass =
-    zIndexClass === 'z-[150]'
-      ? 'z-[160]'
-      : zIndexClass === 'z-[90]' || zIndexClass === 'z-[85]'
-      ? 'z-[100]'
-      : zIndexClass === 'z-50'
-      ? 'z-[60]'
-      : 'z-[85]';
+  const baseZ = parseZIndex(zIndexClass, 50);
+  const resolvedProfileZIndexClass = pickZIndexClass(baseZ);
+  const networkSheetZIndexClass = pickZIndexClass(baseZ + 10);
+  const qrModalZIndexClass = pickZIndexClass(baseZ + 10);
+  const achievementModalZIndexClass = pickZIndexClass(baseZ + 10);
+  const nestedProfileZIndexClass = pickZIndexClass(baseZ + 20);
 
-  const nestedProfileZIndexClass =
-    zIndexClass === 'z-[150]'
-      ? 'z-[165]'
-      : zIndexClass === 'z-[90]' || zIndexClass === 'z-[85]'
-      ? 'z-[105]'
-      : zIndexClass === 'z-50'
-      ? 'z-[70]'
-      : 'z-[90]';
-
-  return (
+  const modalContent = (
     <>
     <div
       role="dialog"
       aria-modal="true"
-      className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-2 sm:p-3 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200`}
+      className={`fixed inset-0 ${resolvedProfileZIndexClass} flex items-center justify-center p-2 sm:p-3 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200`}
       onClick={onClose}
     >
       <div
@@ -431,7 +422,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
 
                   <button
                     type="button"
-                    onClick={() => setShowQrModal(true)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowQrModal(true);
+                    }}
                     className="w-[33px] h-[33px] min-[380px]:w-[35px] min-[380px]:h-[35px] min-[410px]:w-9 min-[410px]:h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 shrink-0"
                     title="View Public QR Card"
                     aria-label="View Public QR Card"
@@ -580,7 +574,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                 <div className="grid grid-cols-3 divide-x divide-slate-200/75 dark:divide-slate-800 text-center">
                   <button
                     type="button"
-                    onClick={() => setNetworkSheetTab('communities')}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setNetworkSheetTab('communities');
+                    }}
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s communities`}
                   >
@@ -593,7 +590,10 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setNetworkSheetTab('connections')}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setNetworkSheetTab('connections');
+                    }}
                     className="group py-1 px-1 hover:bg-slate-100/70 dark:hover:bg-slate-700/40 rounded-lg active:scale-[0.98] transition-all cursor-pointer text-center"
                     title={`View ${profile.name}'s connections`}
                   >
@@ -943,6 +943,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
         meshKey={meshKey}
         isCurrentUser={isCurrentUserProfile}
         userPlan={userPlan}
+        zIndexClass={qrModalZIndexClass}
       />
 
       {/* Zoomable Lightbox only for current user's own profile (disabled on other users' profiles) */}
@@ -959,7 +960,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
       {/* Achievement Detail Modal (only for current user's own profile) */}
       {isCurrentUserProfile && selectedAchievement && (
         <div
-          className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+          className={`fixed inset-0 ${achievementModalZIndexClass} flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200`}
           onClick={(e) => {
             e.stopPropagation();
             setSelectedAchievement(null);
@@ -1198,4 +1199,6 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
       })()}
     </>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 };

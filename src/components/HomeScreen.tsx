@@ -1519,8 +1519,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowGeminiAssistant(true)}
-              aria-label="Open Cronium AI Gemini Assistant"
-              title="Ask Cronium AI"
+              aria-label="Open Rust AI Assistant"
+              title="Ask Rust AI"
               className="w-11 h-11 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_6px_20px_rgba(99,59,245,0.34)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
             >
               <Sparkles className="w-5 h-5" />
@@ -1837,8 +1837,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowGeminiAssistant(true)}
-              aria-label="Open Cronium AI Gemini Assistant"
-              title="Ask Cronium AI"
+              aria-label="Open Rust AI Assistant"
+              title="Ask Rust AI"
               className="w-11 h-11 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_6px_20px_rgba(99,59,245,0.34)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
             >
               <Sparkles className="w-5 h-5" />
@@ -2154,8 +2154,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <button
             type="button"
             onClick={() => setShowGeminiAssistant(true)}
-            aria-label="Open Cronium AI Gemini Assistant"
-            title="Ask Cronium AI"
+            aria-label="Open Rust AI Assistant"
+            title="Ask Rust AI"
             className="w-11 h-11 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_6px_20px_rgba(99,59,245,0.34)] flex items-center justify-center text-white shrink-0 select-none cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#633BF5]/50 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
           >
             <Sparkles className="w-5 h-5" />

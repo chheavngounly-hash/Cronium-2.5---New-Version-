@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { parseZIndex, pickZIndexClass } from '../utils/modalZIndex';
 import {
   ArrowLeft,
   Users,
@@ -194,7 +196,14 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         });
     }
 
-    const targetCount = Math.max(1, Math.min(64, communitiesCount || 8));
+    const isJennies =
+      isOwnProfile ||
+      profileId === 'user_jennies' ||
+      profileName.trim().toLowerCase() === 'jennies vance';
+
+    // Show up to 15 communities inside the sheet for all profiles except Jennies Vance
+    const maxVisible = isJennies ? 64 : 15;
+    const targetCount = Math.max(1, Math.min(maxVisible, communitiesCount || 8));
     return getUniqueCommunitiesForProfile(profileId, profileName, targetCount);
   }, [isOwnProfile, ownCommunities, profileId, profileName, communitiesCount]);
 
@@ -321,12 +330,18 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
     }
   };
 
-  return (
+  const sheetBaseZ = parseZIndex(zIndexClass, 60);
+  const resolvedSheetZClass = pickZIndexClass(sheetBaseZ);
+  const innerOfferZClass = pickZIndexClass(Math.max(sheetBaseZ + 10, 180));
+  const innerPickerZClass = pickZIndexClass(Math.max(sheetBaseZ + 15, 185));
+  const premiumModalZClass = pickZIndexClass(Math.max(sheetBaseZ + 20, 200));
+
+  const sheetContent = (
     <>
       <div
         role="dialog"
         aria-modal="true"
-        className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-3 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150`}
+        className={`fixed inset-0 ${resolvedSheetZClass} flex items-center justify-center p-3 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150`}
         onClick={(e) => {
           e.stopPropagation();
           onClose();
@@ -840,7 +855,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                           </>
                         ) : (
                           <>
-                            <UserPlus className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+                            <UserPlus className="w-3.5 h-3.5 text-[#633BF5] dark:text-[#818CF8]" />
                             <span>Follow</span>
                           </>
                         )}
@@ -999,7 +1014,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[180] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
+          className={`fixed inset-0 ${innerOfferZClass} flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150`}
           onClick={(e) => {
             e.stopPropagation();
             setOfferPreview(null);
@@ -1134,7 +1149,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[185] flex items-center justify-center p-3 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-150"
+          className={`fixed inset-0 ${innerPickerZClass} flex items-center justify-center p-3 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-150`}
           onClick={(e) => {
             e.stopPropagation();
             setPrivacyPickerTab(null);
@@ -1521,7 +1536,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={privacyOfferTab === 'connections' ? 'Hide my connections subscription' : 'Hide my communities subscription'}
-          className="fixed inset-0 z-[180] flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150"
+          className={`fixed inset-0 ${innerOfferZClass} flex items-center justify-center p-3 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150`}
           onClick={(e) => {
             e.stopPropagation();
             setPrivacyOfferTab(null);
@@ -1655,7 +1670,7 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
           setPendingPrivacyToggle(null);
         }}
         currentPlan={effectivePlan}
-        zIndexClassName="z-[200]"
+        zIndexClassName={premiumModalZClass}
         bannerNotice={
           pendingPrivacyToggle === 'connections'
             ? {
@@ -1688,4 +1703,6 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
       />
     </>
   );
+
+  return typeof document !== 'undefined' ? createPortal(sheetContent, document.body) : sheetContent;
 };

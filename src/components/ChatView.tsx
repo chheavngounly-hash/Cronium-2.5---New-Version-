@@ -1626,9 +1626,9 @@ export const ChatView: React.FC<ChatViewProps> = ({
                               targetTab: 'servers',
                             });
                           }}
-                          className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center gap-2.5 cursor-pointer transition-colors"
+                          className="w-full px-3.5 py-2.5 text-left text-[13px] font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer transition-colors"
                         >
-                          <Trash2 className="w-4 h-4 text-rose-500" />
+                          <Trash2 className="w-4 h-4 text-slate-900 dark:text-slate-100" />
                           <span>Leave Message</span>
                         </button>
                       </div>
@@ -2439,7 +2439,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   onClick={() => setAttachmentActiveTab('image')}
                   className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                     attachmentActiveTab === 'image'
-                      ? 'bg-[#F5F2FF] dark:bg-violet-950/80 text-[#633BF5] dark:text-violet-300 shadow-2xs'
+                      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                 >
@@ -2451,7 +2451,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                   onClick={() => setAttachmentActiveTab('file')}
                   className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                     attachmentActiveTab === 'file'
-                      ? 'bg-[#F5F2FF] dark:bg-violet-950/80 text-[#633BF5] dark:text-violet-300 shadow-2xs'
+                      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                 >
@@ -2483,13 +2483,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 <button
                   type="button"
                   onClick={() => imageInputRef.current?.click()}
-                  className="aspect-square rounded-[18px] bg-[#F5F2FF] dark:bg-violet-950/50 hover:bg-[#ECE5FF] dark:hover:bg-violet-950/80 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
+                  className="aspect-square rounded-[18px] bg-[#EFF3F8] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
                   title="Browse photos from device"
                 >
-                  <span className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-center text-[#633BF5] dark:text-violet-300">
+                  <span className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-center text-slate-900 dark:text-slate-100">
                     <Plus className="w-4 h-4 stroke-[2.4]" />
                   </span>
-                  <span className="text-[12px] font-semibold text-[#633BF5] dark:text-violet-300 leading-none">
+                  <span className="text-[12px] font-semibold text-slate-900 dark:text-slate-100 leading-none">
                     Browse
                   </span>
                 </button>
@@ -2499,7 +2499,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     key={img.id}
                     type="button"
                     onClick={() => handleSelectPresetAttachment(img)}
-                    className="group relative aspect-square rounded-[18px] overflow-hidden border border-slate-200/80 dark:border-slate-800 hover:ring-2 hover:ring-[#633BF5] transition-all cursor-pointer active:scale-95"
+                    className="group relative aspect-square rounded-[18px] overflow-hidden border border-slate-200/80 dark:border-slate-800 hover:ring-2 hover:ring-slate-400 transition-all cursor-pointer active:scale-95"
                     title={`${img.name} (${img.size})`}
                   >
                     <img
@@ -2519,13 +2519,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="aspect-square rounded-[18px] bg-[#F5F2FF] dark:bg-violet-950/50 hover:bg-[#ECE5FF] dark:hover:bg-violet-950/80 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
+                  className="aspect-square rounded-[18px] bg-[#EFF3F8] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95"
                   title="Browse files from device"
                 >
-                  <span className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-center text-[#633BF5] dark:text-violet-300">
+                  <span className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-center text-slate-900 dark:text-slate-100">
                     <Plus className="w-4 h-4 stroke-[2.4]" />
                   </span>
-                  <span className="text-[12px] font-semibold text-[#633BF5] dark:text-violet-300 leading-none">
+                  <span className="text-[12px] font-semibold text-slate-900 dark:text-slate-100 leading-none">
                     Browse
                   </span>
                 </button>
@@ -2535,10 +2535,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
                     key={file.id}
                     type="button"
                     onClick={() => handleSelectPresetAttachment(file)}
-                    className="aspect-square rounded-[18px] p-2 bg-white dark:bg-slate-800/80 hover:bg-[#F5F2FF] dark:hover:bg-violet-950/40 border border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/50 flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer active:scale-95"
+                    className="aspect-square rounded-[18px] p-2 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer active:scale-95"
                     title={`${file.name} (${file.size})`}
                   >
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F5F2FF] dark:bg-violet-950/80 text-[#633BF5] dark:text-violet-300 uppercase">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#EFF3F8] dark:bg-slate-700 text-slate-900 dark:text-slate-100 uppercase">
                       {file.fileExtension}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-800 dark:text-slate-100 line-clamp-2 leading-tight w-full break-normal">
@@ -2607,7 +2607,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
           </div>
         ) : (
           <form onSubmit={handleSendMessage} className="flex items-center gap-2">
-            {/* Circular Plus / Active Purple Close Attachment Button */}
+            {/* Circular Plus / Active Grey Close Attachment Button */}
             <button
               type="button"
               onClick={() => {
@@ -2616,10 +2616,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
               }}
               className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border transition-all cursor-pointer active:scale-95 ${
                 showAttachmentMenu
-                  ? 'bg-[#633BF5] hover:bg-[#633BF5] border-transparent text-white shadow-[0_4px_14px_rgba(124,45,248,0.38)]'
+                  ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-slate-200/90 dark:border-slate-700 text-slate-900 dark:text-white shadow-2xs'
                   : pendingAttachment
                   ? 'bg-indigo-50 dark:bg-indigo-950/80 border-indigo-300 dark:border-indigo-700 text-indigo-600 dark:text-indigo-400'
-                  : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+                  : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
               title={showAttachmentMenu ? 'Close attachments' : 'Attach photos or files'}
               aria-label={showAttachmentMenu ? 'Close attachments' : 'Attach photos or files'}

@@ -114,11 +114,6 @@ export const CallModal: React.FC<CallModalProps> = ({
     }
   };
 
-  const handleHeaderSpeakerToggle = () => {
-    setHasManuallyChangedAudio(true);
-    setAudioRoute((prev) => (prev === 'earpiece' ? 'speaker' : 'earpiece'));
-  };
-
   // Minimized floating call pill
   if (isMinimized) {
     return (
@@ -133,7 +128,7 @@ export const CallModal: React.FC<CallModalProps> = ({
         </div>
         <div className="min-w-0">
           <div className="text-xs font-bold leading-tight truncate max-w-[130px]">{peerName}</div>
-          <div className="text-[11px] text-emerald-400 tabular-nums font-medium">
+          <div className="text-[11px] text-white tabular-nums font-medium">
             {formatDuration(seconds)} · {isVideoActive ? '1080p' : 'HD Voice'}
           </div>
         </div>
@@ -203,7 +198,7 @@ export const CallModal: React.FC<CallModalProps> = ({
               </div>
             </div>
 
-            {/* Right Action Button: Camera Flip (Video) or Speaker Toggle (Voice) */}
+            {/* Right Action Button: Camera Flip (Video) or symmetrical spacer (Voice) */}
             {isVideoActive ? (
               <button
                 type="button"
@@ -215,23 +210,7 @@ export const CallModal: React.FC<CallModalProps> = ({
                 <SwitchCamera className="w-[19px] h-[19px] stroke-[1.9]" />
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={handleHeaderSpeakerToggle}
-                className={`w-10 h-10 rounded-full active:scale-95 flex items-center justify-center transition-all cursor-pointer shrink-0 ${
-                  audioRoute === 'earpiece'
-                    ? 'bg-white/25 text-slate-200'
-                    : 'bg-white/[0.12] hover:bg-white/[0.2] text-white/95'
-                }`}
-                title={audioRoute === 'earpiece' ? 'Turn speaker on' : 'Mute speaker'}
-                aria-label="Toggle speaker"
-              >
-                {audioRoute === 'earpiece' ? (
-                  <VolumeX className="w-[18px] h-[18px] stroke-[1.9]" />
-                ) : (
-                  <Volume2 className="w-[18px] h-[18px] stroke-[1.9]" />
-                )}
-              </button>
+              <div className="w-10 h-10 shrink-0" aria-hidden="true" />
             )}
           </div>
         </div>

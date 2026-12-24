@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { Sun, ArrowLeft, Check, Link2, Share } from 'lucide-react';
 import { UserPlan } from '../types';
 import { notificationService } from '../services/notifications';
@@ -17,6 +18,7 @@ interface ProfileQrModalProps {
   meshKey: string;
   isCurrentUser?: boolean;
   userPlan?: UserPlan;
+  zIndexClass?: string;
 }
 
 const QR_SIZE = 25;
@@ -80,6 +82,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
   meshKey,
   isCurrentUser,
   userPlan,
+  zIndexClass = 'z-[110]',
 }) => {
   const [activeTab, setActiveTab] = useState<'connect' | 'handshake'>('connect');
   const [maxBrightness, setMaxBrightness] = useState(false);
@@ -139,12 +142,12 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
     handleCopyValue(passUrl, 'share');
   };
 
-  return (
+  const modalContent = (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`${name} QR Pass`}
-      className={`fixed inset-0 z-[90] flex items-center justify-center p-3 animate-in fade-in duration-150 transition-colors ${
+      className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-3 animate-in fade-in duration-150 transition-colors ${
         maxBrightness ? 'bg-slate-950/85 backdrop-blur-sm' : 'bg-slate-950/55 backdrop-blur-[2px]'
       }`}
       onClick={(e) => {
@@ -383,4 +386,6 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 };

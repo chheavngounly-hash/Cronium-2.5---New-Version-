@@ -143,7 +143,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'classie.willey@worldchangers.ai',
     safetyNumber: '7192-3341-9012-4412',
     hardwareStatus: 'Verified Enclave • Hardware Key Paired',
-    communitiesCount: 9,
+    communitiesCount: 19,
     connectionsCount: 1247,
     brandStatus: {
       rankTitle: 'Legend III',
@@ -198,7 +198,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'george.allan@tensorcloud.io',
     safetyNumber: '5512-8901-2344-1290',
     hardwareStatus: 'Vault Active • FIDO2 Biometric Key',
-    communitiesCount: 14,
+    communitiesCount: 27,
     connectionsCount: 1893,
     brandStatus: {
       rankTitle: 'Mythic IV',
@@ -246,7 +246,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'liam.chen@enginelabs.dev',
     safetyNumber: '9921-4412-8871-3310',
     hardwareStatus: 'Hardware Enclave • Secure Element Active',
-    communitiesCount: 11,
+    communitiesCount: 8,
     connectionsCount: 1624,
     brandStatus: {
       rankTitle: 'Legend I',
@@ -308,7 +308,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'elena.rostova@cronium.network',
     safetyNumber: '3129-8472-1092-7714',
     hardwareStatus: 'Vault Active • Quantum-Resistant Handshake',
-    communitiesCount: 10,
+    communitiesCount: 23,
     connectionsCount: 1548,
     brandStatus: {
       rankTitle: 'Mythic III',
@@ -363,7 +363,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'alexander.patrick@stanford-robotics.org',
     safetyNumber: '4481-2290-7711-3829',
     hardwareStatus: 'Verified Enclave • Hardware Key Paired',
-    communitiesCount: 16,
+    communitiesCount: 14,
     connectionsCount: 2186,
     brandStatus: {
       rankTitle: 'Mythical Glory',
@@ -411,7 +411,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'marcus.vance@mit-csail.org',
     safetyNumber: '8839-1029-4481-9920',
     hardwareStatus: 'Vault Active • 256-bit AES Hardware Key',
-    communitiesCount: 15,
+    communitiesCount: 30,
     connectionsCount: 2459,
     brandStatus: {
       rankTitle: 'Mythical Glory',
@@ -473,7 +473,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'priya.patel@cleantech-grid.org',
     safetyNumber: '1192-4820-9938-2211',
     hardwareStatus: 'Vault Active • Secure Element Paired',
-    communitiesCount: 13,
+    communitiesCount: 11,
     connectionsCount: 1714,
     brandStatus: {
       rankTitle: 'Legend II',
@@ -542,7 +542,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'hiroshi.tanaka@jaxa.quantum.jp',
     safetyNumber: '7721-9940-1123-5582',
     hardwareStatus: 'Vault Active • Quantum-Resistant Lattice Key',
-    communitiesCount: 18,
+    communitiesCount: 26,
     connectionsCount: 2943,
     brandStatus: {
       rankTitle: 'Grandmaster Fellow',
@@ -597,7 +597,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'anna.san@cerebras.systems',
     safetyNumber: '3321-9984-7712-4401',
     hardwareStatus: 'Vault Active • FIDO2 Hardware Key',
-    communitiesCount: 19,
+    communitiesCount: 7,
     connectionsCount: 2864,
     brandStatus: {
       rankTitle: 'Mythical Glory',
@@ -659,7 +659,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'kenji.takahashi@deepspace.aero',
     safetyNumber: '9912-3012-7721-4450',
     hardwareStatus: 'Vault Active • FIDO2 Biometric Key',
-    communitiesCount: 8,
+    communitiesCount: 17,
     connectionsCount: 1517,
     brandStatus: {
       rankTitle: 'Legend IV',
@@ -714,7 +714,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'camille.laurent@audiolabs.fr',
     safetyNumber: '4812-9901-2244-8831',
     hardwareStatus: 'Hardware Enclave • Secure Element Active',
-    communitiesCount: 7,
+    communitiesCount: 29,
     connectionsCount: 1152,
     brandStatus: {
       rankTitle: 'Master IV',
@@ -762,7 +762,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'zoe.kim@interaction.design',
     safetyNumber: '6612-4412-8819-0012',
     hardwareStatus: 'Hardware Enclave • Secure Element Active',
-    communitiesCount: 17,
+    communitiesCount: 13,
     connectionsCount: 1426,
     brandStatus: {
       rankTitle: 'Master I',
@@ -824,7 +824,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'amara.okafor@genomics.org',
     safetyNumber: '7821-3312-9981-4412',
     hardwareStatus: 'Vault Active • Hardware Key Paired',
-    communitiesCount: 20,
+    communitiesCount: 21,
     connectionsCount: 1729,
     brandStatus: {
       rankTitle: 'Legend II',
@@ -927,7 +927,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'sofia.mendoza@helixcraft.bio',
     safetyNumber: '6412-8821-3104-7729',
     hardwareStatus: 'Vault Active • Hardware Attested Bio-Enclave',
-    communitiesCount: 21,
+    communitiesCount: 25,
     connectionsCount: 1643,
     brandStatus: { rankTitle: 'Legend I', level: 55, points: 5540, nextRank: 'Mythic V', progressPercent: 84 },
     metrics: { honors: 'Laureate', patentsCount: 18, contributorRank: 'Top 0.4%' },
@@ -956,7 +956,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'devon.brooks@proofmesh.sec',
     safetyNumber: '7291-4418-9031-1827',
     hardwareStatus: 'Vault Active • Post-Quantum Lattice HSM',
-    communitiesCount: 22,
+    communitiesCount: 16,
     connectionsCount: 1938,
     brandStatus: { rankTitle: 'Mythic III', level: 61, points: 6120, nextRank: 'Mythic II', progressPercent: 79 },
     metrics: { honors: '1st Prize', patentsCount: 15, contributorRank: 'Top 0.3%' },
@@ -1013,7 +1013,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'henrik.solberg@nordicpolar.no',
     safetyNumber: '8391-2104-6641-5901',
     hardwareStatus: 'Field Vault • Satellite-Synced Hardware Key',
-    communitiesCount: 23,
+    communitiesCount: 28,
     connectionsCount: 1184,
     brandStatus: { rankTitle: 'Master I', level: 46, points: 4610, nextRank: 'Legend V', progressPercent: 77 },
     metrics: { honors: 'Explorer', patentsCount: 7, contributorRank: 'Top 1.8%' },
@@ -1043,7 +1043,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'meera.subramanian@nordcell.energy',
     safetyNumber: '4920-7182-2201-9418',
     hardwareStatus: 'Vault Active • FIDO2 Hardware Enclave',
-    communitiesCount: 24,
+    communitiesCount: 10,
     connectionsCount: 1768,
     brandStatus: { rankTitle: 'Legend III', level: 51, points: 5190, nextRank: 'Legend II', progressPercent: 81 },
     metrics: { honors: 'Pioneer', patentsCount: 19, contributorRank: 'Top 0.7%' },
@@ -1072,7 +1072,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'julian.mercer@resonancedsp.audio',
     safetyNumber: '3109-5582-7920-4192',
     hardwareStatus: 'Hardware Enclave • Studio Key Paired',
-    communitiesCount: 4,
+    communitiesCount: 22,
     connectionsCount: 1346,
     brandStatus: { rankTitle: 'Master II', level: 48, points: 4830, nextRank: 'Master I', progressPercent: 73 },
     metrics: { honors: 'Top 2%', patentsCount: 10, contributorRank: 'Top 1.4%' },
@@ -1103,7 +1103,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'naomi.watanabe@stridedynamics.jp',
     safetyNumber: '9281-6310-4820-1592',
     hardwareStatus: 'Vault Active • Real-Time Hardware Enclave',
-    communitiesCount: 25,
+    communitiesCount: 15,
     connectionsCount: 1589,
     brandStatus: { rankTitle: 'Legend IV', level: 50, points: 5060, nextRank: 'Legend III', progressPercent: 78 },
     metrics: { honors: 'Fellow', patentsCount: 13, contributorRank: 'Top 0.9%' },
@@ -1131,7 +1131,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetail> = {
     email: 'mateo.castellanos@silverframe.film',
     safetyNumber: '1749-8021-5391-6821',
     hardwareStatus: 'Verified Enclave • Studio Biometric Passkey',
-    communitiesCount: 26,
+    communitiesCount: 24,
     connectionsCount: 1297,
     brandStatus: { rankTitle: 'Master III', level: 44, points: 4470, nextRank: 'Master II', progressPercent: 69 },
     metrics: { honors: 'Jury Prize', patentsCount: 6, contributorRank: 'Top 2.1%' },
@@ -2423,11 +2423,11 @@ function allocateUniqueCounts(personKey: string, absHash: number) {
     }
   }
 
-  // 2. Prefer a globally unused communitiesCount across a rich natural range (3..64)
-  let communitiesCount = 3 + ((absHash * 7 + 5) % 62);
+  // 2. Vary communitiesCount randomly between 5 and 30 across profiles (preferring globally unused counts first)
+  let communitiesCount = 5 + ((absHash * 7 + 5) % 26);
   let foundUniqueComm = false;
-  for (let step = 0; step < 62; step++) {
-    const candidate = 3 + ((absHash * 7 + step * 11 + 5) % 62);
+  for (let step = 0; step < 26; step++) {
+    const candidate = 5 + ((absHash * 7 + step * 11 + 5) % 26);
     if (!usedCommunitiesCounts.has(candidate)) {
       communitiesCount = candidate;
       foundUniqueComm = true;
@@ -2435,10 +2435,10 @@ function allocateUniqueCounts(personKey: string, absHash: number) {
     }
   }
 
-  // If 62+ distinct profiles have already claimed 3..64, pick a varied count with a guaranteed-unique pair
+  // Once all 26 values in 5..30 are claimed, pick a varied count in 5..30 with a unique (communities, connections) pair
   if (!foundUniqueComm) {
-    for (let step = 0; step < 200; step++) {
-      const candidate = 4 + ((absHash + step * 7) % 29);
+    for (let step = 0; step < 26; step++) {
+      const candidate = 5 + ((absHash * 13 + step * 7 + 3) % 26);
       const sig = `${candidate}|${connectionsCount}`;
       if (!usedCountPairs.has(sig)) {
         communitiesCount = candidate;

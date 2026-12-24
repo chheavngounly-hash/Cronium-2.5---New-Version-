@@ -4006,27 +4006,34 @@ const buildDynamicFallbackPosts = (displayTag: string, cleanTag: string, needed:
     },
   ];
 
-  const primaryRel = extraTags[0] ? `#${extraTags[0]}` : 'adjacent disciplines';
-  const secondaryRel = extraTags[1] ? `#${extraTags[1]}` : 'hands-on workshops';
+  const formatPlainTag = (tag: string) =>
+    tag
+      .replace(/^#/, '')
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .replace(/[_-]+/g, ' ')
+      .trim();
+
+  const primaryRel = extraTags[0] ? formatPlainTag(extraTags[0]) : 'adjacent disciplines';
+  const secondaryRel = extraTags[1] ? formatPlainTag(extraTags[1]) : 'hands-on workshops';
 
   const templates = [
-    `Just wrapped a deep teardown on ${readableTopic} with three practitioners in our Nest. Comparing real failure logs—instead of polished slide decks—surfaced two practical shortcuts we hadn’t seen documented anywhere in ${displayTag}.`,
-    `Putting together a starter syllabus for folks entering ${readableTopic} this quarter. Which single paper, book chapter, or benchmark repo changed how you think about ${displayTag}?`,
+    `Just wrapped a deep teardown on ${readableTopic} with three practitioners in our Nest. Comparing real failure logs—instead of polished slide decks—surfaced two practical shortcuts we hadn’t seen documented anywhere in ${readableTopic}.`,
+    `Putting together a starter syllabus for folks entering ${readableTopic} this quarter. Which single paper, book chapter, or benchmark repo changed how you think about ${readableTopic}?`,
     `Biggest shift I’ve noticed in ${readableTopic} over the past twelve months: small independent teams are outshipping legacy labs by borrowing tooling directly from ${primaryRel}.`,
-    `Weekend experiment log for ${displayTag}: stripped our setup back to bare fundamentals, logged every bottleneck before optimizing, and got a cleaner baseline than our complex v2 stack.`,
+    `Weekend experiment log for ${readableTopic}: stripped our setup back to bare fundamentals, logged every bottleneck before optimizing, and got a cleaner baseline than our complex v2 stack.`,
     `Unpopular opinion inside ${readableTopic}—most beginners over-index on shiny tools when 80% of durable craft comes from repeatable measurement and tight feedback loops.`,
-    `Spent Sunday afternoon tracing the early history of ${readableTopic}. Seeing which design trade-offs survived thirty years of real-world pressure makes modern debates around ${displayTag} click immediately.`,
-    `Hosting a quiet peer-review thread for anyone building in ${displayTag} right now. Share a screenshot, rough draft, or tricky edge case—constructive critiques only.`,
+    `Spent Sunday afternoon tracing the early history of ${readableTopic}. Seeing which design trade-offs survived thirty years of real-world pressure makes modern debates around ${readableTopic} click immediately.`,
+    `Hosting a quiet peer-review thread for anyone building in ${readableTopic} right now. Share a screenshot, rough draft, or tricky edge case—constructive critiques only.`,
     `Cross-pollination win: an idea we lifted from ${secondaryRel} solved a stubborn edge case we’d been wrestling with in ${readableTopic} for weeks.`,
-    `Three tiny habits that leveled up my daily work in ${readableTopic}: keeping a dated decision journal, writing one-page postmortems, and pairing with someone outside ${displayTag} once a month.`,
+    `Three tiny habits that leveled up my daily work in ${readableTopic}: keeping a dated decision journal, writing one-page postmortems, and pairing with someone outside ${readableTopic} once a month.`,
     `Fresh benchmark notes from testing two competing workflows in ${readableTopic}. The simpler architecture ran cooler, stayed easier to audit, and onboarding a teammate took half an hour.`,
-    `Whenever ${displayTag} starts feeling noisy, I go back to primary field data and talk to people using these ideas under real constraints. Clarity always lives close to the metal.`,
+    `Whenever ${readableTopic} starts feeling noisy, I go back to primary field data and talk to people using these ideas under real constraints. Clarity always lives close to the metal.`,
     `Compiled our Nest’s favorite open tools and reference guides for ${readableTopic}—especially resources that pair cleanly with ${primaryRel}. Drop anything we missed below.`,
     `One question that unlocked our entire ${readableTopic} roadmap this week: what would this look like if it had to stay reliable for five years with zero maintenance drama?`,
-    `Loved the candid roundtable on ${displayTag} tonight. Hearing practitioners share what broke in production taught everyone in the room more than ten keynote talks combined.`,
-    `Sketching a weekend side project at the intersection of ${displayTag} and ${primaryRel}. Aiming for one small, verifiable milestone before Sunday evening.`,
+    `Loved the candid roundtable on ${readableTopic} tonight. Hearing practitioners share what broke in production taught everyone in the room more than ten keynote talks combined.`,
+    `Sketching a weekend side project at the intersection of ${readableTopic} and ${primaryRel}. Aiming for one small, verifiable milestone before Sunday evening.`,
     `Surprising lesson from mentoring newcomers in ${readableTopic}: the fastest learners ask "why did the original designers reject the obvious option?" before touching any defaults.`,
-    `Annotated a dense classic monograph on ${readableTopic} over morning coffee. Half the "new" breakthroughs trending in ${displayTag} were sketched in footnotes decades ago.`,
+    `Annotated a dense classic monograph on ${readableTopic} over morning coffee. Half the "new" breakthroughs trending in ${readableTopic} were sketched in footnotes decades ago.`,
     `Looking for collaborators who care deeply about craft and reproducibility in ${readableTopic}. Let’s trade notes and compare benchmarks this week.`,
   ];
 

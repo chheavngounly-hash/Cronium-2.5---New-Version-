@@ -1283,20 +1283,16 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#5A6577] dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
             aria-label="Back to Home"
             title="Back to Home"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
           </button>
-
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_4px_14px_rgba(99,59,245,0.32)] flex items-center justify-center text-white shrink-0">
-            <Sparkles className="w-4 h-4" />
-          </div>
 
           <div className="min-w-0 text-left pl-0.5">
             <h1 className="text-[16px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight truncate font-display">
-              Cronium AI
+              Rust AI
             </h1>
             <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
               Gemini agent · App &amp; web assistant
@@ -1310,11 +1306,11 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
         <button
           type="button"
           onClick={() => setIsHistoryOpen(true)}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-[#5A6577] dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
           aria-label="Open projects, plugins, and chat history"
           title="Projects, Plugins & History"
         >
-          <Menu className="w-5 h-5" />
+          <Menu className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
         </button>
 
         <div className="flex items-center gap-2 min-w-0 text-[12px] text-slate-500 dark:text-slate-400">
@@ -1326,40 +1322,22 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                   setIsProjectsExpanded(true);
                   setIsHistoryOpen(true);
                 }}
-                className="inline-flex items-center gap-1 min-w-0 font-medium text-[#5B3CF5] dark:text-[#C4B5FD] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 min-w-0 font-medium text-[#5A6577] dark:text-slate-300 hover:underline cursor-pointer"
                 title={`Active project: ${activeProject.name}`}
               >
-                <FolderKanban className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate max-w-[140px]">{activeProject.name}</span>
+                <FolderKanban className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+                <span className="truncate max-w-[160px]">{activeProject.name}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setActiveProjectId(null)}
-                className="w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer shrink-0"
+                className="w-5 h-5 rounded-full flex items-center justify-center text-[#5A6577] dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer shrink-0"
                 aria-label="Clear active project"
                 title="Clear active project"
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
               </button>
             </div>
-          )}
-
-          {activeProject && enabledPlugins.length > 0 && <span aria-hidden="true">·</span>}
-
-          {enabledPlugins.length > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                setIsPluginsExpanded(true);
-                setIsHistoryOpen(true);
-              }}
-              className="inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <Puzzle className="w-3.5 h-3.5 shrink-0" />
-              <span>
-                {enabledPlugins.length} {enabledPlugins.length === 1 ? 'plugin' : 'plugins'}
-              </span>
-            </button>
           )}
         </div>
       </div>
@@ -1379,16 +1357,16 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               <div className="flex items-center gap-2 min-w-0">
                 <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#818CF8] shrink-0" />
                 <h2 className="text-[15px] font-bold text-slate-900 dark:text-white truncate">
-                  Cronium AI
+                  Rust AI
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setIsHistoryOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5A6577] hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                 aria-label="Close sidebar"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
               </button>
             </div>
 
@@ -1396,9 +1374,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               <button
                 type="button"
                 onClick={handleStartNewChat}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#5233E6] hover:to-[#6030E8] text-white text-[13px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] cursor-pointer"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-[13px] font-semibold flex items-center justify-center gap-2 shadow-2xs transition-all active:scale-[0.99] cursor-pointer"
               >
-                <SquarePen className="w-4 h-4" />
+                <SquarePen className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                 <span>New Chat</span>
               </button>
             </div>
@@ -1413,7 +1391,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                   aria-expanded={isProjectsExpanded}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <FolderKanban className="w-4 h-4 text-[#633BF5] dark:text-[#818CF8] shrink-0" />
+                    <FolderKanban className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white truncate">
                       Projects
                     </span>
@@ -1423,9 +1401,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                       {activeProject ? activeProject.name : `${projects.length}`}
                     </span>
                     {isProjectsExpanded ? (
-                      <ChevronDown className="w-4 h-4 shrink-0" />
+                      <ChevronDown className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     ) : (
-                      <ChevronRight className="w-4 h-4 shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     )}
                   </div>
                 </button>
@@ -1439,7 +1417,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           key={proj.id}
                           className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors ${
                             isSelected
-                              ? 'bg-[#F5F2FF] dark:bg-indigo-950/60 border border-[#DDD0FF]/80 dark:border-indigo-800/80'
+                              ? 'bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700'
                               : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/60 border border-transparent'
                           }`}
                         >
@@ -1454,14 +1432,14 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                               <p
                                 className={`text-[12.5px] font-semibold truncate ${
                                   isSelected
-                                    ? 'text-[#4F46E5] dark:text-[#C4B5FD]'
+                                    ? 'text-[#5A6577] dark:text-slate-200'
                                     : 'text-slate-800 dark:text-slate-100'
                                 }`}
                               >
                                 {proj.name}
                               </p>
                               {isSelected && (
-                                <Check className="w-3.5 h-3.5 text-[#5B3CF5] dark:text-[#A5B4FC] shrink-0" />
+                                <Check className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                               )}
                             </div>
                             {proj.instructions && (
@@ -1474,10 +1452,10 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDeleteProject(proj.id)}
-                            className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer shrink-0"
+                            className="w-6 h-6 rounded-full flex items-center justify-center text-[#5A6577] hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer shrink-0"
                             aria-label={`Delete project ${proj.name}`}
                           >
-                            <Trash2 className="w-3 h-3" />
+                            <Trash2 className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                           </button>
                         </div>
                       );
@@ -1492,7 +1470,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           placeholder="Project name..."
                           maxLength={60}
                           autoFocus
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[12.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#6366F1]"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[12.5px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-slate-400"
                         />
                         <input
                           type="text"
@@ -1500,7 +1478,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           onChange={(e) => setNewProjectInstructions(e.target.value)}
                           placeholder="Optional focus or instructions..."
                           maxLength={200}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[12px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#6366F1]"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[12px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-slate-400"
                         />
                         <div className="flex items-center justify-end gap-1.5">
                           <button
@@ -1517,7 +1495,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           <button
                             type="submit"
                             disabled={!newProjectName.trim()}
-                            className="px-2.5 py-1 rounded-lg bg-[#5B3CF5] hover:bg-[#5233E6] text-white text-[11.5px] font-semibold disabled:opacity-40 cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-[11.5px] font-semibold disabled:opacity-40 cursor-pointer"
                           >
                             Save
                           </button>
@@ -1527,9 +1505,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsAddingProject(true)}
-                        className="w-full py-1.5 px-2 rounded-lg text-[12px] font-semibold text-[#5B3CF5] dark:text-[#A5B4FC] hover:bg-[#F5F2FF] dark:hover:bg-indigo-950/50 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="w-full py-1.5 px-2 rounded-lg text-[12px] font-semibold text-[#5A6577] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <Plus className="w-3.5 h-3.5" />
+                        <Plus className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                         <span>New Project</span>
                       </button>
                     )}
@@ -1546,7 +1524,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                   aria-expanded={isPluginsExpanded}
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <Puzzle className="w-4 h-4 text-[#633BF5] dark:text-[#818CF8] shrink-0" />
+                    <Puzzle className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white truncate">
                       Plugins
                     </span>
@@ -1554,9 +1532,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                   <div className="flex items-center gap-1.5 shrink-0 text-[11.5px] text-slate-500 dark:text-slate-400">
                     <span>{enabledPlugins.length} on</span>
                     {isPluginsExpanded ? (
-                      <ChevronDown className="w-4 h-4 shrink-0" />
+                      <ChevronDown className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     ) : (
-                      <ChevronRight className="w-4 h-4 shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     )}
                   </div>
                 </button>
@@ -1584,11 +1562,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                         >
                           <div className="flex items-start gap-2 min-w-0">
                             <PluginIcon
-                              className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
-                                isOn
-                                  ? 'text-[#5B3CF5] dark:text-[#A5B4FC]'
-                                  : 'text-slate-400 dark:text-slate-500'
-                              }`}
+                              className="w-4 h-4 mt-0.5 shrink-0 text-[#5A6577] dark:text-slate-400 stroke-[1.85]"
                             />
                             <div className="min-w-0">
                               <p className="text-[12.5px] font-semibold text-slate-800 dark:text-slate-100 truncate">
@@ -1620,7 +1594,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               <div className="pt-2 space-y-1.5">
                 <div className="px-2 flex items-center justify-between text-[12px] font-semibold text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-1.5">
-                    <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                    <MessageSquare className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     <span>Chat History</span>
                   </div>
                   {chatSessions.length > 0 && (
@@ -1634,7 +1608,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                       No chat history yet
                     </p>
                     <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Your conversations with Cronium AI will automatically appear here.
+                      Your conversations with Rust AI will automatically appear here.
                     </p>
                   </div>
                 ) : (
@@ -1646,7 +1620,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                         key={session.id}
                         className={`group flex items-center gap-1.5 rounded-xl px-2.5 py-2 transition-colors ${
                           isActive
-                            ? 'bg-[#F5F2FF] dark:bg-indigo-950/60 border border-[#DDD0FF]/80 dark:border-indigo-800/80'
+                            ? 'bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700'
                             : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/70 border border-transparent'
                         }`}
                       >
@@ -1658,7 +1632,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           <p
                             className={`text-[13px] font-semibold truncate leading-snug ${
                               isActive
-                                ? 'text-[#4F46E5] dark:text-[#C4B5FD]'
+                                ? 'text-[#5A6577] dark:text-slate-200'
                                 : 'text-slate-800 dark:text-slate-100'
                             }`}
                           >
@@ -1676,11 +1650,11 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                             e.stopPropagation();
                             onDeleteSession(session.id);
                           }}
-                          className="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer shrink-0"
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-[#5A6577] hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer shrink-0"
                           aria-label={`Delete conversation ${session.title}`}
                           title="Delete chat"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                         </button>
                       </div>
                     );
@@ -1700,9 +1674,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
         {messages.length === 0 ? (
           <div className="max-w-md mx-auto pt-3 pb-4 flex flex-col items-center text-center space-y-5">
             <div className="space-y-2.5 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] shadow-[0_8px_28px_rgba(99,59,245,0.34)] flex items-center justify-center text-white">
-                <Sparkles className="w-7 h-7" />
-              </div>
+              <Sparkles className="w-7 h-7 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
               <div>
                 <h2 className="text-[20px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
                   Ask me anything, {appContext.userName}
@@ -1716,7 +1688,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
             {/* Starter Prompts: App-Relevant */}
             <div className="w-full space-y-2 text-left">
               <p className="px-1 text-[11.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[#633BF5] dark:text-[#A78BFA]" />
+                <Compass className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                 <span>About Cronium</span>
               </p>
               <div className="space-y-2">
@@ -1725,7 +1697,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/55 dark:hover:border-[#8B5CF6]/60 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
+                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs text-[13.5px] font-medium text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -1736,7 +1708,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
             {/* Starter Prompts: General / Off-App */}
             <div className="w-full space-y-2 text-left">
               <p className="px-1 text-[11.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-                <Lightbulb className="w-3.5 h-3.5 text-[#9333EA] dark:text-[#C084FC]" />
+                <Lightbulb className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                 <span>Beyond the App</span>
               </p>
               <div className="space-y-2">
@@ -1790,11 +1762,11 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                                 className="inline-flex items-center gap-2 px-3 py-2 rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 max-w-[240px]"
                               >
                                 {att.kind === 'video' ? (
-                                  <VideoIcon className="w-4 h-4 text-[#633BF5] dark:text-[#818CF8] shrink-0" />
+                                  <VideoIcon className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                                 ) : att.kind === 'image' ? (
-                                  <ImageIcon className="w-4 h-4 text-[#633BF5] dark:text-[#818CF8] shrink-0" />
+                                  <ImageIcon className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                                 ) : (
-                                  <FileText className="w-4 h-4 text-[#633BF5] dark:text-[#818CF8] shrink-0" />
+                                  <FileText className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                                 )}
                                 <div className="min-w-0 text-left">
                                   <p className="text-[12.5px] font-semibold truncate">{att.name}</p>
@@ -1810,9 +1782,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
 
                       {/* User Message Retrieved Section Quote */}
                       {msg.quotedContext && (
-                        <div className="w-full px-3 py-2 rounded-2xl bg-[#F5F2FF] dark:bg-indigo-950/50 border border-[#DDD0FF]/90 dark:border-indigo-800/80 text-left space-y-0.5">
-                          <p className="text-[11px] font-semibold text-[#5B3CF5] dark:text-[#A5B4FC] flex items-center gap-1 truncate">
-                            <Quote className="w-3 h-3 shrink-0" />
+                        <div className="w-full px-3 py-2 rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-left space-y-0.5">
+                          <p className="text-[11px] font-semibold text-[#5A6577] dark:text-slate-300 flex items-center gap-1 truncate">
+                            <Quote className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                             <span className="truncate">
                               {msg.quotedContext.label || 'Retrieved context'}
                             </span>
@@ -1843,27 +1815,25 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
 
               return (
                 <div key={msg.id} className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] flex items-center justify-center text-white shrink-0 mt-0.5 shadow-2xs">
-                    <Sparkles className="w-3.5 h-3.5" />
-                  </div>
+                  <Sparkles className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-1.5" />
 
                   <div className="flex-1 min-w-0 space-y-2 text-left">
                     <div className="px-3.5 py-3 rounded-[20px] rounded-tl-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-2.5">
                       {/* Dynamic live agent status indicator */}
                       {msg.isStreaming && msg.statusLabel && (
-                        <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#4F46E5] dark:text-[#93C5FD]">
+                        <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#5A6577] dark:text-slate-300">
                           {msg.statusPhase === 'searching' ? (
-                            <Globe className="w-3.5 h-3.5 animate-spin shrink-0" />
+                            <Globe className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] animate-spin shrink-0" />
                           ) : (
-                            <Sparkles className="w-3.5 h-3.5 animate-pulse shrink-0" />
+                            <Sparkles className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] animate-pulse shrink-0" />
                           )}
                           <span className="truncate">{msg.statusLabel}</span>
                         </div>
                       )}
 
                       {isSelectingThisMsg && (
-                        <div className="px-2.5 py-1.5 rounded-xl bg-[#F5F2FF] dark:bg-indigo-950/60 border border-[#DDD0FF]/80 dark:border-indigo-800/80 flex items-center justify-between gap-2 text-[12px]">
-                          <span className="font-medium text-[#4F46E5] dark:text-[#C4B5FD]">
+                        <div className="px-2.5 py-1.5 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 flex items-center justify-between gap-2 text-[12px]">
+                          <span className="font-medium text-slate-700 dark:text-slate-200">
                             Tap any section below to ask about it
                           </span>
                           <button
@@ -1880,7 +1850,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                       {msg.error ? (
                         <div className="space-y-2.5">
                           <div className="flex items-start gap-2 text-[13px] text-rose-600 dark:text-rose-400">
-                            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                            <AlertCircle className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                             <span>{msg.error}</span>
                           </div>
                           <button
@@ -1888,7 +1858,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                             onClick={() => handleRetryLast(msg.id)}
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[12px] font-semibold transition-colors cursor-pointer"
                           >
-                            <RefreshCw className="w-3 h-3" />
+                            <RefreshCw className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                             <span>Retry</span>
                           </button>
                         </div>
@@ -1902,9 +1872,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                             />
                           ) : msg.isStreaming ? (
                             <div className="flex items-center gap-1 py-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#633BF5] animate-bounce [animation-delay:-0.2s]" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] animate-bounce [animation-delay:-0.1s]" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-bounce" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.2s]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce [animation-delay:-0.1s]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-slate-600 animate-bounce" />
                             </div>
                           ) : null}
 
@@ -1912,7 +1882,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           {msg.sources && msg.sources.length > 0 && (
                             <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-1.5">
                               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1">
-                                <Globe className="w-3 h-3" />
+                                <Globe className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                                 <span>Sources</span>
                               </p>
                               <div className="flex flex-wrap gap-1.5">
@@ -1925,7 +1895,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                                     className="inline-flex items-center gap-1 max-w-full px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11.5px] font-medium text-slate-700 dark:text-slate-200 transition-colors"
                                   >
                                     <span className="truncate max-w-[180px]">{src.title}</span>
-                                    <ExternalLink className="w-3 h-3 shrink-0 text-slate-400" />
+                                    <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                                   </a>
                                 ))}
                               </div>
@@ -1941,16 +1911,16 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                         <button
                           type="button"
                           onClick={() => void handleCopyMessage(msg.id, msg.text)}
-                          className="inline-flex items-center gap-1 text-[11.5px] font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11.5px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors cursor-pointer"
                         >
                           {copiedId === msg.id ? (
                             <>
-                              <Check className="w-3 h-3 text-emerald-500" />
-                              <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                              <Check className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
+                              <span className="text-slate-700 dark:text-slate-200">Copied</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="w-3 h-3" />
+                              <Copy className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                               <span>Copy</span>
                             </>
                           )}
@@ -1961,11 +1931,11 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           onClick={() => handleTriggerSectionPicker(msg)}
                           className={`inline-flex items-center gap-1 text-[11.5px] font-medium transition-colors cursor-pointer ${
                             isSelectingThisMsg
-                              ? 'text-[#5B3CF5] dark:text-[#A5B4FC] font-semibold'
-                              : 'text-slate-400 hover:text-[#5B3CF5] dark:hover:text-[#A5B4FC]'
+                              ? 'text-slate-900 dark:text-white font-semibold'
+                              : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                           }`}
                         >
-                          <Quote className="w-3 h-3" />
+                          <Quote className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                           <span>{isSelectingThisMsg ? 'Done picking' : 'Ask about section'}</span>
                         </button>
                       </div>
@@ -1984,9 +1954,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                               type="button"
                               disabled={isSending}
                               onClick={() => void sendMessage(question, [], null)}
-                              className="w-full text-left px-3 py-2 rounded-2xl bg-[#F8F9FC] hover:bg-[#F5F2FF] dark:bg-slate-900 dark:hover:bg-indigo-950/50 border border-slate-200/80 hover:border-[#DDD0FF] dark:border-slate-800 dark:hover:border-indigo-800 text-[12.5px] font-medium text-slate-700 hover:text-[#4F46E5] dark:text-slate-200 dark:hover:text-[#C4B5FD] flex items-start gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                              className="w-full text-left px-3 py-2 rounded-2xl bg-[#F8F9FC] hover:bg-[#EFF3F8] dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 hover:border-slate-300 dark:border-slate-800 dark:hover:border-slate-700 text-[12.5px] font-medium text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white flex items-start gap-2 transition-colors cursor-pointer disabled:opacity-50"
                             >
-                              <CornerDownRight className="w-3.5 h-3.5 mt-0.5 text-[#633BF5] dark:text-[#818CF8] shrink-0" />
+                              <CornerDownRight className="w-4 h-4 mt-0.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                               <span className="leading-snug">{question}</span>
                             </button>
                           ))}
@@ -2041,9 +2011,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
         <div className="max-w-lg mx-auto space-y-2">
           {/* Quick-capture bar when user highlights text inside the transcript */}
           {highlightedSelection && !quotedContext && (
-            <div className="px-3 py-2 rounded-2xl bg-[#F5F2FF] dark:bg-indigo-950/60 border border-[#DDD0FF] dark:border-indigo-800/80 flex items-center justify-between gap-2 animate-in fade-in duration-150">
+            <div className="px-3 py-2 rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 flex items-center justify-between gap-2 animate-in fade-in duration-150">
               <div className="min-w-0 text-left">
-                <p className="text-[11px] font-semibold text-[#5B3CF5] dark:text-[#A5B4FC]">
+                <p className="text-[11px] font-semibold text-[#5A6577] dark:text-slate-300">
                   Selected text
                 </p>
                 <p className="text-[12px] text-slate-700 dark:text-slate-200 truncate">
@@ -2059,9 +2029,9 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     label: deriveSectionLabel(highlightedSelection, 'Selected text'),
                   })
                 }
-                className="px-2.5 py-1.5 rounded-xl bg-[#5B3CF5] hover:bg-[#5233E6] text-white text-[11.5px] font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-700 dark:hover:bg-slate-600 border border-slate-200/90 dark:border-slate-600 text-slate-900 dark:text-white text-[11.5px] font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Quote className="w-3 h-3" />
+                <Quote className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                 <span>Ask about this</span>
               </button>
             </div>
@@ -2069,10 +2039,10 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
 
           {/* Active Retrieved Section Context Card */}
           {quotedContext && (
-            <div className="px-3 py-2 rounded-2xl bg-[#F5F2FF] dark:bg-indigo-950/60 border border-[#DDD0FF] dark:border-indigo-800/80 flex items-start justify-between gap-2 animate-in fade-in duration-150">
+            <div className="px-3 py-2 rounded-2xl bg-[#EFF3F8] dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 flex items-start justify-between gap-2 animate-in fade-in duration-150">
               <div className="min-w-0 text-left space-y-0.5">
-                <p className="text-[11px] font-semibold text-[#5B3CF5] dark:text-[#A5B4FC] flex items-center gap-1">
-                  <Quote className="w-3 h-3 shrink-0" />
+                <p className="text-[11px] font-semibold text-[#5A6577] dark:text-slate-300 flex items-center gap-1">
+                  <Quote className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                   <span className="truncate">
                     Asking about: {quotedContext.label || 'Selected section'}
                   </span>
@@ -2084,11 +2054,11 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               <button
                 type="button"
                 onClick={() => setQuotedContext(null)}
-                className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 hover:bg-white/70 dark:hover:bg-slate-800/70 transition-colors cursor-pointer shrink-0"
+                className="w-6 h-6 rounded-full flex items-center justify-center text-[#5A6577] hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-white/70 dark:hover:bg-slate-700/70 transition-colors cursor-pointer shrink-0"
                 aria-label="Clear selected section"
                 title="Remove section context"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
               </button>
             </div>
           )}
@@ -2100,10 +2070,10 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               <button
                 type="button"
                 onClick={() => setAttachmentNotice(null)}
-                className="text-amber-600 dark:text-amber-300 hover:opacity-80 cursor-pointer shrink-0"
+                className="text-[#5A6577] dark:text-slate-400 hover:opacity-80 cursor-pointer shrink-0"
                 aria-label="Dismiss notice"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
               </button>
             </div>
           )}
@@ -2123,12 +2093,12 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                       className="w-10 h-10 rounded-xl object-cover shrink-0 bg-slate-200 dark:bg-slate-700"
                     />
                   ) : att.kind === 'video' ? (
-                    <div className="w-10 h-10 rounded-xl bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-[#818CF8] flex items-center justify-center shrink-0">
-                      <VideoIcon className="w-4 h-4" />
+                    <div className="w-10 h-10 rounded-xl bg-[#EFF3F8] dark:bg-slate-700 flex items-center justify-center shrink-0">
+                      <VideoIcon className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                     </div>
                   ) : (
-                    <div className="w-10 h-10 rounded-xl bg-[#EFF3F8] dark:bg-slate-700 text-slate-600 dark:text-slate-200 flex items-center justify-center shrink-0">
-                      <FileText className="w-4 h-4" />
+                    <div className="w-10 h-10 rounded-xl bg-[#EFF3F8] dark:bg-slate-700 flex items-center justify-center shrink-0">
+                      <FileText className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                     </div>
                   )}
 
@@ -2144,10 +2114,10 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                   <button
                     type="button"
                     onClick={() => removePendingAttachment(att.id)}
-                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-white/95 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white flex items-center justify-center cursor-pointer shadow-2xs"
+                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-white/95 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center cursor-pointer shadow-2xs"
                     aria-label={`Remove ${att.name}`}
                   >
-                    <X className="w-3 h-3" />
+                    <X className="w-3 h-3 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
                   </button>
                 </div>
               ))}
@@ -2156,7 +2126,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
 
           <form
             onSubmit={handleSubmit}
-            className="flex items-end gap-1.5 bg-[#F4F6FA] dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-800 rounded-[22px] pl-1.5 pr-1.5 py-1.5 focus-within:border-[#6366F1] focus-within:ring-3 focus-within:ring-[#6366F1]/15 transition-all"
+            className="flex items-end gap-1.5 bg-[#F4F6FA] dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-800 rounded-[22px] pl-1.5 pr-1.5 py-1.5 focus-within:border-slate-400 focus-within:ring-2 focus-within:ring-slate-300/30 transition-all"
           >
             {/* Left Add (+) Attachment Button + Popover Menu */}
             <div ref={attachMenuContainerRef} className="relative shrink-0">
@@ -2166,15 +2136,15 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                 onClick={() => setIsAttachMenuOpen((prev) => !prev)}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 ${
                   isAttachMenuOpen
-                    ? 'bg-[#633BF5] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-700/80'
+                    ? 'bg-slate-200 dark:bg-slate-700 shadow-2xs'
+                    : 'hover:bg-slate-200/80 dark:hover:bg-slate-700/80'
                 }`}
                 aria-label="Attach image, video, or file"
                 title="Attach image, video, or file"
                 aria-expanded={isAttachMenuOpen}
               >
                 <Plus
-                  className={`w-[19px] h-[19px] stroke-[2.2] transition-transform duration-150 ${
+                  className={`w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] transition-transform duration-150 ${
                     isAttachMenuOpen ? 'rotate-45' : ''
                   }`}
                 />
@@ -2187,9 +2157,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     onClick={() => imageInputRef.current?.click()}
                     className="w-full px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-left flex items-center gap-2.5 text-[13px] font-medium text-slate-800 dark:text-slate-100 transition-colors cursor-pointer"
                   >
-                    <span className="w-7 h-7 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-[#818CF8] flex items-center justify-center shrink-0">
-                      <ImageIcon className="w-4 h-4" />
-                    </span>
+                    <ImageIcon className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     <span>Attach Image</span>
                   </button>
 
@@ -2198,9 +2166,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     onClick={() => videoInputRef.current?.click()}
                     className="w-full px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-left flex items-center gap-2.5 text-[13px] font-medium text-slate-800 dark:text-slate-100 transition-colors cursor-pointer"
                   >
-                    <span className="w-7 h-7 rounded-full bg-[#F5F2FF] dark:bg-indigo-950/70 text-[#633BF5] dark:text-[#818CF8] flex items-center justify-center shrink-0">
-                      <VideoIcon className="w-4 h-4" />
-                    </span>
+                    <VideoIcon className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     <span>Attach Video</span>
                   </button>
 
@@ -2209,9 +2175,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                     onClick={() => fileInputRef.current?.click()}
                     className="w-full px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-left flex items-center gap-2.5 text-[13px] font-medium text-slate-800 dark:text-slate-100 transition-colors cursor-pointer"
                   >
-                    <span className="w-7 h-7 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
-                      <FileText className="w-4 h-4" />
-                    </span>
+                    <FileText className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
                     <span>Attach File</span>
                   </button>
                 </div>
@@ -2242,21 +2206,21 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               <button
                 type="button"
                 onClick={handleStopStreaming}
-                className="w-9 h-9 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 border border-slate-200/80 dark:border-slate-600 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                 aria-label="Stop response"
                 title="Stop response"
               >
-                <Square className="w-3.5 h-3.5 fill-current" />
+                <Square className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-300 fill-current" />
               </button>
             ) : (
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="w-9 h-9 rounded-full bg-gradient-to-br from-[#633BF5] via-[#7C3AED] to-[#A855F7] text-white flex items-center justify-center shrink-0 shadow-xs transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 border border-slate-200/80 dark:border-slate-600 flex items-center justify-center shrink-0 shadow-2xs transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 aria-label="Send message"
                 title="Send message"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4 text-[#5A6577] dark:text-slate-300 stroke-[1.85]" />
               </button>
             )}
           </form>
