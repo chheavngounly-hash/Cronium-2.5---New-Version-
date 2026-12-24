@@ -300,7 +300,7 @@ export const PeoplePromptPanel: React.FC<PeoplePromptPanelProps> = ({
             onKeyDown={handleKeyDown}
             data-search-bar-font="13"
             placeholder={placeholder}
-            className="w-full min-h-[104px] py-3.5 pl-4 pr-14 pb-12 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-sm focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+            className="w-full min-h-[104px] py-3.5 pl-4 pr-14 pb-12 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-sm focus:outline-none focus:border-[#633BF5] transition-all resize-none leading-relaxed"
           />
 
           {/* Top-right subtle back-to-search toggle inside prompt bar */}

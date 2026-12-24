@@ -1557,7 +1557,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 data-search-bar-font="13"
                 placeholder="e.g., AI agents, quantum physics, indie game design..."
                 rows={4}
-                className="block w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+                className="block w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] transition-all resize-none leading-relaxed"
               />
               {isRecording && recordingStage === 'interests' && (
                 <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
@@ -1875,7 +1875,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 data-search-bar-font="13"
                 placeholder="e.g., weekend hiking, mechanical keyboards, street photography..."
                 rows={4}
-                className="block w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60 transition-all resize-none leading-relaxed"
+                className="block w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-xs focus:outline-none focus:border-[#633BF5] transition-all resize-none leading-relaxed"
               />
               {isRecording && recordingStage === 'hobbies' && (
                 <div className="absolute left-3.5 bottom-3.5 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F2FF] dark:bg-[#210F63]/80 border border-[#DDD0FF] dark:border-[#4724C7]/70 text-[#5B3CF5] dark:text-[#C4ADFF] text-[12px] font-semibold pointer-events-none animate-in fade-in duration-150">
@@ -2345,7 +2345,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               className={`block w-full h-[124px] py-3.5 pl-4 pr-14 text-[13px] placeholder:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 rounded-2xl focus:outline-none transition-all resize-none leading-relaxed ${
                 activeGuidanceStep === 1
                   ? 'border-2 border-[#9B84EC] dark:border-[#A78BFA]/80'
-                  : 'border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-md focus:border-[#633BF5] focus:ring-4 focus:ring-[#ECE5FF] dark:focus:ring-[#210F63]/60'
+                  : 'border-2 border-[#DDD0FF] dark:border-[#4724C7]/80 shadow-md focus:border-[#633BF5]'
               }`}
             />
 

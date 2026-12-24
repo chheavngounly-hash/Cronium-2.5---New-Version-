@@ -1414,10 +1414,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
 
             {/* Role Title & Description */}
-            <p
-              className="text-[15px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-3 min-[410px]:mt-4 truncate"
-              title={userTitle}
-            >
+            <p className="text-[15px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-3 min-[410px]:mt-4">
               {userTitle}
             </p>
             <p className="text-[14.5px] min-[410px]:text-[15px] text-[#475569] dark:text-slate-300 leading-[1.55] tracking-[-0.005em] mt-1.5 font-normal">
@@ -3471,8 +3468,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onClick={() => setDraftAvatarFrame(frame.id)}
                         className={`w-full p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3.5 text-left ${
                           isSelected
-                            ? 'border-[#6C2CF6] bg-[#FAF7FF] dark:bg-indigo-950/50 shadow-xs'
-                            : 'border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                            ? 'border-[#6C2CF6] bg-white dark:bg-slate-900'
+                            : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="relative w-14 h-14 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800 shrink-0 bg-slate-100 dark:bg-slate-800">

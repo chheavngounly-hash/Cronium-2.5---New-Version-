@@ -527,10 +527,7 @@ export const UnifiedProfileView: React.FC<UnifiedProfileViewProps> = ({
                   return (
                     <>
                       {displayTitle && (
-                        <p
-                          className="text-[15px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-3 min-[410px]:mt-4 truncate"
-                          title={displayTitle}
-                        >
+                        <p className="text-[15px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-3 min-[410px]:mt-4">
                           {displayTitle}
                         </p>
                       )}
