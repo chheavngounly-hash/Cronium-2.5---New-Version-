@@ -490,10 +490,8 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 className="w-full py-4 flex items-center justify-between gap-2 text-left cursor-pointer group"
                 aria-expanded={isPrereqsExpanded}
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-6 h-6 rounded-full border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-emerald-500 shrink-0">
-                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                  </span>
+                <div className="flex items-center gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-500 stroke-[2.5] shrink-0" />
                   <span className="text-[14.5px] font-semibold text-[#111827] dark:text-white">
                     Prerequisites ({event.prerequisites.length})
                   </span>
@@ -506,7 +504,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               </button>
 
               {isPrereqsExpanded && (
-                <ul className="pb-4 pl-9 space-y-2 animate-in fade-in duration-150">
+                <ul className="pb-4 pl-6.5 space-y-2 animate-in fade-in duration-150">
                   {event.prerequisites.map((prereq, idx) => (
                     <li
                       key={idx}
@@ -530,7 +528,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                 <h3 className="text-[15.5px] font-bold text-[#111827] dark:text-white">
                   Schedule &amp; Speakers
                 </h3>
-                <span className="text-[13px] font-medium text-slate-400">
+                <span className="text-[13px] font-semibold text-[#111827] dark:text-white">
                   {event.schedule.length} {event.schedule.length === 1 ? 'session' : 'sessions'}
                 </span>
               </div>
@@ -621,10 +619,8 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
 
           {/* Location / Platform + Calendar Action */}
           <div className="py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-full bg-transparent border border-slate-200/90 dark:border-slate-700 text-[#633BF5] dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <MapPin className="w-5 h-5 stroke-[1.85]" />
-              </div>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <MapPin className="w-5 h-5 text-[#633BF5] dark:text-indigo-400 stroke-[1.85] shrink-0" />
               <div className="min-w-0">
                 <span className="text-[14.5px] font-bold text-[#111827] dark:text-white block leading-snug">
                   {event.venueOrPlatform}

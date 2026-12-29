@@ -1290,13 +1290,11 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
             <ArrowLeft className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
           </button>
 
-          <div className="min-w-0 text-left pl-0.5">
+          <div className="min-w-0 flex items-center gap-1.5 text-left pl-0.5">
+            <Sparkles className="w-[18px] h-[18px] text-[#633BF5] dark:text-[#A78BFA] stroke-[1.9] shrink-0" />
             <h1 className="text-[16px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight truncate font-display">
               Rust AI
             </h1>
-            <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
-              Gemini agent · App &amp; web assistant
-            </p>
           </div>
         </div>
       </div>
@@ -1355,7 +1353,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
           >
             <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#818CF8] shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#A78BFA] shrink-0" />
                 <h2 className="text-[15px] font-bold text-slate-900 dark:text-white truncate">
                   Rust AI
                 </h2>
@@ -1674,7 +1672,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
         {messages.length === 0 ? (
           <div className="max-w-md mx-auto pt-3 pb-4 flex flex-col items-center text-center space-y-5">
             <div className="space-y-2.5 flex flex-col items-center">
-              <Sparkles className="w-7 h-7 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
+              <Sparkles className="w-7 h-7 text-[#633BF5] dark:text-[#A78BFA] stroke-[1.85]" />
               <div>
                 <h2 className="text-[20px] font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
                   Ask me anything, {appContext.userName}
@@ -1814,9 +1812,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               const isSelectingThisMsg = selectingMessageId === msg.id;
 
               return (
-                <div key={msg.id} className="flex items-start gap-2.5">
-                  <Sparkles className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-1.5" />
-
+                <div key={msg.id} className="flex items-start">
                   <div className="flex-1 min-w-0 space-y-2 text-left">
                     <div className="px-3.5 py-3 rounded-[20px] rounded-tl-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-2.5">
                       {/* Dynamic live agent status indicator */}
@@ -1825,7 +1821,7 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                           {msg.statusPhase === 'searching' ? (
                             <Globe className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] animate-spin shrink-0" />
                           ) : (
-                            <Sparkles className="w-4 h-4 text-[#5A6577] dark:text-slate-400 stroke-[1.85] animate-pulse shrink-0" />
+                            <Sparkles className="w-4 h-4 text-[#633BF5] dark:text-[#A78BFA] stroke-[1.85] animate-pulse shrink-0" />
                           )}
                           <span className="truncate">{msg.statusLabel}</span>
                         </div>
@@ -2216,11 +2212,11 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="w-9 h-9 rounded-full bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 border border-slate-200/80 dark:border-slate-600 flex items-center justify-center shrink-0 shadow-2xs transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#633BF5] hover:bg-indigo-700 disabled:hover:bg-[#633BF5] text-white shadow-sm flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:cursor-not-allowed cursor-pointer"
                 aria-label="Send message"
                 title="Send message"
               >
-                <Send className="w-4 h-4 text-[#5A6577] dark:text-slate-300 stroke-[1.85]" />
+                <Send className="w-4 h-4" />
               </button>
             )}
           </form>

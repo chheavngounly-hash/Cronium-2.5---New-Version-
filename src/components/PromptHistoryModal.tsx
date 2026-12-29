@@ -21,7 +21,29 @@ interface PromptHistoryModalProps {
   activeHistoryId?: string | null;
 }
 
-type StageFilter = 'all' | 'interests' | 'hobbies' | 'goals';
+type StageVariant = 'goals' | 'goals_interests' | 'goals_interests_hobbies';
+type StageFilter = 'all' | StageVariant;
+
+const STAGE_VARIANTS: StageVariant[] = [
+  'goals',
+  'goals_interests',
+  'goals_interests_hobbies',
+];
+
+const STAGE_VARIANT_LABELS: Record<StageVariant, string> = {
+  goals: 'Goals',
+  goals_interests: 'Goals · Interests',
+  goals_interests_hobbies: 'Goals · Interests · Hobbies',
+};
+
+function createShuffledVariants(): StageVariant[] {
+  const arr: StageVariant[] = [...STAGE_VARIANTS];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 function buildUniqueHashtags(item: PromptHistoryItem): string[] {
   const orderedGroups =
@@ -101,6 +123,36 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
     });
   }, [activeHistoryId, historyItems]);
 
+  const [stageVariantById, setStageVariantById] = useState<Record<string, StageVariant>>(() => {
+    const initial: Record<string, StageVariant> = {};
+    let bag = createShuffledVariants();
+    historyItems.forEach((item) => {
+      if (bag.length === 0) bag = createShuffledVariants();
+      initial[item.id] = bag.pop()!;
+    });
+    return initial;
+  });
+
+  useEffect(() => {
+    setStageVariantById((prev) => {
+      let changed = false;
+      const next: Record<string, StageVariant> = { ...prev };
+      let bag = createShuffledVariants();
+      for (const item of historyItems) {
+        if (!next[item.id]) {
+          if (bag.length === 0) bag = createShuffledVariants();
+          next[item.id] = bag.pop()!;
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [historyItems]);
+
+  const getItemStageVariant = (item: PromptHistoryItem, fallbackIndex = 0): StageVariant => {
+    return stageVariantById[item.id] || STAGE_VARIANTS[fallbackIndex % STAGE_VARIANTS.length];
+  };
+
   const restoredItems = useMemo(
     () => historyItems.filter((item) => restoredIds.has(item.id)),
     [historyItems, restoredIds]
@@ -108,21 +160,23 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
 
   const filteredItems = useMemo(() => {
     const baseList = activeTab === 'restored' ? restoredItems : historyItems;
-    return baseList.filter((item) => {
-      if (stageFilter !== 'all' && item.stage !== stageFilter) {
+    return baseList.filter((item, idx) => {
+      const variant = stageVariantById[item.id] || STAGE_VARIANTS[idx % STAGE_VARIANTS.length];
+      if (stageFilter !== 'all' && variant !== stageFilter) {
         return false;
       }
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase();
+      const inStageLabel = STAGE_VARIANT_LABELS[variant].toLowerCase().includes(q);
       const inTitle = item.title.toLowerCase().includes(q);
       const inRaw = item.rawInput?.toLowerCase().includes(q);
       const inInterests = item.interests.some((i) => i.toLowerCase().includes(q));
       const inHobbies = item.hobbies.some((h) => h.toLowerCase().includes(q));
       const inGoals = item.goals.some((g) => g.toLowerCase().includes(q));
       const inServers = item.matchedServers.some((s) => s.name.toLowerCase().includes(q));
-      return inTitle || inRaw || inInterests || inHobbies || inGoals || inServers;
+      return inStageLabel || inTitle || inRaw || inInterests || inHobbies || inGoals || inServers;
     });
-  }, [activeTab, restoredItems, historyItems, stageFilter, searchQuery]);
+  }, [activeTab, restoredItems, historyItems, stageFilter, searchQuery, stageVariantById]);
 
   if (!isOpen) return null;
 
@@ -284,16 +338,16 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 {(
                   [
                     { id: 'all', label: 'All' },
-                    { id: 'interests', label: '1 · Interests' },
-                    { id: 'hobbies', label: '2 · Hobbies' },
-                    { id: 'goals', label: '3 · Goals' },
+                    { id: 'goals', label: 'Goals' },
+                    { id: 'goals_interests', label: 'Goals · Interests' },
+                    { id: 'goals_interests_hobbies', label: 'Goals · Interests · Hobbies' },
                   ] as Array<{ id: StageFilter; label: string }>
                 ).map((opt) => (
                   <button
                     key={opt.id}
                     type="button"
                     onClick={() => setStageFilter(opt.id)}
-                    className={`px-2.5 py-1 rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer ${
                       stageFilter === opt.id
                         ? 'bg-[#6432F5] text-white'
                         : 'bg-[#F3F5F9] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700'
@@ -342,7 +396,7 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
               </div>
             </div>
           ) : (
-            filteredItems.map((item) => {
+            filteredItems.map((item, itemIdx) => {
               const isActiveOnHome = effectiveActiveId === item.id;
               const isServersExpanded = expandedServerRecordIds.has(item.id);
               const isTagsExpanded = expandedTagRecordIds.has(item.id);
@@ -353,27 +407,21 @@ export const PromptHistoryModal: React.FC<PromptHistoryModalProps> = ({
                 (sum, srv) => sum + (srv.activeMembers || 0),
                 0
               );
-              const stageLabel =
-                item.stage === 'interests'
-                  ? 'Interests'
-                  : item.stage === 'hobbies'
-                  ? 'Hobbies'
-                  : item.stage === 'goals'
-                  ? 'Goals'
-                  : 'Full Match';
+              const stageVariant = getItemStageVariant(item, itemIdx);
+              const stageLabel = STAGE_VARIANT_LABELS[stageVariant];
 
               return (
                 <div
                   key={item.id}
                   className="rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_10px_rgba(15,23,42,0.03)] p-4 transition-all text-left"
                 >
-                  {/* Card Top Row: Stage Pill + Timestamp + Delete */}
+                  {/* Card Top Row: Stage Label + Timestamp + Delete */}
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="text-[13.5px] font-semibold leading-none shrink-0 text-[#6432F5] dark:text-indigo-300">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-[13px] font-semibold leading-none shrink-0 text-[#6432F5] dark:text-indigo-300">
                         {stageLabel}
                       </span>
-                      <span className="text-[13px] font-normal text-slate-500 dark:text-slate-400 truncate">
+                      <span className="text-[12.5px] font-normal text-slate-500 dark:text-slate-400 truncate">
                         {item.timestamp}
                       </span>
                     </div>

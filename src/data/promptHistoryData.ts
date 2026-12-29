@@ -7,7 +7,7 @@ export const DEFAULT_PROMPT_HISTORY: PromptHistoryItem[] = [
     createdAt: Date.now() - 1000 * 60 * 15, // 15 mins ago
     timestamp: '15m ago',
     title: 'Machine Learning, Autonomous Agents & Distributed Mesh',
-    stage: 'interests',
+    stage: 'goals',
     interests: ['Machine Learning', 'Autonomous Agents', 'Distributed Systems'],
     hobbies: ['Open-Source', 'Digital Art'],
     goals: ['Build an AI Startup', 'Publish Research'],
