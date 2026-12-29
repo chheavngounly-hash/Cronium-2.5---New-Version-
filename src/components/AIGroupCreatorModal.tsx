@@ -36,6 +36,7 @@ import { PremiumUnlockModal } from './PremiumUnlockModal';
 import { loadActiveCustomAddons } from './CustomAddonsDashboard';
 import { MemberProfileModal } from './MemberProfileModal';
 import { ServerAvatar } from './ServerAvatar';
+import { MemberCountLevelBar } from './MemberCountLevelBar';
 
 interface AIGroupCreatorModalProps {
   isOpen: boolean;
@@ -166,6 +167,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   const [selectedLocations, setSelectedLocations] = useState<string[]>([]);
   const [customLocationInput, setCustomLocationInput] = useState('');
   const [showAllLocations, setShowAllLocations] = useState(false);
+  const [desiredMemberCount, setDesiredMemberCount] = useState<string>('');
   const [activeBarTab, setActiveBarTab] = useState<PresetCategoryTab>('interests');
   const [visibleCounts, setVisibleCounts] = useState<Record<PresetCategoryTab, number>>({
     interests: INITIAL_BARS_COUNT,
@@ -413,16 +415,22 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     setErrorMessage(null);
     setIsGenerating(true);
 
+    const parsedRequestedMembers = desiredMemberCount.trim()
+      ? Math.max(1, Math.min(100, parseInt(desiredMemberCount, 10) || 1))
+      : undefined;
+
     const pool = buildCandidateMemberPool(
       prompt,
       selectedInterests,
       selectedHobbies,
       selectedGoals,
-      effectiveLocations
+      effectiveLocations,
+      parsedRequestedMembers
     );
     setCandidatePool(pool);
 
     const effectiveCustomName = customName.trim();
+    const maxMergedInvites = parsedRequestedMembers ?? 100;
 
     const applyBlueprint = (generated: GeneratedBlueprint) => {
       const poolIds = new Set(pool.map((m) => m.id));
@@ -433,6 +441,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         hobbies: selectedHobbies,
         goals: selectedGoals,
         locations: effectiveLocations,
+        requestedMemberCount: parsedRequestedMembers,
         candidatePool: pool,
       }).matchedInvites;
 
@@ -451,7 +460,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         }
       }
 
-      // Put AI-highlighted relevant peers first, followed by the rest of the strictly relevant cohort (15–100 peers)
+      // Put AI-highlighted relevant peers first, followed by the rest of the strictly relevant cohort
       // Strictly deduplicate by memberId, canonical name, and avatar so no profile ever appears twice.
       const seenIds = new Set<string>();
       const seenNames = new Set<string>();
@@ -461,7 +470,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         ...Array.from(aiInviteById.values()),
         ...localBaselineInvites.filter((item) => !aiInviteById.has(item.memberId)),
       ]) {
-        if (mergedInvites.length >= 100) break;
+        if (mergedInvites.length >= maxMergedInvites) break;
         const member = poolById.get(inv.memberId);
         if (!member) continue;
         const canon = canonicalName(member.name);
@@ -556,6 +565,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
           hobbies: selectedHobbies,
           goals: selectedGoals,
           locations: effectiveLocations,
+          requestedMemberCount: parsedRequestedMembers,
           candidatePool: pool,
         });
         applyBlueprint(localFallback);
@@ -568,6 +578,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
         hobbies: selectedHobbies,
         goals: selectedGoals,
         locations: effectiveLocations,
+        requestedMemberCount: parsedRequestedMembers,
         candidatePool: pool,
       });
       applyBlueprint(localFallback);
@@ -857,6 +868,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
     setSelectedLocations([]);
     setCustomLocationInput('');
     setShowAllLocations(false);
+    setDesiredMemberCount('');
     setShowAllPeers(false);
     savedScrollTopRef.current = 0;
     setBlueprint(null);
@@ -1121,6 +1133,19 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                   className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                 />
               </div>
+
+              {/* Total Members Level Bar + Specifier Box (below Member Location) */}
+              <MemberCountLevelBar
+                id="ai-total-members"
+                value={desiredMemberCount}
+                onChange={(next) => {
+                  setDesiredMemberCount(next);
+                  if (errorMessage) setErrorMessage(null);
+                }}
+                min={1}
+                max={100}
+                defaultVisualValue={30}
+              />
 
               {/* Server Name (Optional) (above Auto-invite matched people, no placeholder) */}
               <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">

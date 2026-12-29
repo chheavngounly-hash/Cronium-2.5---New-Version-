@@ -1836,7 +1836,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400 leading-snug block">
                     Work Email
                   </span>
-                  <span className="text-[14px] font-semibold text-slate-950 dark:text-white leading-snug tracking-[-0.01em] mt-0.5 truncate block">
+                  <span
+                    className={`text-[14px] font-medium leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors duration-300 ${
+                      copiedField === 'email'
+                        ? 'text-slate-400 dark:text-slate-500'
+                        : 'text-slate-950 dark:text-white'
+                    }`}
+                  >
                     {workEmail}
                   </span>
                 </div>
@@ -1877,7 +1883,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       href={normalizeExternalHref(linkedinUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[14px] font-semibold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                      className={`text-[14px] font-medium hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors duration-300 ${
+                        copiedField === 'linkedin'
+                          ? 'text-slate-400 dark:text-slate-500'
+                          : 'text-slate-950 dark:text-white'
+                      }`}
                     >
                       {formatDisplayUrl(linkedinUrl)}
                     </a>
@@ -1922,7 +1932,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       href={normalizeExternalHref(githubUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[14px] font-semibold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                      className={`text-[14px] font-medium hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors duration-300 ${
+                        copiedField === 'github'
+                          ? 'text-slate-400 dark:text-slate-500'
+                          : 'text-slate-950 dark:text-white'
+                      }`}
                     >
                       {formatDisplayUrl(githubUrl)}
                     </a>
@@ -1972,7 +1986,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[14px] font-semibold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors"
+                        className={`text-[14px] font-medium hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug tracking-[-0.01em] mt-0.5 truncate block transition-colors duration-300 ${
+                          copiedField === link.id
+                            ? 'text-slate-400 dark:text-slate-500'
+                            : 'text-slate-950 dark:text-white'
+                        }`}
                       >
                         {formatDisplayUrl(link.url)}
                       </a>
@@ -2174,18 +2192,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           }}
         >
           <div
-            className="w-full max-w-[436px] bg-white dark:bg-slate-900 rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 max-h-[88dvh] flex flex-col overflow-hidden text-left"
+            className={`w-full max-w-[464px] ${
+              activeSettingsSection === null
+                ? 'bg-[#F7F9FC] dark:bg-slate-950'
+                : 'bg-white dark:bg-slate-900'
+            } rounded-[28px] shadow-2xl border border-slate-200/80 dark:border-slate-800 max-h-[88dvh] flex flex-col overflow-hidden text-left`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Grab Handle */}
-            <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mt-2.5 shrink-0" />
+            <div className="w-10 h-1 rounded-full bg-slate-200/90 dark:bg-slate-700 mx-auto mt-3 shrink-0" />
 
             {/* Modal Header */}
             <div
-              className={`px-5 flex items-center gap-2.5 shrink-0 ${
+              className={`px-4 flex items-center gap-2.5 shrink-0 ${
                 activeSettingsSection === null
-                  ? 'pt-3 pb-2.5'
-                  : 'py-3.5 border-b border-slate-200/80 dark:border-slate-800'
+                  ? 'pt-3.5 pb-3'
+                  : 'py-3.5 border-b border-slate-100 dark:border-slate-800'
               }`}
             >
               {activeSettingsSection === null ? (
@@ -2196,13 +2218,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       setShowSettingsMenu(false);
                       setActiveSettingsSection(null);
                     }}
-                    className="w-9 h-9 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-95 shrink-0"
+                    className="w-9 h-9 -ml-1 rounded-full text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-95 shrink-0"
                     title="Back to profile"
                     aria-label="Back to profile"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-[18px] h-[18px]" />
                   </button>
-                  <h3 className="text-[19px] font-bold text-slate-900 dark:text-white font-display tracking-tight leading-tight">
+                  <h3 className="text-[21px] font-bold text-slate-900 dark:text-white font-display tracking-tight leading-tight">
                     Settings
                   </h3>
                 </>
@@ -2215,52 +2237,29 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     title="Back to settings"
                     aria-label="Back to settings"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-[18px] h-[18px]" />
                   </button>
-                  <div className="min-w-0">
-                    <h3 className="text-[19px] font-bold text-slate-900 dark:text-white font-display tracking-tight leading-tight truncate">
-                      {activeSettingsSection === 'account'
-                        ? userName
-                        : activeSettingsSection === 'security'
-                        ? 'Security & Authentication'
-                        : activeSettingsSection === 'devices'
-                        ? 'Connected Devices'
-                        : activeSettingsSection === 'blocked'
-                        ? 'Blocked & Muted Users'
-                        : activeSettingsSection === 'vault'
-                        ? 'Offline Storage'
-                        : activeSettingsSection === 'export'
-                        ? 'Export My Data & Archive'
-                        : activeSettingsSection === 'notifications'
-                        ? 'Notifications'
-                        : activeSettingsSection === 'language'
-                        ? 'Language & Region'
-                        : activeSettingsSection === 'help'
-                        ? 'Help Center & Support'
-                        : 'Interface Appearance'}
-                    </h3>
-                    <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5 leading-snug">
-                      {activeSettingsSection === 'account'
-                        ? 'Account details & workspace reset'
-                        : activeSettingsSection === 'security'
-                        ? 'Face ID, Touch ID & screen lock'
-                        : activeSettingsSection === 'devices'
-                        ? 'Your signed-in devices & sync'
-                        : activeSettingsSection === 'blocked'
-                        ? 'Manage accounts hidden from your feed and DMs'
-                        : activeSettingsSection === 'vault'
-                        ? 'Offline access & saved data'
-                        : activeSettingsSection === 'export'
-                        ? 'Download a portable JSON copy of your data'
-                        : activeSettingsSection === 'notifications'
-                        ? 'Push alerts, channels & audio preferences'
-                        : activeSettingsSection === 'language'
-                        ? 'Display language, region & clock format'
-                        : activeSettingsSection === 'help'
-                        ? 'Quick answers & support'
-                        : 'Theme, text size, contrast & motion'}
-                    </p>
-                  </div>
+                  <h3 className="text-[20px] font-bold text-slate-900 dark:text-white font-display tracking-tight leading-tight truncate min-w-0">
+                    {activeSettingsSection === 'account'
+                      ? userName
+                      : activeSettingsSection === 'security'
+                      ? 'Security & Authentication'
+                      : activeSettingsSection === 'devices'
+                      ? 'Connected Devices'
+                      : activeSettingsSection === 'blocked'
+                      ? 'Blocked & Muted Users'
+                      : activeSettingsSection === 'vault'
+                      ? 'Offline Storage'
+                      : activeSettingsSection === 'export'
+                      ? 'Export My Data & Archive'
+                      : activeSettingsSection === 'notifications'
+                      ? 'Notifications'
+                      : activeSettingsSection === 'language'
+                      ? 'Language & Region'
+                      : activeSettingsSection === 'help'
+                      ? 'Help Center & Support'
+                      : 'Interface Appearance'}
+                  </h3>
                 </div>
               )}
             </div>
@@ -2268,8 +2267,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             {/* Modal Content */}
             <div
               className={`${
-                activeSettingsSection === null ? 'px-2.5' : 'px-4'
-              } pt-1.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto no-scrollbar space-y-4`}
+                activeSettingsSection === null
+                  ? 'px-2.5 pt-1 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-5'
+                  : 'px-2.5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4'
+              } overflow-y-auto no-scrollbar`}
             >
               {activeSettingsSection === null ? (
                 <>
@@ -2277,11 +2278,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveSettingsSection('account')}
-                    className="w-full rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                    className="w-full rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50/70 dark:hover:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <div className="relative shrink-0">
-                        <div className="relative w-11 h-11 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800">
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-slate-200/80 dark:border-slate-800">
                           <img
                             src={avatarUrl}
                             alt={userName}
@@ -2289,24 +2290,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           />
                           <AvatarFrameOverlay frameId={avatarFrame} uid="settings" />
                         </div>
-                        <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" />
+                        <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" />
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white truncate leading-snug">
-                            {userName}
-                          </span>
-                          {(() => {
-                            const badge = getProfileBadgeStyle(userName, {
-                              isCurrentUser: true,
-                              userPlan,
-                            });
-                            return (
-                              <VerificationBadge tier={badge.tier} size={18} title={badge.title} />
-                            );
-                          })()}
-                        </div>
-                        <span className="text-[13px] text-slate-500 dark:text-slate-400 block truncate mt-0.5 leading-snug">
+                        <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white truncate leading-snug block">
+                          {userName}
+                        </span>
+                        <span className="text-[13.5px] text-slate-500 dark:text-slate-400 block truncate mt-0.5 leading-snug">
                           @jennies ·{' '}
                           {userPlan === 'pro'
                             ? 'Ultra Executive Plan'
@@ -2317,178 +2307,178 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[12.5px] font-semibold">
+                      <span className="px-3 py-1 rounded-full bg-[#E5F7EC] dark:bg-emerald-950/60 text-[#15803D] dark:text-emerald-400 text-[12.5px] font-semibold">
                         Verified
                       </span>
-                      <ChevronRight className="w-4 h-4 text-slate-400" />
+                      <ChevronRight className="w-4 h-4 text-slate-400/90" />
                     </div>
                   </button>
 
                   {/* Section 1: Account & Privacy */}
                   <div>
-                    <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
+                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Account &amp; Privacy
                     </p>
-                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
+                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/90 overflow-hidden">
                       {/* 1. Security & Authentication */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('security')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <ShieldCheck className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <ShieldCheck className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Security &amp; Authentication
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
 
                       {/* 2. Connected Devices */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('devices')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <Laptop className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                        <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                          <Laptop className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Connected Devices
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
 
                       {/* 3. Blocked & Muted Users */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('blocked')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <Ban className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <Ban className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Blocked &amp; Muted Users
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
 
                       {/* 4. Offline Storage */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('vault')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <Database className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <Database className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Offline Storage
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
 
                       {/* 5. Export My Data & Archive */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('export')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <Download className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <Download className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Export My Data &amp; Archive
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
                     </div>
                   </div>
 
                   {/* Section 2: Preferences */}
                   <div>
-                    <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
+                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Preferences
                     </p>
-                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
+                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/90 overflow-hidden">
                       {/* 6. Notifications */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('notifications')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <Bell className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <Bell className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Notifications
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
 
                       {/* 7. Interface Appearance & Display */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('appearance')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex items-center gap-3.5 min-w-0">
                           {darkMode ? (
-                            <Moon className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
+                            <Moon className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
                           ) : (
-                            <Sun className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
+                            <Sun className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
                           )}
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Interface Appearance
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
 
                       {/* 8. Language & Region */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('language')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <Globe className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <Globe className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Language &amp; Region
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
                     </div>
                   </div>
 
                   {/* Section 3: Support */}
                   <div>
-                    <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-400 px-1 mb-2">
+                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400 px-1 mb-2">
                       Support
                     </p>
-                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-200/75 dark:divide-slate-800 overflow-hidden">
+                    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/90 overflow-hidden">
                       {/* 9. Help Center & Support */}
                       <button
                         type="button"
                         onClick={() => setActiveSettingsSection('help')}
-                        className="w-full px-4 py-3.5 hover:bg-slate-100/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left"
+                        className="w-full px-4 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/70 flex items-center justify-between gap-3.5 transition-colors cursor-pointer text-left"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <HelpCircle className="w-[19px] h-[19px] text-[#5A6577] dark:text-slate-400 stroke-[1.9] shrink-0" />
-                          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block truncate">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <HelpCircle className="w-5 h-5 text-[#5B6472] dark:text-slate-400 stroke-[1.7] shrink-0" />
+                          <span className="text-[15px] font-medium text-slate-900 dark:text-white leading-snug block truncate">
                             Help Center &amp; Support
                           </span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400/90 shrink-0" />
                       </button>
                     </div>
                   </div>
 
                   {/* Sign Out Footer */}
-                  <div className="pt-2 pb-1 flex flex-col items-center justify-center text-center space-y-2">
+                  <div className="pt-2 pb-1 flex flex-col items-center justify-center text-center">
                     <button
                       type="button"
                       onClick={() => {
@@ -2500,13 +2490,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                           window.location.reload();
                         }
                       }}
-                      className="px-4 py-1.5 rounded-xl text-[14px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                      className="px-6 py-2 rounded-xl text-[15.5px] font-semibold text-[#C81E2B] dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
                     >
                       Sign Out
                     </button>
-                    <p className="text-[12.5px] text-slate-400 dark:text-slate-500">
-                      Cronium v2.5 · Private &amp; Protected
-                    </p>
                   </div>
                 </>
               ) : activeSettingsSection === 'account' ? (
@@ -2981,31 +2968,38 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   }
                 />
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-3.5">
                   {/* Visual Theme Picker */}
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 gap-3">
                     <button
                       type="button"
                       onClick={() => {
                         if (darkMode) onToggleDarkMode();
                       }}
-                      className={`p-3.5 rounded-2xl border text-left transition-colors cursor-pointer space-y-2 ${
+                      className={`p-4 rounded-[20px] border text-left transition-colors cursor-pointer flex flex-col justify-between min-h-[148px] ${
                         !darkMode
-                          ? 'bg-[#F5F2FF]/80 dark:bg-violet-950/50 border-[#633BF5] ring-2 ring-[#633BF5]/20'
-                          : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
+                          ? 'bg-[#FAF8FF] dark:bg-violet-950/50 border-[#633BF5] ring-2 ring-[#633BF5]/15'
+                          : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <div className="w-8 h-8 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center">
-                          <Sun className="w-4 h-4" />
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="w-9 h-9 rounded-full bg-[#F1F5F9] dark:bg-slate-800 text-[#475569] dark:text-slate-300 flex items-center justify-center">
+                          <Sun className="w-[18px] h-[18px] stroke-[1.8]" />
                         </div>
-                        {!darkMode && <CheckCircle2 className="w-4 h-4 text-[#633BF5]" />}
+                        {!darkMode ? (
+                          <CheckCircle2 className="w-5 h-5 text-[#633BF5] stroke-[1.9]" />
+                        ) : (
+                          <span
+                            className="w-5 h-5 rounded-full border-[1.5px] border-slate-300 dark:border-slate-600 block shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
                       </div>
                       <div>
-                        <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
+                        <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Light Executive
                         </span>
-                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-1">
                           Crisp high-contrast default
                         </span>
                       </div>
@@ -3016,23 +3010,30 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       onClick={() => {
                         if (!darkMode) onToggleDarkMode();
                       }}
-                      className={`p-3.5 rounded-2xl border text-left transition-colors cursor-pointer space-y-2 ${
+                      className={`p-4 rounded-[20px] border text-left transition-colors cursor-pointer flex flex-col justify-between min-h-[148px] ${
                         darkMode
-                          ? 'bg-violet-950/60 border-[#633BF5] ring-2 ring-[#633BF5]/20'
-                          : 'bg-[#F8FAFC] dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
+                          ? 'bg-violet-950/55 border-[#7C5CFF] ring-2 ring-[#7C5CFF]/20'
+                          : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <div className="w-8 h-8 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center">
-                          <Moon className="w-4 h-4" />
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="w-9 h-9 rounded-full bg-[#F1F5F9] dark:bg-slate-800 text-[#475569] dark:text-slate-300 flex items-center justify-center">
+                          <Moon className="w-[18px] h-[18px] stroke-[1.8]" />
                         </div>
-                        {darkMode && <CheckCircle2 className="w-4 h-4 text-[#9D78FF]" />}
+                        {darkMode ? (
+                          <CheckCircle2 className="w-5 h-5 text-[#9D78FF] stroke-[1.9]" />
+                        ) : (
+                          <span
+                            className="w-5 h-5 rounded-full border-[1.5px] border-slate-300 dark:border-slate-600 block shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
                       </div>
                       <div>
-                        <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
+                        <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
                           Dark Obsidian
                         </span>
-                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-1">
                           Low-glare night mode
                         </span>
                       </div>
@@ -3117,16 +3118,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 >
                   <ArrowLeft className="w-4 h-4 stroke-[2.2]" />
                 </TapButton>
-                <div className="w-10 h-10 rounded-xl bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0">
-                  <Camera className="w-5 h-5" />
-                </div>
                 <div className="min-w-0">
                   <h3 className="text-[17px] font-bold text-slate-900 dark:text-white font-display leading-tight">
                     Profile Cover Background
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Upload your own image or pick a verified backdrop
-                  </p>
                 </div>
               </div>
 
@@ -3162,7 +3157,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent pointer-events-none" />
-                <span className="absolute left-3.5 bottom-3 text-[11px] font-bold uppercase tracking-wider text-white/95 bg-slate-950/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                <span className="absolute left-3.5 bottom-3 text-[11px] font-semibold text-white/95 bg-slate-950/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
                   Current Background
                 </span>
                 <span className="absolute right-3 bottom-3 text-[11px] font-semibold text-white/95 bg-slate-950/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
@@ -3174,9 +3169,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <button
                 type="button"
                 onClick={() => coverFileInputRef.current?.click()}
-                className="w-full p-3.5 rounded-2xl border border-dashed border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/30 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-all cursor-pointer flex items-center gap-3.5 text-left group active:scale-[0.99]"
+                className="w-full p-3.5 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer flex items-center gap-3.5 text-left group active:scale-[0.99]"
               >
-                <div className="w-20 h-14 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-800/80 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                <div className="w-20 h-14 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 text-[#334155] dark:text-slate-200 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                   <Upload className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -3366,15 +3361,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
                 {/* AI-Powered Profile Customizer */}
                 <div className="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Sparkles className="w-4 h-4 text-[#6C2CF6] dark:text-indigo-400 shrink-0" />
-                      <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
-                        AI Profile Customizer
-                      </span>
-                    </div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
-                      Prompt-powered
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Sparkles className="w-4 h-4 text-[#6C2CF6] dark:text-indigo-400 shrink-0" />
+                    <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                      AI Profile Customizer
                     </span>
                   </div>
 
@@ -3389,9 +3379,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       }
                     }}
                     data-nest-modal-field="14"
-                    data-create-nest-placeholder="14"
+                    data-create-nest-placeholder="13"
                     placeholder="Describe how you want to customize your profile (role, tone, bio, frame, or backdrop)..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:border-slate-400 dark:focus:border-slate-500 transition-colors resize-none leading-relaxed"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-slate-400 dark:focus:border-slate-500 transition-colors resize-none leading-relaxed"
                   />
 
                   {/* Quick Prompt Ideas */}
@@ -3472,7 +3462,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onClick={() => setDraftAvatarFrame(frame.id)}
                         className={`w-full p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3.5 text-left ${
                           isSelected
-                            ? 'border-[#6C2CF6] bg-white dark:bg-slate-900'
+                            ? 'border-[#6C2CF6] bg-indigo-50/70 dark:bg-indigo-950/50 shadow-xs'
                             : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                         }`}
                       >

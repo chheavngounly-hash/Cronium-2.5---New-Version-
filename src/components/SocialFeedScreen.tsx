@@ -1486,25 +1486,6 @@ export const SocialFeedScreen: React.FC<SocialFeedScreenProps> = ({
 
                       <div className="flex items-center gap-1.5 mt-1 text-[11.5px] text-slate-400 min-w-0 flex-nowrap">
                         <span className="whitespace-nowrap shrink-0 leading-none">{post.timestamp}</span>
-                        {post.communityName && (
-                          <>
-                            <span className="shrink-0 leading-none" aria-hidden="true">•</span>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveHashtag(post.communityName!);
-                              }}
-                              className={`min-w-0 max-w-full px-2 py-0.5 rounded-md font-medium border text-[11.5px] leading-tight truncate hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer ${
-                                post.communityColor ||
-                                'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-200/80 dark:border-slate-800'
-                              }`}
-                              title={`Explore #${post.communityName}`}
-                            >
-                              #{post.communityName}
-                            </button>
-                          </>
-                        )}
                       </div>
                     </div>
                   </div>

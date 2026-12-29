@@ -40,6 +40,7 @@ import { MemberProfileModal } from './MemberProfileModal';
 import { PeoplePromptPanel, PeoplePromptToggleButton } from './PeoplePromptSearch';
 import { PremiumUnlockModal } from './PremiumUnlockModal';
 import { loadActiveCustomAddons } from './CustomAddonsDashboard';
+import { MemberCountLevelBar } from './MemberCountLevelBar';
 import {
   AUTO_INVITE_POINTS_COST,
   FUN_POINTS_ACTIVITIES,
@@ -890,6 +891,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const [infoSelectedLocations, setInfoSelectedLocations] = useState<string[]>([]);
   const [infoCustomLocationInput, setInfoCustomLocationInput] = useState<string>('');
   const [showAllInfoLocations, setShowAllInfoLocations] = useState<boolean>(false);
+  const [infoDesiredMemberCount, setInfoDesiredMemberCount] = useState<string>('');
   const [infoAdditionalDetails, setInfoAdditionalDetails] = useState<string>('');
   const [cloneServerName, setCloneServerName] = useState<string>(`${community.name} Copy`);
   const [cloneServerDescription, setCloneServerDescription] = useState<string>(
@@ -903,6 +905,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
   const [cloneSelectedLocations, setCloneSelectedLocations] = useState<string[]>([]);
   const [cloneCustomLocationInput, setCloneCustomLocationInput] = useState<string>('');
   const [showAllCloneLocations, setShowAllCloneLocations] = useState<boolean>(false);
+  const [cloneDesiredMemberCount, setCloneDesiredMemberCount] = useState<string>('');
   const [cloneAdditionalDetails, setCloneAdditionalDetails] = useState<string>('');
   const [cloneHasUsedAutoInviteTrial, setCloneHasUsedAutoInviteTrial] = useState<boolean>(
     () => getAutoInviteSessionState().hasUsedAutoInviteTrial
@@ -1388,8 +1391,14 @@ export const ServerView: React.FC<ServerViewProps> = ({
     [effectiveInfoLocations]
   );
 
+  const parsedInfoDesiredMemberCount = infoDesiredMemberCount.trim()
+    ? Math.max(1, Math.min(100, parseInt(infoDesiredMemberCount, 10) || 1))
+    : undefined;
+
   const activeInfoFilterMoreCount =
-    effectiveInfoLocations.length + (infoAdditionalDetails.trim() ? 1 : 0);
+    effectiveInfoLocations.length +
+    (infoAdditionalDetails.trim() ? 1 : 0) +
+    (parsedInfoDesiredMemberCount ? 1 : 0);
 
   const crossInterestInviteCandidates = useMemo(() => {
     const q = serverInviteQuery.trim().toLowerCase();
@@ -1430,9 +1439,13 @@ export const ServerView: React.FC<ServerViewProps> = ({
     }
 
     if (!q) {
-      return allProfiles.slice(0, hasSpecificInfoLocationFilter || infoDetailKeywords.length > 0 ? 12 : 6);
+      const defaultLimit =
+        parsedInfoDesiredMemberCount ??
+        (hasSpecificInfoLocationFilter || infoDetailKeywords.length > 0 ? 12 : 6);
+      return allProfiles.slice(0, defaultLimit);
     }
 
+    const searchLimit = parsedInfoDesiredMemberCount ?? 8;
     return allProfiles
       .filter(
         (profile) =>
@@ -1444,13 +1457,14 @@ export const ServerView: React.FC<ServerViewProps> = ({
           (profile.location || '').toLowerCase().includes(q) ||
           profile.recentTopics.some((t) => t.toLowerCase().includes(q))
       )
-      .slice(0, 8);
+      .slice(0, searchLimit);
   }, [
     existingMemberKeys,
     serverInviteQuery,
     hasSpecificInfoLocationFilter,
     effectiveInfoLocations,
     infoDetailKeywords,
+    parsedInfoDesiredMemberCount,
   ]);
 
   const profileToServerMember = (profile: MemberProfileDetail): ServerMember => ({
@@ -1605,6 +1619,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
     setCloneSelectedLocations([]);
     setCloneCustomLocationInput('');
     setShowAllCloneLocations(false);
+    setCloneDesiredMemberCount('');
     setCloneAdditionalDetails('');
     setCloneHasUsedAutoInviteTrial(autoInviteSession.hasUsedAutoInviteTrial);
     setCloneCroniumPoints(autoInviteSession.croniumPoints);
@@ -1823,11 +1838,20 @@ export const ServerView: React.FC<ServerViewProps> = ({
     [effectiveCloneLocations]
   );
 
+  const maxCloneMemberLimit = Math.max(1, serverMembers.length);
+  const parsedCloneDesiredMemberCount = cloneDesiredMemberCount.trim()
+    ? Math.max(1, Math.min(maxCloneMemberLimit, parseInt(cloneDesiredMemberCount, 10) || 1))
+    : undefined;
+
   const hasActiveCloneNarrowing =
-    hasSpecificCloneLocationFilter || cloneDetailKeywords.length > 0;
+    hasSpecificCloneLocationFilter ||
+    cloneDetailKeywords.length > 0 ||
+    typeof parsedCloneDesiredMemberCount === 'number';
 
   const activeCloneFilterMoreCount =
-    effectiveCloneLocations.length + (cloneAdditionalDetails.trim() ? 1 : 0);
+    effectiveCloneLocations.length +
+    (cloneAdditionalDetails.trim() ? 1 : 0) +
+    (parsedCloneDesiredMemberCount ? 1 : 0);
 
   const narrowedCloneMembers = useMemo(() => {
     let list = serverMembers;
@@ -1854,12 +1878,16 @@ export const ServerView: React.FC<ServerViewProps> = ({
         return lowerKeywords.some((kw) => haystack.includes(kw));
       });
     }
+    if (typeof parsedCloneDesiredMemberCount === 'number') {
+      list = list.slice(0, parsedCloneDesiredMemberCount);
+    }
     return list;
   }, [
     serverMembers,
     hasSpecificCloneLocationFilter,
     effectiveCloneLocations,
     cloneDetailKeywords,
+    parsedCloneDesiredMemberCount,
   ]);
 
   // Automatically narrow selected sub-nest members when Member Location or Additional Details change
@@ -2864,6 +2892,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                       onClick={() => {
                         setInfoSelectedLocations([]);
                         setInfoCustomLocationInput('');
+                        setInfoDesiredMemberCount('');
                         setInfoAdditionalDetails('');
                       }}
                       className="text-[12.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer shrink-0"
@@ -2960,6 +2989,16 @@ export const ServerView: React.FC<ServerViewProps> = ({
                         className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                       />
                     </div>
+
+                    {/* Total Members Level Bar + Specifier Box */}
+                    <MemberCountLevelBar
+                      id="info-total-members"
+                      value={infoDesiredMemberCount}
+                      onChange={setInfoDesiredMemberCount}
+                      min={1}
+                      max={100}
+                      defaultVisualValue={12}
+                    />
 
                     {/* Additional Details Section (same structure & functionality as Create Sub-Nest) */}
                     <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
@@ -3742,6 +3781,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           onClick={() => {
                             setCloneSelectedLocations([]);
                             setCloneCustomLocationInput('');
+                            setCloneDesiredMemberCount('');
                             setCloneAdditionalDetails('');
                           }}
                           className="text-[12.5px] font-semibold text-[#633BF5] dark:text-violet-400 hover:underline cursor-pointer shrink-0"
@@ -3838,6 +3878,16 @@ export const ServerView: React.FC<ServerViewProps> = ({
                             className="w-full rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5 text-[13.5px] text-slate-900 dark:text-white placeholder:text-[13.5px] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#633BF5] focus:ring-2 focus:ring-[#633BF5]/15 transition-colors"
                           />
                         </div>
+
+                        {/* Total Members Level Bar + Specifier Box */}
+                        <MemberCountLevelBar
+                          id="clone-total-members"
+                          value={cloneDesiredMemberCount}
+                          onChange={setCloneDesiredMemberCount}
+                          min={1}
+                          max={maxCloneMemberLimit}
+                          defaultVisualValue={maxCloneMemberLimit}
+                        />
 
                         {/* Additional Details Section (same structure & functionality as Create Nest) */}
                         <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">

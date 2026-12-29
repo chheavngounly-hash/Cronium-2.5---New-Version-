@@ -2697,9 +2697,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                             · {activeHistoryPrompt.timestamp}
                           </span>
                         </p>
-                        <p className="text-[12.5px] font-normal text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                          "{activeHistoryPrompt.title}"
-                        </p>
                       </div>
                     </div>
                     <button

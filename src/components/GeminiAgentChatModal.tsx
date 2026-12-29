@@ -1915,8 +1915,8 @@ export const GeminiAgentChatView: React.FC<GeminiAgentChatViewProps> = ({
                         >
                           {copiedId === msg.id ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85]" />
-                              <span className="text-slate-700 dark:text-slate-200">Copied</span>
+                              <Check className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 stroke-[1.85]" />
+                              <span className="text-slate-400 dark:text-slate-500">Copied</span>
                             </>
                           ) : (
                             <>

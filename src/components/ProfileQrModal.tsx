@@ -933,8 +933,8 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
             >
               {copiedTarget === 'link' ? (
                 <>
-                  <Check className="w-4 h-4 text-emerald-500 stroke-[2.4]" />
-                  <span>Link Copied</span>
+                  <Check className="w-4 h-4 text-slate-400 dark:text-slate-500 stroke-[2.4]" />
+                  <span className="text-slate-400 dark:text-slate-500">Link Copied</span>
                 </>
               ) : (
                 <>

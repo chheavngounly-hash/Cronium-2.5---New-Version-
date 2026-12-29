@@ -11,6 +11,7 @@ import {
   SlidersHorizontal,
   Clock,
   HelpCircle,
+  Eye,
 } from 'lucide-react';
 import { WORLD_LANGUAGES } from '../data/worldLanguages';
 
@@ -586,25 +587,25 @@ export const AccessibilitySettingsCard: React.FC<AccessibilitySettingsCardProps>
   }, [reducedMotion, highContrast, textScale, onSummaryChange]);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       {/* Reading Text Size */}
-      <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
-          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug">
+      <div className="p-4 rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-3.5">
+        <div className="flex items-center gap-2.5">
+          <SlidersHorizontal className="w-[18px] h-[18px] text-[#475569] dark:text-slate-400 stroke-[1.8] shrink-0" />
+          <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug">
             Reading Text Size
           </span>
         </div>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-2.5">
           {(['compact', 'default', 'large'] as const).map((scale) => (
             <button
               key={scale}
               type="button"
               onClick={() => setTextScale(scale)}
-              className={`py-2 rounded-xl border text-[13.5px] font-semibold capitalize transition-colors cursor-pointer ${
+              className={`py-2.5 rounded-xl border text-[14px] capitalize transition-colors cursor-pointer whitespace-nowrap ${
                 textScale === scale
-                  ? 'bg-[#633BF5] border-[#633BF5] text-white shadow-xs'
-                  : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'bg-[#633BF5] border-[#633BF5] text-white font-semibold shadow-xs'
+                  : 'bg-white dark:bg-slate-800/80 border-slate-200/90 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
             >
               {scale}
@@ -614,14 +615,17 @@ export const AccessibilitySettingsCard: React.FC<AccessibilitySettingsCardProps>
       </div>
 
       {/* Motion & Contrast Toggles */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-        <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 block">
-          Display Accessibility
-        </span>
+      <div className="px-4 pt-4 pb-1.5 rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800">
+        <div className="flex items-center gap-2.5 pb-3.5">
+          <Eye className="w-[18px] h-[18px] text-[#475569] dark:text-slate-400 stroke-[1.8] shrink-0" />
+          <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug">
+            Display Accessibility
+          </span>
+        </div>
 
-        <div className="flex items-center justify-between gap-3 py-1.5 border-t border-slate-200/80 dark:border-slate-800">
-          <div className="min-w-0 pr-2">
-            <span className="text-[14px] font-semibold text-slate-900 dark:text-white leading-snug block">
+        <div className="flex items-center justify-between gap-4 py-3.5 border-t border-slate-100 dark:border-slate-800">
+          <div className="min-w-0 pr-1">
+            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
               Reduce Motion
             </span>
             <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
@@ -633,22 +637,22 @@ export const AccessibilitySettingsCard: React.FC<AccessibilitySettingsCardProps>
             role="switch"
             aria-checked={reducedMotion}
             onClick={() => setReducedMotion((prev) => !prev)}
-            className={`w-11 h-6 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
-              reducedMotion ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
+            className={`w-12 h-7 rounded-full transition-colors relative p-1 cursor-pointer shrink-0 ${
+              reducedMotion ? 'bg-[#633BF5]' : 'bg-[#CBD5E1] dark:bg-slate-700'
             }`}
             aria-label="Toggle Reduce Motion"
           >
             <div
-              className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+              className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
                 reducedMotion ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
           </button>
         </div>
 
-        <div className="flex items-center justify-between gap-3 py-1.5 border-t border-slate-200/80 dark:border-slate-800">
-          <div className="min-w-0 pr-2">
-            <span className="text-[14px] font-semibold text-slate-900 dark:text-white leading-snug block">
+        <div className="flex items-center justify-between gap-4 py-3.5 border-t border-slate-100 dark:border-slate-800">
+          <div className="min-w-0 pr-1">
+            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
               Higher Text Contrast
             </span>
             <span className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug block mt-0.5">
@@ -660,13 +664,13 @@ export const AccessibilitySettingsCard: React.FC<AccessibilitySettingsCardProps>
             role="switch"
             aria-checked={highContrast}
             onClick={() => setHighContrast((prev) => !prev)}
-            className={`w-11 h-6 rounded-full transition-colors relative p-0.5 cursor-pointer shrink-0 ${
-              highContrast ? 'bg-[#633BF5]' : 'bg-slate-300 dark:bg-slate-700'
+            className={`w-12 h-7 rounded-full transition-colors relative p-1 cursor-pointer shrink-0 ${
+              highContrast ? 'bg-[#633BF5]' : 'bg-[#CBD5E1] dark:bg-slate-700'
             }`}
             aria-label="Toggle Higher Text Contrast"
           >
             <div
-              className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+              className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
                 highContrast ? 'translate-x-5' : 'translate-x-0'
               }`}
             />

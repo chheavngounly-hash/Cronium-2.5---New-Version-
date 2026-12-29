@@ -656,8 +656,10 @@ export const SharePostModal: React.FC<SharePostModalProps> = ({
                       )}
                     </div>
                     <span
-                      className={`text-[11.5px] leading-tight text-center truncate w-full ${
-                        isAppSent && app.kind !== 'share_via'
+                      className={`text-[11.5px] leading-tight text-center truncate w-full transition-colors duration-200 ${
+                        app.kind === 'copy' && copied
+                          ? 'font-medium text-slate-400 dark:text-slate-500'
+                          : isAppSent && app.kind !== 'share_via'
                           ? 'font-semibold text-emerald-600 dark:text-emerald-400'
                           : 'font-medium text-slate-700 dark:text-slate-300'
                       }`}

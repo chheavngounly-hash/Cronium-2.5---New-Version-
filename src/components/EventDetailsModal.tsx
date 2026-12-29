@@ -429,15 +429,15 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             <button
               type="button"
               onClick={handleCopyLink}
-              className={`px-4 py-2 rounded-full border text-[13px] font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0 ${
+              className={`px-4 py-2 rounded-full border text-[13px] font-semibold flex items-center gap-1.5 transition-colors duration-200 cursor-pointer active:scale-95 shrink-0 ${
                 copiedLink
-                  ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-700 dark:hover:bg-slate-600 border-slate-200/90 dark:border-slate-700'
-                  : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700'
+                  ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 border-slate-200/90 dark:border-slate-700 text-slate-400 dark:text-slate-500'
+                  : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200'
               }`}
             >
               {copiedLink ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-slate-800 dark:text-slate-200 stroke-[2.5]" />
+                  <Check className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 stroke-[2.5]" />
                   <span>Copied</span>
                 </>
               ) : (
@@ -512,7 +512,9 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                       key={idx}
                       className="flex items-start gap-2 text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-800 dark:bg-slate-200 mt-2 shrink-0" />
+                      <span className="h-[1.625em] flex items-center shrink-0" aria-hidden="true">
+                        <span className="w-1.5 h-1.5 rounded-full bg-slate-800 dark:bg-slate-200 translate-y-[0.5px]" />
+                      </span>
                       <span>{prereq}</span>
                     </li>
                   ))}

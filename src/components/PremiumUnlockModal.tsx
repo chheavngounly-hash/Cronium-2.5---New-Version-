@@ -440,28 +440,20 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
           /* State 0: Vertical Subscription Plans Layout (preserving exact Cronium statements & color palette) */
           <>
             {/* Fixed Modal Header */}
-            <div className="px-5 pt-5 pb-4 flex items-start gap-2.5 shrink-0 relative z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+            <div className="px-5 py-4 flex items-center gap-2.5 shrink-0 relative z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
               <button
                 type="button"
                 onClick={onClose}
-                className="w-9 h-9 -ml-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 mt-0.5"
+                className="w-9 h-9 -ml-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 aria-label="Back from membership plans"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <div className="flex items-start gap-3 text-left min-w-0">
+              <div className="flex items-center gap-3 text-left min-w-0">
                 <CroniumLogo variant="app-icon" className="w-10 h-10 rounded-2xl shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-[11.5px] font-semibold tracking-wide text-[#633BF5] dark:text-[#A78BFA] leading-none mb-1">
-                    Cronium Membership
-                  </p>
-                  <h2 className="text-[18.5px] font-extrabold text-slate-950 dark:text-white font-display tracking-tight leading-snug">
-                    Choose Your Plan
-                  </h2>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                    Scale your Nests, profile insights, Seeds access, and verification badge.
-                  </p>
-                </div>
+                <h2 className="text-[19px] font-extrabold text-slate-950 dark:text-white font-display tracking-tight leading-snug truncate">
+                  Choose Your Plan
+                </h2>
               </div>
             </div>
 
@@ -617,7 +609,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 <ul className="space-y-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 mt-3.5">
                   {PLAN_CONFIGS.plus.statements.map((statement, idx) => (
                     <li key={idx} className="flex items-start gap-2 font-medium leading-snug">
-                      <Check className="w-4 h-4 text-[#5A6577] dark:text-slate-400 mt-0.5 shrink-0 stroke-[2.5]" />
+                      <Check className="w-4 h-4 text-[#633BF5] dark:text-[#A78BFA] mt-0.5 shrink-0 stroke-[2.5]" />
                       <span className="flex items-center gap-1.5 flex-wrap">
                         <span>{statement}</span>
                         {statement.toLowerCase().includes('purple badge') && (
@@ -692,7 +684,7 @@ export const PremiumUnlockModal: React.FC<PremiumUnlockModalProps> = ({
                 <ul className="space-y-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 mt-3.5">
                   {PLAN_CONFIGS.pro.statements.map((statement, idx) => (
                     <li key={idx} className="flex items-start gap-2 font-medium leading-snug">
-                      <Check className="w-4 h-4 text-[#5A6577] dark:text-slate-400 mt-0.5 shrink-0 stroke-[2.5]" />
+                      <Check className="w-4 h-4 text-[#7C3AED] dark:text-[#C084FC] mt-0.5 shrink-0 stroke-[2.5]" />
                       <span className="flex items-center gap-1.5 flex-wrap">
                         <span>{statement}</span>
                         {statement.toLowerCase().includes('job application') && (

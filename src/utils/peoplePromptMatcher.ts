@@ -198,7 +198,9 @@ const LOCATION_ALIASES: Record<string, string[]> = {
   norway: ['oslo', 'nordic'],
   oslo: ['norway', 'nordic'],
   europe: ['london', 'paris', 'berlin', 'zurich', 'zürich', 'stockholm', 'oslo', 'amsterdam', 'madrid', 'munich', 'vienna', 'copenhagen', 'milan'],
-  asia: ['tokyo', 'kyoto', 'singapore', 'seoul', 'taipei', 'bengaluru', 'bangalore', 'shanghai'],
+  asia: ['tokyo', 'kyoto', 'singapore', 'seoul', 'taipei', 'bengaluru', 'bangalore', 'shanghai', 'phnom penh', 'cambodia'],
+  'phnom penh': ['cambodia', 'asia'],
+  cambodia: ['phnom penh', 'asia'],
   canada: ['toronto', 'vancouver', 'montreal'],
   texas: ['austin', 'dallas', 'houston'],
   austin: ['texas'],
@@ -465,14 +467,14 @@ export function getAllCroniumPeople(): PromptSearchPerson[] {
     }
   });
 
-  // 4. Diverse global multi-field cohort spanning all 17 disciplines (guarantees 120+ diverse peers)
+  // 4. Diverse global multi-field cohort spanning all 17 disciplines (guarantees 360+ diverse peers for rich name search)
   const coreKeys = new Set(byCanon.keys());
   const diverseCohort: PromptSearchPerson[] = [];
   try {
     const generated = generateRelevantDomainMembers({
       domains: ALL_DIVERSE_ROSTER_DOMAINS,
-      count: 120,
-      seedKey: 'cronium_global_diverse_directory_v1',
+      count: 360,
+      seedKey: 'cronium_global_diverse_directory_v2',
     });
     generated.forEach((m, idx) => {
       const domain = ALL_DIVERSE_ROSTER_DOMAINS[idx % ALL_DIVERSE_ROSTER_DOMAINS.length];

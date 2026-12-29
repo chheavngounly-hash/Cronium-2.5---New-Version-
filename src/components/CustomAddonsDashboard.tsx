@@ -272,13 +272,13 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
       onClick={onToggle}
       aria-pressed={selected}
       aria-label={selected ? `Remove ${label} from multi-buy` : `Select ${label} for multi-buy`}
-      className={`px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
+      className={`px-3 py-1.5 rounded-full text-[12.5px] font-bold inline-flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
         selected
           ? 'bg-[#633BF5] text-white shadow-2xs'
           : 'bg-slate-100 hover:bg-[#F5F2FF] dark:bg-slate-800 dark:hover:bg-violet-950/60 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800'
       }`}
     >
-      {selected ? <Check className="w-3 h-3 stroke-[2.6]" /> : <Plus className="w-3 h-3 stroke-[2.5]" />}
+      {selected ? <Check className="w-3.5 h-3.5 stroke-[2.6]" /> : <Plus className="w-3.5 h-3.5 stroke-[2.5]" />}
       <span>{selected ? 'Selected' : 'Select'}</span>
     </button>
   );
@@ -290,28 +290,28 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
     unitText: string;
     accentClass?: string;
   }> = ({ value, max, onChange, unitText, accentClass = 'text-[#633BF5] dark:text-violet-300' }) => (
-    <div className="flex items-center justify-between gap-2 bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 rounded-xl px-2.5 py-1.5">
-      <span className={`text-[11.5px] font-bold ${value > 0 ? accentClass : 'text-slate-500 dark:text-slate-400'}`}>
+    <div className="flex items-center justify-between gap-2.5 bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800 rounded-xl px-3 py-2">
+      <span className={`text-[13px] font-semibold leading-snug ${value > 0 ? accentClass : 'text-slate-600 dark:text-slate-300'}`}>
         {unitText}
       </span>
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         <button
           type="button"
           onClick={() => onChange(Math.max(0, value - 1))}
           disabled={value <= 0}
-          className="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#633BF5] hover:text-[#633BF5] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+          className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#633BF5] hover:text-[#633BF5] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
           aria-label="Decrease quantity"
         >
           <Minus className="w-3.5 h-3.5" />
         </button>
-        <span className="w-6 text-center text-[13px] font-extrabold text-slate-900 dark:text-white tabular-nums">
+        <span className="w-6 text-center text-[14px] font-extrabold text-slate-900 dark:text-white tabular-nums">
           {value}
         </span>
         <button
           type="button"
           onClick={() => onChange(Math.min(max, value + 1))}
           disabled={value >= max}
-          className="w-7 h-7 rounded-lg bg-[#633BF5] hover:bg-[#552EE8] text-white disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
+          className="w-8 h-8 rounded-lg bg-[#633BF5] hover:bg-[#552EE8] text-white disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
           aria-label="Increase quantity"
         >
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -321,7 +321,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
   );
 
   return (
-    <div ref={catalogRef} className="space-y-3">
+    <div ref={catalogRef} className="space-y-3.5">
       {/* Friendly Call-to-Action Bar (positioned right below Free tier) */}
       <button
         type="button"
@@ -334,41 +334,41 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
             <div className="flex items-start gap-3 min-w-0">
               <SlidersHorizontal className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="text-[15.5px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-snug">
                     Only pay for what you need
                   </h3>
                   {activeTotals.selectedCount > 0 && (
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    <span className="text-[12px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                       {activeTotals.selectedCount} active
                     </span>
                   )}
                 </div>
-                <p className="text-[13px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
+                <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                   Pick small, separate dashboards individually or buy multiple at once — starting at{' '}
                   <span className="font-bold text-slate-900 dark:text-white">$0.49</span>.
                 </p>
               </div>
             </div>
 
-            <span className="w-8 h-8 rounded-full bg-white/95 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-slate-100 dark:group-hover:bg-slate-700 transition-colors">
+            <span className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-[#5A6577] dark:text-slate-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-slate-100 dark:group-hover:bg-slate-700 transition-colors">
               {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </span>
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-indigo-100/80 dark:border-slate-800">
+          <div className="mt-3.5 flex items-center justify-between gap-2.5 pt-3 border-t border-indigo-100/80 dark:border-slate-800">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+              <span className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                 Create or Join Nest
               </span>
-              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+              <span className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                 AI Jobs 3-in-1
               </span>
-              <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+              <span className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                 +8 more
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 text-[13px] font-extrabold text-[#633BF5] dark:text-violet-300 shrink-0">
+            <span className="inline-flex items-center gap-1 text-[13.5px] font-extrabold text-[#633BF5] dark:text-violet-300 shrink-0">
               <span>{isExpanded ? 'Hide options' : 'Customize & Buy'}</span>
             </span>
           </div>
@@ -377,9 +377,9 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
       {/* Confirmation Notice after buying an individual dashboard or multi-buy bundle */}
       {lastPurchaseSummary && (
-        <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-start gap-2.5">
+        <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-start gap-2.5">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-          <div className="text-xs text-emerald-900 dark:text-emerald-200 leading-snug">
+          <div className="text-[13px] text-emerald-900 dark:text-emerald-200 leading-snug">
             <span className="font-bold block">Custom Add-Ons Updated</span>
             <span className="text-emerald-700 dark:text-emerald-300">{lastPurchaseSummary}</span>
           </div>
@@ -388,15 +388,15 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
       {/* Variety of 10 Small, Separate Customizable Mini-Dashboards */}
       {isExpanded && (
-        <div className="space-y-2.5 animate-in fade-in duration-200">
+        <div className="space-y-3.5 animate-in fade-in duration-200">
           {/* Quick Multi-Select Bar: buy multiple at once without deciding optional tiers */}
-          <div className="relative overflow-hidden p-2.5 rounded-2xl bg-[#F7F5FF] dark:bg-slate-900/90 border border-[#DDD0FF] dark:border-slate-800 shadow-2xs">
-            <div className="relative z-10 flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-slate-700 dark:text-slate-200">
-                <Layers className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0" />
+          <div className="relative overflow-hidden p-3.5 rounded-2xl bg-[#F7F5FF] dark:bg-slate-900/90 border border-[#DDD0FF] dark:border-slate-800 shadow-2xs">
+            <div className="relative z-10 flex items-center justify-between gap-2.5 flex-wrap">
+              <div className="flex items-center gap-2 text-[13px] font-bold text-slate-800 dark:text-slate-200">
+                <Layers className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                 <span>Multi-Buy Quick Select</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -407,9 +407,9 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                       extraConnectionsPacksQty: Math.max(1, prev.extraConnectionsPacksQty),
                     }))
                   }
-                  className="px-2.5 py-1 rounded-lg bg-[#633BF5] hover:bg-[#552EE8] text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[12.5px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
                 >
-                  <Plus className="w-3 h-3 stroke-[2.6]" />
+                  <Plus className="w-3.5 h-3.5 stroke-[2.6]" />
                   <span>Core 3</span>
                 </button>
                 <button
@@ -446,7 +446,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     )
                   }
                   aria-pressed={draftTotals.selectedCount === 10}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
+                  className={`px-3 py-1.5 rounded-xl text-[12.5px] font-bold transition-colors cursor-pointer border ${
                     draftTotals.selectedCount === 10
                       ? 'bg-[#633BF5] hover:bg-[#552EE8] text-white border-[#633BF5] shadow-2xs'
                       : 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 border-slate-200/80 dark:border-slate-800'
@@ -458,7 +458,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => onChangeDraft({ ...EMPTY_ADDONS_SELECTION })}
-                    className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-[12.5px] font-semibold transition-colors cursor-pointer"
                   >
                     Clear
                   </button>
@@ -469,24 +469,24 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 1. Create or Join 1 Curated Nest ($0.49, 1+1 for early subscribers) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.curatedServersQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <Server className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                       Create or Join 1 Curated Nest
                     </h4>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700">
                       1+1 Early Bonus
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     $0.49 each · Create with Auto-Invite or join · 1+1 free for early subscribers
                   </p>
                 </div>
@@ -514,8 +514,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               }
             />
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.curatedServersQty > 0 ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active: {active.curatedServersQty * 2} nests ({active.curatedServersQty}+
@@ -537,7 +537,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     `${formatPrice(qty * 0.49)}`
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'servers'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -553,19 +553,19 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 2. Additional 10 minutes / 6 hours of feed ($0.49/mo) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.extraFeedPacksQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <Clock className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                     Extra Feed Time
                   </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     $0.49/mo · +10 minutes / 6 hours of feed
                   </p>
                 </div>
@@ -593,8 +593,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               }
             />
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.extraFeedPacksQty > 0 ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active: +{active.extraFeedPacksQty * 10} mins / 6 hours
@@ -615,7 +615,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     `${formatPrice(qty * 0.49)}/mo`
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'feed'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -631,19 +631,19 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 3. Extra 10 connections/week ($0.99/week) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.extraConnectionsPacksQty > 0 ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <Users className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                     Extra Weekly Connections
                   </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     $0.99/week · +10 connections/week
                   </p>
                 </div>
@@ -673,8 +673,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               }
             />
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.extraConnectionsPacksQty > 0 ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active: +{active.extraConnectionsPacksQty * 10}/week
@@ -695,7 +695,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     `${formatPrice(qty * 0.99)}/week`
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'connections'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -711,19 +711,19 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 4. Ads & Verification Badge ($1.49 Purple / $2.99 Gold) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.adsBadgeTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <ShieldCheck className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                     Ads Control &amp; Verification Badge
                   </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     Reduce Ads + Purple ($1.49) or Remove Ads + Gold ($2.99)
                   </p>
                 </div>
@@ -740,7 +740,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() =>
@@ -749,21 +749,23 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     adsBadgeTier: prev.adsBadgeTier === 'blue' ? 'none' : 'blue',
                   }))
                 }
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.adsBadgeTier === 'blue'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#633BF5] dark:text-violet-300">
-                  <VerificationBadge tier="purple" size={16} title="Purple badge verification" />
-                  Purple Badge
-                </span>
-                <p className="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-tight">
-                  Reduce Ads + Purple verification
-                </p>
-                <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-1.5">
-                  $1.49 <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#633BF5] dark:text-violet-300">
+                    <VerificationBadge tier="purple" size={18} title="Purple badge verification" />
+                    Purple Badge
+                  </span>
+                  <p className="text-[12.5px] text-slate-600 dark:text-slate-300 mt-1.5 leading-snug">
+                    Reduce Ads + Purple verification
+                  </p>
+                </div>
+                <span className="text-[14.5px] font-extrabold text-slate-900 dark:text-white block mt-2.5">
+                  $1.49 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
                 </span>
               </button>
 
@@ -775,27 +777,29 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     adsBadgeTier: prev.adsBadgeTier === 'gold' ? 'none' : 'gold',
                   }))
                 }
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.adsBadgeTier === 'gold'
                     ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-500 ring-1 ring-amber-500/30'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-amber-400'
                 }`}
               >
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
-                  <VerificationBadge tier="gold" size={16} title="Gold badge verification" />
-                  Gold Badge
-                </span>
-                <p className="text-[10.5px] text-slate-600 dark:text-slate-300 mt-1 leading-tight">
-                  Remove Ads + Gold verification
-                </p>
-                <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-1.5">
-                  $2.99 <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-amber-700 dark:text-amber-300">
+                    <VerificationBadge tier="gold" size={18} title="Gold badge verification" />
+                    Gold Badge
+                  </span>
+                  <p className="text-[12.5px] text-slate-600 dark:text-slate-300 mt-1.5 leading-snug">
+                    Remove Ads + Gold verification
+                  </p>
+                </div>
+                <span className="text-[14.5px] font-extrabold text-slate-900 dark:text-white block mt-2.5">
+                  $2.99 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
                 </span>
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.adsBadgeTier !== 'none' ? (
                   <span className="text-[#633BF5] dark:text-violet-300 font-semibold">
                     Active: {active.adsBadgeTier === 'gold' ? 'Remove Ads + Gold' : 'Reduce Ads + Purple'}
@@ -818,7 +822,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     tier === 'gold' ? '$2.99/mo' : '$1.49/mo'
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'adsBadge'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -837,7 +841,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
           {/* 5. Boost Impressions & Profile Viewers ($0.99 Medium -> $1.99 Superb) */}
           <div
             ref={impressionsCardRef}
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 transition-all scroll-mt-6 ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 transition-all scroll-mt-6 ${
               highlightedAddonKey === 'impressionsTier'
                 ? 'border-[#633BF5] dark:border-violet-400 ring-2 ring-[#633BF5]/25 dark:ring-violet-400/30 shadow-md'
                 : `border-[#C6D2FF] dark:border-[#4F39F6]/60 ${
@@ -845,15 +849,15 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   }`
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <Eye className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                     Boost Impressions &amp; Profile Viewers
                   </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     Amplify reach &amp; see who views your profile
                   </p>
                 </div>
@@ -870,7 +874,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() =>
@@ -879,20 +883,22 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     impressionsTier: prev.impressionsTier === 'medium' ? 'none' : 'medium',
                   }))
                 }
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.impressionsTier === 'medium'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
-                <span className="text-[11px] font-bold text-slate-900 dark:text-white block">
-                  Medium Boost
-                </span>
-                <p className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">
-                  Steady reach + profile viewers
-                </p>
-                <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-1.5">
-                  $0.99 <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
+                <div>
+                  <span className="text-[13.5px] font-bold text-slate-900 dark:text-white block">
+                    Medium Boost
+                  </span>
+                  <p className="text-[12.5px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                    Steady reach + profile viewers
+                  </p>
+                </div>
+                <span className="text-[14.5px] font-extrabold text-slate-900 dark:text-white block mt-2.5">
+                  $0.99 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
                 </span>
               </button>
 
@@ -904,31 +910,33 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     impressionsTier: prev.impressionsTier === 'superb' ? 'none' : 'superb',
                   }))
                 }
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.impressionsTier === 'superb'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] font-bold text-slate-900 dark:text-white">
-                    Superb Boost
-                  </span>
-                  <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#F5F2FF] dark:bg-violet-950/80 text-[#633BF5] dark:text-violet-300 border border-[#633BF5]/20 dark:border-violet-700/60">
-                    MAX
-                  </span>
+                <div>
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-[13.5px] font-bold text-slate-900 dark:text-white">
+                      Superb Boost
+                    </span>
+                    <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 shrink-0">
+                      MAX
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                    Top reach + full viewer log
+                  </p>
                 </div>
-                <p className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">
-                  Top reach + full viewer log
-                </p>
-                <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-1.5">
-                  $1.99 <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
+                <span className="text-[14.5px] font-extrabold text-slate-900 dark:text-white block mt-2.5">
+                  $1.99 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
                 </span>
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.impressionsTier !== 'none' ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active: {active.impressionsTier === 'superb' ? 'Superb' : 'Medium'}
@@ -949,7 +957,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     tier === 'superb' ? '$1.99/mo' : '$0.99/mo'
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'impressions'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -967,19 +975,19 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 6. Smarter Algorithms ($0.99 Moderate -> $1.49 Excellent + Find Partners) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.algorithmTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <Brain className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                     Smarter Matching Algorithms
                   </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     Higher-quality networks &amp; compatible partner suggestions
                   </p>
                 </div>
@@ -996,7 +1004,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() =>
@@ -1005,22 +1013,22 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     algorithmTier: prev.algorithmTier === 'moderate' ? 'none' : 'moderate',
                   }))
                 }
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.algorithmTier === 'moderate'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div>
-                  <span className="text-[11px] font-bold text-slate-900 dark:text-white block">
+                  <span className="text-[13.5px] font-bold text-slate-900 dark:text-white block">
                     Moderate
                   </span>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">
+                  <p className="text-[12.5px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
                     Higher-quality networks
                   </p>
                 </div>
-                <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-2">
-                  $0.99 <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
+                <span className="text-[14.5px] font-extrabold text-slate-900 dark:text-white block mt-2.5">
+                  $0.99 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
                 </span>
               </button>
 
@@ -1032,31 +1040,31 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     algorithmTier: prev.algorithmTier === 'excellent' ? 'none' : 'excellent',
                   }))
                 }
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.algorithmTier === 'excellent'
                     ? 'bg-[#F5F2FF] dark:bg-violet-950/60 border-[#633BF5] ring-1 ring-[#633BF5]/30'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-bold text-slate-900 dark:text-white">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-[13.5px] font-bold text-slate-900 dark:text-white">
                       Excellent
                     </span>
-                    <HeartHandshake className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0" />
+                    <HeartHandshake className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
                   </div>
-                  <p className="text-[10.5px] text-slate-600 dark:text-slate-300 mt-0.5 leading-tight">
+                  <p className="text-[12.5px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
                     Almost like-minded + suggests compatible partners
                   </p>
                 </div>
-                <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-2">
-                  $1.49 <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
+                <span className="text-[14.5px] font-extrabold text-slate-900 dark:text-white block mt-2.5">
+                  $1.49 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">/ mo</span>
                 </span>
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.algorithmTier !== 'none' ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active: {active.algorithmTier === 'excellent' ? 'Excellent + Partners' : 'Moderate'}
@@ -1079,7 +1087,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     tier === 'excellent' ? '$1.49/mo' : '$0.99/mo'
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'algorithm'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -1097,34 +1105,34 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 7. AI-Job-Driven Application 3-in-1 ($2.99/wk -> $5.99/wk) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.aiJobTier !== 'none' ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <Briefcase className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                       AI Job-Driven Application
                     </h4>
-                    <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border border-slate-900 dark:border-slate-200">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700">
                       3-in-1
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                      <FileText className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
+                  <div className="flex items-center gap-2 flex-wrap mt-2">
+                    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <FileText className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400" />
                       Write CV / Resume
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                      <Search className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
+                    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <Search className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400" />
                       Find Relevant Jobs
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                      <MessageSquare className="w-3 h-3 text-[#5A6577] dark:text-slate-400" />
+                    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400" />
                       Manage Employer Chats
                     </span>
                   </div>
@@ -1143,7 +1151,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() =>
@@ -1153,22 +1161,22 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     aiJobWeeks: Math.max(1, prev.aiJobWeeks),
                   }))
                 }
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.aiJobTier === 'starter'
                     ? 'bg-white dark:bg-slate-900 border-[#633BF5] ring-1 ring-[#633BF5]/30'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div>
-                  <span className="text-[11px] font-bold text-slate-900 dark:text-white block">
+                  <span className="text-[13.5px] font-bold text-slate-900 dark:text-white block">
                     5 Jobs / Day
                   </span>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">
+                  <p className="text-[12.5px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
                     Send 5 tailored applications daily
                   </p>
                 </div>
-                <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-2">
-                  $2.99 <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">/ week</span>
+                <span className="text-[14.5px] font-extrabold text-slate-900 dark:text-white block mt-2.5">
+                  $2.99 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">/ week</span>
                 </span>
               </button>
 
@@ -1181,35 +1189,35 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     aiJobWeeks: Math.max(1, prev.aiJobWeeks),
                   }))
                 }
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   draft.aiJobTier === 'pro'
                     ? 'bg-white dark:bg-slate-900 border-[#633BF5] ring-1 ring-[#633BF5]/30'
                     : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-800 hover:border-[#633BF5]/60'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-bold text-slate-900 dark:text-white">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-[13.5px] font-bold text-slate-900 dark:text-white">
                       15 Jobs / Day
                     </span>
-                    <Sparkles className="w-3 h-3 text-[#5A6577] dark:text-slate-400 shrink-0" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 shrink-0" />
                   </div>
-                  <p className="text-[10.5px] text-slate-600 dark:text-slate-300 mt-0.5 leading-tight">
+                  <p className="text-[12.5px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
                     15 daily sends + better AI model
                   </p>
                 </div>
-                <span className="text-[12px] font-extrabold text-slate-900 dark:text-white block mt-2">
-                  $5.99 <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">/ week</span>
+                <span className="text-[14.5px] font-extrabold text-slate-900 dark:text-white block mt-2.5">
+                  $5.99 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">/ week</span>
                 </span>
               </button>
             </div>
 
             {draft.aiJobTier !== 'none' && (
-              <div className="flex items-center justify-between gap-2 bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 rounded-xl px-2.5 py-1.5">
-                <span className="text-[11.5px] font-bold text-slate-700 dark:text-slate-200">
+              <div className="flex items-center justify-between gap-2.5 bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 rounded-xl px-3 py-2">
+                <span className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
                   Duration: {draft.aiJobWeeks} {draft.aiJobWeeks === 1 ? 'week' : 'weeks'}
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() =>
@@ -1219,12 +1227,12 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                       }))
                     }
                     disabled={draft.aiJobWeeks <= 1}
-                    className="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 flex items-center justify-center cursor-pointer"
+                    className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 flex items-center justify-center cursor-pointer"
                     aria-label="Decrease weeks"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="w-6 text-center text-[12px] font-extrabold text-slate-900 dark:text-white tabular-nums">
+                  <span className="w-7 text-center text-[13.5px] font-extrabold text-slate-900 dark:text-white tabular-nums">
                     {draft.aiJobWeeks}w
                   </span>
                   <button
@@ -1236,17 +1244,17 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                       }))
                     }
                     disabled={draft.aiJobWeeks >= 8}
-                    className="w-6 h-6 rounded-lg bg-[#633BF5] hover:bg-[#552EE8] text-white disabled:opacity-40 flex items-center justify-center cursor-pointer transition-colors"
+                    className="w-7 h-7 rounded-lg bg-[#633BF5] hover:bg-[#552EE8] text-white disabled:opacity-40 flex items-center justify-center cursor-pointer transition-colors"
                     aria-label="Increase weeks"
                   >
-                    <Plus className="w-3 h-3 stroke-[2.5]" />
+                    <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                   </button>
                 </div>
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.aiJobTier !== 'none' ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active: {active.aiJobTier === 'pro' ? '15/day Pro' : '5/day'} ({active.aiJobWeeks}w)
@@ -1270,7 +1278,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     `${formatPrice(total)} (${formatPrice(unitPrice)}/wk)`
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'aiJob'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -1288,19 +1296,19 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 8. AI-Powered Profile & Post Editing ($1.49/mo) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.aiProfileEditing ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <Wand2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                     AI Profile &amp; Post Editing
                   </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     $1.49/mo · Special frame + AI-powered customization
                   </p>
                 </div>
@@ -1314,8 +1322,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               />
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.aiProfileEditing ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active ($1.49/mo)
@@ -1335,7 +1343,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     '$1.49/mo'
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'aiEditing'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -1349,19 +1357,19 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
 
           {/* 9. More than 3 Verified Links & 5 Talent Showcases ($0.99/mo) */}
           <div
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 border-[#C6D2FF] dark:border-[#4F39F6]/60 transition-all ${
               draft.extraLinksShowcases ? 'shadow-sm' : 'shadow-2xs'
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <Link2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                     Expanded Links &amp; Highlights
                   </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     $0.99/mo · More than 3 verified links &amp; 5 highlights
                   </p>
                 </div>
@@ -1378,8 +1386,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               />
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.extraLinksShowcases ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active ($0.99/mo)
@@ -1399,7 +1407,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     '$0.99/mo'
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'linksShowcases'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -1414,7 +1422,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
           {/* 10. Hide My Communities & Connections ($0.49/mo) */}
           <div
             ref={hidePrivacyCardRef}
-            className={`relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 transition-all scroll-mt-6 ${
+            className={`relative overflow-hidden p-4 rounded-3xl bg-gradient-to-br from-[#F6F4FF] via-white to-[#EEF2FF] dark:from-[#261654]/75 dark:via-slate-900/90 dark:to-[#1E1A4D]/75 border-2 transition-all scroll-mt-6 ${
               highlightedAddonKey === 'hideCommunitiesConnections'
                 ? 'border-[#633BF5] dark:border-violet-400 ring-2 ring-[#633BF5]/25 dark:ring-violet-400/30 shadow-md'
                 : `border-[#C6D2FF] dark:border-[#4F39F6]/60 ${
@@ -1422,15 +1430,15 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                   }`
             }`}
           >
-            <div className="relative z-10 space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2.5 min-w-0">
+            <div className="relative z-10 space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-3 min-w-0">
                 <EyeOff className="w-5 h-5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                  <h4 className="text-[16px] font-extrabold text-slate-900 dark:text-white font-display leading-snug">
                     Hide My Communities &amp; Connections
                   </h4>
-                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                  <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-snug mt-1">
                     $0.49/mo · Hide selected communities &amp; connections on your profile
                   </p>
                 </div>
@@ -1447,8 +1455,8 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
               />
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
+            <div className="flex items-center justify-between gap-2.5 pt-1">
+              <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 min-w-0 truncate">
                 {active.hideCommunitiesConnections ? (
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active ($0.49/mo)
@@ -1468,7 +1476,7 @@ export const CustomAddonsDashboard: React.FC<CustomAddonsDashboardProps> = ({
                     '$0.49/mo'
                   );
                 }}
-                className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
+                className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] shrink-0 ${
                   recentlyBoughtKey === 'hidePrivacy'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-2xs'
@@ -1501,39 +1509,39 @@ export const CustomAddonsStickyCheckoutBar: React.FC<CustomAddonsStickyCheckoutB
   if (totals.selectedCount === 0) return null;
 
   return (
-    <div className="px-4 py-3 border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shrink-0 relative z-20 space-y-2">
-      <div className="flex items-center justify-between gap-2">
+    <div className="px-4 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shrink-0 relative z-20 space-y-2">
+      <div className="flex items-center justify-between gap-2.5">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-bold text-[#633BF5] dark:text-violet-300">
+            <span className="text-[12.5px] font-bold text-[#633BF5] dark:text-violet-300">
               Custom Total ({totals.selectedCount}{' '}
               {totals.selectedCount === 1 ? 'dashboard' : 'dashboards'})
             </span>
           </div>
           <div className="flex items-baseline gap-1.5 flex-wrap mt-0.5">
             {totals.oneTime > 0 && (
-              <span className="text-[15.5px] font-black text-slate-900 dark:text-white tabular-nums">
+              <span className="text-[16.5px] font-black text-slate-900 dark:text-white tabular-nums">
                 {formatPrice(totals.oneTime)}
               </span>
             )}
             {totals.oneTime > 0 && (totals.monthly > 0 || totals.weekly > 0) && (
-              <span className="text-xs font-bold text-slate-400">+</span>
+              <span className="text-[13px] font-bold text-slate-400">+</span>
             )}
             {totals.monthly > 0 && (
-              <span className="text-[15.5px] font-black text-slate-900 dark:text-white tabular-nums">
+              <span className="text-[16.5px] font-black text-slate-900 dark:text-white tabular-nums">
                 {formatPrice(totals.monthly)}
-                <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                <span className="text-[12.5px] font-semibold text-slate-700 dark:text-slate-300">
                   /mo
                 </span>
               </span>
             )}
             {totals.monthly > 0 && totals.weekly > 0 && (
-              <span className="text-xs font-bold text-slate-400">+</span>
+              <span className="text-[13px] font-bold text-slate-400">+</span>
             )}
             {totals.weekly > 0 && (
-              <span className="text-[15.5px] font-black text-slate-900 dark:text-white tabular-nums">
+              <span className="text-[16.5px] font-black text-slate-900 dark:text-white tabular-nums">
                 {formatPrice(totals.weekly)}
-                <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                <span className="text-[12.5px] font-semibold text-slate-700 dark:text-slate-300">
                   /wk
                 </span>
               </span>
@@ -1545,7 +1553,7 @@ export const CustomAddonsStickyCheckoutBar: React.FC<CustomAddonsStickyCheckoutB
           <button
             type="button"
             onClick={onReset}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
             title="Clear custom selection"
             aria-label="Clear custom selection"
           >
@@ -1554,9 +1562,9 @@ export const CustomAddonsStickyCheckoutBar: React.FC<CustomAddonsStickyCheckoutB
           <button
             type="button"
             onClick={onCheckoutBundle}
-            className="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white font-extrabold text-[12.5px] flex items-center gap-1.5 shadow-md shadow-[#633BF5]/25 transition-all active:scale-[0.98] cursor-pointer"
+            className="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#5B3CF5] to-[#6B3BF6] hover:from-[#4F32E6] hover:to-[#5C2DE8] text-white font-extrabold text-[13.5px] flex items-center gap-1.5 shadow-md shadow-[#633BF5]/25 transition-all active:scale-[0.98] cursor-pointer"
           >
-            <ShoppingBag className="w-3.5 h-3.5" />
+            <ShoppingBag className="w-4 h-4" />
             <span>Buy {totals.selectedCount} Selected</span>
           </button>
         </div>

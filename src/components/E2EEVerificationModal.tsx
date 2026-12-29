@@ -113,7 +113,11 @@ export const E2EEVerificationModal: React.FC<E2EEVerificationModalProps> = ({
 
               {/* Safety Number Display */}
               <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 w-full flex items-center justify-between">
-                <span className="font-mono text-xs text-slate-800 dark:text-slate-200 tracking-wider">
+                <span
+                  className={`font-mono text-xs tracking-wider transition-colors duration-300 ${
+                    copied ? 'text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-200'
+                  }`}
+                >
                   {safetyNumber}
                 </span>
                 <button

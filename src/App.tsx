@@ -1811,9 +1811,6 @@ export function App() {
                   <h3 className="text-[19px] font-bold text-slate-950 dark:text-white font-display tracking-[-0.02em] leading-tight truncate">
                     Notifications
                   </h3>
-                  <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    {unreadNotificationsCount} unread
-                  </p>
                 </div>
               </div>
               {unreadNotificationsCount > 0 && (
@@ -1829,7 +1826,12 @@ export function App() {
               )}
             </div>
 
-            <div className="px-4 py-3.5 space-y-2.5 overflow-y-auto flex-1">
+            <div className="px-4 pt-3 pb-3.5 space-y-2.5 overflow-y-auto flex-1">
+              <div className="px-1">
+                <p className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400">
+                  {unreadNotificationsCount} unread
+                </p>
+              </div>
               {notifications.length === 0 ? (
                 <div className="text-center py-12 px-4 flex flex-col items-center justify-center">
                   <div className="w-13 h-13 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs text-[#334155] dark:text-slate-200 flex items-center justify-center mb-3">
@@ -1890,7 +1892,7 @@ export function App() {
                             ) : n.type === 'message' ? (
                               <ShieldCheck className="w-[18px] h-[18px] stroke-[1.9]" />
                             ) : (
-                              <Sparkles className="w-[18px] h-[18px] text-[#334155] dark:text-slate-200 stroke-[1.9]" />
+                              <Sparkles className="w-[18px] h-[18px] text-[#633BF5] dark:text-[#A78BFA] stroke-[1.9]" />
                             )}
                           </div>
                         )}

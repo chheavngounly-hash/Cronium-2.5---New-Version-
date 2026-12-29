@@ -147,7 +147,6 @@ export const PRESET_GOALS: string[] = [
 
 export const PRESET_LOCATIONS: string[] = [
   'Global',
-  'Phnom Penh',
   'United States',
   'United Kingdom',
   'Canada',
@@ -170,6 +169,7 @@ export const PRESET_LOCATIONS: string[] = [
   'Austin',
   'Paris',
   'Seoul',
+  'Phnom Penh',
 ];
 
 export const QUICK_GROUP_PROMPTS: Array<{ label: string; prompt: string }> = [
@@ -609,10 +609,14 @@ export function buildCandidateMemberPool(
   interests: string[],
   hobbies: string[],
   goals: string[],
-  locations: string[] = []
+  locations: string[] = [],
+  requestedMemberCount?: number
 ): ServerMember[] {
   const signalText = `${prompt} ${interests.join(' ')} ${hobbies.join(' ')} ${goals.join(' ')}`.toLowerCase();
-  const targetCount = computeTargetMatchedCount(prompt, interests, hobbies, goals, locations);
+  const targetCount =
+    typeof requestedMemberCount === 'number' && Number.isFinite(requestedMemberCount) && requestedMemberCount >= 1
+      ? Math.max(1, Math.min(100, Math.round(requestedMemberCount)))
+      : computeTargetMatchedCount(prompt, interests, hobbies, goals, locations);
 
   const scoredProbes = DOMAIN_PROBES.map((probe) => {
     let score = 0;
@@ -724,9 +728,19 @@ export function buildLocalServerBlueprint(params: {
   hobbies: string[];
   goals: string[];
   locations?: string[];
+  requestedMemberCount?: number;
   candidatePool: ServerMember[];
 }): LocalBlueprintResult {
-  const { prompt, customName, interests, hobbies, goals, locations = [], candidatePool } = params;
+  const {
+    prompt,
+    customName,
+    interests,
+    hobbies,
+    goals,
+    locations = [],
+    requestedMemberCount,
+    candidatePool,
+  } = params;
   const cleanedLocations = Array.from(
     new Set(locations.map((loc) => loc.trim()).filter(Boolean))
   );
@@ -775,7 +789,11 @@ export function buildLocalServerBlueprint(params: {
     },
   ];
 
-  const selectedCandidates = candidatePool.slice(0, 100);
+  const maxInvites =
+    typeof requestedMemberCount === 'number' && Number.isFinite(requestedMemberCount) && requestedMemberCount >= 1
+      ? Math.max(1, Math.min(100, Math.round(requestedMemberCount)))
+      : 100;
+  const selectedCandidates = candidatePool.slice(0, maxInvites);
   const matchedInvites = selectedCandidates.map((member) => {
     const memberSkills = member.skills || [];
     const overlapping = tags.filter((tag) =>
