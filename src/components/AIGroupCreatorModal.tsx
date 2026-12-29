@@ -345,8 +345,9 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
 
   const totalSelectedBars =
     selectedInterests.length + selectedHobbies.length + selectedGoals.length;
-  // Require at least one Trending Topic before allowing server generation
-  const canGenerate = totalSelectedBars > 0;
+  const hasAdditionalDetails = prompt.trim().length > 0;
+  // Allow generating with Trending Topics, Additional Details, or both
+  const canGenerate = totalSelectedBars > 0 || hasAdditionalDetails;
 
   const activePresetList = useMemo(() => {
     if (activeBarTab === 'interests') return PRESET_INTERESTS;
@@ -404,11 +405,11 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   };
 
   const handleGenerateBlueprint = async () => {
-    if (totalSelectedBars === 0) {
-      setErrorMessage('Please choose at least one Trending Topic first.');
+    if (!canGenerate) {
+      setErrorMessage('Please choose at least one Trending Topic or add Details first.');
       return;
     }
-    if (!canGenerate || isGenerating) return;
+    if (isGenerating) return;
     setErrorMessage(null);
     setIsGenerating(true);
 
@@ -1025,7 +1026,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     htmlFor="ai-group-prompt"
                     className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200"
                   >
-                    Additional Details
+                    Details
                   </label>
                 </div>
 

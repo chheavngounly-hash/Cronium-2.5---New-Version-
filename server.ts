@@ -560,9 +560,14 @@ async function startServer() {
     const goals = sanitizeStringList(req.body?.goals, 15);
     const locations = sanitizeStringList(req.body?.locations, 10);
 
-    if (interests.length === 0 && hobbies.length === 0 && goals.length === 0) {
+    if (
+      interests.length === 0 &&
+      hobbies.length === 0 &&
+      goals.length === 0 &&
+      rawPrompt.length === 0
+    ) {
       res.status(400).json({
-        error: 'Please select at least one Trending Topic before generating a server.',
+        error: 'Please select at least one Trending Topic or add Details before generating a nest.',
       });
       return;
     }

@@ -147,6 +147,7 @@ export const PRESET_GOALS: string[] = [
 
 export const PRESET_LOCATIONS: string[] = [
   'Global',
+  'Phnom Penh',
   'United States',
   'United Kingdom',
   'Canada',

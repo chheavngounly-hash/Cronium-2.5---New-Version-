@@ -2968,7 +2968,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                           htmlFor="info-additional-details"
                           className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200"
                         >
-                          Additional Details
+                          Details
                         </label>
                       </div>
 
@@ -3846,7 +3846,7 @@ export const ServerView: React.FC<ServerViewProps> = ({
                               htmlFor="clone-additional-details"
                               className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200"
                             >
-                              Additional Details
+                              Details
                             </label>
                           </div>
 

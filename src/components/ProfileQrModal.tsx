@@ -278,14 +278,26 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
 
       setCameraState('starting');
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: mode },
-            width: { ideal: 720 },
-            height: { ideal: 720 },
-          },
-          audio: false,
-        });
+        let stream: MediaStream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { exact: mode },
+              width: { ideal: 720 },
+              height: { ideal: 720 },
+            },
+            audio: false,
+          });
+        } catch {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: mode },
+              width: { ideal: 720 },
+              height: { ideal: 720 },
+            },
+            audio: false,
+          });
+        }
         streamRef.current = stream;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
@@ -311,12 +323,11 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
       stopCamera();
       return;
     }
-    const preferredMode: 'user' | 'environment' = isEnrolling ? 'user' : facingMode;
-    void startCamera(preferredMode);
+    void startCamera(facingMode);
     return () => {
       stopCamera();
     };
-  }, [shouldRunCamera, isEnrolling, facingMode, startCamera, stopCamera]);
+  }, [shouldRunCamera, facingMode, startCamera, stopCamera]);
 
   // Clean up timers and transient state when modal closes
   useEffect(() => {
@@ -389,6 +400,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
     setIsScanningOther(false);
     setScanProgress(0);
     setEnrollProgress(0);
+    setFacingMode('environment');
     setIsEnrolling(true);
   };
 
@@ -790,7 +802,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
                   muted
                   className={`w-full h-full object-cover transition-opacity duration-300 ${
                     cameraState === 'active' ? 'opacity-100' : 'opacity-0'
-                  } ${(isEnrolling || facingMode === 'user') ? '-scale-x-100' : ''}`}
+                  } ${facingMode === 'user' ? '-scale-x-100' : ''}`}
                 />
 
                 {/* Graceful Fallback Backdrop when Camera Permission is Unavailable */}
@@ -804,7 +816,7 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
                     {cameraState === 'fallback' && (
                       <button
                         type="button"
-                        onClick={() => void startCamera(isEnrolling ? 'user' : facingMode)}
+                        onClick={() => void startCamera(facingMode)}
                         className="absolute top-3 left-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-white/85 bg-white/10 hover:bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 cursor-pointer transition-colors z-20"
                       >
                         <Camera className="w-3 h-3" />
@@ -826,17 +838,15 @@ export const ProfileQrModal: React.FC<ProfileQrModalProps> = ({
                 </div>
 
                 {/* Flip Camera Button (Top Right) */}
-                {!isEnrolling && (
-                  <button
-                    type="button"
-                    onClick={handleFlipCamera}
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md text-white/90 border border-white/15 flex items-center justify-center cursor-pointer transition-colors z-20"
-                    title="Flip camera"
-                    aria-label="Flip camera"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={handleFlipCamera}
+                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md text-white/90 border border-white/15 flex items-center justify-center cursor-pointer transition-colors z-20"
+                  title="Flip camera"
+                  aria-label="Flip camera"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                </button>
 
                 {/* Centered Palm Alignment Guide */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none pb-4">
