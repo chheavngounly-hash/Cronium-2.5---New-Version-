@@ -2269,6 +2269,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               className={`${
                 activeSettingsSection === null
                   ? 'px-2.5 pt-1 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-5'
+                  : activeSettingsSection === 'export' ||
+                    activeSettingsSection === 'notifications' ||
+                    activeSettingsSection === 'language' ||
+                    activeSettingsSection === 'appearance' ||
+                    activeSettingsSection === 'help'
+                  ? 'px-1.5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4'
                   : 'px-2.5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4'
               } overflow-y-auto no-scrollbar`}
             >
@@ -2662,9 +2668,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <span className="text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 truncate">
                         {authUser ? authUser.email || 'Cloud Sync Active' : 'Cross-Device Cloud Sync'}
                       </span>
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[12.5px] font-semibold whitespace-nowrap shrink-0">
-                        {authUser ? `${syncedDevices.length} Synced` : 'Local Only'}
-                      </span>
+                      {authUser && (
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EFF3F8] dark:bg-slate-800 text-[#334155] dark:text-slate-200 text-[12.5px] font-semibold whitespace-nowrap shrink-0">
+                          {syncedDevices.length} Synced
+                        </span>
+                      )}
                     </div>
 
                     <div className="space-y-2">
@@ -2771,9 +2779,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       <button
                         type="button"
                         onClick={handleClearCache}
-                        className="px-3 py-1.5 text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200/80 dark:border-slate-700 shrink-0"
+                        className="px-3 py-1.5 text-[13px] bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-rose-200/80 dark:border-rose-900/60 shrink-0"
                       >
-                        <Trash2 className="w-3.5 h-3.5 text-[#5A6577] dark:text-slate-400 stroke-[1.85] shrink-0" />
+                        <Trash2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 stroke-[1.85] shrink-0" />
                         <span>{cacheCleared ? 'Cleared!' : 'Clear Storage'}</span>
                       </button>
                     </div>
@@ -2825,8 +2833,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 />
               ) : activeSettingsSection === 'notifications' ? (
                 <div className="space-y-3">
-                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3">
-                    <div className="flex items-center justify-between gap-3">
+                  <div className="px-3 py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3.5">
+                    <div className="flex items-center justify-between gap-3 px-1">
                       <div className="flex items-center gap-2.5 min-w-0">
                         {soundEnabled ? (
                           <Volume2 className="w-5 h-5 text-[#5A6577] dark:text-slate-400 shrink-0" />
@@ -2863,7 +2871,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <button
                       type="button"
                       onClick={onTriggerTestPush}
-                      className="w-full py-2.5 px-3 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[14px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                      className="w-full py-3.5 px-4 rounded-2xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[14.5px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
                     >
                       <Bell className="w-4 h-4" />
                       <span>Simulate Incoming Push Notification</span>

@@ -366,11 +366,6 @@ export const ProfileNetworkSheet: React.FC<ProfileNetworkSheetProps> = ({
                   <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white font-display leading-tight truncate">
                     {profileName}
                   </h3>
-                  <p className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
-                    {activeTab === 'communities'
-                      ? `${communitiesCount} Verified Communities`
-                      : `${connectionsCount.toLocaleString()} Network Connections`}
-                  </p>
                 </div>
               </div>
             </div>

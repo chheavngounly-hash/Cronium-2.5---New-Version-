@@ -54,7 +54,7 @@ export const DeviceSyncModal: React.FC<DeviceSyncModalProps> = ({ isOpen, onClos
     ? new Date(lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     : authUser
     ? 'Live'
-    : 'Local only';
+    : '';
 
   const getDeviceIcon = (type: string) => {
     switch (type) {

@@ -197,7 +197,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                 <button
                   type="button"
                   onClick={handleToggleFollow}
-                  className={`inline-flex items-center gap-1.5 text-[14px] font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 ${
+                  className={`inline-flex items-center gap-1 text-[11.5px] font-semibold px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors cursor-pointer active:scale-95 ${
                     effectiveIsFollowing
                       ? 'bg-[#EFF3F8] hover:bg-[#E2E8F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200'
                       : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-900 dark:text-white'
@@ -205,12 +205,12 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = React.memo(({
                 >
                   {effectiveIsFollowing ? (
                     <>
-                      <Check className="w-4 h-4 text-[#334155] dark:text-slate-200 stroke-[2.2] shrink-0" />
+                      <Check className="w-3 h-3 text-[#334155] dark:text-slate-200 stroke-[2.2] shrink-0" />
                       <span>Following</span>
                     </>
                   ) : (
                     <>
-                      <UserPlus className="w-4 h-4 text-slate-500 dark:text-slate-400 stroke-[2] shrink-0" />
+                      <UserPlus className="w-3 h-3 text-slate-500 dark:text-slate-400 stroke-[2] shrink-0" />
                       <span>+ Follow</span>
                     </>
                   )}

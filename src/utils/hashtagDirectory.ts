@@ -3,6 +3,7 @@ import { INITIAL_SOCIAL_POSTS } from '../data/mockSocialPosts';
 import { COMPREHENSIVE_FRESH_POSTS } from '../data/freshFeedPostsData';
 import { DEDICATED_USER_POSTS } from '../data/userPostsData';
 import { BRAND_PAGE_POSTS } from '../data/brandPagePosts';
+import { enrichHashtagPagePostsMedia } from './hashtagPostMedia';
 import {
   portraitAlexanderPatrick,
   portraitAnnaSan,
@@ -4160,7 +4161,7 @@ export const getPostsForHashtag = (rawTag: string, extraPosts: Post[] = []): Pos
     combined.push(...buildDynamicFallbackPosts(`#${cleaned}`, cleaned, 3 - combined.length));
   }
 
-  return combined;
+  return enrichHashtagPagePostsMedia(combined, cleaned);
 };
 
 const sessionFollowedHashtags = new Set<string>();

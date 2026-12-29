@@ -131,7 +131,6 @@ export const BlockedMutedSettingsPanel: React.FC<BlockedMutedSettingsPanelProps>
     return DEFAULT_BLOCKED_ENTRIES;
   });
   const [newHandleInput, setNewHandleInput] = useState('');
-  const [actionKind, setActionKind] = useState<'muted' | 'blocked'>('muted');
 
   useEffect(() => {
     try {
@@ -150,8 +149,8 @@ export const BlockedMutedSettingsPanel: React.FC<BlockedMutedSettingsPanelProps>
         id: `blk_${Date.now()}`,
         handle: `@${clean}`,
         name: clean,
-        kind: actionKind,
-        date: actionKind === 'blocked' ? 'Blocked just now' : 'Muted just now',
+        kind: 'blocked',
+        date: 'Restricted just now',
       },
       ...prev,
     ]);
@@ -161,29 +160,11 @@ export const BlockedMutedSettingsPanel: React.FC<BlockedMutedSettingsPanelProps>
   return (
     <div className="space-y-3">
       <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <Ban className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
-            <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug">
-              Restrict an Account
-            </span>
-          </div>
-          <div className="inline-flex rounded-xl bg-[#EFF3F8] dark:bg-slate-800 p-0.5 shrink-0">
-            {(['muted', 'blocked'] as const).map((kind) => (
-              <button
-                key={kind}
-                type="button"
-                onClick={() => setActionKind(kind)}
-                className={`px-2.5 py-1 rounded-lg text-[12.5px] font-semibold transition-colors cursor-pointer ${
-                  actionKind === kind
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
-                }`}
-              >
-                {kind === 'muted' ? 'Mute' : 'Block'}
-              </button>
-            ))}
-          </div>
+        <div className="flex items-center gap-2 min-w-0">
+          <Ban className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
+          <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug">
+            Restrict an Account
+          </span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -194,7 +175,7 @@ export const BlockedMutedSettingsPanel: React.FC<BlockedMutedSettingsPanelProps>
             onKeyDown={(e) => {
               if (e.key === 'Enter') handleAddEntry();
             }}
-            placeholder={actionKind === 'blocked' ? 'Block a @handle...' : 'Mute a @handle...'}
+            placeholder="Enter a @handle to restrict..."
             className="flex-1 h-10 px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
           />
           <button
@@ -203,7 +184,7 @@ export const BlockedMutedSettingsPanel: React.FC<BlockedMutedSettingsPanelProps>
             disabled={!newHandleInput.trim()}
             className="h-10 px-4 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-45 text-white text-[14px] font-semibold transition-all cursor-pointer active:scale-[0.98] shrink-0 shadow-xs"
           >
-            {actionKind === 'blocked' ? 'Block' : 'Mute'}
+            Restrict
           </button>
         </div>
       </div>
@@ -321,7 +302,7 @@ export const DataExportSettingsPanel: React.FC<DataExportSettingsPanelProps> = (
                 setExportDone(false);
                 setExportOptions((prev) => ({ ...prev, [item.key]: !prev[item.key] }));
               }}
-              className="w-full px-3.5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer text-left"
+              className="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer text-left"
             >
               <div className="min-w-0">
                 <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
@@ -349,7 +330,7 @@ export const DataExportSettingsPanel: React.FC<DataExportSettingsPanelProps> = (
         type="button"
         onClick={handleDownloadArchive}
         disabled={selectedCount === 0}
-        className="w-full py-2.5 px-4 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-45 text-white text-[14px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] cursor-pointer"
+        className="w-full py-3.5 px-4 rounded-2xl bg-[#633BF5] hover:bg-[#552EE8] disabled:opacity-45 text-white text-[14.5px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] cursor-pointer"
       >
         {exportDone ? (
           <>
@@ -423,7 +404,7 @@ export const LanguageRegionSettingsPanel: React.FC<LanguageRegionSettingsPanelPr
 
   return (
     <div className="space-y-3">
-      <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+      <div className="px-4 py-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <Clock className="w-4.5 h-4.5 text-[#5A6577] dark:text-slate-400 shrink-0" />
           <div className="min-w-0">
@@ -460,7 +441,7 @@ export const LanguageRegionSettingsPanel: React.FC<LanguageRegionSettingsPanelPr
           value={langQuery}
           onChange={(e) => setLangQuery(e.target.value)}
           placeholder="Search language or country..."
-          className="w-full h-10 pl-9.5 pr-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+          className="w-full h-12 pl-10 pr-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[14.5px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
         />
       </div>
 
@@ -501,7 +482,7 @@ export const LanguageRegionSettingsPanel: React.FC<LanguageRegionSettingsPanelPr
                   setLangSavedToast(true);
                   window.setTimeout(() => setLangSavedToast(false), 1800);
                 }}
-                className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left ${
+                className={`w-full px-4 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer text-left ${
                   isSelected
                     ? 'bg-[#F5F2FF]/80 dark:bg-violet-950/35'
                     : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
@@ -589,8 +570,8 @@ export const AccessibilitySettingsCard: React.FC<AccessibilitySettingsCardProps>
   return (
     <div className="space-y-3.5">
       {/* Reading Text Size */}
-      <div className="p-4 rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-3.5">
-        <div className="flex items-center gap-2.5">
+      <div className="px-3.5 py-4 rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-3.5">
+        <div className="flex items-center gap-2.5 px-0.5">
           <SlidersHorizontal className="w-[18px] h-[18px] text-[#475569] dark:text-slate-400 stroke-[1.8] shrink-0" />
           <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug">
             Reading Text Size
@@ -602,7 +583,7 @@ export const AccessibilitySettingsCard: React.FC<AccessibilitySettingsCardProps>
               key={scale}
               type="button"
               onClick={() => setTextScale(scale)}
-              className={`py-2.5 rounded-xl border text-[14px] capitalize transition-colors cursor-pointer whitespace-nowrap ${
+              className={`py-3.5 rounded-2xl border text-[14.5px] capitalize transition-colors cursor-pointer whitespace-nowrap ${
                 textScale === scale
                   ? 'bg-[#633BF5] border-[#633BF5] text-white font-semibold shadow-xs'
                   : 'bg-white dark:bg-slate-800/80 border-slate-200/90 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -623,7 +604,7 @@ export const AccessibilitySettingsCard: React.FC<AccessibilitySettingsCardProps>
           </span>
         </div>
 
-        <div className="flex items-center justify-between gap-4 py-3.5 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-4 py-4 border-t border-slate-100 dark:border-slate-800">
           <div className="min-w-0 pr-1">
             <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
               Reduce Motion
@@ -650,7 +631,7 @@ export const AccessibilitySettingsCard: React.FC<AccessibilitySettingsCardProps>
           </button>
         </div>
 
-        <div className="flex items-center justify-between gap-4 py-3.5 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-4 py-4 border-t border-slate-100 dark:border-slate-800">
           <div className="min-w-0 pr-1">
             <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug block">
               Higher Text Contrast
@@ -712,7 +693,7 @@ export const HelpSupportSettingsPanel: React.FC<HelpSupportSettingsPanelProps> =
           value={helpQuery}
           onChange={(e) => setHelpQuery(e.target.value)}
           placeholder="Search help topics..."
-          className="w-full h-10 pl-9.5 pr-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+          className="w-full h-12 pl-10 pr-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[14.5px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
         />
       </div>
 
@@ -729,7 +710,7 @@ export const HelpSupportSettingsPanel: React.FC<HelpSupportSettingsPanelProps> =
                 <button
                   type="button"
                   onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                  className="w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                  className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
                 >
                   <span className="text-[14.5px] font-semibold text-slate-900 dark:text-white leading-snug">
                     {faq.q}
@@ -743,7 +724,7 @@ export const HelpSupportSettingsPanel: React.FC<HelpSupportSettingsPanelProps> =
                   />
                 </button>
                 {isOpen && (
-                  <p className="px-3.5 pb-3 -mt-0.5 text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="px-4 pb-3.5 -mt-0.5 text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
                     {faq.a}
                   </p>
                 )}
@@ -753,8 +734,8 @@ export const HelpSupportSettingsPanel: React.FC<HelpSupportSettingsPanelProps> =
         )}
       </div>
 
-      <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-        <div className="flex items-center gap-2">
+      <div className="px-3.5 py-4 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+        <div className="flex items-center gap-2 px-0.5">
           <HelpCircle className="w-4 h-4 text-[#5A6577] dark:text-slate-400 shrink-0" />
           <label className="text-[14.5px] font-semibold text-slate-900 dark:text-white block">
             Contact Support
@@ -776,7 +757,7 @@ export const HelpSupportSettingsPanel: React.FC<HelpSupportSettingsPanelProps> =
               }
             }}
             placeholder="How can we help?"
-            className="flex-1 h-10 px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[14px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
+            className="flex-1 h-12 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[14.5px] placeholder:text-[14px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#633BF5]"
           />
           <button
             type="button"
@@ -788,7 +769,7 @@ export const HelpSupportSettingsPanel: React.FC<HelpSupportSettingsPanelProps> =
               setSupportSent(true);
               setSupportNote('');
             }}
-            className="h-10 px-4 rounded-xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[14px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer active:scale-[0.98] shrink-0"
+            className="h-12 px-4 rounded-2xl bg-[#633BF5] hover:bg-[#552EE8] text-white text-[14.5px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer active:scale-[0.98] shrink-0"
           >
             <Send className="w-4 h-4" />
             <span>Send</span>
@@ -805,7 +786,7 @@ export const HelpSupportSettingsPanel: React.FC<HelpSupportSettingsPanelProps> =
         <button
           type="button"
           onClick={onResetToDefaults}
-          className="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-[14px] font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-[0.99]"
+          className="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-[14.5px] font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-[0.99]"
         >
           <RotateCcw className="w-4 h-4 text-[#5A6577] dark:text-slate-400" />
           <span>Reset Demo Workspace</span>

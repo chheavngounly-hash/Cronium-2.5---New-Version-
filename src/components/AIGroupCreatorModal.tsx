@@ -498,7 +498,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
 
       const totalMatched = finalBlueprint.matchedInvites.length;
       const lockedCount =
-        isFreePlan && totalMatched > 0 ? Math.max(1, Math.round(totalMatched / 3)) : 0;
+        isFreePlan && totalMatched > 1 ? Math.ceil(totalMatched / 2) : 0;
       const unlockedSlice = finalBlueprint.matchedInvites.slice(
         0,
         Math.max(0, totalMatched - lockedCount)
@@ -615,8 +615,8 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
   }, [blueprint, candidatePool]);
 
   const blurredPeerCount = useMemo(() => {
-    if (!isFreePlan || matchedMemberRows.length === 0) return 0;
-    return Math.max(1, Math.round(matchedMemberRows.length / 3));
+    if (!isFreePlan || matchedMemberRows.length <= 1) return 0;
+    return Math.ceil(matchedMemberRows.length / 2);
   }, [isFreePlan, matchedMemberRows.length]);
 
   const unlockedPeerCount = Math.max(0, matchedMemberRows.length - blurredPeerCount);
@@ -1514,7 +1514,7 @@ export const AIGroupCreatorModal: React.FC<AIGroupCreatorModalProps> = ({
                     <span>
                       {!autoInviteEnabled && hasUsedAutoInviteTrial
                         ? 'Invite Peers'
-                        : `Matched Peers to Auto-Invite (${selectedInviteIds.size}/${unlockedMatchedRows.length})`}
+                        : `Matched Peers to Auto-Invite (${selectedInviteIds.size}/${matchedMemberRows.length})`}
                     </span>
                   </h3>
                   {unlockedMatchedRows.length > 0 && (

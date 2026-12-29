@@ -1,4 +1,5 @@
 import { Post } from '../types/social';
+import { getBrandPostMedia } from '../utils/hashtagPostMedia';
 import {
   portraitAlexanderPatrick,
   portraitAnnaSan,
@@ -1885,27 +1886,31 @@ const BRAND_SEEDS: Record<string, { communityName: string; color: string; posts:
 export const BRAND_PAGE_POSTS: Record<string, Post[]> = Object.fromEntries(
   Object.entries(BRAND_SEEDS).map(([brandKey, config]) => [
     brandKey,
-    config.posts.map((seed, idx) => ({
-      id: `brand_exclusive_${brandKey}_${idx}`,
-      authorId: seed.author.id,
-      authorName: seed.author.name,
-      authorAvatar: seed.author.avatar,
-      authorHeadline: seed.author.headline,
-      communityId: brandKey,
-      communityName: config.communityName,
-      communityColor: config.color,
-      timestamp: seed.timestamp,
-      content: seed.content,
-      tags: seed.tags,
-      reactions: {
-        like: seed.likes,
-        insightful: seed.insightful,
-        brilliant: seed.brilliant,
-      },
-      userReaction: null,
-      totalCommentsCount: seed.comments,
-      sharesCount: seed.shares,
-      comments: [],
-    })),
+    config.posts.map((seed, idx) => {
+      const media = getBrandPostMedia(brandKey, idx, `${seed.tags.join(' ')} ${seed.content}`);
+      return {
+        id: `brand_exclusive_${brandKey}_${idx}`,
+        authorId: seed.author.id,
+        authorName: seed.author.name,
+        authorAvatar: seed.author.avatar,
+        authorHeadline: seed.author.headline,
+        communityId: brandKey,
+        communityName: config.communityName,
+        communityColor: config.color,
+        timestamp: seed.timestamp,
+        content: seed.content,
+        tags: seed.tags,
+        ...(media ? media : {}),
+        reactions: {
+          like: seed.likes,
+          insightful: seed.insightful,
+          brilliant: seed.brilliant,
+        },
+        userReaction: null,
+        totalCommentsCount: seed.comments,
+        sharesCount: seed.shares,
+        comments: [],
+      };
+    }),
   ])
 );
