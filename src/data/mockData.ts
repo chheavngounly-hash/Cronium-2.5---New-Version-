@@ -33,6 +33,9 @@ import portraitKenjiTakahashi from '../assets/images/portrait_kenji_takahashi_17
 import portraitMalikWashington from '../assets/images/portrait_malik_washington_1792011330959.jpg';
 import portraitMateoSilva from '../assets/images/portrait_mateo_silva_1792011190073.jpg';
 import portraitTariqAlmansoor from '../assets/images/portrait_tariq_almansoor_1792010969631.jpg';
+import portraitJoshuaDeshmukh from '../assets/images/portrait_joshua_deshmukh_1798537208799.jpg';
+import portraitLaylaMensah from '../assets/images/portrait_layla_mensah_1798537208367.jpg';
+import portraitMatthewHeng from '../assets/images/portrait_matthew_heng_1798537209901.jpg';
 import croniumAppLogo from '../assets/images/cronium_app_logo_1791151735037.jpg';
 import roboticsServerAvatar from '../assets/images/robotics_server_avatar_1791485923118.jpg';
 import startupServerAvatar from '../assets/images/startup_server_avatar_1791485940370.jpg';
@@ -105,6 +108,9 @@ export {
   portraitMalikWashington,
   portraitMateoSilva,
   portraitTariqAlmansoor,
+  portraitJoshuaDeshmukh,
+  portraitLaylaMensah,
+  portraitMatthewHeng,
 };
 
 export const EXTRA_FEMALE_PORTRAITS: string[] = Array.from(
@@ -319,6 +325,9 @@ const CANONICAL_EXACT_PORTRAITS: Array<{
   { canonicalNames: ['malik washington'], gender: 'male', avatar: portraitMalikWashington },
   { canonicalNames: ['mateo silva'], gender: 'male', avatar: portraitMateoSilva },
   { canonicalNames: ['tariq al-mansoor', 'tariq al mansoor'], gender: 'male', avatar: portraitTariqAlmansoor },
+  { canonicalNames: ['joshua deshmukh'], gender: 'male', avatar: portraitJoshuaDeshmukh },
+  { canonicalNames: ['layla mensah'], gender: 'female', avatar: portraitLaylaMensah },
+  { canonicalNames: ['matthew heng'], gender: 'male', avatar: portraitMatthewHeng },
   // 8 dedicated DM contacts — reserved 1-to-1 so no directory or server member can ever share their portraits
   { canonicalNames: ['sofia mendoza'], gender: 'female', avatar: EXTRA_FEMALE_PORTRAITS[0] },
   { canonicalNames: ['aisha al-haddad', 'aisha al haddad'], gender: 'female', avatar: EXTRA_FEMALE_PORTRAITS[1] },
@@ -352,7 +361,7 @@ const FEMALE_FIRST_NAMES = new Set([
   'selena', 'cora', 'maren', 'ingrid', 'noemi', 'aria', 'lydia', 'diana',
   'carmen', 'fatima', 'linnea', 'valeria', 'aisha', 'elise', 'keiko', 'farah',
   'helena', 'giselle', 'talia', 'sabine', 'beatrice', 'marisol', 'alana', 'katja',
-  'zara', 'paloma', 'sienna', 'aurelia', 'kira', 'daphne',
+  'zara', 'paloma', 'sienna', 'aurelia', 'kira', 'daphne', 'layla',
 ]);
 
 export function inferGenderFromName(name: string): PersonGender {

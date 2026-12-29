@@ -5,7 +5,10 @@ import {
   FEMALE_PORTRAITS,
   MALE_PORTRAITS,
   PersonGender,
+  portraitJoshuaDeshmukh,
   portraitKiraHalvorsen,
+  portraitLaylaMensah,
+  portraitMatthewHeng,
   resolveGenderMatchedAvatar,
 } from './mockData';
 
@@ -2706,9 +2709,22 @@ function pickDistinctAvatarForCohort(
   cohortSeed: number,
   idx: number
 ): string {
-  if (name.trim().toLowerCase().includes('kira halvorsen')) {
+  const lowerName = name.trim().toLowerCase();
+  if (lowerName.includes('kira halvorsen')) {
     usedInCohort.add(portraitKiraHalvorsen);
     return portraitKiraHalvorsen;
+  }
+  if (lowerName.includes('joshua deshmukh')) {
+    usedInCohort.add(portraitJoshuaDeshmukh);
+    return portraitJoshuaDeshmukh;
+  }
+  if (lowerName.includes('layla mensah')) {
+    usedInCohort.add(portraitLaylaMensah);
+    return portraitLaylaMensah;
+  }
+  if (lowerName.includes('matthew heng')) {
+    usedInCohort.add(portraitMatthewHeng);
+    return portraitMatthewHeng;
   }
   const resolved = resolveGenderMatchedAvatar(name, undefined, gender);
   if (resolved && !usedInCohort.has(resolved)) {
